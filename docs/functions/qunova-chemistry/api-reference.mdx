@@ -24,9 +24,23 @@ This can be either a string or structured lists containing atom and coordinate p
 
 ### `fcidump_file_name`
 <Attribute attributeTypeHint="`str`">
-The name of an FCIDUMP file you [uploaded](/docs/managed-workflows/manage-files-across-managed-workflows) to the function with `file_upload`, without a directory part, to use in place of `geometry`. The integrals of the file are used as they are, and `geometry` and `molecule_options` are ignored. The file can be plain text or gzip-compressed, and must describe a closed-shell singlet. See [Run from an FCIDUMP file](/docs/functions/qunova-chemistry/get-started#example-run-from-an-fcidump-file).
+The name of an FCIDUMP file you [uploaded](/docs/managed-workflows/manage-files-across-managed-workflows) to the function with `file_upload`, without a directory part, to use in place of `geometry`. The integrals of the file are used as they are, with no mean-field calculation, so the file can hold any orbitals, active space, or embedding Hamiltonian written by PySCF, Molpro, ORCA, or your own code. If you pass `geometry` and `molecule_options` as well, they are ignored, and the job log names them. The file can be plain text or gzip-compressed, and must have `MS2=0` and an even `NELEC`. A file that would be misread, for example one with orbital-energy lines, UHF blocks, blank lines, or NaN values, is refused, and the error names the line at fault. See [Run from an FCIDUMP file](/docs/functions/qunova-chemistry/get-started#example-run-from-an-fcidump-file).
 - Required: Yes, unless `geometry` is given
 - Example: `"nh3.FCIDUMP"`
+</Attribute>
+
+### `fcidump_file_sha256`
+<Attribute attributeTypeHint="`str`">
+The SHA-256 digest, in hexadecimal, of the file named by `fcidump_file_name`. If it is given, the job refuses a file whose digest differs, for example one replaced after you submitted the job. The digest of every file a run reads is reported in the result as `"uploaded_files"`.
+- Required: No
+- Example: `hashlib.sha256(open("nh3.FCIDUMP", "rb").read()).hexdigest()`
+</Attribute>
+
+### `circuit_file_name`
+<Attribute attributeTypeHint="`str`">
+The name of a QPY file you uploaded to the function with `file_upload`, holding a parameterized circuit to use in place of the built-in ansatz. The circuit must act on 2 × the number of active orbitals qubits, alpha orbitals first, then beta; prepare its own reference state; contain no measurements; and leave every angle to optimize as a `Parameter`. Before any QPU time is used, the function checks that, with all parameters at zero, it prepares the problem's numbers of alpha and beta electrons. The `ansatz`, `ansatz_entanglement`, `ansatz_reps`, and `lucj_*` options of `hivqe_options` are ignored. You can also pass the `"used_circuit_file_name"` of an earlier run here to resume from where it stopped. See [Bring your own circuit](/docs/functions/qunova-chemistry/get-started#example-bring-your-own-circuit).
+- Required: No
+- Example: `"my_ansatz.qpy"`
 </Attribute>
 
 ### `backend_name`
@@ -36,19 +50,29 @@ Name of the IBM Quantum backend the function runs its quantum jobs on.
 - Example: `"ibm_fez"`
 </Attribute>
 
-### `max_states`
+### `max_states_sampling`
 <Attribute attributeTypeHint="`int`">
-The maximum subspace dimension for the diagonalization. Fewer states will be used if the number is not a perfect square. It also decides, with the number of qubits, the [function size](#function_size) the run needs.
+The maximum number of sampled configurations handed to the classical solver in each iteration.
+- Required: Yes
+{/* TODO(Qunova): confirm the valid range of max_states_sampling. */}
+- Valid range: At least 1, and at most `max_states_total`
+- Example: `10_000`
+</Attribute>
+
+### `max_states_total`
+<Attribute attributeTypeHint="`int`">
+The maximum dimension of the subspace the classical solver diagonalizes: the sampled configurations, the configurations carried over from earlier iterations, and those added by classical expansion. It also decides, with the number of qubits, the [function size](#function_size) the run needs. It replaces `max_states` of earlier versions.
 - Required: Yes
 - Valid range: Between 1 and 400,000,000
-- Example: `100`
+- Example: `100_000`
 </Attribute>
 
 ### `max_expansion_states`
 <Attribute attributeTypeHint="`int`">
-The maximum number of classically-generated CI states to be included in each iteration.
-- Required: Yes
-- Valid range: At least 1, and at most `max_states`
+The maximum number of classically generated configurations, single and double excitations of the leading configuration, added in each iteration by the `"standard"` [eigensolver](#eigensolver). The `"sparse-det"` eigensolver ignores it: it adds the configurations whose coupling to the current state exceeds a threshold (heat-bath configuration interaction), so the expansion follows the state rather than a fixed count.
+{/* TODO(Qunova): confirm the default of max_expansion_states now that it is optional. */}
+- Required: No
+- Valid range: At least 1, and at most `max_states_total`
 - Example: `10`
 </Attribute>
 
@@ -175,8 +199,50 @@ Can be used to restart the algorithm with classical states from a previous resul
 
 #### `ansatz`
 <Attribute attributeTypeHint="`str`" attributeValue="`epa`">
-This specifies the quantum ansatz to optimize to generate new states. `"epa"` selects the excitation-preserving ansatz. `"hea"` selects the hardware-efficient ansatz. `"lucj"` selects the local unitary cluster Jastrow ansatz.
+This specifies the quantum ansatz to optimize to generate new states. `"epa"` selects the excitation-preserving ansatz, whose two-qubit block is an fSim gate with two parameters per qubit pair. `"hea"` selects the hardware-efficient ansatz. `"lucj"` selects the local unitary cluster Jastrow ansatz. Ignored when `circuit_file_name` is given.
 - Valid range: `"epa"`, `"hea"`, or `"lucj"`
+</Attribute>
+
+#### `eigensolver`
+<Attribute attributeTypeHint="`str`" attributeValue="`standard`">
+The classical eigensolver that diagonalizes the subspace Hamiltonian. `"standard"` diagonalizes, matrix-free, the tensor product of the sampled alpha and beta strings. `"sparse-det"` runs the Qunova Sparse Solver, a distributed eigensolver that keeps only the sampled, carried, and connected determinants, expands the subspace by heat-bath configuration interaction, and can compute the [`enpt2`](#enpt2) correction and the [`sigma2`](#sigma2) energy variance. Both return the lowest state with equal numbers of alpha and beta electrons ($M_s = 0$), which can be a triplet as well as a singlet. See [Choose an eigensolver](/docs/functions/qunova-chemistry/performance-tuning#choose-an-eigensolver).
+- Valid range: `"standard"` or `"sparse-det"`
+</Attribute>
+
+#### `enpt2`
+<Attribute attributeTypeHint="`bool`" attributeValue="`False`">
+If `True`, the final evaluation also computes the Epstein-Nesbet second-order perturbation (ENPT2) correction from the determinants just outside the subspace, returned as `"enpt2"` with its error bar `"enpt2_error"`. `"energy"` + `"enpt2"` estimates the energy of the full active space. The correction is estimated from a fixed-size sketch, so its memory stays bounded; with `sigma2` it is computed exactly. Requires `"eigensolver": "sparse-det"`.
+- Valid range: `True` or `False`
+</Attribute>
+
+#### `sigma2`
+<Attribute attributeTypeHint="`bool`" attributeValue="`False`">
+If `True`, the final evaluation also computes the energy variance $\langle H^2 \rangle - \langle H \rangle^2$ of the final state, returned as `"energy_variance"`, and makes the `enpt2` correction exact. This walks the whole space connected to the subspace, so it can take much longer than `enpt2` alone. Requires `"eigensolver": "sparse-det"`; the `"standard"` eigensolver always returns the variance.
+- Valid range: `True` or `False`
+</Attribute>
+
+#### `freeze_circuit`
+<Attribute attributeTypeHint="`bool`" attributeValue="`True`">
+If `True`, the circuit is transpiled once per run and afterwards only its parameter values change, so every evaluation runs the same gates on the same qubits. The frozen circuit is kept and can be reused by later jobs on the same backend and ansatz; see `circuit_cache_policy`. If `False`, the circuit is transpiled again for every evaluation, as in earlier versions.
+- Valid range: `True` or `False`
+</Attribute>
+
+#### `circuit_cache_policy`
+<Attribute attributeTypeHint="`str`">
+Whether a frozen circuit kept from an earlier job on the same backend and ansatz is reused, rebuilt after the backend is recalibrated, or always rebuilt.
+{/* TODO(Qunova): list the values of circuit_cache_policy and its default. */}
+</Attribute>
+
+#### `lucj_layout`
+<Attribute attributeTypeHint="`str`" attributeValue="`zigzag`">
+How the `"lucj"` ansatz is placed on the device. On a heavy-hex device, `"zigzag"` lays the alpha and beta orbital chains across neighboring rows of qubits, with the alpha-beta interactions on the connector qubits between them, and picks the placement whose qubits and couplers have the lowest reported errors. The previous behavior, placement by the transpiler, can be restored with this option.
+{/* TODO(Qunova): name the value that restores transpiler placement. */}
+</Attribute>
+
+#### `lucj_alpha_beta_step`
+<Attribute attributeTypeHint="`int`">
+The interval, in orbitals, between the alpha-beta interactions of the `"lucj"` ansatz. By default it is chosen from the device: on a square-lattice device, every orbital up to 20 qubits, every second orbital up to 40 qubits, and every fourth beyond that, so that the circuit needs no routing up to 72 qubits. Set `4` for the interval of earlier versions.
+- Valid range: At least 1
 </Attribute>
 
 #### `convergence_count`
@@ -204,8 +270,9 @@ Whether or not to use configuration [`recovery`](/docs/api/qiskit-addon-sqd/conf
 </Attribute>
 
 #### `ansatz_entanglement`
-<Attribute attributeTypeHint="`str`" attributeValue="`circular`">
-This specifies the entanglement scheme that should be used within the quantum circuit, following common Qiskit and [ffsim conventions for the LUCJ ansatz](https://qiskit-community.github.io/ffsim/how-to-guides/qiskit-lucj.html).
+<Attribute attributeTypeHint="`str`" attributeValue="`pairwise`">
+This specifies the entanglement scheme that should be used within the quantum circuit, following common Qiskit and [ffsim conventions for the LUCJ ansatz](https://qiskit-community.github.io/ffsim/how-to-guides/qiskit-lucj.html). The default for `"epa"` is `"pairwise"`, which couples only neighboring qubits along one line and needs no routing; earlier versions used `"circular"`.
+{/* TODO(Qunova): confirm the default of ansatz_entanglement for "hea" and "lucj". */}
 - Valid range: Any one of `"linear"`, `"reverse_linear"`, `"pairwise"`, `"circular"`, `"full"`, or `"sca"`. If using the `"lucj"` ansatz, `"lucj_default"` is also an option.
 </Attribute>
 
@@ -228,7 +295,41 @@ The tolerance for predicting which states should be screened out of the subspace
 </Attribute>
 
 - Required: No
-- Example: `{"shots": 10_000, "max_iter": 10 }`
+- Example: `{"shots": 10_000, "max_iter": 10, "eigensolver": "sparse-det", "enpt2": True}`
+</Attribute>
+
+### `target`
+<Attribute attributeTypeHint="`str`" attributeValue="`ground_state`">
+What the run computes. `"excited_states"` computes the lowest eigenstates with HI-VQD (Handover-Iterative Variational Quantum Deflation), set by `excited_state_options`.
+
+<Admonition type="caution">
+  HI-VQD is a pre-release feature. Its options and outputs may change before general availability, and its results should be checked against a reference for new systems.
+</Admonition>
+
+{/* TODO(Qunova): confirm the name of the default value of target. */}
+- Required: No
+- Valid range: `"ground_state"` or `"excited_states"`
+- Example: `"excited_states"`
+</Attribute>
+
+### `excited_state_options`
+<Attribute attributeTypeHint="`dict`">
+Options for `target="excited_states"` (pre-release). After each state converges, a penalty of the deflation weight $\beta$ times its overlap with the trial state is added to the energy, so that the next optimization finds the next state. $\beta$ must exceed the energy range of the states being computed.
+
+#### `num_eigenstates_to_calculate`
+<Attribute attributeTypeHint="`int`">
+The number of lowest eigenstates to compute.
+- Valid range: Between 1 and 10
+</Attribute>
+
+#### `previous_eigenstates_info`
+<Attribute attributeTypeHint="`dict`">
+The result of an earlier excited-states job, to continue from the states it found and add more.
+</Attribute>
+
+{/* TODO(Qunova): add the key and default of the deflation weight. */}
+- Required: No
+- Example: `{"num_eigenstates_to_calculate": 4}`
 </Attribute>
 
 ### `use_session`
@@ -245,14 +346,14 @@ The compute profile the job runs on. It is passed to `run()` like the
 arguments above, though it belongs to the platform rather than to this
 function.
 
-| `function_size` | Qubits | `max_states` | Compute profile |
+| `function_size` | Qubits | `max_states_total` | Compute profile |
 |-----|-----|-----|-----|
 | `"S"` | Up to 20 | Up to 1,000 | `8x32` |
 | `"M"` | Up to 48 | Up to 10,000,000 | `16x128` |
 | `"L"` | More than 48 | More than 10,000,000 | `48x768` |
 
 A problem needs the smallest size that fits both its qubits and its
-`max_states`. A size smaller than the problem needs is rejected before any QPU
+`max_states_total`. A size smaller than the problem needs is rejected before any QPU
 time is spent, with error code 4600 naming the size to use. A size larger than
 it needs runs on the larger compute profile, and records a 4601 advisory
 event. Runs with trial access are limited to `"S"`, and are rejected with
@@ -268,12 +369,24 @@ The function returns a dictionary with the following keys and values:
 
 | Key   | Value Type| Explanation   |
 |-----|---------------|---------------------------------------------------------------------------------------------------------------------------|
-| `"energy"`  | `float`   | The approximate ground state energy of the molecule. |
-| `"results_file_name"` | `string` | The name of the hdf5 results file that can be downloaded using Qiskit Serverless. The file contains `"states"`, `"eigenvector"`, `"energy_history"`, `"final_energy"`, and `"final_energy_variance"`. |
-| `"energy_variance"` | `float` | The energy variance of the ground state of the subspace composed of the `"states"` saved in the results file, giving an indication of the quality of the solution. This value is non-negative and a lower value means that the ground state of the subspace more closely approximates an eigenstate of the system's Hamiltonian. |
+| `"energy"`  | `float`   | The approximate ground state energy of the molecule: the variational energy of the final subspace, an upper bound to the active-space energy. |
+| `"results_file_name"` | `string` | The name of the hdf5 results file that can be downloaded using Qiskit Serverless. The file contains `"states"`, `"eigenvector"`, `"energy_history"`, `"final_energy"`, `"final_energy_variance"`, and the final parameters. |
+| `"energy_variance"` | `float` | The energy variance of the ground state of the subspace composed of the `"states"` saved in the results file, giving an indication of the quality of the solution. This value is non-negative and a lower value means that the ground state of the subspace more closely approximates an eigenstate of the system's Hamiltonian. With `"eigensolver": "sparse-det"`, it is returned only if `"sigma2"` is `True`. |
+| `"enpt2"` | `float` | The ENPT2 correction, in Hartree, if `"enpt2"` is `True`. Add it to `"energy"` to estimate the energy of the full active space. |
+| `"enpt2_error"` | `float` | The error bar of `"enpt2"`, if `"enpt2"` is `True`. |
 | `"energy_history"` | `List[float]` | The energies computed each iteration during the hybrid optimization process, in the same order that they were computed. Two energies are computed per iteration as part of the SPSA optimization process. |
+| `"final_parameters"` | `List[float]` | The final values of the circuit parameters. |
+| `"used_circuit_file_name"` | `string` | The name of a QPY file holding the circuit the run optimized, with parameter placeholders and the final parameter values in its metadata. Upload it and pass it as `circuit_file_name` to resume from where the run stopped. |
+| `"frozen_circuit_file_name"` | `string` | The name of the transpiled circuit kept for later jobs on the same backend and ansatz, if `"freeze_circuit"` is `True`. |
+| `"circuit_mapping"` | `dict` | How the circuit was placed on the device: the qubits used (`"used"`), of which ansatz qubits (`"ansatz"`) and connector qubits (`"connectors"`), and the two-qubit gate count (`"cz"`) and depth (`"depth"`) of the transpiled circuit. |
+| `"uploaded_files"` | `dict` | The SHA-256 digest of every uploaded file the run read. |
 | `"function_version"` | `string` | The version of the function that ran the job. Quote it in a support request. |
 | `"metadata"` | `dict` | Contains `"resource_usage"`, giving the time spent in each stage of the job, including QPU time. |
+
+{/* TODO(Qunova): the white paper describes circuit_mapping as a drawing (.png) of the device qubits; the run in hivqe2-functions-fepno.ipynb returns the dict above. Confirm which, or both. */}
+
+With `target="excited_states"` (pre-release), `"energy"` and `"total_spin"` hold
+one entry per state, lowest first.
 
 A job stopped with `job.cancel()` returns what the run had computed by then
 instead, with `"status": "canceled"`, and writes no results file. See
