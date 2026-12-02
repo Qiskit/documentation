@@ -7,6 +7,26 @@ description: Updates to the HI-VQE Chemistry quantum function by Qunova Computin
 
 # Qunova HI-VQE Chemistry changelog
 
+{/* TODO(Qunova): replace 6.0.0 with the function version that ships HI-VQE 2.0. */}
+## 6.0.0 (HI-VQE 2.0)
+
+Breaking changes:
+
+- `max_states` is replaced by two required arguments: `max_states_sampling`, the cap on the sampled configurations handed to the solver in each iteration, and `max_states_total`, the cap on the subspace it diagonalizes. The function size now follows from the number of qubits and `max_states_total`. See [Control the subspace size](/docs/functions/qunova-chemistry/performance-tuning#control-the-subspace-size).
+- `max_expansion_states` is optional and used only by the `"standard"` eigensolver.
+- The default `ansatz_entanglement` of the `"epa"` ansatz is `"pairwise"` instead of `"circular"`, and its two-qubit block is an fSim gate with two parameters per qubit pair instead of one. Set `"ansatz_entanglement": "circular"` to restore the previous entanglement, or upload the previous circuit with `circuit_file_name`.
+- Circuits are transpiled once per run and then frozen. Set `"freeze_circuit": False` to transpile for every evaluation, as before.
+
+New features:
+
+- Qunova Sparse Solver: set `"eigensolver": "sparse-det"` in `hivqe_options` to diagonalize on determinants with a distributed solver that expands the subspace by heat-bath configuration interaction. On a 44-qubit FeP-NO model, it reaches 0.17 mHa from CASCI-DMRG with a subspace ten times smaller than the tensor-product eigensolver. See [Choose an eigensolver](/docs/functions/qunova-chemistry/performance-tuning#choose-an-eigensolver).
+- ENPT2 correction and energy variance: `"enpt2": True` and `"sigma2": True` add the Epstein-Nesbet PT2 correction, with its error bar, and the energy variance of the final state. See [Correct the energy with ENPT2](/docs/functions/qunova-chemistry/performance-tuning#correct-the-energy-with-enpt2).
+- Bring your own circuit: upload a parameterized circuit as a QPY file and pass it as `circuit_file_name`. Every run returns its final circuit as `"used_circuit_file_name"`, from which a later run can resume. See [Bring your own circuit](/docs/functions/qunova-chemistry/get-started#example-bring-your-own-circuit).
+- Hardware-aware LUCJ: on heavy-hex devices the `"lucj"` ansatz is laid out as a zigzag on the lowest-error qubits, and on square-lattice devices its alpha-beta interactions are spaced so that it needs no routing up to 72 qubits. See [Place the circuit on the device](/docs/functions/qunova-chemistry/performance-tuning#place-the-circuit-on-the-device).
+- `fcidump_file_sha256` makes a job refuse an FCIDUMP file that was replaced after submission. FCIDUMP files that would be misread are refused, with the line at fault named.
+- The result includes `"final_parameters"`, `"circuit_mapping"`, `"frozen_circuit_file_name"`, and `"uploaded_files"`. See [Outputs](/docs/functions/qunova-chemistry/api-reference#outputs).
+- Excited states with HI-VQD (pre-release): `target="excited_states"` computes up to 10 of the lowest eigenstates in one job. See [Compute excited states](/docs/functions/qunova-chemistry/performance-tuning#compute-excited-states-pre-release).
+
 ## 5.1.0
 
 - Function sizes: each run uses the `function_size` you choose (`S`, `M` or `L`), set by the problem's qubits and `max_states`. A size too small for the problem is rejected before any QPU time is spent. See [Function sizes](/docs/functions/qunova-chemistry/get-started#function-sizes).
