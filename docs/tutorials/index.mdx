@@ -1,238 +1,57 @@
 ---
 title: Tutorials
-description: Browse tutorials on workflows toward advantage or Qiskit capabilities, and learn how to use Qiskit for common use cases.
+description: Browse Qiskit tutorials by domain, from optimization and Hamiltonian simulation to quantum machine learning and quantum computing research tools.
 ---
 
 # Tutorials
 
-Use these tutorials to learn how to apply Qiskit to common quantum computing use cases.
-
-- Start with the set of tutorials in the [Get started](#get-started) section if it is your first time running code on a quantum computer.
-- The section on [workflows toward advantage](#explore-workflows-toward-advantage) contains end-to-end examples of using a quantum computer to solve real-world problems. These tutorials focus on algorithms that are promising candidates for achieving computational advantage by a quantum computer over a classical computer.
-- The section on [Qiskit capabilities](#leverage-qiskit-capabilities) contains examples that use the latest and most advanced techniques in the Qiskit ecosystem to improve part or the whole of a particular workflow.
-- To contribute a tutorial of your own, see [Contribute a tutorial](/docs/tutorials/contribute).
-
-## Get started
-
-These tutorials are for beginners who are ready to explore running quantum algorithms on a quantum computer.
-
-* [CHSH inequality](/docs/tutorials/chsh-inequality)
-
-## Explore workflows toward advantage
-
-Tutorials in this section cover large-scale demonstrations of quantum algorithms.
-
-
-<Accordion>
-<AccordionItem title="**Verifiable sampling algorithms**">
-
-The algorithms in this category focus on quantum circuits whose output distributions encode solutions to structured problems with verifiable output. Verifiability means that you can check the consistency between measured data, either through evaluating the chosen bitstring or by knowing that false positives do not occur.
-
-The tutorials highlight techniques where repeated sampling enables estimation of problem-specific quantities (for example, cost function values or spectral weights). These methods are particularly relevant for optimization and simulation tasks with symmetries.
-
-* [Sample-based quantum diagonalization of a chemistry Hamiltonian](/docs/tutorials/sample-based-quantum-diagonalization)
-
-* [Sample-based Krylov quantum diagonalization of a fermionic lattice model](/docs/tutorials/sample-based-krylov-quantum-diagonalization)
-
-* [SqDRIFT algorithm for ground state estimation](/docs/tutorials/sqdrift)
-
-* [Pooled sample-based quantum diagonalization of a nuclear Hamiltonian](/docs/tutorials/nuclear-sqd-pooled)
-
-* [Quantum approximate optimization algorithm](/docs/tutorials/quantum-approximate-optimization-algorithm)
-
-* [Advanced techniques for QAOA](/docs/tutorials/advanced-techniques-for-qaoa)
-
-* [Warm-start QAOA with the Optimization Mapper Qiskit addon](/docs/tutorials/warm-start-qaoa)
-
-* [Quantum approximate multi-objective optimization](/docs/tutorials/quantum-approximate-multi-objective-optimization)
-
-* [Pauli correlation encoding to reduce max-cut requirements](/docs/tutorials/pauli-correlation-encoding-for-qaoa)
-
-* [Implicit solvent calculations using Qiskit Serverless](/docs/tutorials/implicit-solvent-calculations)
-
-</AccordionItem>
-
-<AccordionItem title="**Observable estimation**">
-
-These tutorials focus on estimating physically meaningful quantities, such as energy or correlation values, by preparing quantum states and measuring observables. Techniques include both variational and Trotterized circuit approaches that balance circuit expressiveness with circuit-depth efficiency. Emphasis is placed on workflows that reduce quantum resource demands while maintaining accuracy, and enabling practical estimation of observables in chemical and physical systems.
-
-* [Simulate neutron scattering in quantum materials with quantum circuits](/docs/tutorials/simulate-neutron-scattering)
-
-* [Simulate neutron scattering with an AQC + Trotter dynamics Serverless workflow](/docs/tutorials/simulate-neutron-scattering-with-a-serverless-workflow)
-
-* [Krylov quantum diagonalization of lattice Hamiltonians](/docs/tutorials/krylov-quantum-diagonalization)
-
-* [Nishimori phase transition](/docs/tutorials/nishimori-phase-transition)
-
-* [Ground-state energy estimation of the Heisenberg chain with VQE](/docs/tutorials/spin-chain-vqe)
-
-* [Quantum kernel training](/docs/tutorials/quantum-kernel-training)
-
-* [Enhance feature classification using projected quantum kernels](/docs/tutorials/projected-quantum-kernels)
-
-* [CHSH inequality](/docs/tutorials/chsh-inequality)
-
-* [Observation of robust and coherent non-Abelian hadron dynamics on noisy quantum processors](/docs/tutorials/loop-string-hadron-dynamics)
-
-* [Shadow tomography of the Greenberger-Horne-Zeilinger state](/docs/tutorials/shadow-tomography)
-
-* [Learn noisy quantum states with classical shadows](/docs/tutorials/classical-shadows)
-
-* [Simulate time evolution of the transverse-field Ising model](/docs/tutorials/time-evolution)
-
-* [Onset of ergodicity across scales](/docs/tutorials/onset-of-ergodicity)
-
-</AccordionItem>
-
-<AccordionItem title="**Fault-tolerant algorithms**">
-
-This section features algorithms with well-defined theoretical guarantees that are designed to run on future error-corrected quantum hardware. The circuits or sampling overhead for these algorithms scale in a manner that is not depth-efficient and thereby are more likely to demonstrate quantum advantage when fault-tolerant quantum computers exist. These tutorials illustrate how the methods operate in idealized settings and demonstrate small-scale examples.
-
-* [Shor's algorithm](/docs/tutorials/shors-algorithm)
-* [Grover's algorithm](/docs/tutorials/grovers-algorithm)
-
-</AccordionItem>
-</Accordion>
-
-## Leverage Qiskit capabilities
-
-This section introduces advanced capabilities within the Qiskit ecosystem that enhance performance, reliability, and speed when executing quantum algorithms.
-
-
-<Accordion>
-<AccordionItem title="**Workload optimization**">
-
-Workload optimization focuses on either efficient orchestration of classical and quantum resources or tailored methods for improving quantum circuit manipulation.
-
-* [Run quantum workloads with QRMI](/docs/tutorials/run-quantum-workloads-with-qrmi)
-
-* [Manage a quantum-centric supercomputing workflow with QCSC-Prefect](/docs/tutorials/manage-qcsc-workflow-with-qcsc-prefect)
-
-* [Benchmark dynamic circuits with cut Bell pairs](/docs/tutorials/edc-cut-bell-pair-benchmarking)
-
-* [Quantum kernels with fractional gates](/docs/tutorials/fractional-gates)
-
-* [Qiskit AI-powered transpiler introduction](/docs/tutorials/ai-transpiler-introduction)
-
-* [Transpilation optimization with SABRE](/docs/tutorials/transpilation-optimizations-with-sabre)
-
-* [Compilation methods for Hamiltonian simulation circuits](/docs/tutorials/compilation-methods-for-hamiltonian-simulation-circuits)
-
-* [Long-range entanglement with dynamic circuits](/docs/tutorials/long-range-entanglement)
-
-* [Simulation of kicked Ising Hamiltonian with dynamic circuits](/docs/tutorials/dc-hex-ising)
-
-* [Tools to profile, customize, and inspect experiments](/docs/tutorials/profiling-tools)
-
-</AccordionItem>
-
-<AccordionItem title="**IBM Quantum Functions**">
-
-IBM Quantum&reg; Functions are a collection of pre-packaged error management and application tools, making it easy to design large-scale experiments with circuits, molecules, QUBOs, and more.
-
-- Design new algorithms with **Circuit functions** &mdash; with pre-built transpilation, error suppression, and error mitigation pipelines.
-
-  * [Transverse-Field Ising Model with Q-CTRL's Performance Management](/docs/tutorials/transverse-field-ising-model)
-
-  * [Quantum Phase Estimation with Q-CTRL's quantum functions](/docs/tutorials/quantum-phase-estimation-qctrl)
-
-  * [Simulate 2D tilted-field Ising with the QESEM function](/docs/tutorials/qedma-2d-ising-with-qesem)
-
-  * [Simulate a kicked Ising model with the TEM function](/docs/tutorials/simulate-kicked-ising-tem)
-
-  * [Benchmark QFT process fidelity with Orbit by Quantum Elements](/docs/tutorials/quantum-elements-orbit-qft-with-dynamic-circuits)
-
-  * [Trotterized time evolution of the 2D tilted-field Ising model with LTM AI-QEM](/docs/tutorials/trotterized-time-evolution-ltm)
-
-- Experiment with domain-specific problems with **Application functions** &mdash; with familiar inputs and outputs to classical solvers.
-
-  * [Dynamic portfolio optimization with Global Data Quantum's Portfolio Optimizer](/docs/tutorials/global-data-quantum-optimizer)
-
-  * [Higher-order binary optimization with Q-CTRL's Optimization Solver](/docs/tutorials/solve-higher-order-binary-optimization-problems-with-q-ctrls-optimization-solver)
-
-  * [Model a flowing non-viscous fluid using QUICK-PDE](/docs/tutorials/colibritd-pde)
-
-  * [Dissociation PES curves with Qunova HiVQE](/docs/tutorials/qunova-hivqe)
-
-  * [Hybrid quantum-enhanced ensemble classification (grid stability workflow)](/docs/tutorials/sml-classification)
-  
-  * [Solve the Market Split problem with Kipu Quantum's Iskay Quantum Optimizer](/docs/tutorials/solve-market-split-problem-with-iskay-quantum-optimizer)
-
-  * [Find the Maximum Independent Set with the Aqarios Constrained Quantum Optimizer](/docs/tutorials/find-the-maximum-independent-set-with-aqarios-constrained-quantum-optimizer)
-
-  * [Solve the market split problem with the ParityQC Parity Twine Optimizer](/docs/tutorials/parity-twine-optimizer-ms)
-
-  * [Solve the Sherrington-Kirkpatrick model with the ParityQC Parity Twine Optimizer](/docs/tutorials/parity-twine-optimizer-sk)
-
-  * [Classify credit risk with Kipu Quantum's Rimay Quantum Feature Extraction](/docs/tutorials/classify-credit-risk-with-rimay-quantum-feature-extraction)
-  
-  * [Spin and charge dynamics in the Fermi-Hubbard model](/docs/tutorials/fermi-hubbard-spin-charge-dynamics)
-
-  * [Solve a maximum independent set problem with more variables than qubits using JIJ's SQOA Solver](/docs/tutorials/maximum-independent-set-jij-sqoa)
-  
-</AccordionItem>
-
-<AccordionItem title="**Qiskit addons**">
-
-Addons enable advanced circuit manipulation, such as cutting, backpropagating observables, or approximating circuits, that allow users to sidestep hardware limitations at the cost of increased classical compute overhead.
-
-* [Multi-product formulas to reduce Trotter error](/docs/tutorials/multi-product-formula)
-
-* [Approximate quantum compilation for time evolution circuits](/docs/tutorials/approximate-quantum-compilation-for-time-evolution)
-
-* [Operator backpropagation (OBP) for estimation of expectation values](/docs/tutorials/operator-back-propagation)
-
-* [Wire cutting for expectation values estimation](/docs/tutorials/wire-cutting)
-
-* [Circuit cutting for periodic boundary conditions](/docs/tutorials/periodic-boundary-conditions-with-circuit-cutting)
-
-* [Circuit cutting for depth reduction](/docs/tutorials/depth-reduction-with-circuit-cutting)
-
-* [Hard-core bosons on a square lattice](/docs/tutorials/hard-core-bosons-dynamics)
-
-* [Readout error mitigation for the Sampler primitive using M3](/docs/tutorials/readout-error-mitigation-sampler)
-
-* [Spinful Fermi-Hubbard dynamics - when mode ordering meets hardware connectivity](/docs/tutorials/spinful-fermi-hubbard-dynamics)
-
-</AccordionItem>
-
-<AccordionItem title="**Error mitigation**">
-
-Error mitigation addresses the challenge of noise without full fault tolerance by recovering accurate expectation values through controlled circuit manipulation and post-processing.
-
-* [Utility-scale error mitigation with probabilistic error amplification](/docs/tutorials/probabilistic-error-amplification)
-
-* [Combine error mitigation options with the Estimator primitive](/docs/tutorials/combine-error-mitigation-techniques)
-
-* [Probabilistic error cancellation with shaded lightcones](/docs/tutorials/pec-with-shaded-lightcones)
-  
-* [Improve expectation values with propagated noise absorption (PNA)](/docs/tutorials/propagated-noise-absorption)
-
-
-* [Refresh backend properties with real-time benchmarking](/docs/tutorials/refresh-backend-properties-with-real-time-benchmarking)
-
-* [Probabilistic error cancellation with logical noise models](/docs/tutorials/probabilistic-error-cancellation-with-logical-noise-models)
-
-* [Estimate an operator Loschmidt echo without classical verification](/docs/tutorials/operator-loschmidt-echo)
-
-
-
-</AccordionItem>
-
-<AccordionItem title="**Error detection**">
-
-Error detection identifies faulty operations to return noise-free results shot-by-shot by post-processing.
-
-* [Repetition codes](/docs/tutorials/repetition-codes)
-
-* [Low-overhead error detection with spacetime codes](/docs/tutorials/spacetime-codes)
-
-* [Error-detected preparation of the W state with dynamic circuits](/docs/tutorials/error-detected-w-state)
-
-</AccordionItem>
-</Accordion>
-
-
-
-
-
+Use these tutorials to learn how to apply Qiskit to common quantum computing use cases. Each tutorial is an end-to-end example, from mapping a problem to a quantum circuit to analyzing the results.
+
+Tutorials are grouped into domains. In the application domains, such as optimization and Hamiltonian simulation, each tutorial is either:
+
+- **Foundational**, teaching the core methods of the domain on well-known teaching problems, or
+- **Applied**, solving a specific problem or applying a specialized tool where it can be used successfully.
+
+Quantum computing research tools tutorials teach general-purpose techniques that every domain uses, and are grouped by topic category instead.
+
+If it is your first time running code on a quantum computer, start with the [CHSH inequality](/docs/tutorials/chsh-inequality) tutorial. To contribute a tutorial of your own, see [Contribute a tutorial](/docs/tutorials/contribute).
+
+## Browse by domain
+
+<CardGroup>
+  <Card
+    title="Optimization"
+    description="Find good solutions to combinatorial problems, from max-cut to portfolio optimization and maximum independent set."
+    href="/docs/tutorials/optimization"
+    analyticsName="Tutorials overview page: Optimization"
+    linkText="Browse tutorials"
+  />
+  <Card
+    title="Hamiltonian simulation"
+    description="Estimate ground-state energies and simulate the dynamics of molecules, nuclei, and quantum materials."
+    href="/docs/tutorials/hamiltonian-simulation"
+    analyticsName="Tutorials overview page: Hamiltonian simulation"
+    linkText="Browse tutorials"
+  />
+  <Card
+    title="Quantum machine learning"
+    description="Train quantum models, such as quantum kernels, on data and compare them against classical models."
+    href="/docs/tutorials/machine-learning"
+    analyticsName="Tutorials overview page: Quantum machine learning"
+    linkText="Browse tutorials"
+  />
+  <Card
+    title="Partial differential equations"
+    description="Solve partial differential equations that describe physical systems, such as fluid flow, with variational quantum circuits."
+    href="/docs/tutorials/differential-equations"
+    analyticsName="Tutorials overview page: Partial differential equations"
+    linkText="Browse tutorials"
+  />
+  <Card
+    title="Quantum computing research tools"
+    description="Learn the general-purpose techniques that every domain uses, from building blocks and compilation to error mitigation and HPC integration."
+    href="/docs/tutorials/quantum-computing-research-tools"
+    analyticsName="Tutorials overview page: Quantum computing research tools"
+    linkText="Browse tutorials"
+  />
+</CardGroup>
