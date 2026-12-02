@@ -16,6 +16,8 @@ Two arguments bound the classical step of each iteration:
 - `max_states_sampling` caps the sampled configurations handed to the solver.
 - `max_states_total` caps the subspace the solver diagonalizes: the sampled configurations, those carried over from earlier iterations, and those added by classical expansion.
 
+`max_states_sampling` is optional and defaults to `max_states_total`. The single `max_states` of earlier versions is still accepted, as one cap on both, but not together with `max_states_total`. `max_expansion_states` remains required; it sets the classical expansion of the `"standard"` eigensolver.
+
 Larger values can improve accuracy but increase the classical diagonalization cost. `max_states_total` also decides, with the number of qubits, the [function size](/docs/functions/qunova-chemistry/get-started#function-sizes) a run needs.
 
 ## Choose an eigensolver
@@ -43,6 +45,7 @@ job = function.run(
     backend_name=backend_name,
     max_states_sampling=100_000,
     max_states_total=1_000_000,
+    max_expansion_states=10,
     hivqe_options={"eigensolver": "sparse-det", "enpt2": True},
 )
 result = job.result()
@@ -59,15 +62,15 @@ Set `ansatz` in `hivqe_options` to `"epa"` (excitation-preserving, the default),
 
 Two-qubit gates dominate the error on today's devices, so the function places each circuit to keep their number low:
 
-- **LUCJ on heavy-hex devices.** The `"zigzag"` [`lucj_layout`](/docs/functions/qunova-chemistry/api-reference#lucj_layout), the default, lays the alpha and beta orbital chains across neighboring rows of qubits, with the alpha-beta interactions on the connector qubits between them, on the qubits and couplers with the lowest reported errors. For a 72-qubit LUCJ circuit it needs 16 to 26% fewer two-qubit gates, and less than half the depth, than the transpiler's placement, and it does not change from one run to the next.
-- **LUCJ on square-lattice devices.** The interval between alpha-beta interactions is chosen so that the circuit needs no routing up to 72 qubits. Set [`lucj_alpha_beta_step`](/docs/functions/qunova-chemistry/api-reference#lucj_alpha_beta_step) to choose it yourself.
+- **LUCJ on heavy-hex devices.** The `"zigzag"` [`lucj_layout`](/docs/functions/qunova-chemistry/api-reference#lucj_layout), the default, lays the alpha and beta orbital chains across neighboring rows of qubits, with the alpha-beta interactions on the connector qubits between them, on the qubits and couplers with the lowest reported errors. For a 72-qubit LUCJ circuit it needs 16 to 26% fewer two-qubit gates, and less than half the depth, than the transpiler's placement, and it does not change from one run to the next. Set `"lucj_layout": "sabre"` to leave the placement to the transpiler, as in earlier versions.
+- **LUCJ on square-lattice devices.** The interval between alpha-beta interactions is chosen so that the circuit needs no routing up to 72 qubits. On heavy-hex devices it is every fourth orbital. Set [`lucj_alpha_beta_step`](/docs/functions/qunova-chemistry/api-reference#lucj_alpha_beta_step) to `1`, `2`, or `4` to choose it yourself.
 - **EPA and your own circuits.** With `"pairwise"` entanglement, the default, the EPA circuit couples only neighboring qubits along one line, which any long enough path on the device holds without routing. Circuits you upload are placed by the transpiler.
 
 The result's `"circuit_mapping"` gives the qubits used and the two-qubit gate count and depth of the placed circuit.
 
 ## Freeze circuits
 
-By default each circuit is transpiled once per run and frozen: afterwards only its parameter values change, so the two energies of each gradient estimate come from the same gates, which steadies the optimization on noisy hardware. The frozen circuit is kept, named in the result as `"frozen_circuit_file_name"`, and can be reused by later jobs on the same backend and ansatz; `circuit_cache_policy` chooses whether it is reused, rebuilt after a recalibration, or always rebuilt. Set `"freeze_circuit": False` to transpile for every evaluation instead.
+By default each circuit is transpiled once per run and frozen: afterwards only its parameter values change, so the two energies of each gradient estimate come from the same gates, which steadies the optimization on noisy hardware. The frozen circuit is kept, named in the result as `"frozen_circuit_file_name"`, and can be reused by later jobs on the same backend and ansatz; `circuit_cache_policy` chooses whether it is reused (`"reuse"`, the default), rebuilt after a recalibration (`"calibration"`), or always rebuilt (`"refresh"`). Set `"freeze_circuit": False` to transpile for every evaluation instead.
 
 ## Set shots and convergence
 
@@ -85,7 +88,7 @@ An FCIDUMP file is used exactly as uploaded, so you choose the orbitals: canonic
 
 ## Restart from a previous result
 
-To resume the optimization where a run stopped, upload its `"used_circuit_file_name"` and pass it as `circuit_file_name`: the circuit carries the run's final parameter values, and reproduces its final state.
+To resume the optimization where a run stopped, upload its `"used_circuit_file_name"` and pass it as `circuit_file_name`: the circuit carries the run's final parameter values, and reproduces its final state. To start the built-in circuit from given values instead, pass them as `initial_parameters`, one per circuit parameter, for example the `"final_parameters"` of an earlier run.
 
 To restart from the configurations of a previous run, pass the `"states"` saved in its results file (see [Download the results file](/docs/functions/qunova-chemistry/get-started#download-the-results-file)) as `initial_basis_states`.
 
@@ -103,6 +106,7 @@ job = function.run(
     backend_name=backend_name,
     max_states_sampling=1_000_000,
     max_states_total=4_000_000,
+    max_expansion_states=10,
     target="excited_states",
     hivqe_options={"ansatz": "lucj", "ansatz_reps": 1, "max_iter": 5},
     excited_state_options={"num_eigenstates_to_calculate": 4},
@@ -111,6 +115,6 @@ result = job.result()
 print(result["energy"], result["total_spin"])  # one entry per state
 ```
 
-To add more states later, starting from where this job ended, pass its result as `excited_state_options={"previous_eigenstates_info": result}`.
+To add more states later, starting from where this job ended, pass the name of its results file as `excited_state_options={"previous_results_file_name": result["results_file_name"]}`. The deflation weight, `deflation_hyperparameter`, defaults to 25 Ha and must exceed the energy range of the states being computed.
 
 For tetracene in a (18e, 18o) π active space, the four lowest states (S0, T1, S1, T2) converged within 0.65 to 1.43 mHa of the reference. For ethylene in a (12e, 20o) active space with diffuse functions, the six lowest states converged within 0.012 to 0.136 mHa.
