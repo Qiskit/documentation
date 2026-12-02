@@ -11,8 +11,9 @@
 # that they have been altered from the originals.
 
 """
-Check all notebooks are listed on the tutorials index page, and that their
-titles match the titles in the notebook.
+Check all notebooks are listed on the tutorials index page or a domain
+overview page (as a Markdown link or a Card), and that their titles match the
+titles in the notebook.
 """
 
 from pathlib import Path
@@ -23,6 +24,7 @@ from typing import Iterator
 
 TUTORIALS_ROOT = Path("docs/tutorials")
 INDEX_PAGE = Path("docs/tutorials/index.mdx")
+TOC_FILE = Path("docs/tutorials/_toc.json")
 
 @dataclass
 class Link:
@@ -75,14 +77,31 @@ def get_expected_links() -> Iterator[Link]:
         if not is_hidden(path) and not is_asset(path)
     )
 
+def get_overview_pages() -> list[Path]:
+    """The tutorials index plus every domain overview page, which are the
+    entries titled "Overview" in the tutorials left nav."""
+    toc = json.loads(TOC_FILE.read_text(encoding="utf-8"))
+    pages = [INDEX_PAGE]
+
+    def walk(node: dict) -> None:
+        for child in node.get("children", []):
+            url = child.get("url", "")
+            if child.get("title") == "Overview" and url.startswith("/docs/tutorials/"):
+                pages.append(Path(url.lstrip("/") + ".mdx"))
+            walk(child)
+
+    walk(toc)
+    return pages
+
 def extract_markdown_links(md: str) -> list[Link]:
     link_regex = r"\[([^\]]*)\]\(([^\)]+)\)"
+    card_regex = r"<Card\s[^>]*?title=\"([^\"]*)\"[^>]*?href=\"([^\"]*)\""
     return [
         Link(
             link_text=match[0].strip(),
             href=match[1].strip(),
         )
-        for match in re.findall(link_regex, md)
+        for match in re.findall(link_regex, md) + re.findall(card_regex, md, re.S)
     ]
 
 def check_link(expected_link: Link, found_links: list[Link]) -> tuple[bool, str]:
@@ -104,8 +123,12 @@ def check_link(expected_link: Link, found_links: list[Link]) -> tuple[bool, str]
 
 
 def main() -> None:
-    markdown = INDEX_PAGE.read_text()
-    found_links = extract_markdown_links(markdown)
+    overview_pages = get_overview_pages()
+    found_links = [
+        link
+        for page in overview_pages
+        for link in extract_markdown_links(page.read_text(encoding="utf-8"))
+    ]
 
     results = [
         check_link(expected_link, found_links)
@@ -122,7 +145,7 @@ def main() -> None:
         return
 
     print(
-        f"\n\n❌ Found the following problems in {INDEX_PAGE}:\n\n"
+        f"\n\n❌ Found the following problems in the tutorials overview pages ({', '.join(map(str, overview_pages))}):\n\n"
         + '\n\n'.join(map(str, problems))
         +"\n\n"
     )
