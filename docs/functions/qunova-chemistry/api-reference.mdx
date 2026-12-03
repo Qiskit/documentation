@@ -82,8 +82,7 @@ The form of the subspace cap before `max_states_sampling` and `max_states_total`
 
 ### `max_expansion_states`
 <Attribute attributeTypeHint="`int`">
-The maximum number of classically generated configurations, single and double excitations of the leading configuration, added in each iteration by the `"standard"` [eigensolver](#eigensolver). The `"sparse-det"` eigensolver ignores it: it adds the configurations whose coupling to the current state exceeds a threshold (heat-bath configuration interaction), so the expansion follows the state rather than a fixed count.
-{/* TODO(Qunova): confirm that "sparse-det" ignores max_expansion_states. */}
+The maximum number of classically generated configurations, single and double excitations of the leading configuration, added in each iteration by the `"standard"` [eigensolver](#eigensolver). The `"sparse-det"` eigensolver ignores it and uses a heat-bath configuration interaction (HCI) threshold instead: it adds every configuration whose coupling to the current state exceeds $\epsilon = 10^{-7}$ Ha, so the expansion follows the state rather than a fixed count. The threshold is set by the function. The argument is still required with `"sparse-det"`.
 - Required: Yes
 - Valid range: At least 1, and at most `max_states_total`
 - Example: `10`
