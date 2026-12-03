@@ -22,6 +22,18 @@ The number of jobs running in parallel is based on the degree of parallelism con
 See the [Failed and canceled jobs](/docs/ibm-quantum-compute/estimate-job-run-time#failed-job) section on the Workload usage page.
   </AccordionItem>
 
+  <span id="locked"></span>
+  <AccordionItem title="When is a QPU considered locked in each execution mode?">
+
+Usage is based on the time a QPU is locked to execute your workload. When the lock starts and ends depends on the execution mode:
+
+- **Job mode:** The QPU is locked only while your job runs on it. Classical pre-processing, such as compilation, happens before the lock and does not count toward usage.
+- **Batch mode:** The QPU is locked only while each job in the batch runs on it. Classical pre-processing does not count toward usage, and batch usage is the cumulative locked time of all jobs in the batch.
+- **Session mode:** The QPU is locked for the entire time the session is active, starting when the first session job starts. This includes time spent on classical pre-processing and the time the QPU waits for your next job (the interactive TTL).
+
+See [Workload usage](/docs/ibm-quantum-compute/estimate-job-run-time#usage) for more details on how usage is calculated.
+  </AccordionItem>
+
 </Accordion>
 
 ## Sessions
@@ -75,13 +87,13 @@ Yes. If you submit multiple jobs simultaneously in a session, these jobs will ru
 
   <AccordionItem title="Can sessions be interrupted by QPU upgrades or calibrations?">
 
-No. Sessions run in dedicated mode, which means that the user has total access to the backend.  Sessions are never interrupted by system-triggered calibrations or software upgrades.
+No. Sessions run in dedicated mode, which means that the user has total access to the backend. Sessions are never interrupted by system-triggered periodic calibrations or software upgrades.
   </AccordionItem>
 
 
   <AccordionItem title="Is compilation time counted as usage in session mode?">
 
-Yes.  In session mode, usage is the wall clock time the QPU is **committed to the session**. It starts when the first session job starts and ends when the session goes inactive, is closed, or when the last job completes, whichever happens **last**. Thus, usage continues to accumulate after a session ends if the QPU is still running a job. Additionally, time after a job completes while the QPU waits for another session job (the interactive TTL) counts as usage. This is why you should ensure the session is closed as soon as you are done submitting jobs to it.
+Yes. In session mode, usage is the wall clock time the QPU is **committed to the session**. It starts when the first session job starts and ends when the session goes inactive, is closed, or when the last job completes, whichever happens **last**. Thus, usage continues to accumulate after a session ends if the QPU is still running a job. Additionally, time after a job completes while the QPU waits for another session job (the interactive TTL) counts as usage. This is why you should ensure the session is closed as soon as you are done submitting jobs to it.
   </AccordionItem>
 
 </Accordion>
@@ -96,7 +108,6 @@ The number of jobs running in parallel is based on the degree of parallelism con
 
 
   <AccordionItem title="How is running _N_ PUBs in job mode different from running _N_ single-PUB jobs in batch mode?">
-
 
 Batch mode:
 
@@ -152,7 +163,7 @@ Yes. Batch workloads might be interrupted by calibrations or software upgrades.
 
   <AccordionItem title="Is compilation time counted as usage in batch mode?">
 
-No. Batch usage is measured as the cumulative time the QPU is locked to execute all jobs in the batch.
+No. In batch mode, the QPU is locked only while your jobs run on it, after classical pre-processing such as compilation is complete. Batch usage is the cumulative time the QPU is locked to execute all jobs in the batch.
   </AccordionItem>
 
 </Accordion>
