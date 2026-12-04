@@ -1,21 +1,14 @@
-import re
-
 from docutils import nodes
 from sphinx import addnodes
 from sphinx.domains import python
 from sphinx.util import logging
-from sphinx_markdown_builder.contexts import (
-    NoLineBreakContext,
-    SubContext,
-    SubContextParams,
-    WrappedContext,
-)
-from sphinx_markdown_builder.escape import escape_markdown_chars
+from sphinx_markdown_builder.contexts import NoLineBreakContext, SubContextParams
 from sphinx_markdown_builder.translator import MarkdownTranslator
+
+from sphinx_quantum_docs_builder.mdx import jsx_props
 
 logger = logging.getLogger(__name__)
 
-MAX_HEADING_LEVEL = 6
 COMPONENTS = (
     (python.PyClasslike, "Class"),
     (python.PyFunction, "Function"),
@@ -26,21 +19,6 @@ COMPONENTS = (
 )
 
 
-def escape_mdx_chars(text: str) -> str:
-    return re.compile(r"([<{])").sub(r"\\\1", escape_markdown_chars(text))
-
-
-def jsx_props(props: dict[str, str | bool | None]) -> str:
-    parts = []
-    for key, value in props.items():
-        if value is True:
-            parts.append(f"{key}={{true}}")
-        elif isinstance(value, str) and value:
-            escaped = value.replace("&", "&amp;").replace('"', "&quot;")
-            parts.append(f'{key}="{escaped}"')
-    return " ".join(parts)
-
-
 class SignatureContext(NoLineBreakContext):
     def __init__(self):
         super().__init__(" ", SubContextParams(2, 2))
@@ -49,49 +27,10 @@ class SignatureContext(NoLineBreakContext):
         return f"<Signature>{super().make()}</Signature>"
 
 
-class QuantumDocsTranslator(MarkdownTranslator):
-    def __init__(self, document, builder):
+class ApiMixin(MarkdownTranslator):
+    def __init__(self, document: nodes.document, builder):
         super().__init__(document, builder)
         self.components: list[str | None] = []
-
-    def visit_Text(self, node: nodes.Text) -> None:
-        text = node.astext().replace("\r", "")
-        if (
-            self.config.markdown_flavor == "github"
-            and not self.status.preserve_line_breaks
-        ):
-            text = text.replace("\n", " ")
-        if self.status.escape_text:
-            text = escape_mdx_chars(text)
-        self.add(text)
-
-    def visit_comment(self, node: nodes.comment) -> None:
-        raise nodes.SkipNode
-
-    def visit_raw(self, node: nodes.raw) -> None:
-        logger.warning(
-            "raw %s content is not written",
-            node.get("format", ""),
-            type="quantum-docs",
-            subtype="unmapped",
-            location=node,
-        )
-        raise nodes.SkipNode
-
-    def visit_term(self, node: nodes.term) -> None:
-        self.ensure_eol(2)
-        for anchor in node.get("ids", []):
-            self._add_anchor(anchor)
-        self._push_context(WrappedContext("**", params=SubContextParams(2, 2)))
-
-    def depart_term(self, node: nodes.term) -> None:
-        self._pop_context()
-
-    def visit_definition(self, node: nodes.definition) -> None:
-        self._push_context(SubContext(SubContextParams(2, 2)))
-
-    def depart_definition(self, node: nodes.definition) -> None:
-        self._pop_context()
 
     def component_for(self, node: addnodes.desc) -> str | None:
         if node.get("domain") != "py":
@@ -124,15 +63,11 @@ class QuantumDocsTranslator(MarkdownTranslator):
         fullname = signature.get("fullname") or ""
         qualified = f"{module}.{fullname}" if module else fullname
         dedicated = (self.builder.current_doc_name or "").split("/")[-1] == qualified
-        if not dedicated:
-            depth = sum(1 for c in self.components[:-1] if c)
-            level = min(MAX_HEADING_LEVEL, self.status.section_level + 1 + depth)
-            name = signature.next_node(addnodes.desc_name)
-            title = escape_mdx_chars(name.astext() if name else fullname)
-            self.add(f"{'#' * level} {title}", prefix_eol=2, suffix_eol=2)
         ids = signature.get("ids") or []
+        name = signature.next_node(addnodes.desc_name)
         props = {
             "id": ids[0] if ids else None,
+            "name": name.astext() if name else None,
             "github": self.github_url(module, fullname),
             "isDedicatedPage": dedicated,
         }
