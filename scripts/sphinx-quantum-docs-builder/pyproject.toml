@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sphinx-quantum-docs-builder"
+dynamic = ["version"]
+description = "Sphinx builder that writes Python API docs as MDX for the IBM Quantum documentation site"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Qiskit docs team" }]
+classifiers = [
+  "Framework :: Sphinx :: Extension",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "sphinx>=8.1",
+  "sphinx-markdown-builder>=0.6.11",
+]
+
+[tool.hatch.version]
+path = "sphinx_quantum_docs_builder/__init__.py"
