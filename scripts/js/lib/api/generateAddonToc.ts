@@ -75,7 +75,7 @@ export async function generateAddonToc(
   ];
 
   return {
-    parentUrl: "/docs/guides/addons",
+    parentUrl: "/docs/guides/tools-index",
     parentLabel: "Documentation",
     title: `${pkg.title} ${pkg.version}`,
     collapsed: true,
