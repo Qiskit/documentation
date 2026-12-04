@@ -149,8 +149,8 @@ test("minimal addon: only index and install, no captioned sections", async () =>
         title: "",
         collapsible: false,
         children: [
-          { title: "My Addon", url: "/docs/addons/my-addon" },
-          { title: "Installation", url: "/docs/addons/my-addon/install" },
+          { title: "My Addon", url: "/docs/tools/my-addon" },
+          { title: "Installation", url: "/docs/tools/my-addon/install" },
         ],
       },
     ],
@@ -206,8 +206,8 @@ test("full shape with Tutorials and API reference captions", async () => {
         title: "",
         collapsible: false,
         children: [
-          { title: "My Addon", url: "/docs/addons/my-addon" },
-          { title: "Installation", url: "/docs/addons/my-addon/install" },
+          { title: "My Addon", url: "/docs/tools/my-addon" },
+          { title: "Installation", url: "/docs/tools/my-addon/install" },
           { title: "GitHub", url: "https://github.com/Qiskit/my-addon" },
         ],
       },
@@ -452,7 +452,7 @@ test("subdirectory section has correct child URLs", async () => {
 
   const guides = main.children?.find((c) => c.title === "Guides");
   expect(guides?.children?.[0].url).toBe(
-    "/docs/addons/my-addon/how_tos/my-guide",
+    "/docs/tools/my-addon/how_tos/my-guide",
   );
 });
 
@@ -474,8 +474,8 @@ test("has-children with flat (non-subdirectory) children produces correct URLs",
   const main = toc.children[0];
 
   const install = main.children?.find((c) => c.title === "Installation");
-  expect(install?.children?.[0].url).toBe("/docs/addons/my-addon/install-c");
-  expect(install?.children?.[1].url).toBe("/docs/addons/my-addon/install-py");
+  expect(install?.children?.[0].url).toBe("/docs/tools/my-addon/install-c");
+  expect(install?.children?.[1].url).toBe("/docs/tools/my-addon/install-py");
 });
 
 test("external link in main section is passed through unchanged", async () => {
@@ -505,7 +505,7 @@ test("href='#' maps to package root URL", async () => {
   const toc = await generateAddonToc(pkg, artifactDir);
   const main = toc.children[0];
 
-  expect(main.children?.[0].url).toBe("/docs/addons/my-addon");
+  expect(main.children?.[0].url).toBe("/docs/tools/my-addon");
 });
 
 test("captioned sections appear after the main section in order", async () => {

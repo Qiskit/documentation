@@ -25,7 +25,7 @@
 //     are dropped, since the API TOC (generateToc.ts) owns that subtree.
 //   - The release-notes entry (matched by title or href) becomes
 //     /docs/api/{pkg}/release-notes.
-//   - Everything else becomes a page under /docs/addons/{pkg}.
+//   - Everything else becomes a page under /docs/tools/{pkg}.
 //
 // Called by addonDocsPipeline.ts; for API doc TOCs see generateToc.ts.
 
@@ -57,7 +57,7 @@ export async function generateAddonToc(
   pkg: Pkg,
   artifactPath: string,
 ): Promise<AddonToc> {
-  const addonUrlBase = `${DOCS_BASE_PATH}/addons/${pkg.name}`;
+  const addonUrlBase = `${DOCS_BASE_PATH}/tools/${pkg.name}`;
 
   const { mainChildren, captionedSections } = await buildSectionsFromSidebar(
     artifactPath,
