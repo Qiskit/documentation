@@ -140,7 +140,7 @@ test("minimal addon: only index and install, no captioned sections", async () =>
   const toc = await generateAddonToc(pkg, artifactDir);
 
   expect(toc).toEqual({
-    parentUrl: "/docs/guides/addons",
+    parentUrl: "/docs/guides/tools-index",
     parentLabel: "Documentation",
     title: "My Addon 1.2.0",
     collapsed: true,
@@ -197,7 +197,7 @@ test("full shape with Tutorials and API reference captions", async () => {
   const toc = await generateAddonToc(pkg, artifactDir);
 
   expect(toc).toEqual({
-    parentUrl: "/docs/guides/addons",
+    parentUrl: "/docs/guides/tools-index",
     parentLabel: "Documentation",
     title: "My Addon 1.2.0",
     collapsed: true,
