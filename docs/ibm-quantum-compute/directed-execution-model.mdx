@@ -6,7 +6,7 @@ description: Use this composable, explicit execution model with your utility-sca
 
 # Directed execution model
 
-The **directed execution model** runs your circuits exactly as directed. You capture your design intents, such as which layers to twirl or how much noise to inject, on the client side, and IBM Quantum&reg; Compute Service generates and executes the circuit variants on the server side. This lets you fine-tune error mitigation and other techniques without sacrificing performance. Because every step is explicit and composable, it is easier to experiment with new techniques, reproduce results, and share methods.
+The **directed execution model** runs your circuits exactly as directed. You capture your design intents, such as which layers to twirl or how much noise to inject, on the client side, and IBM Quantum&reg; Compute Service generates and executes the circuit variants on the server side. You can therefore fine-tune error mitigation and other techniques without sacrificing performance. Because every step is explicit and composable, it is easier to experiment with new techniques, reproduce results, and share methods.
 
 The directed execution model offers convenience when you want it, and control when you need it. You can use it in two ways:
 
@@ -64,7 +64,7 @@ To learn more, see the [Executor quickstart](/docs/ibm-quantum-compute/get-start
 
 ### NoiseLearnerV3
 
-`NoiseLearnerV3` is a `qiskit-ibm-runtime` convenience class that lets you submit noise learning jobs that use the standard Pauli-Lindblad and TREX learning protocols. Similar to the legacy `NoiseLearner`, it returns the sparse [Pauli-Lindblad noise model](https://arxiv.org/abs/2201.09866) that is used in many error mitigation methods, including [PEC](/docs/guides/error-mitigation-and-suppression-techniques#probabilistic-error-cancellation-pec), [PEA](/docs/guides/error-mitigation-and-suppression-techniques#zne-with-probabilistic-error-amplification-pea), and [PNA](/docs/addons/qiskit-addon-pna). In the original `NoiseLearner`, you pass in a list of circuits, and the program stratifies the circuits into layers and returns the noise model for each unique layer. `NoiseLearnerV3`, on the other hand, gives you control over how to stratify your circuits, and the program simply takes a list of boxed circuit instructions (for example, unique layers) as the inputs.
+With `NoiseLearnerV3`, a `qiskit-ibm-runtime` convenience class, you can submit noise learning jobs that use the standard Pauli-Lindblad and TREX learning protocols. Similar to the legacy `NoiseLearner`, it returns the sparse [Pauli-Lindblad noise model](https://arxiv.org/abs/2201.09866) that is used in many error mitigation methods, including [PEC](/docs/guides/error-mitigation-and-suppression-techniques#probabilistic-error-cancellation-pec), [PEA](/docs/guides/error-mitigation-and-suppression-techniques#zne-with-probabilistic-error-amplification-pea), and [PNA](/docs/addons/qiskit-addon-pna). In the original `NoiseLearner`, you pass in a list of circuits, and the program stratifies the circuits into layers and returns the noise model for each unique layer. `NoiseLearnerV3`, on the other hand, gives you control over how to stratify your circuits, and the program simply takes a list of boxed circuit instructions (for example, unique layers) as the inputs.
 
 `NoiseLearnerV3` also supports measurement noise learning. For each instruction set in the input list, it runs the Pauli-Lindblad learning protocol if the set contains one- and two-qubit gates, and the [TREX](/docs/guides/error-mitigation-and-suppression-techniques#twirled-readout-error-extinction-trex) protocol if the set contains measurements.
 
@@ -73,7 +73,7 @@ To learn more, see the [Executor quickstart](/docs/ibm-quantum-compute/get-start
 <span id="qiskit-noise-learning"></span>
 ### Qiskit noise learning
 
-[Qiskit noise learning](/docs/addons/qiskit-noise-learning) is an open-source Python toolkit for randomization-based noise characterization. While `NoiseLearnerV3` runs the standard learning protocols for you, Qiskit noise learning lets you build custom noise learning experiments by working directly with objects that represent the core concepts of a learning protocol. To get started, see the [Build a learning experiment](/docs/addons/qiskit-noise-learning/guides/workflow) guide.
+[Qiskit noise learning](/docs/addons/qiskit-noise-learning) is an open-source Python toolkit for randomization-based noise characterization. While `NoiseLearnerV3` runs the standard learning protocols for you, you can use Qiskit noise learning to build custom noise learning experiments because it works directly with objects that represent the core concepts of a learning protocol. To get started, see the [Build a learning experiment](/docs/addons/qiskit-noise-learning/guides/workflow) guide.
 
 <span id="qiskit-mitigation"></span>
 ### Qiskit Mitigation
