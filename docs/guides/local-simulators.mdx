@@ -124,41 +124,48 @@ You can use local mode with simulators from [Qiskit Aer](/docs/qiskit/simulate-w
 Example with sessions, without noise:
 
 
-<Admonition type="caution">
-The following code block will return an error for users on the Open Plan, because it uses sessions. Workloads on the Open Plan can run only in [job mode](/docs/ibm-quantum-compute/execution-modes#job-mode) or [batch mode](/docs/ibm-quantum-compute/execution-modes#batch-mode).
+<Admonition type="note">
+Open Plan users cannot submit session jobs, so the following code block returns an error if an Open Plan user runs it on a real QPU.
+Workloads on the Open Plan can run only in [job mode](/docs/ibm-quantum-compute/execution-modes#job-mode) or [batch mode](/docs/ibm-quantum-compute/execution-modes#batch-mode). Use job mode to submit a single job, and use batch mode only for workloads with multiple jobs.
 </Admonition>
 
 
 ```python
 from qiskit_aer import AerSimulator
-from qiskit.circuit.library import RealAmplitudes
-from qiskit.circuit import QuantumCircuit, QuantumRegister, ClassicalRegister
+from qiskit.circuit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
-from qiskit_ibm_runtime import Session, QiskitRuntimeService
+from qiskit_ibm_runtime import Session
 
-# Legacy server-side primitive before qiskit-ibm-runtime v0.50.0
-# from qiskit_ibm_runtime import Sampler
+# Legacy server-side primitives before qiskit-ibm-runtime v0.50.0
+# from qiskit_ibm_runtime import Sampler, Estimator
 
-# Client-side primitive introduced in qiskit-ibm-runtime v0.50.0
+# Client-side primitives introduced in qiskit-ibm-runtime v0.50.0
 from qiskit_ibm_runtime.executor_sampler import Sampler
-
-service = QiskitRuntimeService()
+from qiskit_ibm_runtime.executor_estimator import Estimator
 
 # Bell Circuit
 qc = QuantumCircuit(2)
 qc.h(0)
 qc.cx(0, 1)
-qc.measure_all()
 
-# Run the Sampler job locally using AerSimulator.
-# Session syntax is supported but ignored because local mode doesn't support sessions.
+# Transpile the circuit for Estimator, and a measured copy of it for Sampler.
 aer_sim = AerSimulator()
 pm = generate_preset_pass_manager(backend=aer_sim, optimization_level=1)
 isa_qc = pm.run(qc)
-with Session(backend=aer_sim) as session:
+qc.measure_all()
+isa_qc_measured = pm.run(qc)
+observable = SparsePauliOp("ZZ").apply_layout(isa_qc.layout)
+
+# Run a Sampler job and an Estimator job in the same session locally using AerSimulator.
+# Session syntax is supported but ignored because there is no scheduling in local mode.
+with Session(backend=aer_sim):
     sampler = Sampler()
-    result = sampler.run([isa_qc]).result()
+    estimator = Estimator()
+    sampler_job = sampler.run([isa_qc_measured])
+    estimator_job = estimator.run([(isa_qc, observable)])
+    sampler_result = sampler_job.result()
+    estimator_result = estimator_job.result()
 ```
 
 To simulate with noise, specify a QPU (quantum hardware) and submit it to Aer.  Aer builds a noise model based on the calibration data from that QPU and instantiates an Aer backend with that model.  If you prefer, you can [build a noise model](/docs/qiskit/build-noise-models).
