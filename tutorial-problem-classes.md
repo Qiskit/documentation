@@ -5,7 +5,7 @@
 This page defines the Hamiltonian simulation and quantum machine learning problem classes listed on [Contribute a tutorial](https://quantum.cloud.ibm.com/docs/tutorials/contribute). Optimization problem classes come from the [Quantum Optimization Benchmarking Library (QOBLIB)](https://arxiv.org/abs/2504.03832). Reviewers use these definitions to check whether a proposal fits a class, as described in the [guide to adding tutorials](adding-tutorials.md).
 
 - **Foundational problem classes** group the systems or data that are useful for teaching a domain's methods. Each one names a teaching instance that can be checked against a known answer, how to scale it up, and where it leads next.
-- **Applied problem classes** are problems that are promising for quantum advantage. Each one names its target quantity, the classical reference to compare against, and what counts as a real instance.
+- **Applied problem classes** are problems where the best classical methods already struggle at the sizes current hardware can reach. Each one names its target quantity, the classical reference to compare against, and what counts as a real instance.
 
 Values marked _to be defined_ are still being set.
 
@@ -108,7 +108,7 @@ Values marked _to be defined_ are still being set.
 
 ## Quantum machine learning
 
-Foundational classes use classical data, where quantum models are useful to learn and benchmark but advantage is not expected. Applied classes use quantum data or structured problems, where advantage is more plausible.
+Applied classes are problems where the best classical methods already struggle at the sizes current hardware can reach, as in the other domains. For learning from quantum data, that means the data must come from states or dynamics that are too large to simulate classically. Foundational classes are useful for learning and benchmarking quantum models, but classical methods handle them at those sizes.
 
 ### Foundational problem classes
 
@@ -130,44 +130,46 @@ Foundational classes use classical data, where quantum models are useful to lear
 - **Leads to:** No Applied class yet.
 - **Out of scope:** Classification, which is its own class.
 
-### Applied problem classes
-
 #### Quantum phase classification
 
-- **Data:** Quantum states from different phases of matter.
-- **Target quantity:** Test accuracy versus the number of samples.
-- **Classical reference:** Classical machine learning on classical shadows of the same states.
-- **Real instance:** _To be defined._
+- **Data:** Measurements of quantum states from different phases of matter.
+- **Tasks:** Classify the phase of each state, and compare against classical machine learning on classical shadows of the same states, which can already classify many phases efficiently.
+- **Teaching instance:** A spin chain small enough to simulate exactly, such as the transverse-field Ising chain across its phase transition.
+- **Scale-up:** About 50 qubits or more on hardware.
+- **Leads to:** Quantum property prediction.
 - **Out of scope:** Classical data.
-
-#### Quantum property prediction
-
-- **Data:** Measurements of quantum states.
-- **Target quantity:** The number of samples needed to predict a property to a target error.
-- **Classical reference:** Learning from classical shadows with the same measurement budget.
-- **Real instance:** _To be defined._
-- **Out of scope:** Properties that are computed directly rather than learned.
-
-#### Hamiltonian learning
-
-- **Data:** Measurements of the states or dynamics of a Hamiltonian with unknown parameters.
-- **Target quantity:** Parameter error versus the number of samples.
-- **Classical reference:** Classical estimation from the same measurement budget.
-- **Real instance:** _To be defined._
-- **Out of scope:** Hamiltonians whose parameters are already known.
-
-#### Generative learning of hard distributions
-
-- **Data:** Samples from distributions that are hard to sample classically.
-- **Target quantity:** Sampling fidelity or cross-entropy.
-- **Classical reference:** Classical generative models, such as autoregressive networks.
-- **Real instance:** _To be defined._
-- **Out of scope:** Distributions that are easy to sample classically.
 
 #### Group-structured classification
 
 - **Data:** Data with group structure, such as the labeling-cosets-with-error problem from [Covariant quantum kernels for data with group structure](https://arxiv.org/abs/2105.03406).
-- **Target quantity:** Test accuracy.
-- **Classical reference:** Classical kernel methods on the same data.
-- **Real instance:** _To be defined._
+- **Tasks:** Classify the data with a covariant quantum kernel, and compare against classical kernel methods on the same data.
+- **Teaching instance:** A group small enough to simulate exactly. Separations that rest on cryptographic hardness, such as the discrete logarithm, apply only far beyond the sizes current hardware can reach.
+- **Scale-up:** About 50 qubits or more on hardware.
+- **Leads to:** No Applied class yet.
 - **Out of scope:** Data without group structure.
+
+### Applied problem classes
+
+#### Quantum property prediction
+
+- **Data:** Measurements of quantum states prepared by circuits that are too large to simulate classically.
+- **Target quantity:** The number of samples needed to predict a property to a target error.
+- **Classical reference:** Learning from classical shadows with the same measurement budget.
+- **Real instance:** _To be defined._
+- **Out of scope:** States that classical methods can simulate at the same size, and properties that are computed directly rather than learned.
+
+#### Hamiltonian learning
+
+- **Data:** Measurements of the states or dynamics of a Hamiltonian with unknown parameters, at sizes or evolution times that are too large to simulate classically.
+- **Target quantity:** Parameter error versus the number of samples.
+- **Classical reference:** Classical estimation from the same measurement budget.
+- **Real instance:** _To be defined._
+- **Out of scope:** Hamiltonians whose parameters are already known, and dynamics that classical methods can simulate at the same size.
+
+#### Generative learning of hard distributions
+
+- **Data:** Samples from distributions that are hard to sample classically at the tutorial's size.
+- **Target quantity:** Sampling fidelity or cross-entropy.
+- **Classical reference:** Classical generative models, such as autoregressive networks.
+- **Real instance:** _To be defined._
+- **Out of scope:** Distributions that are easy to sample classically.
