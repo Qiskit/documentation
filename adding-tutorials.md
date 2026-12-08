@@ -101,7 +101,7 @@ At Stage 2, reviewers check the finished notebook against the same criteria, and
 
 ### Code and packages
 
-- Use current Qiskit and Qiskit Runtime. Running the notebook must not raise deprecation warnings.
+- Use current Qiskit and IBM Quantum Compute client (`qiskit-ibm-runtime`). Running the notebook must not raise deprecation warnings.
 - Install packages from PyPI. A package that the approved list marks "from GitHub" installs from its repository, pinned to a release tag.
 - List every package with a pinned version in the requirements section.
 - Keep custom code in the notebook instead of in a separate repository.
