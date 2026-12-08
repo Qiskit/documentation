@@ -2,12 +2,11 @@ from docutils import nodes
 from sphinx.util import logging
 from sphinx_markdown_builder.translator import MarkdownTranslator
 
-from sphinx_quantum_docs_builder.mdx import code_fence
+from sphinx_quantum_docs_builder.mdx import code_fence, code_language
 
 logger = logging.getLogger(__name__)
 
 NOTEBOOK_OUTPUT_COMPONENT = "NotebookOutput"
-NOTEBOOK_LANGUAGES = {"ipython3": "python", "ipython": "python"}
 
 
 class NotebookMixin(MarkdownTranslator):
@@ -29,7 +28,7 @@ class NotebookMixin(MarkdownTranslator):
         block = node.next_node(nodes.literal_block)
         if block is not None and "input_area" in block["classes"]:
             language = block.get("language", "")
-            fence = code_fence(block.astext(), NOTEBOOK_LANGUAGES.get(language, language))
+            fence = code_fence(block.astext(), code_language(language))
             self.add(fence, prefix_eol=2, suffix_eol=2)
             raise nodes.SkipNode
         text = next(

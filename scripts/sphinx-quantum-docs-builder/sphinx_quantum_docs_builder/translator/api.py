@@ -2,36 +2,39 @@ from docutils import nodes
 from sphinx import addnodes
 from sphinx.domains import python
 from sphinx.util import logging
-from sphinx_markdown_builder.contexts import NoLineBreakContext, SubContextParams
-from sphinx_markdown_builder.translator import MarkdownTranslator
 
-from sphinx_quantum_docs_builder.mdx import jsx_props
+from sphinx_quantum_docs_builder.mdx import escape_mdx_chars
+from sphinx_quantum_docs_builder.translator.fields import FieldListMixin
+from sphinx_quantum_docs_builder.translator.objects import ApiObject
+from sphinx_quantum_docs_builder.translator.signatures import (
+    SignatureMixin,
+    signature_defaults,
+)
 
 logger = logging.getLogger(__name__)
 
 COMPONENTS = (
-    (python.PyClasslike, "Class"),
-    (python.PyFunction, "Function"),
-    (python.PyMethod, "Function"),
-    (python.PyProperty, "Attribute"),
-    (python.PyAttribute, "Attribute"),
-    (python.PyVariable, "Attribute"),
+    (python.PyClasslike, "ApiClass"),
+    (python.PyFunction, "ApiFunction"),
+    (python.PyMethod, "ApiFunction"),
+    (python.PyProperty, "ApiAttribute"),
+    (python.PyAttribute, "ApiAttribute"),
+    (python.PyVariable, "ApiAttribute"),
 )
+MAX_HEADING_LEVEL = 6
 
 
-class SignatureContext(NoLineBreakContext):
-    def __init__(self):
-        super().__init__(" ", SubContextParams(2, 2))
+def is_page_subject(node: addnodes.desc, names: set[str]) -> bool:
+    section = node.parent
+    if not isinstance(section, nodes.section):
+        return False
+    title = next(section.findall(nodes.title), None)
+    if title is None or title.astext() not in names:
+        return False
+    return sum(isinstance(child, addnodes.desc) for child in section.children) == 1
 
-    def make(self):
-        return f"<Signature>{super().make()}</Signature>"
 
-
-class ApiMixin(MarkdownTranslator):
-    def __init__(self, document: nodes.document, builder):
-        super().__init__(document, builder)
-        self.components: list[str | None] = []
-
+class ApiMixin(SignatureMixin, FieldListMixin):
     def component_for(self, node: addnodes.desc) -> str | None:
         if node.get("domain") != "py":
             return None
@@ -47,8 +50,8 @@ class ApiMixin(MarkdownTranslator):
     def visit_desc(self, node: addnodes.desc) -> None:
         self._push_status(desc_type=node.get("desctype", ""))
         component = self.component_for(node)
-        self.components.append(component)
         if component is None:
+            self.objects.append(None)
             logger.warning(
                 "no component for %s:%s",
                 node.get("domain"),
@@ -62,35 +65,46 @@ class ApiMixin(MarkdownTranslator):
         module = signature.get("module") or ""
         fullname = signature.get("fullname") or ""
         qualified = f"{module}.{fullname}" if module else fullname
-        dedicated = (self.builder.current_doc_name or "").split("/")[-1] == qualified
-        ids = signature.get("ids") or []
         name = signature.next_node(addnodes.desc_name)
-        props = {
-            "id": ids[0] if ids else None,
-            "name": name.astext() if name else None,
-            "github": self.github_url(module, fullname),
-            "isDedicatedPage": dedicated,
-        }
-        self.add(f"<{component} {jsx_props(props)}>", prefix_eol=2, suffix_eol=2)
+        dedicated = name is not None and is_page_subject(
+            node, {name.astext(), qualified}
+        )
+        has_header = dedicated and component == "ApiClass"
+        self.objects.append(
+            ApiObject(component, signature_defaults(signature), has_header)
+        )
+        ids = signature.get("ids") or []
+        if not dedicated and ids and name:
+            level = min(
+                self.status.section_level + len(self.objects), MAX_HEADING_LEVEL
+            )
+            self.add_block(f"{'#' * level} {escape_mdx_chars(name.astext())}")
+        if has_header:
+            self.add_block("<ApiClassHeader>")
+        else:
+            self.add_block(f"<{component}>")
 
     def depart_desc(self, node: addnodes.desc) -> None:
-        component = self.components.pop()
-        if component is not None:
-            self.add(f"</{component}>", prefix_eol=2, suffix_eol=2)
+        current = self.objects.pop()
+        if current is not None and not current.header:
+            self.add_block(f"</{current.component}>")
         self._pop_status()
 
-    def visit_desc_signature(self, node: addnodes.desc_signature) -> None:
-        if self.components and self.components[-1]:
-            self._push_context(SignatureContext())
-        else:
-            super().visit_desc_signature(node)
-
-    def depart_desc_signature(self, node: addnodes.desc_signature) -> None:
-        self._pop_context()
-
-    def github_url(self, module: str, fullname: str) -> str | None:
-        resolve = getattr(self.config, "linkcode_resolve", None)
-        if not callable(resolve):
-            return None
-        url = resolve("py", {"module": module, "fullname": fullname})
-        return url if isinstance(url, str) else None
+    def visit_desc_content(self, node: addnodes.desc_content) -> None:
+        if self.current is None or not self.current.header:
+            return
+        members = [
+            child
+            for child in node.children
+            if isinstance(child, (nodes.rubric, addnodes.desc, nodes.transition))
+        ]
+        split = node.index(members[0]) if members else len(node.children)
+        head, tail = node.children[:split], node.children[split:]
+        fields = [child for child in tail if isinstance(child, nodes.field_list)]
+        for child in head + fields:
+            child.walkabout(self)
+        self.add_block("</ApiClassHeader>")
+        for child in tail:
+            if child not in fields:
+                child.walkabout(self)
+        raise nodes.SkipNode

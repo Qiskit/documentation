@@ -73,7 +73,9 @@ class QuantumDocsBuilder(MarkdownBuilder):
             raise ExtensionError(f"no output written for {docname}", modname=__name__)
         path = self.output_path(docname)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(self.frontmatter(docname, doctree) + "\n" + body, encoding="utf-8")
+        path.write_text(
+            self.frontmatter(docname, doctree) + "\n" + body, encoding="utf-8"
+        )
 
     def copy_images(self) -> None:
         if self.images:

@@ -5,6 +5,15 @@ from sphinx_markdown_builder.escape import escape_markdown_chars
 PAGE_SCHEME = "page://"
 ASSET_SCHEME = "asset://"
 IMAGE_DIR = "_images"
+CODE_LANGUAGES = {
+    "default": "python",
+    "python3": "python",
+    "py3": "python",
+    "pycon": "python",
+    "ipython": "python",
+    "ipython3": "python",
+    "none": "text",
+}
 
 
 def escape_mdx_chars(text: str) -> str:
@@ -20,6 +29,15 @@ def jsx_props(props: dict[str, str | bool | None]) -> str:
             escaped = value.replace("&", "&amp;").replace('"', "&quot;")
             parts.append(f'{key}="{escaped}"')
     return " ".join(parts)
+
+
+def open_tag(name: str, props: dict[str, str | bool | None] | None = None) -> str:
+    rendered = jsx_props(props or {})
+    return f"<{name} {rendered}>" if rendered else f"<{name}>"
+
+
+def code_language(language: str) -> str:
+    return CODE_LANGUAGES.get(language, language)
 
 
 def code_fence(text: str, language: str = "") -> str:
