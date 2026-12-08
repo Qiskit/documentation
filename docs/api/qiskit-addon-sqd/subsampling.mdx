@@ -18,36 +18,37 @@ Functions for creating batches of samples from a bitstring matrix.
 
 ### subsample
 
-<Function id="qiskit_addon_sqd.subsampling.subsample" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/subsampling.py#L236-L300" signature="subsample(bitstring_matrix, probabilities, samples_per_batch, num_batches, rand_seed=None)">
+### subsample
+
+<Function id="qiskit_addon_sqd.subsampling.subsample" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/subsampling.py#L299-L378" signature="subsample(bitstring_matrix: ndarray, probabilities: ndarray, samples_per_batch: int, num_batches: int, rand_seed: Generator | int | None = None, *, return_probabilities: Literal[False] = False) → list[ndarray]" extraSignatures={["subsample(bitstring_matrix: ndarray, probabilities: ndarray, samples_per_batch: int, num_batches: int, rand_seed: Generator | int | None = None, *, return_probabilities: Literal[True]) → tuple[list[ndarray], list[ndarray]]"]}>
   Subsample batches of bit arrays from an input `bitstring_matrix`.
 
   Each individual batch will be sampled without replacement from the input `bitstring_matrix`. Samples will be replaced after creation of each batch, so different batches may contain identical samples.
 
   **Parameters**
 
-  *   **bitstring\_matrix** ([*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)) – A 2D array of `bool` representations of bit values such that each row represents a single bitstring.
-  *   **probabilities** ([*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)) – A 1D array specifying a probability distribution over the bitstrings
-  *   **samples\_per\_batch** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – The number of samples to draw for each batch
-  *   **num\_batches** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – The number of batches to generate
-  *   **rand\_seed** ([*Generator*](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator)  *|*[*int*](https://docs.python.org/3/builtins/functions.html#int) *| None*) – A seed to control random behavior
+  *   **bitstring\_matrix** – A 2D array of `bool` representations of bit values such that each row represents a single bitstring.
+  *   **probabilities** – A 1D array specifying a probability distribution over the bitstrings
+  *   **samples\_per\_batch** – The number of samples to draw for each batch
+  *   **num\_batches** – The number of batches to generate
+  *   **rand\_seed** – A seed to control random behavior
+  *   **return\_probabilities** – If True, also return the probabilities corresponding to the sampled bitstrings for each batch.
 
   **Returns**
 
-  A list of bitstring matrices subsampled from the input bitstring matrix.
+  A list of bitstring matrices subsampled from the input bitstring matrix. If `return_probabilities` is True, returns a tuple `(batches, batch_probabilities)` where `batch_probabilities` is a list of 1D arrays containing the probability of each sampled bitstring in each batch.
 
   **Raises**
 
   *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The number of elements in `probabilities` must equal the number of rows in `bitstring_matrix`.
   *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – Samples per batch and number of batches must be positive integers.
-
-  **Return type**
-
-  [list](https://docs.python.org/3/builtins/stdtypes.html#list)\[[*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)]
 </Function>
 
 ### partition\_subsample
 
-<Function id="qiskit_addon_sqd.subsampling.partition_subsample" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/subsampling.py#L147-L233" signature="partition_subsample(bitstring_matrix, probabilities, samples_per_batch, num_batches, rand_seed=None)">
+### partition\_subsample
+
+<Function id="qiskit_addon_sqd.subsampling.partition_subsample" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/subsampling.py#L173-L272" signature="partition_subsample(bitstring_matrix: ndarray, probabilities: ndarray, samples_per_batch: int, num_batches: int, rand_seed: Generator | int | None = None, *, return_probabilities: Literal[False] = False) → list[ndarray]" extraSignatures={["partition_subsample(bitstring_matrix: ndarray, probabilities: ndarray, samples_per_batch: int, num_batches: int, rand_seed: Generator | int | None = None, *, return_probabilities: Literal[True]) → tuple[list[ndarray], list[ndarray]]"]}>
   Partition a subsampled pool of bit arrays into disjoint batches.
 
   Unlike [`subsample()`](#qiskit_addon_sqd.subsampling.subsample "qiskit_addon_sqd.subsampling.subsample"), which draws each batch independently, this function draws a single pool of `samples_per_batch * num_batches` bitstrings without replacement and divides it among the batches, so that **no bitstring appears in more than one batch**.
@@ -64,29 +65,26 @@ Functions for creating batches of samples from a bitstring matrix.
 
   **Parameters**
 
-  *   **bitstring\_matrix** ([*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)) – A 2D array of `bool` representations of bit values such that each row represents a single bitstring.
-  *   **probabilities** ([*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)) – A 1D array specifying a probability distribution over the bitstrings
-  *   **samples\_per\_batch** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – The number of samples in each batch
-  *   **num\_batches** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – The number of batches to generate
-  *   **rand\_seed** ([*Generator*](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator)  *|*[*int*](https://docs.python.org/3/builtins/functions.html#int) *| None*) – A seed to control random behavior
+  *   **bitstring\_matrix** – A 2D array of `bool` representations of bit values such that each row represents a single bitstring.
+  *   **probabilities** – A 1D array specifying a probability distribution over the bitstrings
+  *   **samples\_per\_batch** – The number of samples in each batch
+  *   **num\_batches** – The number of batches to generate
+  *   **rand\_seed** – A seed to control random behavior
+  *   **return\_probabilities** – If True, also return the probabilities corresponding to the sampled bitstrings for each batch.
 
   **Returns**
 
-  A list of bitstring matrices, pairwise disjoint, subsampled from the input bitstring matrix.
+  A list of bitstring matrices, pairwise disjoint, subsampled from the input bitstring matrix. If `return_probabilities` is True, returns a tuple `(batches, batch_probabilities)` where `batch_probabilities` is a list of 1D arrays containing the probability of each sampled bitstring in each batch.
 
   **Raises**
 
   *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The number of elements in `probabilities` must equal the number of rows in `bitstring_matrix`.
   *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – Samples per batch and number of batches must be positive integers.
-
-  **Return type**
-
-  [list](https://docs.python.org/3/builtins/stdtypes.html#list)\[[*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)]
 </Function>
 
 ### postselect\_and\_subsample
 
-<Function id="qiskit_addon_sqd.subsampling.postselect_and_subsample" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/subsampling.py#L24-L93" signature="postselect_and_subsample(bitstring_matrix, probabilities, *, hamming_right, hamming_left, samples_per_batch, num_batches, rand_seed=None)">
+<Function id="qiskit_addon_sqd.subsampling.postselect_and_subsample" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/subsampling.py#L26-L95" signature="postselect_and_subsample(bitstring_matrix, probabilities, *, hamming_right, hamming_left, samples_per_batch, num_batches, rand_seed=None)">
   Subsample batches of bit arrays with correct hamming weight from an input `bitstring_matrix`.
 
   Bitstring samples with incorrect hamming weight on either their left or right half will not be sampled.
@@ -124,7 +122,7 @@ Functions for creating batches of samples from a bitstring matrix.
 
 ### postselect\_by\_hamming\_right\_and\_left
 
-<Function id="qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/subsampling.py#L96-L144" signature="postselect_by_hamming_right_and_left(bitstring_matrix, probabilities, *, hamming_right, hamming_left)">
+<Function id="qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/subsampling.py#L98-L146" signature="postselect_by_hamming_right_and_left(bitstring_matrix, probabilities, *, hamming_right, hamming_left)">
   Postselect bitstrings based on desired Hamming weight on right and left halves.
 
   **Parameters**

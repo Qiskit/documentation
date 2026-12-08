@@ -408,7 +408,7 @@ Functions for the study of fermionic systems.
 
 ### StandardPolicy
 
-<Class id="qiskit_addon_sqd.fermion.StandardPolicy" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L388-L451" signature="StandardPolicy(*, carryover_threshold=0.0001)" modifiers="class">
+<Class id="qiskit_addon_sqd.fermion.StandardPolicy" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L388-L453" signature="StandardPolicy(*, carryover_threshold=0.0001)" modifiers="class">
   Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
   The default [`SubspacePolicy`](#qiskit_addon_sqd.fermion.SubspacePolicy "qiskit_addon_sqd.fermion.SubspacePolicy"): diagonalize the batches, keep the best.
@@ -425,7 +425,7 @@ Functions for the study of fermionic systems.
 
   #### prepare\_subspaces
 
-  <Function id="qiskit_addon_sqd.fermion.StandardPolicy.prepare_subspaces" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L409-L427" signature="prepare_subspaces(request)">
+  <Function id="qiskit_addon_sqd.fermion.StandardPolicy.prepare_subspaces" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L409-L429" signature="prepare_subspaces(request)">
     Subsample the batches independently and build a subspace from each.
 
     **Parameters**
@@ -439,7 +439,7 @@ Functions for the study of fermionic systems.
 
   #### refine
 
-  <Function id="qiskit_addon_sqd.fermion.StandardPolicy.refine" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L429-L439" signature="refine(results, round_index)">
+  <Function id="qiskit_addon_sqd.fermion.StandardPolicy.refine" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L431-L441" signature="refine(results, round_index)">
     Stop after the first round, which diagonalized every batch.
 
     The arguments are unused because this schedule never asks for a second round; they are part of the [`SubspacePolicy`](#qiskit_addon_sqd.fermion.SubspacePolicy "qiskit_addon_sqd.fermion.SubspacePolicy") interface.
@@ -456,7 +456,7 @@ Functions for the study of fermionic systems.
 
   #### select\_carryover
 
-  <Function id="qiskit_addon_sqd.fermion.StandardPolicy.select_carryover" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L445-L451" signature="select_carryover(result, *, symmetrize_spin=False)">
+  <Function id="qiskit_addon_sqd.fermion.StandardPolicy.select_carryover" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L447-L453" signature="select_carryover(result, *, symmetrize_spin=False)">
     Carry over the strings whose amplitudes exceed the threshold.
 
     **Parameters**
@@ -471,7 +471,7 @@ Functions for the study of fermionic systems.
 
   #### select\_result
 
-  <Function id="qiskit_addon_sqd.fermion.StandardPolicy.select_result" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L441-L443" signature="select_result(results)">
+  <Function id="qiskit_addon_sqd.fermion.StandardPolicy.select_result" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L443-L445" signature="select_result(results)">
     Report the batch that reached the lowest energy.
 
     **Parameters**
@@ -486,10 +486,10 @@ Functions for the study of fermionic systems.
 
 ### batch\_to\_ci\_strings
 
-<Function id="qiskit_addon_sqd.fermion.batch_to_ci_strings" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L890-L949" signature="batch_to_ci_strings(batch, norb, carryover_strings_a=None, carryover_strings_b=None, *, symmetrize_spin=False)">
+<Function id="qiskit_addon_sqd.fermion.batch_to_ci_strings" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L892-L975" signature="batch_to_ci_strings(batch, norb, carryover_strings_a=None, carryover_strings_b=None, *, probabilities=None, symmetrize_spin=False)">
   Convert a batch of bitstrings into a pair of per-spin CI string arrays.
 
-  The strings of each spin sector are returned in descending order of the number of times they were sampled, with any carryover strings ahead of them. That order is what a later truncation to a maximum dimension keeps, so it matters.
+  The strings of each spin sector are returned in descending order of their marginal weight (by summed pool probability, or sample occurrence count when unweighted), with any carryover strings ahead of them. That order is what a later truncation to a maximum dimension keeps, so it matters.
 
   This is the step a subspace policy needs in order to turn subsampled bitstrings into a subspace, and it is exposed so that a policy does not have to reimplement it.
 
@@ -499,6 +499,7 @@ Functions for the study of fermionic systems.
   *   **norb** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – The number of spatial orbitals.
   *   **carryover\_strings\_a** ([*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) *| None*) – Spin-alpha CI strings to place ahead of the sampled ones, in the order they should be kept. Defaults to none.
   *   **carryover\_strings\_b** ([*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) *| None*) – The same for spin beta. When `symmetrize_spin` is set, this is ignored, since the two sectors hold the same strings.
+  *   **probabilities** ([*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) *| None*) – A 1D array of probabilities or weights for each bitstring in `batch`, corresponding to their probabilities from the full sampled pool or distribution (unnormalized within the batch). When omitted, each bitstring in `batch` is given equal weight (ranking by the number of occurrences of each single-spin string across the batch rows).
   *   **symmetrize\_spin** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to merge the two spin sectors into a single list of strings, used for both. The merge happens before the strings are ranked, so that the ranking is over both sectors at once rather than within each.
 
   **Returns**
@@ -512,7 +513,7 @@ Functions for the study of fermionic systems.
 
 ### bitstring\_matrix\_to\_ci\_strs
 
-<Function id="qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1612-L1643" signature="bitstring_matrix_to_ci_strs(bitstring_matrix, open_shell=False)">
+<Function id="qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1638-L1669" signature="bitstring_matrix_to_ci_strs(bitstring_matrix, open_shell=False)">
   Convert bitstrings (rows) in a `bitstring_matrix` into integer representations of determinants.
 
   This function separates each bitstring in `bitstring_matrix` in half, translates them into integer representations, and finally appends them to their respective (spin-up or spin-down) lists. Those lists are sorted and output from this function.
@@ -533,7 +534,7 @@ Functions for the study of fermionic systems.
 
 ### diagonalize\_fermionic\_hamiltonian
 
-<Function id="qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L454-L842" signature="diagonalize_fermionic_hamiltonian(one_body_tensor, two_body_tensor, bit_array, samples_per_batch, norb, nelec, *, num_batches=1, energy_tol=1e-08, occupancies_tol=1e-05, max_iterations=100, sci_solver=None, policy=None, symmetrize_spin=False, max_dim=None, include_configurations=None, initial_occupancies=None, carryover_threshold=None, callback=None, seed=None)">
+<Function id="qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L456-L844" signature="diagonalize_fermionic_hamiltonian(one_body_tensor, two_body_tensor, bit_array, samples_per_batch, norb, nelec, *, num_batches=1, energy_tol=1e-08, occupancies_tol=1e-05, max_iterations=100, sci_solver=None, policy=None, symmetrize_spin=False, max_dim=None, include_configurations=None, initial_occupancies=None, carryover_threshold=None, callback=None, seed=None)">
   Run the sample-based quantum diagonalization (SQD) algorithm.
 
   **Parameters**
@@ -640,7 +641,7 @@ Functions for the study of fermionic systems.
 
 ### enlarge\_batch\_from\_transitions
 
-<Function id="qiskit_addon_sqd.fermion.enlarge_batch_from_transitions" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1646-L1669" signature="enlarge_batch_from_transitions(bitstring_matrix, transition_operators)">
+<Function id="qiskit_addon_sqd.fermion.enlarge_batch_from_transitions" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1672-L1695" signature="enlarge_batch_from_transitions(bitstring_matrix, transition_operators)">
   Apply the set of transition operators to the configurations represented in `bitstring_matrix`.
 
   **Parameters**
@@ -659,7 +660,7 @@ Functions for the study of fermionic systems.
 
 ### solve\_fermion
 
-<Function id="qiskit_addon_sqd.fermion.solve_fermion" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1353-L1453" signature="solve_fermion(bitstring_matrix, /, hcore, eri, *, open_shell=False, spin_sq=None, shift=0.1, **kwargs)">
+<Function id="qiskit_addon_sqd.fermion.solve_fermion" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1379-L1479" signature="solve_fermion(bitstring_matrix, /, hcore, eri, *, open_shell=False, spin_sq=None, shift=0.1, **kwargs)">
   Approximate the ground state given molecular integrals and a set of electronic configurations.
 
   **Parameters**
@@ -699,7 +700,7 @@ Functions for the study of fermionic systems.
 
 ### solve\_sci
 
-<Function id="qiskit_addon_sqd.fermion.solve_sci" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1289-L1350" signature="solve_sci(ci_strings, one_body_tensor, two_body_tensor, norb, nelec, *, spin_sq=None, **kwargs)">
+<Function id="qiskit_addon_sqd.fermion.solve_sci" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1315-L1376" signature="solve_sci(ci_strings, one_body_tensor, two_body_tensor, norb, nelec, *, spin_sq=None, **kwargs)">
   Diagonalize Hamiltonian in subspace defined by CI strings.
 
   **Parameters**
@@ -731,7 +732,7 @@ Functions for the study of fermionic systems.
 
 ### solve\_sci\_batch
 
-<Function id="qiskit_addon_sqd.fermion.solve_sci_batch" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1245-L1286" signature="solve_sci_batch(ci_strings, one_body_tensor, two_body_tensor, norb, nelec, *, spin_sq=None, **kwargs)">
+<Function id="qiskit_addon_sqd.fermion.solve_sci_batch" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1271-L1312" signature="solve_sci_batch(ci_strings, one_body_tensor, two_body_tensor, norb, nelec, *, spin_sq=None, **kwargs)">
   Diagonalize Hamiltonian in subspaces.
 
   **Parameters**
@@ -763,7 +764,7 @@ Functions for the study of fermionic systems.
 
 ### optimize\_orbitals
 
-<Function id="qiskit_addon_sqd.fermion.optimize_orbitals" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1456-L1568" signature="optimize_orbitals(bitstring_matrix, /, hcore, eri, k_flat, *, open_shell=False, spin_sq=0.0, num_iters=10, num_steps_grad=10000, learning_rate=0.01, **kwargs)">
+<Function id="qiskit_addon_sqd.fermion.optimize_orbitals" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1482-L1594" signature="optimize_orbitals(bitstring_matrix, /, hcore, eri, k_flat, *, open_shell=False, spin_sq=0.0, num_iters=10, num_steps_grad=10000, learning_rate=0.01, **kwargs)">
   Optimize orbitals to produce a minimal ground state.
 
   The process involves iterating over 3 steps:
@@ -824,7 +825,7 @@ Functions for the study of fermionic systems.
 
 ### rotate\_integrals
 
-<Function id="qiskit_addon_sqd.fermion.rotate_integrals" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1571-L1609" signature="rotate_integrals(hcore, eri, k_flat)">
+<Function id="qiskit_addon_sqd.fermion.rotate_integrals" github="https://github.com/Qiskit/qiskit-addon-sqd/tree/stable/0.14/qiskit_addon_sqd/fermion.py#L1597-L1635" signature="rotate_integrals(hcore, eri, k_flat)">
   Perform a similarity transform on the integrals.
 
   The transformation is described as:
