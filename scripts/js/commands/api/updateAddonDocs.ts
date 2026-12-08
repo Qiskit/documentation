@@ -85,15 +85,15 @@ async function resolveVersion(pkgName: string): Promise<string> {
 async function generateVersion(pkg: Pkg, args: Args): Promise<void> {
   const sphinxArtifactFolder = await prepareSphinxFolder(pkg, args);
   await deleteOutputDirs(pkg, {
-    markdownDir: pkg.outputDir("docs/addons"),
-    imagesDir: pkg.outputDir("public/docs/images/addons"),
+    markdownDir: pkg.outputDir("docs/tools"),
+    imagesDir: pkg.outputDir("public/docs/images/tools"),
     recursive: true,
   });
 
   console.log(`Run pipeline for ${pkg.name}:${pkg.versionWithoutPatch}`);
   await runAddonDocsPipeline(
     sphinxArtifactFolder,
-    "docs/addons",
+    "docs/tools",
     "public/docs",
     pkg,
   );

@@ -43,7 +43,7 @@ The following tools can be used together to implement an error mitigation techni
 <span id="samplomatic"></span>
 ### Samplomatic
 
-[Samplomatic](/docs/addons/samplomatic/) is a new open-source library that supports customized sampling randomizations. It uses the [box](/docs/api/qiskit/qiskit.circuit.QuantumCircuit#box) construct to reason about collections of circuit operations that should be treated as having a stable noise context, and uses annotations on boxes to allow you to declare and configure intents. For example, you can stratify your circuit into boxes, add a twirling annotation to each box, and specify which twirling group to use, as shown in the following figure:
+[Samplomatic](/docs/tools/samplomatic/) is a new open-source library that supports customized sampling randomizations. It uses the [box](/docs/api/qiskit/qiskit.circuit.QuantumCircuit#box) construct to reason about collections of circuit operations that should be treated as having a stable noise context, and uses annotations on boxes to allow you to declare and configure intents. For example, you can stratify your circuit into boxes, add a twirling annotation to each box, and specify which twirling group to use, as shown in the following figure:
 
 ![Example of using boxes and twirling annotations](/docs/images/guides/directed-execution-model/execution-model.avif)
 
@@ -51,7 +51,7 @@ A circuit with annotated boxes can then be used to generate a *template circuit*
 
 To simplify the process of generating annotated boxes, the Samplomatic library also provides transpiler passes that automatically group circuit instructions into annotated boxes, based on the strategies you provide.
 
-To learn more about Samplomatic, visit the [guides](/docs/addons/samplomatic/index) and [API reference](/docs/addons/samplomatic/) documentation. Feel free to submit feedback and report bugs in its [GitHub](https://github.com/Qiskit/samplomatic) repository.
+To learn more about Samplomatic, visit the [guides](/docs/tools/samplomatic/index) and [API reference](/docs/tools/samplomatic/) documentation. Feel free to submit feedback and report bugs in its [GitHub](https://github.com/Qiskit/samplomatic) repository.
 
 <span id="executor"></span>
 ### Executor primitive
@@ -64,7 +64,7 @@ To learn more, see the [Executor quickstart](/docs/ibm-quantum-compute/get-start
 
 ### NoiseLearnerV3
 
-With `NoiseLearnerV3`, a `qiskit-ibm-runtime` convenience class, you can submit noise learning jobs that use the standard Pauli-Lindblad and TREX learning protocols. Similar to the legacy `NoiseLearner`, it returns the sparse [Pauli-Lindblad noise model](https://arxiv.org/abs/2201.09866) that is used in many error mitigation methods, including [PEC](/docs/guides/error-mitigation-and-suppression-techniques#probabilistic-error-cancellation-pec), [PEA](/docs/guides/error-mitigation-and-suppression-techniques#zne-with-probabilistic-error-amplification-pea), and [PNA](/docs/addons/qiskit-addon-pna). In the original `NoiseLearner`, you pass in a list of circuits, and the program stratifies the circuits into layers and returns the noise model for each unique layer. `NoiseLearnerV3`, on the other hand, gives you control over how to stratify your circuits, and the program simply takes a list of boxed circuit instructions (for example, unique layers) as the inputs.
+With `NoiseLearnerV3`, a `qiskit-ibm-runtime` convenience class, you can submit noise learning jobs that use the standard Pauli-Lindblad and TREX learning protocols. Similar to the legacy `NoiseLearner`, it returns the sparse [Pauli-Lindblad noise model](https://arxiv.org/abs/2201.09866) that is used in many error mitigation methods, including [PEC](/docs/guides/error-mitigation-and-suppression-techniques#probabilistic-error-cancellation-pec), [PEA](/docs/guides/error-mitigation-and-suppression-techniques#zne-with-probabilistic-error-amplification-pea), and [PNA](/docs/tools/qiskit-addon-pna). In the original `NoiseLearner`, you pass in a list of circuits, and the program stratifies the circuits into layers and returns the noise model for each unique layer. `NoiseLearnerV3`, on the other hand, gives you control over how to stratify your circuits, and the program simply takes a list of boxed circuit instructions (for example, unique layers) as the inputs.
 
 `NoiseLearnerV3` also supports measurement noise learning. For each instruction set in the input list, it runs the Pauli-Lindblad learning protocol if the set contains one- and two-qubit gates, and the [TREX](/docs/guides/error-mitigation-and-suppression-techniques#twirled-readout-error-extinction-trex) protocol if the set contains measurements.
 
@@ -73,12 +73,12 @@ With `NoiseLearnerV3`, a `qiskit-ibm-runtime` convenience class, you can submit 
 <span id="qiskit-noise-learning"></span>
 ### Qiskit noise learning
 
-[Qiskit noise learning](/docs/addons/qiskit-noise-learning) is an open-source Python toolkit for randomization-based noise characterization. While `NoiseLearnerV3` runs the standard learning protocols for you, you can use Qiskit noise learning to build custom noise learning experiments because it works directly with objects that represent the core concepts of a learning protocol. To get started, see the [Build a learning experiment](/docs/addons/qiskit-noise-learning/guides/workflow) guide.
+[Qiskit noise learning](/docs/tools/qiskit-noise-learning) is an open-source Python toolkit for randomization-based noise characterization. While `NoiseLearnerV3` runs the standard learning protocols for you, you can use Qiskit noise learning to build custom noise learning experiments because it works directly with objects that represent the core concepts of a learning protocol. To get started, see the [Build a learning experiment](/docs/tools/qiskit-noise-learning/guides/workflow) guide.
 
 <span id="qiskit-mitigation"></span>
 ### Qiskit Mitigation
 
-[Qiskit Mitigation](/docs/addons/qiskit-mitigation) is an open-source package of error mitigation techniques that you can use with Samplomatic to build advanced or customized error mitigation pipelines. It includes the following:
+[Qiskit Mitigation](/docs/tools/qiskit-mitigation) is an open-source package of error mitigation techniques that you can use with Samplomatic to build advanced or customized error mitigation pipelines. It includes the following:
 
 - Implementations of PEC, TREX, and ZNE with PEA and gate folding amplification methods.
 - Functionality for computing a postselected noise channel, from circuit symmetries or spacetime checks, to be used with PEC to reduce sampling overhead.
@@ -92,5 +92,5 @@ Because these techniques are modular, you can customize or replace individual pi
 - Run your first Executor workload with the [Executor quickstart](/docs/ibm-quantum-compute/get-started-with-executor).
 - Learn how to [migrate to the client-side Sampler and Estimator](/docs/guides/migrate-to-client-side-primitives).
 - Try the [Probabilistic error cancellation with shaded lightcones](/docs/tutorials/pec-with-shaded-lightcones) and [Probabilistic error cancellation with logical noise models](/docs/tutorials/probabilistic-error-cancellation-with-logical-noise-models) tutorials.
-- Check out two Qiskit addons, [Shaded lightcones](/docs/addons/qiskit-addon-slc) and [Propagated noise absorption](/docs/addons/qiskit-addon-pna), which are built on top of this execution model.
+- Check out two Qiskit addons, [Shaded lightcones](/docs/tools/qiskit-addon-slc) and [Propagated noise absorption](/docs/tools/qiskit-addon-pna), which are built on top of this execution model.
 </Admonition>
