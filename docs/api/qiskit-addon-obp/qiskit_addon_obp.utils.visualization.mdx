@@ -1,0 +1,515 @@
+---
+title: "Visualization utilities (qiskit_addon_obp.utils.visualization)"
+---
+
+# Visualization utilities ([`qiskit_addon_obp.utils.visualization`](#module-qiskit_addon_obp.utils.visualization))
+
+Various visualization utilities.
+
+## plot_accumulated_error
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.visualization.plot_accumulated_error" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/visualization.py#L24-L84"><span className="sig-name">plot_accumulated_error</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">metadata</span></span>, <span className="sig-param"><span className="n">axes</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">show_legend</span><span className="o">=</span><span className="default-value">True</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Plot the accumulated error.
+
+This method populates the provided figure axes with a line-plot of the
+[`OBPMetadata.accumulated_error()`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata.accumulated_error). Below is an example where we plot some `metadata`
+which exists within our context.
+
+```python
+>>> from matplotlib import pyplot as plt
+>>> from qiskit_addon_obp.utils.visualization import plot_accumulated_error
+>>> fig, axes = plt.subplots(1, 1)
+>>> plot_accumulated_error(metadata, axes)
+```
+
+![Output from the previous code.](/docs/images/tools/qiskit-addon-obp/qiskit_addon_obp-utils-visualization-2.png)
+
+As you can see in the figure above, the number of backpropagated slices is displayed along the
+x-axis. You can think of this as the “time” of the backpropagation algorithm. The accumulated
+error due to truncated Pauli terms is displayed along the y-axis. If
+`OBPMetadata.truncation_error_budget.max_error_total` is not [`numpy.inf`](https://numpy.org/doc/stable/reference/constants.html#numpy.inf),
+it is displayed as a red horizontal line.
+Each observable that was backpropagated, gets its own line.
+
+This data is related to the one visualized by [`plot_slice_errors()`](#qiskit_addon_obp.utils.visualization.plot_slice_errors). This method plots the
+cumulative sum of the slice errors along the x-axis.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="metadata">[OBPMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata)</ApiFieldSignature>
+
+the metadata to be visualized.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="axes">Axes</ApiFieldSignature>
+
+the matplotlib axes in which to plot.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="show_legend" default="True">[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+enable/disable showing the legend in the plot.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>None</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+## plot_left_over_error_budget
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.visualization.plot_left_over_error_budget" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/visualization.py#L87-L134"><span className="sig-name">plot_left_over_error_budget</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">metadata</span></span>, <span className="sig-param"><span className="n">axes</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">show_legend</span><span className="o">=</span><span className="default-value">True</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Plot the left-over error budget.
+
+This method populates the provided figure axes with a line-plot of the
+[`OBPMetadata.left_over_error_budget()`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata.left_over_error_budget). Below is an example where we plot some `metadata`
+which exists within our context.
+
+```python
+>>> from matplotlib import pyplot as plt
+>>> from qiskit_addon_obp.utils.visualization import plot_left_over_error_budget
+>>> fig, axes = plt.subplots(1, 1)
+>>> plot_left_over_error_budget(metadata, axes)
+```
+
+![Output from the previous code.](/docs/images/tools/qiskit-addon-obp/qiskit_addon_obp-utils-visualization-4.png)
+
+As you can see in the figure above, the number of backpropagated slices is displayed along the
+x-axis. You can think of this as the “time” of the backpropagation algorithm. The left-over
+error budget available at each backpropagation step is displayed along the y-axis. Since each
+observable that was backpropagated has its own budget, they are plotted as separate lines.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="metadata">[OBPMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata)</ApiFieldSignature>
+
+the metadata to be visualized.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="axes">Axes</ApiFieldSignature>
+
+the matplotlib axes in which to plot.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="show_legend" default="True">[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+enable/disable showing the legend in the plot.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>None</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+## plot_slice_errors
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.visualization.plot_slice_errors" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/visualization.py#L137-L190"><span className="sig-name">plot_slice_errors</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">metadata</span></span>, <span className="sig-param"><span className="n">axes</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">show_legend</span><span className="o">=</span><span className="default-value">True</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Plot the slice errors.
+
+This method populates the provided figure axes with a bar-plot of the truncation error incurred
+at each backpropagated slice. Below is an example where we plot some `metadata` which exists
+within our context.
+
+```python
+>>> from matplotlib import pyplot as plt
+>>> from qiskit_addon_obp.utils.visualization import plot_slice_errors
+>>> fig, axes = plt.subplots(1, 1)
+>>> plot_slice_errors(metadata, axes)
+```
+
+![Output from the previous code.](/docs/images/tools/qiskit-addon-obp/qiskit_addon_obp-utils-visualization-6.png)
+
+As you can see in the figure above, the number of backpropagated slices is displayed along the
+x-axis. You can think of this as the “time” of the backpropagation algorithm. The truncation
+error incurred at each backpropagation step is displayed along the y-axis. Since each
+observable is treated individually, they are plotted separately.
+
+This data is related to the one visualized by [`plot_accumulated_error()`](#qiskit_addon_obp.utils.visualization.plot_accumulated_error). That method will
+plot the cumulative sum of the slice errors along the x-axis.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="metadata">[OBPMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata)</ApiFieldSignature>
+
+the metadata to be visualized.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="axes">Axes</ApiFieldSignature>
+
+the matplotlib axes in which to plot.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="show_legend" default="True">[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+enable/disable showing the legend in the plot.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>None</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+## plot_num_paulis
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.visualization.plot_num_paulis" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/visualization.py#L193-L238"><span className="sig-name">plot_num_paulis</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">metadata</span></span>, <span className="sig-param"><span className="n">axes</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">show_legend</span><span className="o">=</span><span className="default-value">True</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Plot the number of Pauli terms.
+
+This method populates the provided figure axes with a line-plot of the number of Pauli terms at
+each backpropagated slice. Below is an example where we plot some `metadata` which exists
+within our context.
+
+```python
+>>> from matplotlib import pyplot as plt
+>>> from qiskit_addon_obp.utils.visualization import plot_num_paulis
+>>> fig, axes = plt.subplots(1, 1)
+>>> plot_num_paulis(metadata, axes)
+```
+
+![Output from the previous code.](/docs/images/tools/qiskit-addon-obp/qiskit_addon_obp-utils-visualization-8.png)
+
+As you can see in the figure above, the number of backpropagated slices is displayed along the
+x-axis. You can think of this as the “time” of the backpropagation algorithm. The number of
+Pauli terms at each backpropagation step is displayed along the y-axis. Since each observable
+is treated individually, they are plotted separately.
+
+You can also find out the number of unique Pauli terms across all observables by using
+[`plot_sum_paulis()`](#qiskit_addon_obp.utils.visualization.plot_sum_paulis).
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="metadata">[OBPMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata)</ApiFieldSignature>
+
+the metadata to be visualized.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="axes">Axes</ApiFieldSignature>
+
+the matplotlib axes in which to plot.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="show_legend" default="True">[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+enable/disable showing the legend in the plot.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>None</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+## plot_num_truncated_paulis
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.visualization.plot_num_truncated_paulis" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/visualization.py#L241-L295"><span className="sig-name">plot_num_truncated_paulis</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">metadata</span></span>, <span className="sig-param"><span className="n">axes</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">show_legend</span><span className="o">=</span><span className="default-value">True</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Plot the number of truncated Pauli terms.
+
+This method populates the provided figure axes with a bar-plot of the number of the truncated
+Pauli terms at each backpropagated slice. Below is an example where we plot some `metadata`
+which exists within our context.
+
+```python
+>>> from matplotlib import pyplot as plt
+>>> from qiskit_addon_obp.utils.visualization import plot_num_truncated_paulis
+>>> fig, axes = plt.subplots(1, 1)
+>>> plot_num_truncated_paulis(metadata, axes)
+```
+
+![Output from the previous code.](/docs/images/tools/qiskit-addon-obp/qiskit_addon_obp-utils-visualization-10.png)
+
+As you can see in the figure above, the number of backpropagated slices is displayed along the
+x-axis. You can think of this as the “time” of the backpropagation algorithm. The number of
+truncated Pauli terms at each backpropagation step is displayed along the y-axis. Since each
+observable is treated individually, they are plotted separately.
+
+This data can give you additional insight as to how the accumulated error is split across
+multiple Pauli terms (see also the output of [`plot_accumulated_error()`](#qiskit_addon_obp.utils.visualization.plot_accumulated_error)).
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="metadata">[OBPMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata)</ApiFieldSignature>
+
+the metadata to be visualized.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="axes">Axes</ApiFieldSignature>
+
+the matplotlib axes in which to plot.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="show_legend" default="True">[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+enable/disable showing the legend in the plot.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>None</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+## plot_sum_paulis
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.visualization.plot_sum_paulis" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/visualization.py#L298-L352"><span className="sig-name">plot_sum_paulis</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">metadata</span></span>, <span className="sig-param"><span className="n">axes</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">show_legend</span><span className="o">=</span><span className="default-value">True</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Plot the total number of all Pauli terms.
+
+This method populates the provided figure axes with a line-plot of the total number of all Pauli
+terms at each backpropagated slice. Below is an example where we plot some `metadata` which
+exists within our context.
+
+```python
+>>> from matplotlib import pyplot as plt
+>>> from qiskit_addon_obp.utils.visualization import plot_sum_paulis
+>>> fig, axes = plt.subplots(1, 1)
+>>> plot_sum_paulis(metadata, axes)
+```
+
+![Output from the previous code.](/docs/images/tools/qiskit-addon-obp/qiskit_addon_obp-utils-visualization-12.png)
+
+As you can see in the figure above, the number of backpropagated slices is displayed along the
+x-axis. You can think of this as the “time” of the backpropagation algorithm. The total number
+of all Pauli terms at each backpropagation step is displayed along the y-axis. If
+`OBPMetadata.operator_budget.max_paulis` is not None, it is displayed as a red horizontal line.
+
+This data can give you additional insight into how many unique Pauli terms are spread across all
+of the backpropagated observables. See also the output of [`plot_num_paulis()`](#qiskit_addon_obp.utils.visualization.plot_num_paulis) for the
+number of Pauli terms in each observable individually.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="metadata">[OBPMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata)</ApiFieldSignature>
+
+the metadata to be visualized.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="axes">Axes</ApiFieldSignature>
+
+the matplotlib axes in which to plot.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="show_legend" default="True">[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+enable/disable showing the legend in the plot.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>None</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+## plot_num_qwc_groups
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.visualization.plot_num_qwc_groups" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/visualization.py#L355-L405"><span className="sig-name">plot_num_qwc_groups</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">metadata</span></span>, <span className="sig-param"><span className="n">axes</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">show_legend</span><span className="o">=</span><span className="default-value">True</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Plot the number of qubit-wise commuting Pauli groups.
+
+This method populates the provided figure axes with a line-plot of the number of qubit-wise
+commuting Pauli groups at each backpropagated slice. Below is an example where we plot some
+`metadata` which exists within our context.
+
+```python
+>>> from matplotlib import pyplot as plt
+>>> from qiskit_addon_obp.utils.visualization import plot_num_qwc_groups
+>>> fig, axes = plt.subplots(1, 1)
+>>> plot_num_qwc_groups(metadata, axes)
+```
+
+![Output from the previous code.](/docs/images/tools/qiskit-addon-obp/qiskit_addon_obp-utils-visualization-14.png)
+
+As you can see in the figure above, the number of backpropagated slices is displayed along the
+x-axis. You can think of this as the “time” of the backpropagation algorithm. The number of
+qubit-wise commuting Pauli groups at each backpropagation step is displayed along the y-axis.
+If `OBPMetadata.operator_budget.max_qwc_groups` is not None, it is displayed as a red horizontal line.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="metadata">[OBPMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata)</ApiFieldSignature>
+
+the metadata to be visualized.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="axes">Axes</ApiFieldSignature>
+
+the matplotlib axes in which to plot.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="show_legend" default="True">[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+enable/disable showing the legend in the plot.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>None</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>

@@ -1,0 +1,558 @@
+---
+title: "PauliLindbladErrorInstruction"
+---
+
+# PauliLindbladErrorInstruction
+
+<ApiClass>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/noise.py#L23-L75"><span className="property">class</span> <span className="sig-name">PauliLindbladErrorInstruction</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">ple</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Bases: [`Instruction`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
+
+A lightweight wrapper around a `PauliLindbladError`.
+
+Initializes a circuit instruction with a Pauli-Lindblad error.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="ple">PauliLindbladError</ApiFieldSignature>
+
+the Pauli-Lindblad error to include.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="index"></ApiFieldSignature>
+
+an optional index of this error instruction.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiClass>
+
+## Attributes
+
+### base_class
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.base_class"><span className="sig-name">base_class</span></ApiSignature>
+
+<ApiBody>
+
+Get the base class of this instruction.  This is guaranteed to be in the inheritance tree
+of `self`.
+
+The “base class” of an instruction is the lowest class in its inheritance tree that the
+object should be considered entirely compatible with for \_all_ circuit applications.  This
+typically means that the subclass is defined purely to offer some sort of programmer
+convenience over the base class, and the base class is the “true” class for a behavioral
+perspective.  In particular, you should *not* override [`base_class`](#qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.base_class) if you are
+defining a custom version of an instruction that will be implemented differently by
+hardware, such as an alternative measurement strategy, or a version of a parametrized gate
+with a particular set of parameters for the purposes of distinguishing it in a
+`Target` from the full parametrized gate.
+
+This is often exactly equivalent to `type(obj)`, except in the case of singleton instances
+of standard-library instructions.  These singleton instances are special subclasses of their
+base class, and this property will return that base.  For example:
+
+```python
+>>> isinstance(XGate(), XGate)
+True
+>>> type(XGate()) is XGate
+False
+>>> XGate().base_class is XGate
+True
+```
+
+In general, you should not rely on the precise class of an instruction; within a given
+circuit, it is expected that `Instruction.name` should be a more suitable
+discriminator in most situations.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### decompositions
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.decompositions"><span className="sig-name">decompositions</span></ApiSignature>
+
+<ApiBody>
+
+Get the decompositions of the instruction from the SessionEquivalenceLibrary.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### definition
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.definition"><span className="sig-name">definition</span></ApiSignature>
+
+<ApiBody>
+
+Return definition in terms of other basic gates.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### label
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.label"><span className="sig-name">label</span></ApiSignature>
+
+<ApiBody>
+
+Return instruction label
+
+</ApiBody>
+
+</ApiAttribute>
+
+### mutable
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.mutable"><span className="sig-name">mutable</span></ApiSignature>
+
+<ApiBody>
+
+Is this instance is a mutable unique instance or not.
+
+If this attribute is `False` the gate instance is a shared singleton
+and is not mutable.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### name
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.name"><span className="sig-name">name</span></ApiSignature>
+
+<ApiBody>
+
+Return the name.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### num_clbits
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.num_clbits"><span className="sig-name">num_clbits</span></ApiSignature>
+
+<ApiBody>
+
+Return the number of clbits.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### num_qubits
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.num_qubits"><span className="sig-name">num_qubits</span></ApiSignature>
+
+<ApiBody>
+
+Return the number of qubits.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### params
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.params"><span className="sig-name">params</span></ApiSignature>
+
+<ApiBody>
+
+The parameters of this `Instruction`.  Ideally these will be gate angles.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### ple
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.ple"><span className="sig-name">ple</span></ApiSignature>
+
+<ApiBody>
+
+Returns the internal Pauli-Lindblad error object.
+
+</ApiBody>
+
+</ApiAttribute>
+
+## Methods
+
+### add_decomposition
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.add_decomposition"><span className="sig-name">add_decomposition</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">decomposition</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Add a decomposition of the instruction to the SessionEquivalenceLibrary.
+
+</ApiBody>
+
+</ApiFunction>
+
+### broadcast_arguments
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.broadcast_arguments"><span className="sig-name">broadcast_arguments</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">qargs</span></span>, <span className="sig-param"><span className="n">cargs</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Validation of the arguments.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="qargs">List</ApiFieldSignature>
+
+List of quantum bit arguments.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="cargs">List</ApiFieldSignature>
+
+List of classical bit arguments.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Yields">
+
+<ApiField>
+
+*Tuple(List, List)* – A tuple with single arguments.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Raises">
+
+<ApiField>
+
+<ApiFieldSignature name="CircuitError"></ApiFieldSignature>
+
+If the input is not valid. For example, the number of
+    arguments does not match the gate expectation.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### copy
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.copy"><span className="sig-name">copy</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">name</span><span className="o">=</span><span className="default-value">None</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Copy of the instruction.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="name" default="None">[str](https://docs.python.org/3/builtins/stdtypes.html#str)</ApiFieldSignature>
+
+name to be given to the copied circuit, if `None` then the name stays the same.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)</ApiFieldSignature>
+
+a copy of the current instruction, with the name updated if it
+was provided
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### inverse
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.inverse"><span className="sig-name">inverse</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">annotated</span><span className="o">=</span><span className="default-value">False</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Invert this instruction.
+
+If annotated is False, the inverse instruction is implemented as
+a fresh instruction with the recursively inverted definition.
+
+If annotated is True, the inverse instruction is implemented as
+`AnnotatedOperation`, and corresponds to the given instruction
+annotated with the “inverse modifier”.
+
+Special instructions inheriting from Instruction can
+implement their own inverse (e.g. T and Tdg, Barrier, etc.)
+In particular, they can choose how to handle the argument `annotated`
+which may include ignoring it and always returning a concrete gate class
+if the inverse is defined as a standard gate.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="annotated" default="False">[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+if set to True the output inverse gate will be returned
+as `AnnotatedOperation`.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+The inverse operation.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Raises">
+
+<ApiField>
+
+<ApiFieldSignature name="CircuitError"></ApiFieldSignature>
+
+if the instruction is not composite
+    and an inverse has not been implemented for it.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### is_parameterized
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.is_parameterized"><span className="sig-name">is_parameterized</span><span className="sig-paren">(</span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Return whether the `Instruction` contains [compile-time parameters](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#circuit-compile-time-parameters).
+
+</ApiBody>
+
+</ApiFunction>
+
+### repeat
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.repeat"><span className="sig-name">repeat</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">n</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Creates an instruction with `self` repeated $n$ times.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="n">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+Number of times to repeat the instruction
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)</ApiFieldSignature>
+
+Containing the definition.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Raises">
+
+<ApiField>
+
+<ApiFieldSignature name="CircuitError"></ApiFieldSignature>
+
+If n \< 1.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### reverse_ops
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.reverse_ops"><span className="sig-name">reverse_ops</span><span className="sig-paren">(</span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+For a composite instruction, reverse the order of sub-instructions.
+
+This is done by recursively reversing all sub-instructions.
+It does not invert any gate.
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)</ApiFieldSignature>
+
+**a new instruction with**
+
+sub-instructions reversed.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### soft_compare
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.soft_compare"><span className="sig-name">soft_compare</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">other</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Soft comparison between gates. Their names, number of qubits, and classical
+bit numbers must match. The number of parameters must match. Each parameter
+is compared. If one is a ParameterExpression then it is not taken into
+account.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="other">instruction</ApiFieldSignature>
+
+other instruction.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+are self and other equal up to parameter expressions.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### to_mutable
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.to_mutable"><span className="sig-name">to_mutable</span><span className="sig-paren">(</span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Return a mutable copy of this gate.
+
+This method will return a new mutable copy of this gate instance.
+If a singleton instance is being used this will be a new unique
+instance that can be mutated. If the instance is already mutable it
+will be a deepcopy of that instance.
+
+</ApiBody>
+
+</ApiFunction>
+
+### validate_parameter
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.noise.PauliLindbladErrorInstruction.validate_parameter"><span className="sig-name">validate_parameter</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">parameter</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Instruction parameter has no validation or normalization.
+
+</ApiBody>
+
+</ApiFunction>

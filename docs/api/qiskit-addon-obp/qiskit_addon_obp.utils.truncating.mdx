@@ -1,0 +1,325 @@
+---
+title: "Truncation utilities (qiskit_addon_obp.utils.truncating)"
+---
+
+# Truncation utilities ([`qiskit_addon_obp.utils.truncating`](#module-qiskit_addon_obp.utils.truncating))
+
+Functions for truncating Pauli operators within given error budgets.
+
+## TruncationErrorBudget
+
+<ApiClass>
+
+<ApiSignature id="qiskit_addon_obp.utils.truncating.TruncationErrorBudget" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/truncating.py#L25-L58"><span className="property">class</span> <span className="sig-name">TruncationErrorBudget</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">per_slice_budget=\<factory></span></span>, <span className="sig-param"><span className="n">max_error_total=0.0</span></span>, <span className="sig-param"><span className="n">p_norm=1</span></span>, <span className="sig-param"><span className="n">tol=1e-08</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A class for storing the constants that determine the truncation error budget.
+
+Refer to the [how-to guide](https://qiskit.github.io/qiskit-addon-obp/guides/truncate-operator-terms.html) for a detailed discussion
+on truncating operator terms during backpropagation and bounding the incurred error.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="per_slice_budget" default="<factory>">[list](https://docs.python.org/3/builtins/stdtypes.html#list)[[float](https://docs.python.org/3/builtins/functions.html#float)]</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="max_error_total" default="0.0">[float](https://docs.python.org/3/builtins/functions.html#float)</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="p_norm" default="1">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="tol" default="1e-08">[float](https://docs.python.org/3/builtins/functions.html#float)</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+<ApiMembers>
+
+### is_active
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.truncating.TruncationErrorBudget.is_active" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/truncating.py#L56-L58"><span className="sig-name">is_active</span><span className="sig-paren">(</span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Return whether the truncation is active, i.e. whether the budget is non-zero.
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### max_error_total
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.truncating.TruncationErrorBudget.max_error_total"><span className="sig-name">max_error_total</span><span className="property"><span className="p">:</span> [float](https://docs.python.org/3/builtins/functions.html#float)</span> <span className="property"><span className="p">=</span> 0.0</span></ApiSignature>
+
+<ApiBody>
+
+The maximum total truncation error to allow for each observable during the entire
+backpropagation. This value may be [`numpy.inf`](https://numpy.org/doc/stable/reference/constants.html#numpy.inf), for example when the maximum
+error was left unspecified during `setup_budget()`.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### p_norm
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.truncating.TruncationErrorBudget.p_norm"><span className="sig-name">p_norm</span><span className="property"><span className="p">:</span> [int](https://docs.python.org/3/builtins/functions.html#int)</span> <span className="property"><span className="p">=</span> 1</span></ApiSignature>
+
+<ApiBody>
+
+Indicates which Lp-norm is used for calculating truncation errors.
+
+Refer to the [how-to guide](https://qiskit.github.io/qiskit-addon-obp/guides/bound-error-using-p-norm.html) for a detailed
+conversation on bounding truncation error using higher Lp-norms.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### per_slice_budget
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.truncating.TruncationErrorBudget.per_slice_budget"><span className="sig-name">per_slice_budget</span><span className="property"><span className="p">:</span> [list](https://docs.python.org/3/builtins/stdtypes.html#list)<span className="p">[</span>[float](https://docs.python.org/3/builtins/functions.html#float)<span className="p">]</span></span></ApiSignature>
+
+<ApiBody>
+
+The maximum amount of truncation error to allow per backpropagated slice. This list will be
+looped over during the backpropagation of the circuit slices.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### tol
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.truncating.TruncationErrorBudget.tol"><span className="sig-name">tol</span><span className="property"><span className="p">:</span> [float](https://docs.python.org/3/builtins/functions.html#float)</span> <span className="property"><span className="p">=</span> 1e-08</span></ApiSignature>
+
+<ApiBody>
+
+Absolute tolerance used during truncation. Once an optimal truncation threshold, up
+to this tolerance, has been found, the search for an optimal threshold will stop.
+
+</ApiBody>
+
+</ApiAttribute>
+
+</ApiMembers>
+
+</ApiClass>
+
+## setup_budget
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.truncating.setup_budget" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/truncating.py#L61-L141"><span className="sig-name">setup_budget</span><span className="sig-paren">(</span><span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">max_error_per_slice</span><span className="o">=</span><span className="default-value">None</span></span>, <span className="sig-param"><span className="n">max_error_total</span><span className="o">=</span><span className="default-value">None</span></span>, <span className="sig-param"><span className="n">num_slices</span><span className="o">=</span><span className="default-value">None</span></span>, <span className="sig-param"><span className="n">p_norm</span><span className="o">=</span><span className="default-value">1</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Calculate the budget available to each slice for observable term truncation.
+
+This method makes the construction of a [`TruncationErrorBudget`](#qiskit_addon_obp.utils.truncating.TruncationErrorBudget) easier for an end-user.
+This error budget can be provided to the [`backpropagate()`](/docs/api/qiskit-addon-obp/qiskit_addon_obp#qiskit_addon_obp.backpropagate) method to
+enable the truncation of low-weight Pauli terms. Refer to the [how-to guide](https://qiskit.github.io/qiskit-addon-obp/guides/truncate-operator-terms.html) for a detailed discussion on truncating terms from
+the output operator and bounding the incurred error.
+
+**The construction logic is as follows:**
+
+- if `max_error_per_slice` is provided its value is converted to a list and used immediately
+  for [`TruncationErrorBudget.per_slice_budget`](#qiskit_addon_obp.utils.truncating.TruncationErrorBudget.per_slice_budget)
+- if the above is not the case, `max_error_total` has to be set
+- if `num_slices` is **not** set,:attr:.TruncationErrorBudget.per_slice_budget gets set to
+  `[max_error_total]` resulting in the entire budget being consumed **greedily**
+- however, if `num_slices` is provided, then [`TruncationErrorBudget.per_slice_budget`](#qiskit_addon_obp.utils.truncating.TruncationErrorBudget.per_slice_budget)
+  assumes an even distribution of the maximum total error across the specified number of
+  slices: `[max_error_total / num_slices]`
+
+Finally, if `max_error_total` is set, this puts a hard limit on the total maximum error to be
+accumulated throughout the entire backpropagation. Thus, setting `max_error_per_slice` and
+`max_error_total` can be of value.
+
+<Admonition type="note" title="Note">
+
+Budget not spent during a previous iteration will carry over into subsequent iterations,
+meaning that the maximum budget for any slice during backpropagation may in fact exceed
+[`TruncationErrorBudget.per_slice_budget`](#qiskit_addon_obp.utils.truncating.TruncationErrorBudget.per_slice_budget).
+
+</Admonition>
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="max_error_per_slice" default="None">[float](https://docs.python.org/3/builtins/functions.html#float) | [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[float](https://docs.python.org/3/builtins/functions.html#float)] | None</ApiFieldSignature>
+
+Specifies the maximum error per backpropagated slice. See above for
+more details.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="max_error_total" default="None">[float](https://docs.python.org/3/builtins/functions.html#float) | None</ApiFieldSignature>
+
+Specifies the total maximum error for the entire backpropagation. See
+above for more details.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="num_slices" default="None">[int](https://docs.python.org/3/builtins/functions.html#int) | None</ApiFieldSignature>
+
+The number of slices over which to distribute the budget. See above for more details.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="p_norm" default="1">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+The Lp norm of the error. This affects the gradual distribution of
+`max_error_total` in the case of `num_slices` also being set (see above). Refer to the
+[how-to guide](https://qiskit.github.io/qiskit-addon-obp/guides/bound-error-using-p-norm.html) for a detailed conversation
+on bounding truncation error using higher Lp-norms.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[TruncationErrorBudget](#qiskit_addon_obp.utils.truncating.TruncationErrorBudget)</ApiFieldSignature>
+
+The resulting [`TruncationErrorBudget`](#qiskit_addon_obp.utils.truncating.TruncationErrorBudget).
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Raises">
+
+<ApiField>
+
+<ApiFieldSignature>[ValueError](https://docs.python.org/3/builtins/exceptions.html#ValueError)</ApiFieldSignature>
+
+if `max_error_per_slice` and `max_error_total` are both `None`.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+## truncate_binary_search
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.truncating.truncate_binary_search" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/truncating.py#L144-L204"><span className="sig-name">truncate_binary_search</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">observable</span></span>, <span className="sig-param"><span className="n">budget</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">p_norm</span><span className="o">=</span><span className="default-value">1</span></span>, <span className="sig-param"><span className="n">tol</span><span className="o">=</span><span className="default-value">1e-08</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Perform binary search to find an optimal observable truncation threshold.
+
+Removes the Pauli terms from a `SparsePauliOp` whose sum of their absolute coefficients values
+does not exceed the provided error `budget`.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="observable">[SparsePauliOp](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp)</ApiFieldSignature>
+
+the `SparsePauliOp` to truncate terms from.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="budget">[float](https://docs.python.org/3/builtins/functions.html#float)</ApiFieldSignature>
+
+the maximum permissible truncation error.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="p_norm" default="1">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+an integer specifying what p-norm to use.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="tol" default="1e-08">[float](https://docs.python.org/3/builtins/functions.html#float)</ApiFieldSignature>
+
+when the binary search thresholds differ by an amount smaller than `tol`, the
+threshold search will stop.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[SparsePauliOp](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp), [float](https://docs.python.org/3/builtins/functions.html#float)]</ApiFieldSignature>
+
+The truncated observable and a bound on the incurred truncation error.
+
+<Admonition type="note" title="Note">
+
+The incurred truncation error bound, $E$, is calculated as the `p-norm` of the
+truncated terms’ coefficient magnitudes, $c$, such that $E = \|c\|_p$.
+
+</Admonition>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>

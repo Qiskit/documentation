@@ -1,0 +1,146 @@
+---
+title: "Operator backpropagation (qiskit_addon_obp)"
+---
+
+# Operator backpropagation ([`qiskit_addon_obp`](#module-qiskit_addon_obp))
+
+Main operator backpropagation functionality.
+
+## backpropagate
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.backpropagate" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/backpropagation.py#L48-L311"><span className="sig-name">backpropagate</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">observables</span></span>, <span className="sig-param"><span className="n">slices</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">truncation_error_budget</span><span className="o">=</span><span className="default-value">None</span></span>, <span className="sig-param"><span className="n">operator_budget</span><span className="o">=</span><span className="default-value">None</span></span>, <span className="sig-param"><span className="n">max_seconds</span><span className="o">=</span><span className="default-value">None</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Backpropagate slices of quantum circuit operations onto the provided observables.
+
+This function takes a (list of) observable(s) and backpropagates the provided quantum circuit
+slices **in reverse order** onto the observable(s) until one of the stopping criteria is reached.
+
+The stopping criteria are values which constrain how large the observable may grow during
+backpropagation. These may be specified via the `operator_budget` optional argument. Refer to
+the [`OperatorBudget`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.simplify#qiskit_addon_obp.utils.simplify.OperatorBudget) class for more details.
+
+During backpropagation, users may truncate low-weight terms from the output observables,
+potentially reducing the number of experiments needed to run on the QPU. Truncating observable
+terms results in expectation value error proportional to the weights of the truncated terms.
+Users may specify how aggressively to truncate by providing a [`TruncationErrorBudget`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.truncating#qiskit_addon_obp.utils.truncating.TruncationErrorBudget) to
+the `truncation_error_budget` argument. Refer to the
+[`setup_budget()`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.truncating#qiskit_addon_obp.utils.truncating.setup_budget) documentation for more details.
+
+<Admonition type="caution" title="Warning">
+
+The `max_seconds` argument is not available on Windows!
+
+</Admonition>
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="observables">[SparsePauliOp](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp) | [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[SparsePauliOp](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp)]</ApiFieldSignature>
+
+The observable(s) onto which the circuit is backpropagated.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="slices">[Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[QuantumCircuit](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)]</ApiFieldSignature>
+
+A sequence of `QuantumCircuit` objects representing a single circuit which
+has been separated into partitions spanning all qubits. **These “slices” will be
+backpropagated in reverse order.** Each slice must span all qubits. One may use the
+tools provided in [`qiskit_addon_utils.slicing`](https://qiskit.github.io/qiskit-addon-utils/apidocs/qiskit_addon_utils.slicing.html#module-qiskit_addon_utils.slicing) to slice a single
+[`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit).
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="truncation_error_budget" default="None">[TruncationErrorBudget](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.truncating#qiskit_addon_obp.utils.truncating.TruncationErrorBudget) | None</ApiFieldSignature>
+
+The error budget used for truncating Pauli terms. Refer to the
+[how-to guide](https://qiskit.github.io/qiskit-addon-obp/guides/truncate-operator-terms.html) for a detailed discussion on
+truncating terms from the output operator and bounding the incurred error.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="operator_budget" default="None">[OperatorBudget](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.simplify#qiskit_addon_obp.utils.simplify.OperatorBudget) | None</ApiFieldSignature>
+
+Constraints on how large the operator may grow during backpropagation. If
+`None`, a default instance of [`OperatorBudget`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.simplify#qiskit_addon_obp.utils.simplify.OperatorBudget)
+will be used, and no constraints will be placed on the output operator size.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="max_seconds" default="None">[int](https://docs.python.org/3/builtins/functions.html#int) | None</ApiFieldSignature>
+
+The maximum number of seconds to run the backpropagation. If this timeout is
+triggered before the function returns, the metadata of that moment will be returned.
+Note, that this metadata may contain only partial information for the last slice being
+backpropagated.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[list](https://docs.python.org/3/builtins/stdtypes.html#list)[[SparsePauliOp](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp)], [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[QuantumCircuit](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)], [OBPMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.OBPMetadata#qiskit_addon_obp.utils.metadata.OBPMetadata)]</ApiFieldSignature>
+
+- The backpropagated observables.
+- The slices which were not absorbed into the observable during backpropagation.
+- A metadata container.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Raises">
+
+<ApiField>
+
+<ApiFieldSignature>[RuntimeError](https://docs.python.org/3/builtins/exceptions.html#RuntimeError)</ApiFieldSignature>
+
+If the `max_seconds` argument is attempted to be used on Windows.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature>[ValueError](https://docs.python.org/3/builtins/exceptions.html#ValueError)</ApiFieldSignature>
+
+All observables and slices must act on equivalent numbers of qubits.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature>[ValueError](https://docs.python.org/3/builtins/exceptions.html#ValueError)</ApiFieldSignature>
+
+An input observable is larger than the constraints specified by `operator_budget`.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature>[ValueError](https://docs.python.org/3/builtins/exceptions.html#ValueError)</ApiFieldSignature>
+
+`operator_budget.max_paulis` or `operator_budget.max_qwc_groups` is less than 1.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>

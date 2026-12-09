@@ -1,0 +1,362 @@
+---
+title: "OBPMetadata"
+---
+
+# OBPMetadata
+
+<ApiClass>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/metadata.py#L93-L259"><span className="property">class</span> <span className="sig-name">OBPMetadata</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">truncation_error_budget</span></span>, <span className="sig-param"><span className="n">num_slices</span></span>, <span className="sig-param"><span className="n">operator_budget</span></span>, <span className="sig-param"><span className="n">backpropagation_history</span></span>, <span className="sig-param"><span className="n">num_backpropagated_slices</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A container for metadata generated during the `backpropagate()` method.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="truncation_error_budget">[TruncationErrorBudget](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.truncating#qiskit_addon_obp.utils.truncating.TruncationErrorBudget)</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="num_slices">[int](https://docs.python.org/3/builtins/functions.html#int) | None</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="operator_budget">[OperatorBudget](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.simplify#qiskit_addon_obp.utils.simplify.OperatorBudget)</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="backpropagation_history">[list](https://docs.python.org/3/builtins/stdtypes.html#list)[[SliceMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.SliceMetadata#qiskit_addon_obp.utils.metadata.SliceMetadata)]</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="num_backpropagated_slices">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiClass>
+
+## Attributes
+
+### truncation_error_budget
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata.truncation_error_budget"><span className="sig-name">truncation_error_budget</span><span className="property"><span className="p">:</span> [TruncationErrorBudget](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.truncating#qiskit_addon_obp.utils.truncating.TruncationErrorBudget)</span></ApiSignature>
+
+<ApiBody>
+
+Values specifying the observable truncation strategy.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### num_slices
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata.num_slices"><span className="sig-name">num_slices</span><span className="property"><span className="p">:</span> [int](https://docs.python.org/3/builtins/functions.html#int) <span className="p">|</span> [None](https://docs.python.org/3/builtins/constants.html#None)</span></ApiSignature>
+
+<ApiBody>
+
+The total number of slices to attempt to backpropagate.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### operator_budget
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata.operator_budget"><span className="sig-name">operator_budget</span><span className="property"><span className="p">:</span> [OperatorBudget](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.simplify#qiskit_addon_obp.utils.simplify.OperatorBudget)</span></ApiSignature>
+
+<ApiBody>
+
+Values specifying how large the operator may grow.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### backpropagation_history
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata.backpropagation_history"><span className="sig-name">backpropagation_history</span><span className="property"><span className="p">:</span> [list](https://docs.python.org/3/builtins/stdtypes.html#list)<span className="p">[</span>[SliceMetadata](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.SliceMetadata#qiskit_addon_obp.utils.metadata.SliceMetadata)<span className="p">]</span></span></ApiSignature>
+
+<ApiBody>
+
+A sequence of metadata objects to track the progression of the backpropagation.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### num_backpropagated_slices
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata.num_backpropagated_slices"><span className="sig-name">num_backpropagated_slices</span><span className="property"><span className="p">:</span> [int](https://docs.python.org/3/builtins/functions.html#int)</span></ApiSignature>
+
+<ApiBody>
+
+The number of backpropagated slices.
+
+<Admonition type="note" title="Note">
+
+This value can differ from `len(backpropagation_history)` in cases where a stopping
+criterion such as `operator_budget.max_paulis` or `operator_budget.max_qwc_groups`
+caused the backpropagation to terminate. Then, this value should be equal to
+`len(backpropagation_history) - 1` because the last slice caused the thresholds to
+be exceeded. However, for convenience these values are still recorded for the end-user
+to inspect them.
+
+</Admonition>
+
+</ApiBody>
+
+</ApiAttribute>
+
+## Methods
+
+### accumulated_error
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata.accumulated_error" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/metadata.py#L121-L159"><span className="sig-name">accumulated_error</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">observable_idx</span></span>, <span className="sig-param"><span className="n">slice_idx</span><span className="o">=</span><span className="default-value">None</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Compute the accumulated error for a given observable at a given “time”.
+
+This method computes the accumulated error for a given observable index at a given “time”
+during the course of the backpropagation. In this context, “time” is to be understood as
+the discrete steps of already backpropagated slices.
+
+The accumulated error is computed as the sum of the individual
+[`SliceMetadata.slice_errors`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.SliceMetadata#qiskit_addon_obp.utils.metadata.SliceMetadata.slice_errors). These in turn may be computed within a specified
+[`TruncationErrorBudget.p_norm`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.truncating#qiskit_addon_obp.utils.truncating.TruncationErrorBudget.p_norm). Thus, the computed accumulated error is an upper bound
+to the real accumulated error as given by the [Minkowski inequality](https://en.wikipedia.org/wiki/Minkowski_inequality) (the generalization of the triangle
+inequality for Lp-norms other than `p=2`).
+
+<Admonition type="note" title="Note">
+
+Since a general Lp-norm (other than `p=2`) is *not* an inner product norm, it does
+*not* satisfy the [parallelogram law](https://en.wikipedia.org/wiki/Parallelogram_law).
+Hence, we must use the Minkowski inequality as the upper bound of the accumulated error.
+
+</Admonition>
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="observable_idx">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+the index of the observable whose accumulated error to compute.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="slice_idx" default="None">[int](https://docs.python.org/3/builtins/functions.html#int) | None</ApiFieldSignature>
+
+the index of the slice (the discrete “time” step) up to which to compute the
+accumulated error. If this is `None`, it will default to
+`self.num_backpropagated_slices` which is equivalent to computing the accumulated
+error of an observable at the latest point in time which has not surpassed any
+stopping criteria in the algorithm
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[float](https://docs.python.org/3/builtins/functions.html#float)</ApiFieldSignature>
+
+The accumulated error computed per the explanations above.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### from_json
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata.from_json" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/metadata.py#L224-L248"><span className="property">classmethod</span> <span className="sig-name">from_json</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">json_file</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Load a metadata from a json file.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="json_file">[str](https://docs.python.org/3/builtins/stdtypes.html#str)</ApiFieldSignature>
+
+the path to the file to be loaded.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[OBPMetadata](#qiskit_addon_obp.utils.metadata.OBPMetadata)</ApiFieldSignature>
+
+The loaded metadata.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### left_over_error_budget
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata.left_over_error_budget" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/metadata.py#L161-L222"><span className="sig-name">left_over_error_budget</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">observable_idx</span></span>, <span className="sig-param"><span className="n">slice_idx</span><span className="o">=</span><span className="default-value">None</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Compute the left-over error budget for a given observable at a given “time”.
+
+This method computes the left-over error budget for a given observable index at a given
+“time” during the course of the backpropagation. In this context, “time” is to be
+understood as the discrete steps of already backpropagated slices.
+
+The left-over error budget is computed as the remainder of the total budget minus the sum
+of the individual [`SliceMetadata.slice_errors`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.metadata.SliceMetadata#qiskit_addon_obp.utils.metadata.SliceMetadata.slice_errors). These in turn may be computed
+within a specified [`TruncationErrorBudget.p_norm`](/docs/api/qiskit-addon-obp/qiskit_addon_obp.utils.truncating#qiskit_addon_obp.utils.truncating.TruncationErrorBudget.p_norm).
+
+<Admonition type="note" title="Note">
+
+See also the explanations in [`accumulated_error()`](#qiskit_addon_obp.utils.metadata.OBPMetadata.accumulated_error) for more details on how the
+individual slice errors are summed up to form an upper bound to the real error via the
+Minkowski inequality.
+
+</Admonition>
+
+<Admonition type="note" title="Note">
+
+The left-over error budget is relative to the value of
+`self.truncation_error_budget.max_error_total` which may be `numpy.inf` in which
+case the returned value of this method will be `numpy.inf`, too.
+
+</Admonition>
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="observable_idx">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+the index of the observable whose left-over error budget to compute.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="slice_idx" default="None">[int](https://docs.python.org/3/builtins/functions.html#int) | None</ApiFieldSignature>
+
+the index of the slice (the discrete “time” step) up to which to compute the
+left-over error budget. If this is `None`, it will default to
+`self.num_backpropagated_slices` which is equivalent to computing the left-over
+error budget of an observable at the latest point in time which has not surpassed
+any stopping criteria in the algorithm
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[float](https://docs.python.org/3/builtins/functions.html#float)</ApiFieldSignature>
+
+The left-over error budget computed per the explanations above.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### to_json
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.metadata.OBPMetadata.to_json" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/metadata.py#L250-L259"><span className="sig-name">to_json</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">json_file</span></span>, <span className="sig-param"><span className="o">\*\*</span><span className="n">kwargs</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Dump this metadata to a json file.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="json_file">[str](https://docs.python.org/3/builtins/stdtypes.html#str)</ApiFieldSignature>
+
+the path to the file into which to dump the metadata.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="kwargs"></ApiFieldSignature>
+
+keyword arguments to be passed on towards `json.dump()`.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>None</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>

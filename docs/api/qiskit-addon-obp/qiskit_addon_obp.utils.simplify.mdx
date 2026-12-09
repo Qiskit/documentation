@@ -1,0 +1,329 @@
+---
+title: "Pauli operator simplification (qiskit_addon_obp.utils.simplify)"
+---
+
+# Pauli operator simplification ([`qiskit_addon_obp.utils.simplify`](#module-qiskit_addon_obp.utils.simplify))
+
+Functions for simplifying Pauli operators.
+
+## OperatorBudget
+
+<ApiClass>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.OperatorBudget" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/simplify.py#L43-L77"><span className="property">class</span> <span className="sig-name">OperatorBudget</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">max_paulis</span><span className="o">=</span><span className="default-value">None</span></span>, <span className="sig-param"><span className="n">max_qwc_groups</span><span className="o">=</span><span className="default-value">None</span></span>, <span className="sig-param"><span className="n">simplify</span><span className="o">=</span><span className="default-value">True</span></span>, <span className="sig-param"><span className="n">atol</span><span className="o">=</span><span className="default-value">None</span></span>, <span className="sig-param"><span className="n">rtol</span><span className="o">=</span><span className="default-value">None</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A class for storing the constants that determine how large an operator may grow.
+
+Backpropagation will stop if either of the following conditions is met:
+
+- The number of Pauli terms across all of the observables exceeds `max_paulis`. When
+  `max_paulis = None`, the number of Pauli terms in the observables is not constrained.
+- The number of qubit-wise commuting Pauli groups across all of the observables exceed
+  `max_qwc_groups`. When `max_qwc_groups = None`, the number of qubit-wise commuting Pauli
+  groups in the observables is not constrained.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="max_paulis" default="None">[int](https://docs.python.org/3/builtins/functions.html#int) | None</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="max_qwc_groups" default="None">[int](https://docs.python.org/3/builtins/functions.html#int) | None</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="simplify" default="True">[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="atol" default="None">[float](https://docs.python.org/3/builtins/functions.html#float) | None</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="rtol" default="None">[float](https://docs.python.org/3/builtins/functions.html#float) | None</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+<ApiMembers>
+
+### atol
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.OperatorBudget.atol"><span className="sig-name">atol</span><span className="property"><span className="p">:</span> [float](https://docs.python.org/3/builtins/functions.html#float) <span className="p">|</span> [None](https://docs.python.org/3/builtins/constants.html#None)</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+<ApiBody>
+
+Absolute tolerance for checking if coefficients are zero. Defaults to the
+[`atol`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp#atol) value of `SparsePauliOp`.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### is_active
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.OperatorBudget.is_active" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/simplify.py#L75-L77"><span className="sig-name">is_active</span><span className="sig-paren">(</span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Return whether `self` places any bounds on operator size.
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[bool](https://docs.python.org/3/builtins/functions.html#bool)</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
+
+### max_paulis
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.OperatorBudget.max_paulis"><span className="sig-name">max_paulis</span><span className="property"><span className="p">:</span> [int](https://docs.python.org/3/builtins/functions.html#int) <span className="p">|</span> [None](https://docs.python.org/3/builtins/constants.html#None)</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+<ApiBody>
+
+The maximum number of Pauli terms the backpropagated operator may contain.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### max_qwc_groups
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.OperatorBudget.max_qwc_groups"><span className="sig-name">max_qwc_groups</span><span className="property"><span className="p">:</span> [int](https://docs.python.org/3/builtins/functions.html#int) <span className="p">|</span> [None](https://docs.python.org/3/builtins/constants.html#None)</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+<ApiBody>
+
+The maximum number of qubit-wise commuting Pauli groups the backpropagated
+operator may contain.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### rtol
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.OperatorBudget.rtol"><span className="sig-name">rtol</span><span className="property"><span className="p">:</span> [float](https://docs.python.org/3/builtins/functions.html#float) <span className="p">|</span> [None](https://docs.python.org/3/builtins/constants.html#None)</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+<ApiBody>
+
+Relative tolerance for checking if coefficients are zero. Defaults to the
+[`rtol`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp#rtol) value of `Sparse`.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### simplify
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.OperatorBudget.simplify"><span className="sig-name">simplify</span><span className="property"><span className="p">:</span> [bool](https://docs.python.org/3/builtins/functions.html#bool)</span> <span className="property"><span className="p">=</span> True</span></ApiSignature>
+
+<ApiBody>
+
+A flag denoting whether to call [`simplify()`](#qiskit_addon_obp.utils.simplify.simplify) at every iteration.
+
+</ApiBody>
+
+</ApiAttribute>
+
+</ApiMembers>
+
+</ApiClass>
+
+## SimplifyMetadata
+
+<ApiClass>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.SimplifyMetadata" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/simplify.py#L26-L40"><span className="property">class</span> <span className="sig-name">SimplifyMetadata</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">num_unique_paulis</span></span>, <span className="sig-param"><span className="n">num_duplicate_paulis</span></span>, <span className="sig-param"><span className="n">num_trimmed_paulis</span></span>, <span className="sig-param"><span className="n">sum_trimmed_coeffs</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A simple dataclass for returning the tracked attributes during operator simplification.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="num_unique_paulis">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="num_duplicate_paulis">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="num_trimmed_paulis">[int](https://docs.python.org/3/builtins/functions.html#int)</ApiFieldSignature>
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="sum_trimmed_coeffs">[float](https://docs.python.org/3/builtins/functions.html#float)</ApiFieldSignature>
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+<ApiMembers>
+
+### num_duplicate_paulis
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.SimplifyMetadata.num_duplicate_paulis"><span className="sig-name">num_duplicate_paulis</span><span className="property"><span className="p">:</span> [int](https://docs.python.org/3/builtins/functions.html#int)</span></ApiSignature>
+
+<ApiBody>
+
+The number of duplicate Pauli terms. See also `num_duplicate_paulis`.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### num_trimmed_paulis
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.SimplifyMetadata.num_trimmed_paulis"><span className="sig-name">num_trimmed_paulis</span><span className="property"><span className="p">:</span> [int](https://docs.python.org/3/builtins/functions.html#int)</span></ApiSignature>
+
+<ApiBody>
+
+The number of trimmed Pauli terms. See also `num_trimmed_paulis`.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### num_unique_paulis
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.SimplifyMetadata.num_unique_paulis"><span className="sig-name">num_unique_paulis</span><span className="property"><span className="p">:</span> [int](https://docs.python.org/3/builtins/functions.html#int)</span></ApiSignature>
+
+<ApiBody>
+
+The number of unique Pauli terms. See also `num_unique_paulis`.
+
+</ApiBody>
+
+</ApiAttribute>
+
+### sum_trimmed_coeffs
+
+<ApiAttribute>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.SimplifyMetadata.sum_trimmed_coeffs"><span className="sig-name">sum_trimmed_coeffs</span><span className="property"><span className="p">:</span> [float](https://docs.python.org/3/builtins/functions.html#float)</span></ApiSignature>
+
+<ApiBody>
+
+The sum of the trimmed coefficients. See also `sum_trimmed_coeffs`.
+
+</ApiBody>
+
+</ApiAttribute>
+
+</ApiMembers>
+
+</ApiClass>
+
+## simplify
+
+<ApiFunction>
+
+<ApiSignature id="qiskit_addon_obp.utils.simplify.simplify" source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/simplify.py#L80-L169"><span className="sig-name">simplify</span><span className="sig-paren">(</span><span className="sig-param"><span className="n">operator</span></span>, <span className="sig-param"><span className="o">\*</span></span>, <span className="sig-param"><span className="n">atol</span><span className="o">=</span><span className="default-value">None</span></span>, <span className="sig-param"><span className="n">rtol</span><span className="o">=</span><span className="default-value">None</span></span><span className="sig-paren">)</span></ApiSignature>
+
+<ApiBody>
+
+Simplifies the provided Pauli operator.
+
+This is an adaption of `SparsePauliOp.simplify()` which tracks metadata of the simplified
+terms.
+
+<ApiFields label="Parameters">
+
+<ApiField>
+
+<ApiFieldSignature name="operator">[SparsePauliOp](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp)</ApiFieldSignature>
+
+the `SparsePauliOp` to simplify.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="atol" default="None">[float](https://docs.python.org/3/builtins/functions.html#float) | None</ApiFieldSignature>
+
+the absolute tolerance for checking if coefficients are zero. If `None`, this will
+fallback to using `SparsePauliOp.atol`.
+
+</ApiField>
+
+<ApiField>
+
+<ApiFieldSignature name="rtol" default="None">[float](https://docs.python.org/3/builtins/functions.html#float) | None</ApiFieldSignature>
+
+the relative tolerance for checking if coefficients are zero. If `None`, this will
+fallback to using `SparsePauliOp.rtol`.
+
+</ApiField>
+
+</ApiFields>
+
+<ApiFields label="Returns">
+
+<ApiField>
+
+<ApiFieldSignature>[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[SparsePauliOp](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp), [SimplifyMetadata](#qiskit_addon_obp.utils.simplify.SimplifyMetadata)]</ApiFieldSignature>
+
+The simplified Pauli operator.
+
+</ApiField>
+
+</ApiFields>
+
+</ApiBody>
+
+</ApiFunction>
