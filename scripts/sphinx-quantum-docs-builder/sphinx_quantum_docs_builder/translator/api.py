@@ -22,14 +22,15 @@ COMPONENTS = (
     (python.PyVariable, "ApiAttribute"),
 )
 MAX_HEADING_LEVEL = 6
+MEMBER_NODES = (nodes.rubric, addnodes.desc, nodes.transition)
 
 
 def is_page_subject(node: addnodes.desc, names: set[str]) -> bool:
     section = node.parent
     if not isinstance(section, nodes.section):
         return False
-    title = next(section.findall(nodes.title), None)
-    if title is None or title.astext() not in names:
+    title = section.children[0] if section.children else None
+    if not isinstance(title, nodes.title) or title.astext() not in names:
         return False
     return sum(isinstance(child, addnodes.desc) for child in section.children) == 1
 
@@ -48,7 +49,6 @@ class ApiMixin(SignatureMixin, FieldListMixin):
         )
 
     def visit_desc(self, node: addnodes.desc) -> None:
-        self._push_status(desc_type=node.get("desctype", ""))
         component = self.component_for(node)
         if component is None:
             self.objects.append(None)
@@ -66,45 +66,53 @@ class ApiMixin(SignatureMixin, FieldListMixin):
         fullname = signature.get("fullname") or ""
         qualified = f"{module}.{fullname}" if module else fullname
         name = signature.next_node(addnodes.desc_name)
-        dedicated = name is not None and is_page_subject(
+        page_subject = name is not None and is_page_subject(
             node, {name.astext(), qualified}
         )
-        has_header = dedicated and component == "ApiClass"
         self.objects.append(
-            ApiObject(component, signature_defaults(signature), has_header)
+            ApiObject(component, signature_defaults(signature), page_subject)
         )
         ids = signature.get("ids") or []
-        if not dedicated and ids and name:
+        if not page_subject and ids and name:
             level = min(
                 self.status.section_level + len(self.objects), MAX_HEADING_LEVEL
             )
             self.add_block(f"{'#' * level} {escape_mdx_chars(name.astext())}")
-        if has_header:
-            self.add_block("<ApiClassHeader>")
-        else:
-            self.add_block(f"<{component}>")
+        self.add_block(f"<{component}>")
 
     def depart_desc(self, node: addnodes.desc) -> None:
         current = self.objects.pop()
-        if current is not None and not current.header:
+        if current is not None and not current.page_subject:
             self.add_block(f"</{current.component}>")
-        self._pop_status()
 
     def visit_desc_content(self, node: addnodes.desc_content) -> None:
-        if self.current is None or not self.current.header:
+        current = self.current
+        if current is None:
             return
-        members = [
-            child
-            for child in node.children
-            if isinstance(child, (nodes.rubric, addnodes.desc, nodes.transition))
-        ]
-        split = node.index(members[0]) if members else len(node.children)
-        head, tail = node.children[:split], node.children[split:]
+        split = next(
+            (
+                index
+                for index, child in enumerate(node.children)
+                if isinstance(child, MEMBER_NODES)
+            ),
+            len(node.children),
+        )
+        tail = node.children[split:]
         fields = [child for child in tail if isinstance(child, nodes.field_list)]
-        for child in head + fields:
-            child.walkabout(self)
-        self.add_block("</ApiClassHeader>")
-        for child in tail:
-            if child not in fields:
+        body = node.children[:split] + fields
+        tail = [child for child in tail if child not in fields]
+        if body:
+            self.render_region("ApiBody", body)
+        if current.page_subject:
+            self.add_block(f"</{current.component}>")
+            for child in tail:
                 child.walkabout(self)
+        elif tail:
+            self.render_region("ApiMembers", tail)
         raise nodes.SkipNode
+
+    def render_region(self, component: str, children: list[nodes.Node]) -> None:
+        self.add_block(f"<{component}>")
+        for child in children:
+            child.walkabout(self)
+        self.add_block(f"</{component}>")

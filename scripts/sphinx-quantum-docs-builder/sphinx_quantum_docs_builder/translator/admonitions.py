@@ -1,11 +1,11 @@
 from docutils import nodes
 from docutils.nodes import Node
 from sphinx.locale import admonitionlabels
-from sphinx_markdown_builder.translator import MarkdownTranslator, pushing_context
+from sphinx_markdown_builder.translator import pushing_context
 
-from sphinx_quantum_docs_builder.mdx import jsx_props
+from sphinx_quantum_docs_builder.mdx import open_tag
+from sphinx_quantum_docs_builder.translator.core import CoreMixin
 
-ADMONITION_COMPONENT = "Admonition"
 ADMONITION_TYPE_MAP = {
     "note": "note",
     "seealso": "note",
@@ -21,13 +21,12 @@ ADMONITION_TYPE_MAP = {
 GENERIC_ADMONITION_TYPE = "note"
 
 
-class AdmonitionMixin(MarkdownTranslator):
+class AdmonitionMixin(CoreMixin):
     def open_admonition(self, kind: str, title: str) -> None:
-        props = jsx_props({"type": kind, "title": title})
-        self.add(f"<{ADMONITION_COMPONENT} {props}>", prefix_eol=2, suffix_eol=2)
+        self.add_block(open_tag("Admonition", {"type": kind, "title": title}))
 
     def close_admonition(self, node: nodes.Element | None = None) -> None:
-        self.add(f"</{ADMONITION_COMPONENT}>", prefix_eol=2, suffix_eol=2)
+        self.add_block("</Admonition>")
 
     def open_labeled_admonition(self, kind: str) -> None:
         self.open_admonition(ADMONITION_TYPE_MAP[kind], str(admonitionlabels[kind]))

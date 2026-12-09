@@ -21,7 +21,6 @@ BRACKETS = (
     (addnodes.desc_parameterlist, "(", ")"),
     (addnodes.desc_type_parameter_list, "[", "]"),
 )
-MAX_SIGNATURE_LENGTH = 72
 SIGNATURE_PASSTHROUGH = (
     nodes.Text,
     nodes.reference,
@@ -78,22 +77,8 @@ def signature_defaults(signature: addnodes.desc_signature) -> dict[str, str]:
     return defaults
 
 
-def signature_length(signature: nodes.Element) -> int:
-    return sum(
-        len(child.astext())
-        for child in signature.children
-        if not isinstance(child, addnodes.only)
-        and not (
-            isinstance(child, addnodes.desc_annotation)
-            and child.astext().strip() in ("", "class")
-        )
-    )
-
-
 def is_multiline(node: nodes.Element) -> bool:
-    return bool(node.get("multi_line_parameter_list")) or (
-        signature_length(node.parent) > MAX_SIGNATURE_LENGTH
-    )
+    return bool(node.get("multi_line_parameter_list"))
 
 
 def span_open(classes: str) -> str:

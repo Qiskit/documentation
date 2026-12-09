@@ -5,6 +5,7 @@ from sphinx_markdown_builder.escape import escape_markdown_chars
 PAGE_SCHEME = "page://"
 ASSET_SCHEME = "asset://"
 IMAGE_DIR = "_images"
+MDX_SPECIAL_CHARS = re.compile(r"([<{])")
 CODE_LANGUAGES = {
     "default": "python",
     "python3": "python",
@@ -17,7 +18,7 @@ CODE_LANGUAGES = {
 
 
 def escape_mdx_chars(text: str) -> str:
-    return re.compile(r"([<{])").sub(r"\\\1", escape_markdown_chars(text))
+    return MDX_SPECIAL_CHARS.sub(r"\\\1", escape_markdown_chars(text))
 
 
 def jsx_props(props: dict[str, str | bool | None]) -> str:

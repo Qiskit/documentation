@@ -9,7 +9,7 @@ from sphinx_quantum_docs_builder.translator.core import CoreMixin
 class ApiObject:
     component: str
     defaults: dict[str, str]
-    header: bool = False
+    page_subject: bool = False
 
 
 class ApiObjectsMixin(CoreMixin):

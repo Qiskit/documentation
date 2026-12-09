@@ -138,9 +138,10 @@ class FieldListMixin(ApiObjectsMixin):
 
     def open_field(self, name: str | None, type_text: str) -> None:
         default = self.current.defaults.get(name) if name and self.current else None
-        self.add_block(open_tag("ApiField", {"name": name, "default": default}))
-        if type_text:
-            self.add_block(f"<ApiType>{type_text}</ApiType>")
+        self.add_block("<ApiField>")
+        if name or default or type_text:
+            tag = open_tag("ApiFieldSignature", {"name": name, "default": default})
+            self.add_block(f"{tag}{type_text}</ApiFieldSignature>")
 
     def render_returns(
         self,
