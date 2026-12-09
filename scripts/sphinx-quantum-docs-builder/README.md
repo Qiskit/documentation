@@ -1,6 +1,6 @@
 # sphinx-quantum-docs-builder
 
-A Sphinx extension that writes a package's Python API documentation as MDX pages for the IBM Quantum documentation site. It builds on [sphinx-markdown-builder](https://github.com/liran-funaro/sphinx-markdown-builder).
+A Sphinx extension that writes a package's documentation, prose and Python API, as MDX pages for the IBM Quantum documentation site. It builds on [sphinx-markdown-builder](https://github.com/liran-funaro/sphinx-markdown-builder).
 
 ## Install
 
@@ -27,72 +27,36 @@ Add the extension to your `conf.py`:
 extensions = ["sphinx_quantum_docs_builder"]
 ```
 
-Then build the API project with the `quantum-docs` builder:
+Then build the project with the `quantum-docs` builder:
 
 ```sh
-sphinx-build -b quantum-docs <API project> <output dir>
+sphinx-build -b quantum-docs <docs dir> <output dir>
 ```
 
-Each document is written as an `.mdx` file with `title` and `description` frontmatter taken from the document's title.
+## Output
 
-## Project layout
+- An `.mdx` file per document, at its Sphinx docname path.
+- `manifest.json`: every page's title and toctrees, used by the site's tables of contents.
+- `_images/`: the images the pages use.
 
-The builder writes every document in the Sphinx project, so the project holds only API pages. Prose lives outside Sphinx as MDX and notebooks.
+## Options
 
-### API only
+The builder has no settings of its own. It reads these standard Sphinx options from `conf.py`:
 
-The `docs/` folder is the Sphinx project.
-
-```text
-docs/
-  conf.py
-  index.rst
-  <module pages>.rst
-  release-notes.rst
-  stubs/             autosummary output, from `:toctree: stubs/`
-```
-
-### API and prose
-
-Prose and the API project sit side by side.
-
-```text
-docs/
-  guides/            prose, not built by Sphinx
-  api/           the API Sphinx project (can be any folder name)
-    conf.py
-    index.rst
-    <module pages>.rst
-    release-notes.rst
-    stubs/
-```
-
-### Python and C APIs
-
-The C API is a `c/` folder inside the same project, with its own index.
-
-```text
-docs/
-  guides/            prose, if any
-  api/
-    conf.py
-    index.rst
-    <module pages>.rst
-    release-notes.rst
-    stubs/
-    c/
-      index.rst
-      <C pages>.rst
-```
+| Option                                     | Effect                                                                                        |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `linkcode_resolve` (`sphinx.ext.linkcode`) | Each API signature gets a "View source on GitHub" link.                                       |
+| `maximum_signature_line_length`            | Signatures longer than this show one parameter per line. Without it, signatures are one line. |
 
 ## Warnings
 
 Warnings use the type `quantum-docs` with a subtype, so they can be listed in `suppress_warnings`.
 
-| Warning                 | Meaning                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------ |
-| `quantum-docs.no_title` | The document has no title, so its frontmatter has no `title` or `description`. |
-| `quantum-docs.unmapped` | The content has no MDX form and is not written, for example a `raw` directive. |
+| Warning                 | Meaning                                                       |
+| ----------------------- | ------------------------------------------------------------- |
+| `quantum-docs.no_title` | The document has no title, so its frontmatter has no `title`. |
+| `quantum-docs.unmapped` | The content has no MDX form.                                  |
+| `quantum-docs.image`    | An image could not be copied to the output.                   |
 
 ## Development
 
