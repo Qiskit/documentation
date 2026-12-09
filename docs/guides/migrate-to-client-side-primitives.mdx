@@ -16,8 +16,8 @@ runs as-is, but there are some behavioral differences to understand.
 Sampler and Estimator are primitive *interfaces* defined in Qiskit. The IBM Quantum
 Compute Service (formerly Qiskit Runtime) has historically provided the *implementation*
 of these primitives inside its runtime environment. When you call `sampler.run()` or
-`estimator.run()`, the request is sent to the service, and **all** computation — including
-error suppression and mitigation — happens on the server side.
+`estimator.run()`, the request is sent to the service, and **all** computation &mdash; including
+error suppression and mitigation &mdash; happens on the server side.
 
 This black-box experience is convenient: you don't have to worry about implementation
 details. But it also makes the primitives hard to debug, customize, or learn from,
@@ -26,7 +26,7 @@ because you can't see what happens during processing.
 The newly introduced [directed execution model](/docs/ibm-quantum-compute/directed-execution-model) takes the opposite approach and
 provides a **white-box** experience. All design intents are captured on the client side,
 and a single server-side primitive [**Executor**](/docs/ibm-quantum-compute/directed-execution-model#executor-primitive) processes those inputs exactly as
-directed — it makes no implicit decisions on your behalf.
+directed &mdash; it makes no implicit decisions on your behalf.
 
 Starting in `qiskit-ibm-runtime` v0.50.0, Sampler and Estimator are re-implemented
 on the **client side** on top of Executor. They provide the same convenience and
@@ -108,7 +108,7 @@ from qiskit_ibm_runtime.server_side import SamplerV2, EstimatorV2
 | Circuit metadata is copied into result metadata. The data types allowed in result metadata are now limited to `str`, `float`, `int`, `bool`, and lists or dictionaries of those types. | If you need other data types, encode them as a string first (for example, with base64). |
 | Options classes (`options_models.EstimatorOptions` and so on) are now Pydantic models instead of dataclasses. Converting them to Python dictionaries by using `asdict()` is deprecated in v0.50.x and v0.51.x and was removed in v0.52.0. | Use `options.model_dump()` instead. |
 | Options classes that have `V2` suffix before (`ExecutionOptionsV2` and so on) no longer do, since V1 primitives are no longer supported. | Remove the `V2` suffix of these options classes: replace `ExecutionOptionsV2` with `ExecutionOptions` and `ResilienceOptionsV2` with `ResilienceOptions`. |
-| All input options are returned in result metadata, rather than a selected subset. | None — this is informational. |
+| All input options are returned in result metadata, rather than a selected subset. | None &mdash; this is informational. |
 | Some input validation has moved to the server side and now raises `RuntimeError` instead of `IBMInputValueError`. | Update the exception types your code catches. |
 | No more implicit noise learning for PEA and PEC. Measurement noise learning for TREX is still supported. | Learn the noise models separately and pass them to Estimator. See [Perform explicit noise learning for PEA and PEC](#perform-explicit-noise-learning-for-pea-and-pec). |
 | The input type of `ResilienceOptions.layer_noise_model` is different and can be constructed from `NoiseLearnerV3` results. | See [Perform explicit noise learning for PEA and PEC](#perform-explicit-noise-learning-for-pea-and-pec) on how to learn the noise models using `NoiseLearnerV3` and pass them to Estimator. |
@@ -199,7 +199,7 @@ See the [Migrate from `NoiseLearner` to `NoiseLearnerV3`](/docs/guides/migrate-t
 When you have to split one job into several because mixed shot or precision
 values in a single job are no longer supported, consider the following:
 
-- **Group the PUBs by their target value — one job per distinct value, not one job per
+- **Group the PUBs by their target value &mdash; one job per distinct value, not one job per
   PUB.** Splitting is a regrouping, so the total number of PUBs you submit does not change.
   For example, given `[A@0.01, B@0.05, C@0.01]`, submit two jobs: `[A, C]` at `precision=0.01` and `[B]`
   at `precision=0.05`. Submitting `A` and `C` as separate jobs is less efficient, as each job comes with a fixed overhead.
