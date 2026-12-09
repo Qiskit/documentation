@@ -18,7 +18,7 @@ You can also read through a set of explanations summarizing how several of these
     <Card
       title="Qiskit Mitigation"
       description="Build custom error mitigation pipelines with techniques such as Probabilistic Error Cancellation (PEC), Zero-Noise Extrapolation (ZNE), Twirled Readout Error eXtinction (TREX), and Probabilistic Error Amplification (PEA) directly with Samplomatic."
-      href="/docs/addons/qiskit-mitigation"
+      href="/docs/tools/qiskit-mitigation"
       analyticsName="Documentation page: Qiskit Mitigation"
       linkText="Browse documentation"
     />
@@ -88,14 +88,14 @@ Use the following tools and capabilities within the IBM Quantum Compute service 
   <Card
       title="Propagated noise absorption (PNA)"
       description="Technique for mitigating errors in observable expectation values by 'absorbing' the inverses of learned noise channels into an observable using Pauli propagation."
-      href="/docs/addons/qiskit-addon-pna"
+      href="/docs/tools/qiskit-addon-pna"
       analyticsName="Documentation page: PNA"
       linkText="Read explanation"
     />
    <Card
      title="Operator backpropagation (OBP)"
      description="Uses a method based on Clifford perturbation theory to reduce circuit depth by trimming operations from its end at the cost of more operator measurements."
-     href="/docs/addons/qiskit-addon-obp"
+     href="/docs/tools/qiskit-addon-obp"
      analyticsName="Documentation page: Operator backpropagation"
      linkText="Browse documentation"
    />
@@ -110,7 +110,7 @@ These techniques are useful for managing noise on sampling results.
     <Card
       title="Postselection with non-Markovian error checks"
       description="Filter out non-Markovian noise in sampled bitstrings by incorporating bit-flip checks into a circuit."
-      href="/docs/addons/qiskit-mitigation/guides/postselection-with-non-markovian-error-checks"
+      href="/docs/tools/qiskit-mitigation/guides/postselection-with-non-markovian-error-checks"
       analyticsName="Documentation page for post-selection"
       linkText="Read the guide"
     />
@@ -118,7 +118,7 @@ These techniques are useful for managing noise on sampling results.
     <Card
       title="Qiskit Paulice"
       description="Boost the fidelity of sampled distributions using hardware-efficient Pauli checks based on spacetime codes."
-      href="/docs/addons/qiskit-addon-paulice"
+      href="/docs/tools/qiskit-addon-paulice"
       analyticsName="Documentation page: Paulice"
       linkText="Browse documentation"
     />
@@ -140,7 +140,7 @@ Use these capabilities to compose and support your workflows that leverage other
     <Card
       title="Pauli propagation"
       description="A framework to approximate operator evolution, which can be used to simulate expectation values and implement error mitigation techniques, such as propagated noise absorption (PNA) and shaded lightcones."
-      href="/docs/addons/pauli-prop/"
+      href="/docs/tools/pauli-prop/"
       analyticsName="Documentation page: pauli propagation"
       linkText="Browse documentation"
     />
@@ -219,7 +219,7 @@ benchmarking random circuits initialized in the zero state. The service can then
 readout noise. Estimating the readout-error transfer matrix requires executing additional calibration circuits, which introduces a small overhead.
 
 You can enable TREX the following ways:
-    - Using [Qiskit Mitigation](/docs/addons/qiskit-mitigation)
+    - Using [Qiskit Mitigation](/docs/tools/qiskit-mitigation)
     - The [`measure_mitigation` option](/docs/api/qiskit-ibm-runtime/options-models-resilience-options#measure_mitigation) if using IBM Quantum Estimator
     - The [resilience level](/docs/ibm-quantum-compute/estimator-noise-management#resilience) if using IBM Quantum Estimator
 
@@ -244,7 +244,7 @@ default settings sample the expectation value at three noise factors,
 leading to a roughly 3x overhead.
 
 You can enable ZNE the following ways:
-    - Using [Qiskit Mitigation](/docs/addons/qiskit-mitigation)
+    - Using [Qiskit Mitigation](/docs/tools/qiskit-mitigation)
     - The [`zne_mitigation` option](/docs/api/qiskit-ibm-runtime/options-models-resilience-options#zne_mitigation) if using IBM Quantum Estimator
     - The [resilience level](/docs/ibm-quantum-compute/estimator-noise-management#resilience) if using IBM Quantum Estimator
 
@@ -265,7 +265,7 @@ PEA consists of three stages:
 For utility-scale experiments, PEA is often the best choice.
 
 Because PEA is a ZNE noise amplification technique, you also need to enable ZNE. You can enable PEA and ZNE in the following ways:
-    - Using [Qiskit Mitigation](/docs/addons/qiskit-mitigation)
+    - Using [Qiskit Mitigation](/docs/tools/qiskit-mitigation)
     - The [`zne_mitigation` option](/docs/api/qiskit-ibm-runtime/options-models-resilience-options#zne_mitigation) with [`pea`](/docs/api/qiskit-ibm-runtime/options-models-zne-options#amplifier) as the amplifier if using IBM Quantum Estimator
 
 <Admonition type="note" title="Noise learning required">
@@ -294,7 +294,7 @@ $$
 The sampling overhead is a multiplicative factor on the number of shots required to estimate an expectation value to a given precision, compared to the number of shots that would be needed from the ideal circuit. It scales quadratically with $\gamma$, which in turn scales exponentially with the depth of the circuit.
 
 You can enable PEC in the following ways:
-    - Using [Qiskit Mitigation](/docs/addons/qiskit-mitigation)
+    - Using [Qiskit Mitigation](/docs/tools/qiskit-mitigation)
     - The [`pec_mitigation` option](/docs/api/qiskit-ibm-runtime/options-models-resilience-options#pec_mitigation) if using IBM Quantum Estimator
 
 <Admonition type="note" title="Noise learning required">

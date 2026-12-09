@@ -307,7 +307,7 @@ Additionally, this release draws a sharper boundary around what this package is 
     *   [`groups_are_hermitian()`](/docs/api/qiskit-fermions/operators-terms-groups-are-hermitian#qiskit_fermions.operators.terms.groups_are_hermitian "qiskit_fermions.operators.terms.groups_are_hermitian") reports, for each group, whether the operator formed by its terms is Hermitian. This is the property a randomized product formula relies on when it samples whole groups, since only a Hermitian group has a unitary time evolution.
     *   [`groups_have_uniform_coeffs()`](/docs/api/qiskit-fermions/operators-terms-groups-have-uniform-coeffs#qiskit_fermions.operators.terms.groups_have_uniform_coeffs "qiskit_fermions.operators.terms.groups_have_uniform_coeffs") reports, for each group, whether its coefficients are numerically equal (by magnitude, by default).
 
-    See [Group operator terms: use the operator structure](/docs/addons/qiskit-fermions/guides/grouping#grouping-explanation) for a worked example.
+    See [Group operator terms: use the operator structure](/docs/tools/qiskit-fermions/guides/grouping#grouping-explanation) for a worked example.
 
 *   Added [`group_order()`](/docs/api/qiskit-fermions/operators-terms-group-order#qiskit_fermions.operators.terms.group_order "qiskit_fermions.operators.terms.group_order"), which returns a copy of an operator with its terms ordered by group index. Each group becomes one contiguous run of terms and the group indices become non-decreasing; the sort is stable, so terms within a group keep their relative order. An operator tracking no group indices has nothing to order by and is returned as an unchanged copy.
 
@@ -320,7 +320,7 @@ Additionally, this release draws a sharper boundary around what this package is 
     # every subsequent hamil.split_out_groups(group_indices=...) is now a binary search
     ```
 
-    This is worth doing before repeatedly transpiling with [`QDriftTrotterization`](/docs/api/qiskit-fermions/transpiler-passes-q-drift-trotterization#qiskit_fermions.transpiler.passes.QDriftTrotterization "qiskit_fermions.transpiler.passes.QDriftTrotterization"), which looks up its sampled groups on every call. See [Generate SqDRIFT circuits](/docs/addons/qiskit-fermions/guides/sqdrift#sqdrift-getting-started) for a worked example.
+    This is worth doing before repeatedly transpiling with [`QDriftTrotterization`](/docs/api/qiskit-fermions/transpiler-passes-q-drift-trotterization#qiskit_fermions.transpiler.passes.QDriftTrotterization "qiskit_fermions.transpiler.passes.QDriftTrotterization"), which looks up its sampled groups on every call. See [Generate SqDRIFT circuits](/docs/tools/qiskit-fermions/guides/sqdrift#sqdrift-getting-started) for a worked example.
 
 *   Added direct Jordan-Wigner mappers for the three remaining operator data structures: [`majorana_jordan_wigner()`](/docs/api/qiskit-fermions/mappers-library-majorana-jordan-wigner#qiskit_fermions.mappers.library.majorana_jordan_wigner "qiskit_fermions.mappers.library.majorana_jordan_wigner"), [`edge_vertex_jordan_wigner()`](/docs/api/qiskit-fermions/mappers-library-edge-vertex-jordan-wigner#qiskit_fermions.mappers.library.edge_vertex_jordan_wigner "qiskit_fermions.mappers.library.edge_vertex_jordan_wigner") and [`transfer_vertex_jordan_wigner()`](/docs/api/qiskit-fermions/mappers-library-transfer-vertex-jordan-wigner#qiskit_fermions.mappers.library.transfer_vertex_jordan_wigner "qiskit_fermions.mappers.library.transfer_vertex_jordan_wigner").
 

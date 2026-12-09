@@ -13,17 +13,36 @@ When you send a job to an IBM&reg; QPU, it is first validated to try to ensure t
   - Dynamical decoupling and gate-folding ZNE introduce additional gates that are included in the instructions for the [Maximum number of low-level instructions per qubit](#per-qubit) limit.
   - Gate-folding ZNE introduces additional two-qubit gates relevant to the [Maximum number of two-qubit gates per job](#2-qubit-limit) limit. The number of two-qubit gates is multiplied by the sum of noise factors requested in gate-folding ZNE.
 - The limits reported by the `backend.configuration()` fields `max_shots` and `max_experiments` are no longer relevant or enforced. These fields will be removed in the near future.
-- These limits are per job, not per Primitive Unified Bloc (PUB). 
+- These limits are per job, not per Primitive Unified Bloc (PUB) or quantum program item.
 </Admonition>
 
-<span id="max-shots"></span>
-## Maximum executions
+<span id="max-output-bits"></span>
+## Maximum number of output classical bits
 
-At most, **10 million** executions are allowed for Sampler jobs due to output size.  The number of executions is the number of circuits times the number of shots, where the circuits are those generated after PUB elements are broadcasted.
+At most, **4.7 billion** output classical bits are allowed in a single Executor job due to output size. This limit also applies to Sampler and Estimator jobs submitted with `qiskit-ibm-runtime` v0.50.0 or later, because these primitives are implemented on top of Executor. The number of output classical bits is the total number of measured bits across all circuits in the job, times the number of shots. The circuits are those generated after broadcasting.
+
+For example:
+
+- If your job contains two circuits, one that measures 50 bits and one that measures 100 bits, and both run for 1,000 shots, then the total number of output classical bits is $(50 + 100) \times 1,000 = 150,000$.
+- If your job contains one circuit and parameters with shape (4, 1), this would render four circuits. If the circuit contains a single measurement of 100 qubits and you requested 2,000 shots, then the total number of output classical bits is $4 \times 100 \times 2,000 = 800,000$.
+
+For Sampler and Estimator jobs, options such as twirling affect the final number of shots. See [Sampler shots](/docs/ibm-quantum-compute/sampler-options#shots) and [Estimator precision](/docs/ibm-quantum-compute/estimator-options#special-case-precision) for how the final shot count is determined.
+
+<span id="max-shots"></span>
+## Maximum executions (legacy Sampler)
+
+This limit applies only to the legacy server-side Sampler. For Executor jobs, including Sampler and Estimator jobs submitted with `qiskit-ibm-runtime` v0.50.0 or later, it is replaced by the [Maximum number of output classical bits](#max-output-bits) limit.
+
+<Accordion>
+<AccordionItem title="**Click to learn more.**">
+
+At most, **10 million** executions are allowed for Sampler jobs due to output size. The number of executions is the number of circuits times the number of shots, where the circuits are those generated after PUB elements are broadcasted.
 
 For example, if you have a PUB with one circuit and parameters with shape (4, 1), this would render 4 circuits. If you requested 2,000 shots, then the total number of executions is $4 \times 2,000 = 8,000$.
 
 Note that if you enable Pauli-twirling in your Sampler job, the total number of shots is based on the `num_randomizations` and `shots_per_randomization` values. See [TwirlingOptions](/docs/api/qiskit-ibm-runtime/options-models-twirling-options) for more details.
+</AccordionItem>
+</Accordion>
 
 <span id="per-qubit"></span>
 ## Maximum number of low-level instructions per qubit
