@@ -19,23 +19,23 @@ Circuit cutting.
 ### cut\_wires
 
 <Function id="qiskit_addon_cutting.cut_wires" github="https://github.com/Qiskit/qiskit-addon-cutting/tree/stable/0.10/qiskit_addon_cutting/wire_cutting_transforms.py" signature="cut_wires(circuit, /)">
-  Transform all [`CutWire`](instructions-cut-wire "qiskit_addon_cutting.instructions.CutWire") instructions in a circuit to [`Move`](instructions-move "qiskit_addon_cutting.instructions.Move") instructions marked for cutting.
+  Transform all [`CutWire`](/docs/api/qiskit-addon-cutting/instructions-cut-wire#qiskit_addon_cutting.instructions.CutWire "qiskit_addon_cutting.instructions.CutWire") instructions in a circuit to [`Move`](/docs/api/qiskit-addon-cutting/instructions-move#qiskit_addon_cutting.instructions.Move "qiskit_addon_cutting.instructions.Move") instructions marked for cutting.
 
-  The returned circuit will have one newly allocated qubit for every [`CutWire`](instructions-cut-wire "qiskit_addon_cutting.instructions.CutWire") instruction.
+  The returned circuit will have one newly allocated qubit for every [`CutWire`](/docs/api/qiskit-addon-cutting/instructions-cut-wire#qiskit_addon_cutting.instructions.CutWire "qiskit_addon_cutting.instructions.CutWire") instruction.
 
-  See Sec. 3 and Appendix A of [2302.03366v1](https://arxiv.org/abs/2302.03366v1) for more information about the two different representations of wire cuts: single-qubit ([`CutWire`](instructions-cut-wire "qiskit_addon_cutting.instructions.CutWire")) vs. two-qubit ([`Move`](instructions-move "qiskit_addon_cutting.instructions.Move")).
+  See Sec. 3 and Appendix A of [2302.03366v1](https://arxiv.org/abs/2302.03366v1) for more information about the two different representations of wire cuts: single-qubit ([`CutWire`](/docs/api/qiskit-addon-cutting/instructions-cut-wire#qiskit_addon_cutting.instructions.CutWire "qiskit_addon_cutting.instructions.CutWire")) vs. two-qubit ([`Move`](/docs/api/qiskit-addon-cutting/instructions-move#qiskit_addon_cutting.instructions.Move "qiskit_addon_cutting.instructions.Move")).
 
   **Parameters**
 
-  **circuit** ([`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – Original circuit with [`CutWire`](instructions-cut-wire "qiskit_addon_cutting.instructions.CutWire") instructions
+  **circuit** ([`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – Original circuit with [`CutWire`](/docs/api/qiskit-addon-cutting/instructions-cut-wire#qiskit_addon_cutting.instructions.CutWire "qiskit_addon_cutting.instructions.CutWire") instructions
 
   **Returns**
 
-  New circuit with [`CutWire`](instructions-cut-wire "qiskit_addon_cutting.instructions.CutWire") instructions replaced by [`Move`](instructions-move "qiskit_addon_cutting.instructions.Move") instructions wrapped in `TwoQubitQPDGate`s
+  New circuit with [`CutWire`](/docs/api/qiskit-addon-cutting/instructions-cut-wire#qiskit_addon_cutting.instructions.CutWire "qiskit_addon_cutting.instructions.CutWire") instructions replaced by [`Move`](/docs/api/qiskit-addon-cutting/instructions-move#qiskit_addon_cutting.instructions.Move "qiskit_addon_cutting.instructions.Move") instructions wrapped in `TwoQubitQPDGate`s
 
   **Return type**
 
-  circuit
+  [`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)
 </Function>
 
 ### expand\_observables
@@ -67,22 +67,22 @@ Circuit cutting.
 
   **Raises**
 
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – `observables` and `original_circuit` have different number of qubits.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – Qubit from `original_circuit` cannot be found in `final_circuit`.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `observables` and `original_circuit` have different number of qubits.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – Qubit from `original_circuit` cannot be found in `final_circuit`.
 </Function>
 
 ### partition\_circuit\_qubits
 
 <Function id="qiskit_addon_cutting.partition_circuit_qubits" github="https://github.com/Qiskit/qiskit-addon-cutting/tree/stable/0.10/qiskit_addon_cutting/cutting_decomposition.py" signature="partition_circuit_qubits(circuit, partition_labels, inplace=False)">
-  Replace all nonlocal gates belonging to more than one partition with instances of [`TwoQubitQPDGate`](qpd-two-qubit-qpd-gate "qiskit_addon_cutting.qpd.TwoQubitQPDGate").
+  Replace all nonlocal gates belonging to more than one partition with instances of [`TwoQubitQPDGate`](/docs/api/qiskit-addon-cutting/qpd-two-qubit-qpd-gate#qiskit_addon_cutting.qpd.TwoQubitQPDGate "qiskit_addon_cutting.qpd.TwoQubitQPDGate").
 
-  [`TwoQubitQPDGate`](qpd-two-qubit-qpd-gate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s belonging to a single partition will not be affected.
+  [`TwoQubitQPDGate`](/docs/api/qiskit-addon-cutting/qpd-two-qubit-qpd-gate#qiskit_addon_cutting.qpd.TwoQubitQPDGate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s belonging to a single partition will not be affected.
 
   **Parameters**
 
   *   **circuit** ([`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – The circuit to partition
-  *   **partition\_labels** ([`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable)]) – A sequence containing a partition label for each qubit in the input circuit. Nonlocal gates belonging to more than one partition will be replaced with [`TwoQubitQPDGate`](qpd-two-qubit-qpd-gate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s.
-  *   **inplace** ([`bool`](https://docs.python.org/3/library/functions.html#bool)) – Flag denoting whether to copy the input circuit before acting on it
+  *   **partition\_labels** ([`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable)]) – A sequence containing a partition label for each qubit in the input circuit. Nonlocal gates belonging to more than one partition will be replaced with [`TwoQubitQPDGate`](/docs/api/qiskit-addon-cutting/qpd-two-qubit-qpd-gate#qiskit_addon_cutting.qpd.TwoQubitQPDGate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s.
+  *   **inplace** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Flag denoting whether to copy the input circuit before acting on it
 
   **Return type**
 
@@ -90,12 +90,12 @@ Circuit cutting.
 
   **Returns**
 
-  The output circuit with each nonlocal gate spanning two partitions replaced by a [`TwoQubitQPDGate`](qpd-two-qubit-qpd-gate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")
+  The output circuit with each nonlocal gate spanning two partitions replaced by a [`TwoQubitQPDGate`](/docs/api/qiskit-addon-cutting/qpd-two-qubit-qpd-gate#qiskit_addon_cutting.qpd.TwoQubitQPDGate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")
 
   **Raises**
 
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – The length of partition\_labels does not equal the number of qubits in the circuit.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – Input circuit contains unsupported gate.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The length of partition\_labels does not equal the number of qubits in the circuit.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – Input circuit contains unsupported gate.
 </Function>
 
 ### partition\_problem
@@ -105,21 +105,21 @@ Circuit cutting.
 
   If `partition_labels` is provided, then qubits with matching partition labels will be grouped together, and non-local gates spanning more than one partition will be cut apart. The label `None` is treated specially: any qubit with that partition label must be unused in the circuit.
 
-  If `partition_labels` is not provided, then it will be determined automatically from the connectivity of the circuit. This automatic determination ignores any [`TwoQubitQPDGate`](qpd-two-qubit-qpd-gate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s in the `circuit`, as these denote instructions that are explicitly destined for cutting. The resulting partition labels, in the automatic case, will be consecutive integers starting with 0. Qubits which are idle throughout the circuit will be assigned a partition label of `None`.
+  If `partition_labels` is not provided, then it will be determined automatically from the connectivity of the circuit. This automatic determination ignores any [`TwoQubitQPDGate`](/docs/api/qiskit-addon-cutting/qpd-two-qubit-qpd-gate#qiskit_addon_cutting.qpd.TwoQubitQPDGate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s in the `circuit`, as these denote instructions that are explicitly destined for cutting. The resulting partition labels, in the automatic case, will be consecutive integers starting with 0. Qubits which are idle throughout the circuit will be assigned a partition label of `None`.
 
-  All cut instructions will be replaced with [`SingleQubitQPDGate`](qpd-single-qubit-qpd-gate "qiskit_addon_cutting.qpd.SingleQubitQPDGate")s.
+  All cut instructions will be replaced with [`SingleQubitQPDGate`](/docs/api/qiskit-addon-cutting/qpd-single-qubit-qpd-gate#qiskit_addon_cutting.qpd.SingleQubitQPDGate "qiskit_addon_cutting.qpd.SingleQubitQPDGate")s.
 
   If provided, `observables` will be separated along the boundaries specified by the partition labels.
 
   **Parameters**
 
-  *   **circuit** (QuantumCircuit) – The circuit to partition and separate
-  *   **partition\_labels** (Sequence\[Hashable] | None) – A sequence of labels, such that each label corresponds to the circuit qubit with the same index
-  *   **observables** (PauliList | None) – The observables to separate
+  *   **circuit** ([`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – The circuit to partition and separate
+  *   **partition\_labels** ([`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – A sequence of labels, such that each label corresponds to the circuit qubit with the same index
+  *   **observables** ([`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – The observables to separate
 
   **Return type**
 
-  PartitionedCuttingProblem
+  [`PartitionedCuttingProblem`](#qiskit_addon_cutting.PartitionedCuttingProblem "qiskit_addon_cutting.cutting_decomposition.PartitionedCuttingProblem")
 
   **Returns**
 
@@ -127,35 +127,35 @@ Circuit cutting.
 
   **Raises**
 
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – The number of partition labels does not equal the number of qubits in the circuit.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – An input observable acts on a different number of qubits than the input circuit.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – An input observable has a phase not equal to 1.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – A qubit with a label of `None` is not idle
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – The input circuit should contain no classical bits or registers.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The number of partition labels does not equal the number of qubits in the circuit.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – An input observable acts on a different number of qubits than the input circuit.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – An input observable has a phase not equal to 1.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – A qubit with a label of `None` is not idle
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The input circuit should contain no classical bits or registers.
 </Function>
 
 ### cut\_gates
 
 <Function id="qiskit_addon_cutting.cut_gates" github="https://github.com/Qiskit/qiskit-addon-cutting/tree/stable/0.10/qiskit_addon_cutting/cutting_decomposition.py" signature="cut_gates(circuit, gate_ids, inplace=False)">
-  Transform specified gates into [`TwoQubitQPDGate`](qpd-two-qubit-qpd-gate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s.
+  Transform specified gates into [`TwoQubitQPDGate`](/docs/api/qiskit-addon-cutting/qpd-two-qubit-qpd-gate#qiskit_addon_cutting.qpd.TwoQubitQPDGate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s.
 
   **Parameters**
 
   *   **circuit** ([`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – The circuit containing gates to be decomposed
-  *   **gate\_ids** ([`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)\[[`int`](https://docs.python.org/3/library/functions.html#int)]) – The indices of the gates to decompose
-  *   **inplace** ([`bool`](https://docs.python.org/3/library/functions.html#bool)) – Flag denoting whether to copy the input circuit before acting on it
+  *   **gate\_ids** ([`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)\[[`int`](https://docs.python.org/3/builtins/functions.html#int)]) – The indices of the gates to decompose
+  *   **inplace** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Flag denoting whether to copy the input circuit before acting on it
 
   **Return type**
 
-  [`tuple`](https://docs.python.org/3/library/stdtypes.html#tuple)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit), [`list`](https://docs.python.org/3/library/stdtypes.html#list)\[[`QPDBasis`](qpd-qpd-basis "qiskit_addon_cutting.qpd.qpd_basis.QPDBasis")]]
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`QPDBasis`](/docs/api/qiskit-addon-cutting/qpd-qpd-basis#qiskit_addon_cutting.qpd.QPDBasis "qiskit_addon_cutting.qpd.qpd_basis.QPDBasis")]]
 
   **Returns**
 
-  A copy of the input circuit with the specified gates replaced with [`TwoQubitQPDGate`](qpd-two-qubit-qpd-gate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s and a list of [`QPDBasis`](qpd-qpd-basis "qiskit_addon_cutting.qpd.QPDBasis") instances – one for each decomposed gate.
+  A copy of the input circuit with the specified gates replaced with [`TwoQubitQPDGate`](/docs/api/qiskit-addon-cutting/qpd-two-qubit-qpd-gate#qiskit_addon_cutting.qpd.TwoQubitQPDGate "qiskit_addon_cutting.qpd.TwoQubitQPDGate")s and a list of [`QPDBasis`](/docs/api/qiskit-addon-cutting/qpd-qpd-basis#qiskit_addon_cutting.qpd.QPDBasis "qiskit_addon_cutting.qpd.QPDBasis") instances – one for each decomposed gate.
 
   **Raises**
 
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – The input circuit should contain no classical bits or registers.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The input circuit should contain no classical bits or registers.
 </Function>
 
 ### generate\_cutting\_experiments
@@ -177,13 +177,13 @@ $$
 
   **Parameters**
 
-  *   **circuits** (QuantumCircuit | dict\[Hashable, QuantumCircuit]) – The circuit(s) to partition and separate
-  *   **observables** (PauliList | dict\[Hashable, PauliList]) – The observable(s) to evaluate for each unique sample
-  *   **num\_samples** (int | float) – The number of samples to draw from the quasi-probability distribution. If set to infinity, the weights will be generated rigorously rather than by sampling from the distribution.
+  *   **circuits** ([`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit) | [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable), [`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)]) – The circuit(s) to partition and separate
+  *   **observables** ([`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList) | [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable), [`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList)]) – The observable(s) to evaluate for each unique sample
+  *   **num\_samples** ([`int`](https://docs.python.org/3/builtins/functions.html#int) | [`float`](https://docs.python.org/3/builtins/functions.html#float)) – The number of samples to draw from the quasi-probability distribution. If set to infinity, the weights will be generated rigorously rather than by sampling from the distribution.
 
   **Return type**
 
-  tuple\[list\[QuantumCircuit] | dict\[Hashable, list\[QuantumCircuit]], list\[tuple\[float, WeightType]]]
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)] | [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)]], [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`WeightType`](qpd#weighttype "qiskit_addon_cutting.qpd.weights.WeightType")]]]
 
   **Returns**
 
@@ -191,10 +191,10 @@ $$
 
   **Raises**
 
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – `num_samples` must be at least one.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – `circuits` and `observables` are incompatible types
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – `SingleQubitQPDGate` instances must have their cut ID appended to the gate label so they may be associated with other gates belonging to the same cut.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – `SingleQubitQPDGate` instances are not allowed in unseparated circuits.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `num_samples` must be at least one.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `circuits` and `observables` are incompatible types
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `SingleQubitQPDGate` instances must have their cut ID appended to the gate label so they may be associated with other gates belonging to the same cut.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `SingleQubitQPDGate` instances are not allowed in unseparated circuits.
 </Function>
 
 ### reconstruct\_expectation\_values
@@ -204,7 +204,7 @@ $$
 
   **Parameters**
 
-  *   **results** (SamplerResult | PrimitiveResult | dict\[Hashable, SamplerResult | PrimitiveResult]) –
+  *   **results** ([`SamplerResult`](/docs/api/qiskit/qiskit.primitives.SamplerResult) | [`PrimitiveResult`](/docs/api/qiskit/qiskit.primitives.PrimitiveResult) | [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable), [`SamplerResult`](/docs/api/qiskit/qiskit.primitives.SamplerResult) | [`PrimitiveResult`](/docs/api/qiskit/qiskit.primitives.PrimitiveResult)]) –
 
       The results from running the cutting subexperiments. If the cut circuit was not partitioned between qubits and run separately, this argument should be a [`SamplerResult`](/docs/api/qiskit/qiskit.primitives.SamplerResult) instance or a dictionary mapping a single partition to the results. If the circuit was partitioned and its pieces were run separately, this argument should be a dictionary mapping partition labels to the results from each partition’s subexperiments.
 
@@ -214,13 +214,13 @@ $$
 [sample_{0}observable_{0}, \ldots, sample_{0}observable_{N-1}, sample_{1}observable_{0}, \ldots, sample_{M-1}observable_{N-1}]
 $$
 
-  *   **coefficients** (Sequence\[tuple\[float, WeightType]]) – A sequence containing the coefficient associated with each unique subexperiment. Each element is a tuple containing the coefficient (a `float`) together with its [`WeightType`](qpd#weighttype "qiskit_addon_cutting.qpd.WeightType"), which denotes how the value was generated. The contribution from each subexperiment will be multiplied by its corresponding coefficient, and the resulting terms will be summed to obtain the reconstructed expectation value.
+  *   **coefficients** ([`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)\[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`float`](https://docs.python.org/3/builtins/functions.html#float), [`WeightType`](qpd#weighttype "qiskit_addon_cutting.qpd.weights.WeightType")]]) – A sequence containing the coefficient associated with each unique subexperiment. Each element is a tuple containing the coefficient (a `float`) together with its [`WeightType`](qpd#weighttype "qiskit_addon_cutting.qpd.WeightType"), which denotes how the value was generated. The contribution from each subexperiment will be multiplied by its corresponding coefficient, and the resulting terms will be summed to obtain the reconstructed expectation value.
 
-  *   **observables** (PauliList | dict\[Hashable, PauliList]) – The observable(s) for which the expectation values will be calculated. This should be a [`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList) if `results` is a [`SamplerResult`](/docs/api/qiskit/qiskit.primitives.SamplerResult) instance. Otherwise, it should be a dictionary mapping partition labels to the observables associated with that partition.
+  *   **observables** ([`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList) | [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable), [`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList)]) – The observable(s) for which the expectation values will be calculated. This should be a [`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList) if `results` is a [`SamplerResult`](/docs/api/qiskit/qiskit.primitives.SamplerResult) instance. Otherwise, it should be a dictionary mapping partition labels to the observables associated with that partition.
 
   **Return type**
 
-  list\[float]
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
   **Returns**
 
@@ -228,8 +228,8 @@ $$
 
   **Raises**
 
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – `observables` and `results` are of incompatible types.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – An input observable has a phase not equal to 1.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `observables` and `results` are of incompatible types.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – An input observable has a phase not equal to 1.
 </Function>
 
 ### PartitionedCuttingProblem
@@ -243,13 +243,15 @@ $$
 
   **Parameters**
 
-  *   **subcircuits** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict)*\[Hashable, QuantumCircuit]*)
-  *   **bases** ([*list*](https://docs.python.org/3/library/stdtypes.html#list)*\[*[*QPDBasis*](qpd-qpd-basis "qiskit_addon_cutting.qpd.QPDBasis")*]*)
-  *   **subobservables** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict)*\[Hashable, PauliList] | None*)
+  *   **subcircuits** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)*\[*[*Hashable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable)*,* [*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)*]*)
+  *   **bases** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*QPDBasis*](/docs/api/qiskit-addon-cutting/qpd-qpd-basis#qiskit_addon_cutting.qpd.QPDBasis "qiskit_addon_cutting.qpd.qpd_basis.QPDBasis")*]*)
+  *   **subobservables** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)*\[*[*Hashable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable)*,* [*PauliList*](/docs/api/qiskit/qiskit.quantum_info.PauliList)*] | None*)
 
   #### bases
 
-  <Attribute id="qiskit_addon_cutting.PartitionedCuttingProblem.bases" attributeTypeHint="list[QPDBasis]">
+  <Attribute id="qiskit_addon_cutting.PartitionedCuttingProblem.bases">
+    Type: [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`QPDBasis`](/docs/api/qiskit-addon-cutting/qpd-qpd-basis#qiskit_addon_cutting.qpd.QPDBasis "qiskit_addon_cutting.qpd.qpd_basis.QPDBasis")]
+
     Alias for field number 1
   </Attribute>
 
@@ -269,13 +271,17 @@ $$
 
   #### subcircuits
 
-  <Attribute id="qiskit_addon_cutting.PartitionedCuttingProblem.subcircuits" attributeTypeHint="dict[Hashable, QuantumCircuit]">
+  <Attribute id="qiskit_addon_cutting.PartitionedCuttingProblem.subcircuits">
+    Type: [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable), [`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)]
+
     Alias for field number 0
   </Attribute>
 
   #### subobservables
 
-  <Attribute id="qiskit_addon_cutting.PartitionedCuttingProblem.subobservables" attributeTypeHint="dict[Hashable, PauliList] | None">
+  <Attribute id="qiskit_addon_cutting.PartitionedCuttingProblem.subobservables">
+    Type: [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable), [`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
     Alias for field number 2
   </Attribute>
 </Class>
@@ -295,11 +301,11 @@ $$
 
   **Return type**
 
-  [`tuple`](https://docs.python.org/3/library/stdtypes.html#tuple)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit), [`dict`](https://docs.python.org/3/library/stdtypes.html#dict)\[[`str`](https://docs.python.org/3/library/stdtypes.html#str), [`float`](https://docs.python.org/3/library/functions.html#float)]]
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit), [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
   **Returns**
 
-  A circuit containing [`BaseQPDGate`](qpd-base-qpd-gate "qiskit_addon_cutting.qpd.BaseQPDGate") instances. The subcircuits resulting from cutting these gates will be runnable on the devices meeting the `constraints`.
+  A circuit containing [`BaseQPDGate`](/docs/api/qiskit-addon-cutting/qpd-base-qpd-gate#qiskit_addon_cutting.qpd.BaseQPDGate "qiskit_addon_cutting.qpd.BaseQPDGate") instances. The subcircuits resulting from cutting these gates will be runnable on the devices meeting the `constraints`.
 
   **A metadata dictionary:**
 
@@ -309,13 +315,13 @@ $$
 
   **Raises**
 
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – The input circuit contains a gate acting on more than 2 qubits.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The input circuit contains a gate acting on more than 2 qubits.
 </Function>
 
 ### OptimizationParameters
 
 <Class id="qiskit_addon_cutting.OptimizationParameters" github="https://github.com/Qiskit/qiskit-addon-cutting/tree/stable/0.10/qiskit_addon_cutting/automated_cut_finding.py" signature="OptimizationParameters(seed=None, max_gamma=1024, max_backjumps=10000, gate_lo=True, wire_lo=True)" modifiers="class">
-  Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+  Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
   Specify parameters that control the optimization.
 
@@ -323,39 +329,59 @@ $$
 
   **Parameters**
 
-  *   **seed** ([*int*](https://docs.python.org/3/library/functions.html#int) *| None*)
-  *   **max\_gamma** ([*float*](https://docs.python.org/3/library/functions.html#float))
-  *   **max\_backjumps** (*None |* [*int*](https://docs.python.org/3/library/functions.html#int))
-  *   **gate\_lo** ([*bool*](https://docs.python.org/3/library/functions.html#bool))
-  *   **wire\_lo** ([*bool*](https://docs.python.org/3/library/functions.html#bool))
+  *   **seed** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *| None*)
+  *   **max\_gamma** ([*float*](https://docs.python.org/3/builtins/functions.html#float))
+  *   **max\_backjumps** (*None |* [*int*](https://docs.python.org/3/builtins/functions.html#int))
+  *   **gate\_lo** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool))
+  *   **wire\_lo** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool))
 
   #### gate\_lo
 
-  <Attribute id="qiskit_addon_cutting.OptimizationParameters.gate_lo" attributeTypeHint="bool" attributeValue="True">
+  <Attribute id="qiskit_addon_cutting.OptimizationParameters.gate_lo">
+    Type: [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
+
+    Default value: `True`
+
     Bool indicating whether or not to allow LO gate cuts while finding cuts.
   </Attribute>
 
   #### max\_backjumps
 
-  <Attribute id="qiskit_addon_cutting.OptimizationParameters.max_backjumps" attributeTypeHint="None | int" attributeValue="10000">
+  <Attribute id="qiskit_addon_cutting.OptimizationParameters.max_backjumps">
+    Type: [`None`](https://docs.python.org/3/builtins/constants.html#None) | [`int`](https://docs.python.org/3/builtins/functions.html#int)
+
+    Default value: `10000`
+
     Maximum number of backjumps that can be performed before the search is forced to terminate; setting it to `None` implies that no such restriction is placed.
   </Attribute>
 
   #### max\_gamma
 
-  <Attribute id="qiskit_addon_cutting.OptimizationParameters.max_gamma" attributeTypeHint="float" attributeValue="1024">
+  <Attribute id="qiskit_addon_cutting.OptimizationParameters.max_gamma">
+    Type: [`float`](https://docs.python.org/3/builtins/functions.html#float)
+
+    Default value: `1024`
+
     Maximum allowed value of gamma which, if exceeded, forces the search to terminate.
   </Attribute>
 
   #### seed
 
-  <Attribute id="qiskit_addon_cutting.OptimizationParameters.seed" attributeTypeHint="int | None" attributeValue="None">
+  <Attribute id="qiskit_addon_cutting.OptimizationParameters.seed">
+    Type: [`int`](https://docs.python.org/3/builtins/functions.html#int) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+    Default value: `None`
+
     The seed to use when initializing Numpy random number generators in the best first search priority queue.
   </Attribute>
 
   #### wire\_lo
 
-  <Attribute id="qiskit_addon_cutting.OptimizationParameters.wire_lo" attributeTypeHint="bool" attributeValue="True">
+  <Attribute id="qiskit_addon_cutting.OptimizationParameters.wire_lo">
+    Type: [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
+
+    Default value: `True`
+
     Bool indicating whether or not to allow LO wire cuts while finding cuts.
   </Attribute>
 </Class>
@@ -363,13 +389,13 @@ $$
 ### DeviceConstraints
 
 <Class id="qiskit_addon_cutting.DeviceConstraints" github="https://github.com/Qiskit/qiskit-addon-cutting/tree/stable/0.10/qiskit_addon_cutting/automated_cut_finding.py" signature="DeviceConstraints(qubits_per_subcircuit)" modifiers="class">
-  Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+  Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
   Specify the constraints (qubits per subcircuit) that must be respected.
 
   **Parameters**
 
-  **qubits\_per\_subcircuit** ([*int*](https://docs.python.org/3/library/functions.html#int))
+  **qubits\_per\_subcircuit** ([*int*](https://docs.python.org/3/builtins/functions.html#int))
 
   #### get\_qpu\_width
 
@@ -378,7 +404,7 @@ $$
 
     **Return type**
 
-    [`int`](https://docs.python.org/3/library/functions.html#int)
+    [`int`](https://docs.python.org/3/builtins/functions.html#int)
   </Function>
 </Class>
 
