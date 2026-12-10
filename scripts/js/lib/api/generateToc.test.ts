@@ -380,7 +380,7 @@ test("TOC without addon docs has no parent link", () => {
 
 test("TOC with addon docs links to the addon page", () => {
   const toc = generateToc(Pkg.mock({ hasAddonDocs: true }), ADDON_DOCS_RESULTS);
-  expect(toc.parentUrl).toEqual("/docs/addons/my-quantum-project");
+  expect(toc.parentUrl).toEqual("/docs/tools/my-quantum-project");
   expect(toc.parentLabel).toEqual("My Quantum Project");
 });
 
@@ -394,6 +394,6 @@ test("C API TOC with addon docs links to the Python sibling's addon page", () =>
     }),
     ADDON_DOCS_RESULTS,
   );
-  expect(toc.parentUrl).toEqual("/docs/addons/my-quantum-project");
+  expect(toc.parentUrl).toEqual("/docs/tools/my-quantum-project");
   expect(toc.parentLabel).toEqual("My Quantum Project");
 });
