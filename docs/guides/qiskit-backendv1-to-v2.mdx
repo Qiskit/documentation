@@ -1,6 +1,18 @@
 ---
-title: Migrate from BackendV1 to BackendV2
-description: How to update your code to use BackendV2 instead of BackendV1.
+# Core Metadata (REQUIRED)
+title: "Migrate from BackendV1 to BackendV2"
+description: "How to update your code to use BackendV2 instead of BackendV1."
+keywords: ["qiskit", "qpu", "quantum hardware"]
+category: ["Guides", "Additional resources"]
+creation_date: "2026-10-22"
+
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+
+# Reading Time
+reading_time: "3 min"
 ---
 
 # Migrate from `BackendV1` to `BackendV2`
@@ -74,3 +86,16 @@ Scroll to the right to see important notes.
 |`backend.properties().frequency(0)`|`backend.qubit_properties(0).frequency`| |
 |`backend.properties().readout_error(0)`|`backend.target["measure"][(0,)].error`| In [`BackendV2`](/docs/api/qiskit/qiskit.providers.BackendV2), the error rate for the [`Measure`](/docs/api/qiskit/circuit#measure) operation on a given qubit is used to model the readout error. However, a [`BackendV2`](/docs/api/qiskit/qiskit.providers.BackendV2) object can implement multiple measurement types and list them separately in a [`Target`](/docs/api/qiskit/qiskit.transpiler.Target).|
 |`backend.properties().readout_length(0)`|`backend.target["measure"][(0,)].duration`| In [`BackendV2`](/docs/api/qiskit/qiskit.providers.BackendV2), the duration for the [`Measure`](/docs/api/qiskit/circuit#measure) operation on a given qubit is used to model the readout length. However, a [`BackendV2`](/docs/api/qiskit/qiskit.providers.BackendV2) object can implement multiple measurement types and list them separately in a [`Target`](/docs/api/qiskit/qiskit.transpiler.Target).|
+
+{/*
+# Related Information (RECOMMENDED)
+related_docs:
+  - "/docs/api/qiskit/1.4/qiskit.providers.BackendV1"
+  - "/docs/api/qiskit/qiskit.providers.BackendV2"
+  - "/docs/api/qiskit/qiskit.providers.Backend"
+  - "/docs/api/qiskit/1.4/qiskit.providers.models.BackendConfiguration"
+  - "/docs/api/qiskit/1.4/qiskit.providers.models.BackendProperties"
+  - "/docs/api/qiskit/qiskit.transpiler.Target"
+  - "/docs/api/qiskit/qiskit.transpiler.CouplingMap"
+  - "/docs/api/qiskit/circuit#measure"
+*/}
