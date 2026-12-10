@@ -27,12 +27,12 @@ Module for conducting Pauli observable grouping.
 
   **Parameters**
 
-  *   **qubits** (Sequence\[int]) – The qubits in a subsystem
-  *   **global\_observables** (Sequence\[Pauli] | PauliList) – The list of observables
+  *   **qubits** ([`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)\[[`int`](https://docs.python.org/3/builtins/functions.html#int)]) – The qubits in a subsystem
+  *   **global\_observables** ([`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)\[[`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli)] | [`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList)) – The list of observables
 
   **Return type**
 
-  list\[Pauli] | PauliList
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli)] | [`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList)
 
   **Returns**
 
@@ -47,36 +47,44 @@ Module for conducting Pauli observable grouping.
 ### CommutingObservableGroup
 
 <Class id="qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup" github="https://github.com/Qiskit/qiskit-addon-cutting/tree/stable/0.10/qiskit_addon_cutting/utils/observable_grouping.py" signature="CommutingObservableGroup(general_observable, commuting_observables)" modifiers="class">
-  Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+  Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
   Set of mutually qubit-wise commuting observables.
 
   **Parameters**
 
   *   **general\_observable** ([*Pauli*](/docs/api/qiskit/qiskit.quantum_info.Pauli))
-  *   **commuting\_observables** ([*list*](https://docs.python.org/3/library/stdtypes.html#list)*\[*[*Pauli*](/docs/api/qiskit/qiskit.quantum_info.Pauli)*]*)
+  *   **commuting\_observables** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*Pauli*](/docs/api/qiskit/qiskit.quantum_info.Pauli)*]*)
 
   #### commuting\_observables
 
-  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup.commuting_observables" attributeTypeHint="list[Pauli]">
+  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup.commuting_observables">
+    Type: [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli)]
+
     Observables that can be measured simultaneously.
   </Attribute>
 
   #### general\_observable
 
-  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup.general_observable" attributeTypeHint="Pauli">
+  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup.general_observable">
+    Type: [`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli)
+
     A single Pauli string that contains all qubit-wise measurements needed to measure everything in `commuting_observables`.
   </Attribute>
 
   #### pauli\_bitmasks
 
-  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup.pauli_bitmasks" attributeTypeHint="list[int]">
+  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup.pauli_bitmasks">
+    Type: [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`int`](https://docs.python.org/3/builtins/functions.html#int)]
+
     A bitmask for each observable in `commuting_observables`; given an element, each bit corresponds to whether the corresponding entry in `pauli_indices` is relevant to that observable.
   </Attribute>
 
   #### pauli\_indices
 
-  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup.pauli_indices" attributeTypeHint="list[int]">
+  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup.pauli_indices">
+    Type: [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`int`](https://docs.python.org/3/builtins/functions.html#int)]
+
     The indices of non-identity [`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli)s in `general_observable`.
   </Attribute>
 </Class>
@@ -84,7 +92,7 @@ Module for conducting Pauli observable grouping.
 ### ObservableCollection
 
 <Class id="qiskit_addon_cutting.utils.observable_grouping.ObservableCollection" github="https://github.com/Qiskit/qiskit-addon-cutting/tree/stable/0.10/qiskit_addon_cutting/utils/observable_grouping.py" signature="ObservableCollection(observables, /)" modifiers="class">
-  Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+  Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
   Collection of observables organized for efficient taking of measurements.
 
@@ -94,7 +102,7 @@ Module for conducting Pauli observable grouping.
 
   **Parameters**
 
-  **observables** (PauliList | Iterable\[Pauli]) – Observables of interest
+  **observables** ([`PauliList`](/docs/api/qiskit/qiskit.quantum_info.PauliList) | [`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)\[[`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli)]) – Observables of interest
 
   #### construct\_general\_observables
 
@@ -105,22 +113,26 @@ Module for conducting Pauli observable grouping.
 
     **Return type**
 
-    [`list`](https://docs.python.org/3/library/stdtypes.html#list)\[[`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli)]
+    [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli)]
 
     **Parameters**
 
-    **commuting\_subobservables** ([*list*](https://docs.python.org/3/library/stdtypes.html#list)*\[*[*list*](https://docs.python.org/3/library/stdtypes.html#list)*\[*[*Pauli*](/docs/api/qiskit/qiskit.quantum_info.Pauli)*]]*)
+    **commuting\_subobservables** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*Pauli*](/docs/api/qiskit/qiskit.quantum_info.Pauli)*]]*)
   </Function>
 
   #### groups
 
-  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.ObservableCollection.groups" attributeTypeHint="list[CommutingObservableGroup]">
+  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.ObservableCollection.groups">
+    Type: [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`CommutingObservableGroup`](#qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup "qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup")]
+
     List of [`CommutingObservableGroup`](#qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup "qiskit_addon_cutting.utils.observable_grouping.CommutingObservableGroup")s which, together, contain all desired observables.
   </Attribute>
 
   #### lookup
 
-  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.ObservableCollection.lookup" attributeTypeHint="dict[Pauli, list[tuple[int, int]]]">
+  <Attribute id="qiskit_addon_cutting.utils.observable_grouping.ObservableCollection.lookup">
+    Type: [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]]]
+
     Get dict which maps each [`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli) observable to a list of indices, `(i, j)`, to commuting observables in `groups`.
 
     For each element of the list, it means that the [`Pauli`](/docs/api/qiskit/qiskit.quantum_info.Pauli) is given by the `j`-th commuting observable in the `i`-th group.

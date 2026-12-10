@@ -31,7 +31,7 @@ import { Pkg, ReleaseNotesConfig } from "./Pkg.js";
 // concerns: article extraction, relative-apidocs link rewriting, cross-package
 // stub resolution via `ObjectsInv.loadPublishedApis`, notebook processing
 // (including relative links between the `guides/` notebooks), and image routing
-// to `public/docs/images/addons/{pkg}/`.
+// to `public/docs/images/tools/{pkg}/`.
 
 const FIXTURE_DIR = "scripts/js/lib/api/testdata/qiskit-addon-smoke";
 const PUBLISHED_APIS_SEED =
@@ -41,7 +41,7 @@ test("qiskit-addon-smoke addon docs pipeline", async ({}, testInfo) => {
   testInfo.snapshotSuffix = "";
 
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), "addon-smoke-"));
-  const docsBaseFolder = path.join(tmpDir, "docs", "addons");
+  const docsBaseFolder = path.join(tmpDir, "docs", "tools");
   const publicBaseFolder = path.join(tmpDir, "public", "docs");
 
   // Seed public/docs/api/<pkg>/objects.inv so that loadPublishedApis()
@@ -76,14 +76,14 @@ test("qiskit-addon-smoke addon docs pipeline", async ({}, testInfo) => {
 
   // Invariant: the addon pipeline must never write API-shaped output under its
   // own docs root. Guards against the class of bug that produced the stray
-  // `docs/addons/api/qiskit-addon-obp/` directory in the repo.
+  // `docs/tools/api/qiskit-addon-obp/` directory in the repo.
   const strayUnderAddonsApi = await globby([`${docsBaseFolder}/api/**`]);
   expect(
     strayUnderAddonsApi,
-    "addon pipeline must not write to docs/addons/api/**",
+    "addon pipeline must not write to docs/tools/api/**",
   ).toEqual([]);
 
-  // Invariant: addon images must land under `public/docs/images/addons/{pkg}/`,
+  // Invariant: addon images must land under `public/docs/images/tools/{pkg}/`,
   // not under `public/docs/images/api/{pkg}/`. The inverse was the bug before
   // `saveImages` was parameterized.
   const imagesUnderApi = await globby([`${publicBaseFolder}/images/api/**`]);
@@ -93,11 +93,11 @@ test("qiskit-addon-smoke addon docs pipeline", async ({}, testInfo) => {
   ).toEqual([]);
 
   const imagesUnderAddons = await globby([
-    `${publicBaseFolder}/images/addons/**`,
+    `${publicBaseFolder}/images/tools/**`,
   ]);
   expect(
     imagesUnderAddons.length,
-    "addon-run images must land under public/docs/images/addons/**",
+    "addon-run images must land under public/docs/images/tools/**",
   ).toBeGreaterThan(0);
 
   // --- Snapshot of every generated file under the addon output folder ---
@@ -141,29 +141,29 @@ test.describe("resolveParentRelativeLinks", () => {
 
   test("../ link to a page in a parent folder", () => {
     expect(resolve("[a](../install)")).toBe(
-      "[a](/docs/addons/my-addon/install)",
+      "[a](/docs/tools/my-addon/install)",
     );
   });
 
   test("../ link into a sibling folder is kebab-cased", () => {
     expect(resolve("[a](../how_tos/foo)")).toBe(
-      "[a](/docs/addons/my-addon/how_tos/foo)",
+      "[a](/docs/tools/my-addon/how_tos/foo)",
     );
     expect(
       resolve("[a](../guides/fermi_hubbard)", "/my-addon/how_tos/foo"),
-    ).toBe("[a](/docs/addons/my-addon/guides/fermi-hubbard)");
+    ).toBe("[a](/docs/tools/my-addon/guides/fermi-hubbard)");
   });
 
   test("index pages map to their directory", () => {
-    expect(resolve("[a](../index)")).toBe("[a](/docs/addons/my-addon)");
+    expect(resolve("[a](../index)")).toBe("[a](/docs/tools/my-addon)");
   });
 
   test("anchors follow the same casing rules as other links", () => {
     expect(resolve("[a](../install#Some-Heading)")).toBe(
-      "[a](/docs/addons/my-addon/install#some-heading)",
+      "[a](/docs/tools/my-addon/install#some-heading)",
     );
     expect(resolve("[a](../install#my_addon.Foo)")).toBe(
-      "[a](/docs/addons/my-addon/install#my_addon.Foo)",
+      "[a](/docs/tools/my-addon/install#my_addon.Foo)",
     );
   });
 

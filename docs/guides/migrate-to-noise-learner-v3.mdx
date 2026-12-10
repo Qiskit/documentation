@@ -39,7 +39,7 @@ class that is compatible with the `Executor` primitive and the
 [directed execution model](/docs/ibm-quantum-compute/directed-execution-model).
 This new model delivers a **white-box** experience by providing the pieces to capture design intent
 on the client side, and a single server-side primitive (Executor) processes those inputs exactly as
-directed — it makes no implicit decisions on your behalf. Unlike the original `NoiseLearner`,
+directed &mdash; it makes no implicit decisions on your behalf. Unlike the original `NoiseLearner`,
 you control how to stratify your circuits when you use`NoiseLearnerV3`, and the class simply takes a list of boxed circuit instructions
 (for example, unique layers) as its input.
 
@@ -53,7 +53,13 @@ protocol if the box contains measurements.
 
 `NoiseLearner` only works with the legacy server-side `Estimator`, and `NoiseLearnerV3` only works with
 `Executor` and the client-side `Estimator`. **You must migrate to `NoiseLearnerV3` if you are using
-`Executor` or client-side `Estimator`**. The legacy server-side `Estimator` is deprecated and replaced by the client-side equivalent in `qiskit-ibm-runtime` v0.50.0. 
+`Executor` or client-side `Estimator`**. The legacy server-side `Estimator` is deprecated and replaced by the client-side equivalent in `qiskit-ibm-runtime` v0.50.0. Starting in v0.52.0, the top-level `Estimator` import resolves to the client-side implementation.
+
+<Admonition type="note" title="Client-side versus server-side noise learners">
+In this guide, "client-side" and "server-side" describe the `Estimator` implementation, not the noise learner. The top-level `qiskit_ibm_runtime.NoiseLearnerV3` (also available as `qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3`) runs the learning protocol as a server-side program, which is why the `qiskit-ibm-runtime` v0.52.0 release notes call it the "legacy server-side" `NoiseLearnerV3`. It works with the client-side `Estimator` and `Executor`, as shown in this guide.
+
+This guide covers migrating to the server-side `NoiseLearnerV3` only. Version 0.52.0 also adds a client-side [`qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3`](/docs/api/qiskit-ibm-runtime/executor-noise-learner-noise-learner-v3), which delegates execution to `Executor`. The client-side `NoiseLearnerV3` is still experimental, so this guide does not cover it.
+</Admonition>
 
 <Admonition type="note">
 If you are using `qiskit-ibm-runtime` v0.50.0 or later, read the [Migrate from server-side to client-side Sampler and Estimator](/docs/guides/migrate-to-client-side-primitives) guide to migrate to client-side primitives first.
@@ -112,7 +118,7 @@ learner_job = learner.run(layers)
 
 **`NoiseLearnerV3`, when working with Executor:**
 
-If you are planning to use Executor for circuit execution, consider using the [generate_boxing_pass_manager](/docs/api/samplomatic/auto/transpiler-generate-boxing-pass-manager#samplomatic.transpiler.generate_boxing_pass_manager) function from [Samplomatic](/docs/addons/samplomatic/) to create annotated boxes:
+If you are planning to use Executor for circuit execution, consider using the [generate_boxing_pass_manager](/docs/api/samplomatic/auto/transpiler-generate-boxing-pass-manager#samplomatic.transpiler.generate_boxing_pass_manager) function from [Samplomatic](/docs/tools/samplomatic/) to create annotated boxes:
 
 ```python
 from qiskit_ibm_runtime.noise_learner_v3 import NoiseLearnerV3
@@ -246,7 +252,8 @@ The outputs of `NoiseLearner` and `NoiseLearnerV3` contain similar information b
 **`NoiseLearner`, when working with legacy server-side Estimator:**
 
 ```python
-from qiskit_ibm_runtime import Estimator as LegacyEstimator
+# In qiskit-ibm-runtime v0.51.x and earlier, use `from qiskit_ibm_runtime import Estimator as LegacyEstimator`.
+from qiskit_ibm_runtime.server_side import Estimator as LegacyEstimator
 
 learner_result = learner_job.result()
 

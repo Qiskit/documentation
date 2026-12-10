@@ -218,9 +218,9 @@ export function rewriteApiDocsLink(url: string, pkg: Pkg): string | undefined {
 /**
  * Addon API reference pages link back to guides with paths relative to
  * the sphinx source tree (e.g. `../../guides/formalism#anchor`).
- * Rewrite these to the guide's absolute path under docs/addons.
+ * Rewrite these to the guide's absolute path under docs/tools.
  * For C API packages the guides live under the companion Python package
- * (`qiskit-fermions-c` → `docs/addons/qiskit-fermions/guides/…`), so use
+ * (`qiskit-fermions-c` → `docs/tools/qiskit-fermions/guides/…`), so use
  * the Python sibling rather than `pkg.name`.
  */
 function rewriteGuidesLink(url: string, pkg: Pkg): string | undefined {
@@ -235,7 +235,7 @@ function rewriteGuidesLink(url: string, pkg: Pkg): string | undefined {
   const slug = pkg.kebabCaseAndShortenUrls
     ? kebabCaseAndShortenPage(page, pythonSiblingPkg)
     : page;
-  return `${DOCS_BASE_PATH}/addons/${pythonSiblingPkg}/guides/${slug}${anchor ?? ""}`;
+  return `${DOCS_BASE_PATH}/tools/${pythonSiblingPkg}/guides/${slug}${anchor ?? ""}`;
 }
 
 // ---------------------------------------------------------------------------
