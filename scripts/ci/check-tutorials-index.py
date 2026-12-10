@@ -79,18 +79,23 @@ def get_expected_links() -> Iterator[Link]:
 
 def get_overview_pages() -> list[Path]:
     """The tutorials index plus every domain overview page, which are the
-    entries titled "Overview" in the tutorials left nav."""
-    toc = json.loads(TOC_FILE.read_text(encoding="utf-8"))
+    entries titled "Overview" in the tutorials left nav and in the left nav
+    of any tutorials subsite (a folder in docs/tutorials with its own _toc.json)."""
     pages = [INDEX_PAGE]
 
     def walk(node: dict) -> None:
         for child in node.get("children", []):
             url = child.get("url", "")
             if child.get("title") == "Overview" and url.startswith("/docs/tutorials/"):
-                pages.append(Path(url.lstrip("/") + ".mdx"))
+                page = Path(url.lstrip("/") + ".mdx")
+                if not page.exists():
+                    page = Path(url.lstrip("/")) / "index.mdx"
+                if page not in pages:
+                    pages.append(page)
             walk(child)
 
-    walk(toc)
+    for toc_file in [TOC_FILE, *sorted(TUTORIALS_ROOT.glob("*/_toc.json"))]:
+        walk(json.loads(toc_file.read_text(encoding="utf-8")))
     return pages
 
 def extract_markdown_links(md: str) -> list[Link]:
