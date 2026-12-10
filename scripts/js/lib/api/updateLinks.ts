@@ -264,8 +264,8 @@ function rewriteQiskitAddonLinks(link: Link) {
   if (page) segments.push(kebabCaseAndShortenPage(page, addonName));
   const pagePath = segments.join("/");
   const url = anchor
-    ? `/docs/addons/${addonName}/${pagePath}#${anchor}`
-    : `/docs/addons/${addonName}/${pagePath}`;
+    ? `/docs/tools/${addonName}/${pagePath}#${anchor}`
+    : `/docs/tools/${addonName}/${pagePath}`;
   const newText = link.url === link.text ? url : undefined;
   return { url, text: newText };
 }
