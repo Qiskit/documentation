@@ -29,16 +29,16 @@ $$
 
   and $\mathcal{U}_\text{final}$ is an optional final orbital rotation. The number of terms $L$ is the number of ansatz repetitions.
 
-  The operator itself is built by [ffsim](https://qiskit-community.github.io/ffsim/), and this gate turns it into a [`FermionicCircuit`](circuit-fermionic-circuit "qiskit_fermions.circuit.FermionicCircuit"). That division of labor is deliberate: ffsim owns the ansatz math (double factorization of $t_2$ amplitudes, the compressed variant, the parameter-vector packing that a variational optimizer drives), while this gate expresses the result as fermionic modes so that the transpiler can lower it through *any* fermion-to-qubit encoding. Passing an ffsim operator through unchanged is what keeps the two consistent; see the [ffsim relationship guide](/docs/addons/qiskit-fermions/guides/ffsim#ffsim-relationship-explanation).
+  The operator itself is built by [ffsim](https://qiskit-community.github.io/ffsim/), and this gate turns it into a [`FermionicCircuit`](circuit-fermionic-circuit "qiskit_fermions.circuit.FermionicCircuit"). That division of labor is deliberate: ffsim owns the ansatz math (double factorization of $t_2$ amplitudes, the compressed variant, the parameter-vector packing that a variational optimizer drives), while this gate expresses the result as fermionic modes so that the transpiler can lower it through *any* fermion-to-qubit encoding. Passing an ffsim operator through unchanged is what keeps the two consistent; see the [ffsim relationship guide](/docs/tools/qiskit-fermions/guides/ffsim#ffsim-relationship-explanation).
 
   Accepts any of ffsim’s three UCJ operators, whose type fixes the spin variant and the number of modes this gate acts on:
 
-  *   [`UCJOpSpinBalanced`](https://qiskit-community.github.io/ffsim/api/stubs/ffsim.UCJOpSpinBalanced.html#ffsim.UCJOpSpinBalanced "(in ffsim)") acts on `2 * norb` block-spin modes, with one orbital rotation shared by both spin sectors and `[alpha-alpha, alpha-beta]` diagonal Coulomb matrices (beta-beta reuses alpha-alpha, beta-alpha reuses alpha-beta).
-  *   [`UCJOpSpinUnbalanced`](https://qiskit-community.github.io/ffsim/api/stubs/ffsim.UCJOpSpinUnbalanced.html#ffsim.UCJOpSpinUnbalanced "(in ffsim)") acts on `2 * norb` block-spin modes, with independent `[alpha, beta]` rotations and `[alpha-alpha, alpha-beta, beta-beta]` matrices.
-  *   [`UCJOpSpinless`](https://qiskit-community.github.io/ffsim/api/stubs/ffsim.UCJOpSpinless.html#ffsim.UCJOpSpinless "(in ffsim)") acts on `norb` spinless modes.
+  *   [`UCJOpSpinBalanced`](https://qiskit.github.io/ffsim/api/stubs/ffsim.UCJOpSpinBalanced.html#ffsim.UCJOpSpinBalanced "(in ffsim)") acts on `2 * norb` block-spin modes, with one orbital rotation shared by both spin sectors and `[alpha-alpha, alpha-beta]` diagonal Coulomb matrices (beta-beta reuses alpha-alpha, beta-alpha reuses alpha-beta).
+  *   [`UCJOpSpinUnbalanced`](https://qiskit.github.io/ffsim/api/stubs/ffsim.UCJOpSpinUnbalanced.html#ffsim.UCJOpSpinUnbalanced "(in ffsim)") acts on `2 * norb` block-spin modes, with independent `[alpha, beta]` rotations and `[alpha-alpha, alpha-beta, beta-beta]` matrices.
+  *   [`UCJOpSpinless`](https://qiskit.github.io/ffsim/api/stubs/ffsim.UCJOpSpinless.html#ffsim.UCJOpSpinless "(in ffsim)") acts on `norb` spinless modes.
 
   <Admonition title="Note" type="note">
-    ffsim’s [`UCJOpSpinless`](https://qiskit-community.github.io/ffsim/api/stubs/ffsim.UCJOpSpinless.html#ffsim.UCJOpSpinless "(in ffsim)") is also valid on a spinful sector, where its tensors act on both spin sectors with no cross-spin term. A gate has to fix its width when it is constructed, so this gate always reads that type as a single `norb`-mode register. Build the two-register reading as an [`UCJOpSpinBalanced`](https://qiskit-community.github.io/ffsim/api/stubs/ffsim.UCJOpSpinBalanced.html#ffsim.UCJOpSpinBalanced "(in ffsim)") whose alpha-beta block is zero, which is the same operator.
+    ffsim’s [`UCJOpSpinless`](https://qiskit.github.io/ffsim/api/stubs/ffsim.UCJOpSpinless.html#ffsim.UCJOpSpinless "(in ffsim)") is also valid on a spinful sector, where its tensors act on both spin sectors with no cross-spin term. A gate has to fix its width when it is constructed, so this gate always reads that type as a single `norb`-mode register. Build the two-register reading as an [`UCJOpSpinBalanced`](https://qiskit.github.io/ffsim/api/stubs/ffsim.UCJOpSpinBalanced.html#ffsim.UCJOpSpinBalanced "(in ffsim)") whose alpha-beta block is zero, which is the same operator.
   </Admonition>
 
   <Admonition title="Note" type="note">
@@ -62,7 +62,7 @@ $$
 
   **Parameters**
 
-  **ucj\_op** (*Any*) – the ffsim UCJ operator to build the circuit from, one of [`UCJOpSpinBalanced`](https://qiskit-community.github.io/ffsim/api/stubs/ffsim.UCJOpSpinBalanced.html#ffsim.UCJOpSpinBalanced "(in ffsim)"), [`UCJOpSpinUnbalanced`](https://qiskit-community.github.io/ffsim/api/stubs/ffsim.UCJOpSpinUnbalanced.html#ffsim.UCJOpSpinUnbalanced "(in ffsim)") or [`UCJOpSpinless`](https://qiskit-community.github.io/ffsim/api/stubs/ffsim.UCJOpSpinless.html#ffsim.UCJOpSpinless "(in ffsim)"). Its type determines the spin variant and the number of modes this gate acts on (see the class docstring).
+  **ucj\_op** (*Any*) – the ffsim UCJ operator to build the circuit from, one of [`UCJOpSpinBalanced`](https://qiskit.github.io/ffsim/api/stubs/ffsim.UCJOpSpinBalanced.html#ffsim.UCJOpSpinBalanced "(in ffsim)"), [`UCJOpSpinUnbalanced`](https://qiskit.github.io/ffsim/api/stubs/ffsim.UCJOpSpinUnbalanced.html#ffsim.UCJOpSpinUnbalanced "(in ffsim)") or [`UCJOpSpinless`](https://qiskit.github.io/ffsim/api/stubs/ffsim.UCJOpSpinless.html#ffsim.UCJOpSpinless "(in ffsim)"). Its type determines the spin variant and the number of modes this gate acts on (see the class docstring).
 
   **Raises**
 

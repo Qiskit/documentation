@@ -10,9 +10,25 @@ in_page_toc_max_heading_level: 2
 
 # Sample-based quantum diagonalization (SQD) release notes
 
-<span id="release-notes-0-14-1" />
+<span id="release-notes-0-14-2" />
 
 <span id="id2" />
+
+## 0.14.2
+
+<span id="release-notes-0-14-2-bug-fixes" />
+
+### Bug Fixes
+
+*   Fixed an issue in [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") where `max_dim` truncation ranked single-spin CI strings by the number of distinct bitstrings containing them rather than their sample frequency or marginal probability. Because a CI string has no weight of its own and appears in one configuration for each partner string it pairs with, single-spin strings must be ranked by marginal weight (summed probability across configurations) consistently with carryover selection. Previously, this could cause a lower-weight string to be retained over a dominant configuration (such as the Hartree-Fock state) when `max_dim` truncated the subspace; any run with a binding `max_dim` may produce different energies after this change.
+
+*   Added an optional `probabilities` argument to [`batch_to_ci_strings()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.batch_to_ci_strings "qiskit_addon_sqd.fermion.batch_to_ci_strings") to weight single-spin CI strings by their sampled pool probabilities when ranking.
+
+*   Added an optional `return_probabilities` argument to [`subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.subsample "qiskit_addon_sqd.subsampling.subsample") and [`partition_subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.partition_subsample "qiskit_addon_sqd.subsampling.partition_subsample") to return the probabilities corresponding to the sampled bitstrings for each batch.
+
+<span id="release-notes-0-14-1" />
+
+<span id="id3" />
 
 ## 0.14.1
 
@@ -23,6 +39,8 @@ in_page_toc_max_heading_level: 2
 *   This release adds a dependency on pyscf on all platforms, given the recent availability of binary wheel distributions for Windows. Previously, pyscf was not installable on Windows, so it was not possible to import [`qiskit_addon_sqd.fermion`](/docs/api/qiskit-addon-sqd/fermion#module-qiskit_addon_sqd.fermion "qiskit_addon_sqd.fermion") there.
 
 <span id="release-notes-0-14-1-bug-fixes" />
+
+<span id="id4" />
 
 ### Bug Fixes
 
@@ -40,7 +58,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-14-0" />
 
-<span id="id3" />
+<span id="id5" />
 
 ## 0.14.0
 
@@ -50,13 +68,13 @@ in_page_toc_max_heading_level: 2
 
 *   [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") now accepts sampled bitstrings as a two-dimensional NumPy boolean array in addition to a Qiskit [`BitArray`](/docs/api/qiskit/qiskit.primitives.BitArray).
 
-*   Adds a [guide](/docs/addons/qiskit-addon-sqd/guides/integrate-fulqrum) showing how to use [fulqrum](https://github.com/Qiskit/fulqrum) as a subspace solver for fermionic systems. To install the optional dependency, use the `fulqrum` extra:
+*   Adds a [guide](/docs/tools/qiskit-addon-sqd/guides/integrate-fulqrum) showing how to use [fulqrum](https://github.com/Qiskit/fulqrum) as a subspace solver for fermionic systems. To install the optional dependency, use the `fulqrum` extra:
 
     ```python
     pip install 'qiskit-addon-sqd[fulqrum]'
     ```
 
-*   Adds a [guide](/docs/addons/qiskit-addon-sqd/guides/integrate-sbd) showing how to use the [SBD eigensolver](https://github.com/Qiskit/sbd-eigensolver-python) as a subspace solver for fermionic systems. To install the optional dependency, use the `sbd` extra:
+*   Adds a [guide](/docs/tools/qiskit-addon-sqd/guides/integrate-sbd) showing how to use the [SBD eigensolver](https://github.com/Qiskit/sbd-eigensolver-python) as a subspace solver for fermionic systems. To install the optional dependency, use the `sbd` extra:
 
     ```python
     pip install 'qiskit-addon-sqd[sbd]'
@@ -66,7 +84,7 @@ in_page_toc_max_heading_level: 2
 
     An iteration therefore costs `num_batches + 1` diagonalizations rather than `num_batches`. Screening only selects among batches that differ, so [`TrimPolicy`](/docs/api/qiskit-addon-sqd/trim#qiskit_addon_sqd.trim.TrimPolicy "qiskit_addon_sqd.trim.TrimPolicy") draws them as a single pool of `samples_per_batch * num_batches` bitstrings divided among the batches, leaving no bitstring in more than one. That follows from what the schedule does and is not separately configurable.
 
-*   Adds a [guide](/docs/addons/qiskit-addon-sqd/guides/trim-sqd) covering trim SQD, including how to bound the subspace that trimming produces and how to check whether the screening step is helping on a given system.
+*   Adds a [guide](/docs/tools/qiskit-addon-sqd/guides/trim-sqd) covering trim SQD, including how to bound the subspace that trimming produces and how to check whether the screening step is helping on a given system.
 
 *   [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") has a new `policy` argument, which selects the schedule each iteration follows: how the sampled configurations become subspaces, whether one round of diagonalizations leads to another, which result the iteration reports, and which CI strings seed the next one. Trim SQD is chosen by passing a [`TrimPolicy`](/docs/api/qiskit-addon-sqd/trim#qiskit_addon_sqd.trim.TrimPolicy "qiskit_addon_sqd.trim.TrimPolicy"). The argument defaults to [`StandardPolicy`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.StandardPolicy "qiskit_addon_sqd.fermion.StandardPolicy"), the behavior this function has always had, so omitting it changes nothing.
 
@@ -86,7 +104,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-14-0-upgrade-notes" />
 
-<span id="id4" />
+<span id="id6" />
 
 ### Upgrade Notes
 
@@ -100,7 +118,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-14-0-bug-fixes" />
 
-<span id="id5" />
+<span id="id7" />
 
 ### Bug Fixes
 
@@ -108,35 +126,35 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-13-0" />
 
-<span id="id6" />
+<span id="id8" />
 
 ## 0.13.0
 
 <span id="release-notes-0-13-0-new-features" />
 
-<span id="id7" />
+<span id="id9" />
 
 ### New Features
 
 *   Added support for Python 3.13 and Python 3.14. No code changes were necessary, so older releases are expected to work on Python 3.13 and 3.14 too.
 
-*   [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") can now be called collectively from all processes of a multi-process (SPMD) execution, for example under MPI. When invoked this way, the `sci_solver` step runs on every process, so a custom, distributed `sci_solver` can spread each diagonalization across the available processes; the rest of the configuration-recovery loop runs on the control process alone, and the return value is the same on every process. Single-process behavior is unchanged. See [this guide](/docs/addons/qiskit-addon-sqd/guides/hpc-acceleration) for details on the package’s support for multi-process and multi-threaded acceleration.
+*   [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") can now be called collectively from all processes of a multi-process (SPMD) execution, for example under MPI. When invoked this way, the `sci_solver` step runs on every process, so a custom, distributed `sci_solver` can spread each diagonalization across the available processes; the rest of the configuration-recovery loop runs on the control process alone, and the return value is the same on every process. Single-process behavior is unchanged. See [this guide](/docs/tools/qiskit-addon-sqd/guides/hpc-acceleration) for details on the package’s support for multi-process and multi-threaded acceleration.
 
 <span id="release-notes-0-13-0-deprecation-notes" />
 
 ### Deprecation Notes
 
-*   The [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") and [`qiskit_addon_sqd.fermion.rotate_integrals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.rotate_integrals "qiskit_addon_sqd.fermion.rotate_integrals") functions are now deprecated. Refer to the [orbital optimization guide](/docs/addons/qiskit-addon-sqd/guides/optimize-orbitals) for how to optimize the Hamiltonian basis with the ffsim package instead.
+*   The [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") and [`qiskit_addon_sqd.fermion.rotate_integrals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.rotate_integrals "qiskit_addon_sqd.fermion.rotate_integrals") functions are now deprecated. Refer to the [orbital optimization guide](/docs/tools/qiskit-addon-sqd/guides/optimize-orbitals) for how to optimize the Hamiltonian basis with the ffsim package instead.
 
 <span id="release-notes-0-12-1" />
 
-<span id="id8" />
+<span id="id10" />
 
 ## 0.12.1
 
 <span id="release-notes-0-12-1-upgrade-notes" />
 
-<span id="id9" />
+<span id="id11" />
 
 ### Upgrade Notes
 
@@ -144,13 +162,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-12-0" />
 
-<span id="id10" />
+<span id="id12" />
 
 ## 0.12.0
 
 <span id="release-notes-0-12-0-new-features" />
 
-<span id="id11" />
+<span id="id13" />
 
 ### New Features
 
@@ -160,7 +178,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-12-0-upgrade-notes" />
 
-<span id="id12" />
+<span id="id14" />
 
 ### Upgrade Notes
 
@@ -168,7 +186,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-12-0-deprecation-notes" />
 
-<span id="id13" />
+<span id="id15" />
 
 ### Deprecation Notes
 
@@ -178,7 +196,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-12-0-bug-fixes" />
 
-<span id="id14" />
+<span id="id16" />
 
 ### Bug Fixes
 
@@ -190,13 +208,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-11-0" />
 
-<span id="id15" />
+<span id="id17" />
 
 ## 0.11.0
 
 <span id="release-notes-0-11-0-new-features" />
 
-<span id="id16" />
+<span id="id18" />
 
 ### New Features
 
@@ -206,7 +224,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-11-0-upgrade-notes" />
 
-<span id="id17" />
+<span id="id19" />
 
 ### Upgrade Notes
 
@@ -214,7 +232,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-11-0-bug-fixes" />
 
-<span id="id18" />
+<span id="id20" />
 
 ### Bug Fixes
 
@@ -222,13 +240,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-10-0" />
 
-<span id="id19" />
+<span id="id21" />
 
 ## 0.10.0
 
 <span id="release-notes-0-10-0-upgrade-notes" />
 
-<span id="id20" />
+<span id="id22" />
 
 ### Upgrade Notes
 
@@ -236,7 +254,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-10-0-deprecation-notes" />
 
-<span id="id21" />
+<span id="id23" />
 
 ### Deprecation Notes
 
@@ -248,7 +266,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-10-0-bug-fixes" />
 
-<span id="id22" />
+<span id="id24" />
 
 ### Bug Fixes
 
@@ -256,13 +274,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-9-0" />
 
-<span id="id23" />
+<span id="id25" />
 
 ## 0.9.0
 
 <span id="release-notes-0-9-0-upgrade-notes" />
 
-<span id="id24" />
+<span id="id26" />
 
 ### Upgrade Notes
 
@@ -270,7 +288,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-9-0-bug-fixes" />
 
-<span id="id25" />
+<span id="id27" />
 
 ### Bug Fixes
 
@@ -280,13 +298,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-8-0" />
 
-<span id="id26" />
+<span id="id28" />
 
 ## 0.8.0
 
 <span id="release-notes-0-8-0-new-features" />
 
-<span id="id27" />
+<span id="id29" />
 
 ### New Features
 
@@ -296,7 +314,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-8-0-upgrade-notes" />
 
-<span id="id28" />
+<span id="id30" />
 
 ### Upgrade Notes
 
@@ -304,13 +322,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-7-0" />
 
-<span id="id29" />
+<span id="id31" />
 
 ## 0.7.0
 
 <span id="release-notes-0-7-0-bug-fixes" />
 
-<span id="id30" />
+<span id="id32" />
 
 ### Bug Fixes
 
@@ -320,13 +338,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-6-0" />
 
-<span id="id31" />
+<span id="id33" />
 
 ## 0.6.0
 
 <span id="release-notes-0-6-0-upgrade-notes" />
 
-<span id="id32" />
+<span id="id34" />
 
 ### Upgrade Notes
 
@@ -377,7 +395,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-6-0-deprecation-notes" />
 
-<span id="id33" />
+<span id="id35" />
 
 ### Deprecation Notes
 
@@ -406,7 +424,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-6-0-bug-fixes" />
 
-<span id="id34" />
+<span id="id36" />
 
 ### Bug Fixes
 
@@ -416,13 +434,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-5-0" />
 
-<span id="id35" />
+<span id="id37" />
 
 ## 0.5.0
 
 <span id="release-notes-0-5-0-upgrade-notes" />
 
-<span id="id36" />
+<span id="id38" />
 
 ### Upgrade Notes
 
@@ -480,7 +498,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-4-0" />
 
-<span id="id37" />
+<span id="id39" />
 
 ## 0.4.0
 
@@ -492,7 +510,7 @@ This is a minor release which introduces a couple of small, but important, break
 
 <span id="release-notes-0-4-0-upgrade-notes" />
 
-<span id="id38" />
+<span id="id40" />
 
 ### Upgrade Notes
 

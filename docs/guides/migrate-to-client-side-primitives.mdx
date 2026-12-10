@@ -16,17 +16,17 @@ runs as-is, but there are some behavioral differences to understand.
 Sampler and Estimator are primitive *interfaces* defined in Qiskit. The IBM Quantum
 Compute Service (formerly Qiskit Runtime) has historically provided the *implementation*
 of these primitives inside its runtime environment. When you call `sampler.run()` or
-`estimator.run()`, the request is sent to the service, and **all** computation — including
-error suppression and mitigation — happens on the server side.
+`estimator.run()`, the request is sent to the service, and **all** computation &mdash; including
+error suppression and mitigation &mdash; happens on the server side.
 
 This black-box experience is convenient: you don't have to worry about implementation
 details. But it also makes the primitives hard to debug, customize, or learn from,
 because you can't see what happens during processing.
 
-The newly introduced [directed execution model](/docs/ibm-quantum-compute/directed-execution-model#directed-execution-model-beta) takes the opposite approach and
+The newly introduced [directed execution model](/docs/ibm-quantum-compute/directed-execution-model) takes the opposite approach and
 provides a **white-box** experience. All design intents are captured on the client side,
 and a single server-side primitive [**Executor**](/docs/ibm-quantum-compute/directed-execution-model#executor-primitive) processes those inputs exactly as
-directed — it makes no implicit decisions on your behalf.
+directed &mdash; it makes no implicit decisions on your behalf.
 
 Starting in `qiskit-ibm-runtime` v0.50.0, Sampler and Estimator are re-implemented
 on the **client side** on top of Executor. They provide the same convenience and
@@ -39,26 +39,39 @@ Note: IBM Quantum only supports version 2 of Sampler and Estimator interfaces (`
 
 ## Update the imports
 
-Today, you must explicitly import the new implementations from their dedicated modules:
+Starting in `qiskit-ibm-runtime` v0.52.0, the top-level imports resolve to the new
+client-side implementations, so no code change is required. This applies to `Sampler`,
+`Estimator`, their `SamplerV2` and `EstimatorV2` aliases, and the top-level
+`SamplerOptions` and `EstimatorOptions`:
 
 ```python
+# qiskit-ibm-runtime v0.52.0 or later
+from qiskit_ibm_runtime import Sampler, Estimator
+from qiskit_ibm_runtime import SamplerOptions, EstimatorOptions
+```
+
+In v0.50.x and v0.51.x, the top-level imports still resolve to the server-side
+implementations. In those versions, you must explicitly import the client-side
+implementations from their dedicated modules. If you construct typed options objects,
+import them from `qiskit_ibm_runtime.options_models`, or just pass a plain nested dict:
+
+```python
+# qiskit-ibm-runtime v0.50.x and v0.51.x
 from qiskit_ibm_runtime.executor_sampler import Sampler
 from qiskit_ibm_runtime.executor_estimator import Estimator
-```
-
-In the near future, the top-level imports will resolve to the new client-side
-implementations, and no code change will be required:
-
-```python
-# Coming soon — the following code will import the new client-side implementations.
-from qiskit_ibm_runtime import Sampler, Estimator
-```
-
-Similarly, if you construct typed options objects, you must import them from
-`qiskit_ibm_runtime.options_models` instead, or just pass a plain nested dict:
-
-```python
 from qiskit_ibm_runtime.options_models import SamplerOptions, EstimatorOptions
+```
+
+The explicit `executor_sampler`, `executor_estimator`, and `options_models` imports
+continue to work in v0.52.0 and later.
+
+In v0.52.0 and later, the server-side implementations remain available in the
+[`qiskit_ibm_runtime.server_side`](/docs/api/qiskit-ibm-runtime/server-side-estimator-estimator-v2) package,
+and their options remain in `qiskit_ibm_runtime.options`:
+
+```python
+# Server-side primitives in qiskit-ibm-runtime v0.52.0 or later
+from qiskit_ibm_runtime.server_side import SamplerV2, EstimatorV2
 ```
 
 ## What stays the same
@@ -78,7 +91,7 @@ from qiskit_ibm_runtime.options_models import SamplerOptions, EstimatorOptions
 | The new implementation maps Sampler inputs to Executor inputs, so `job.inputs` returns Executor inputs. | Update any code that references `job.inputs`. See [Job inputs](#job-inputs-structure). |
 | More pre- and post-processing now happens on the client side, so `sampler.run()` and `job.result()` might take longer than before. | Enable INFO logging to follow the progress of client-side processing. See [Enable INFO logging](#enable-info-logging). |
 | Circuit metadata is copied into result metadata. The data types allowed in result metadata are now limited to `str`, `float`, `int`, `bool`, and lists or dictionaries of those types. | If you need other data types, encode them as a string first (for example, with base64). |
-| Options classes (`options_models.SamplerOptions` and so on) are now Pydantic models instead of dataclasses, so they can no longer be converted to Python dictionaries by using `asdict()`. | Use `options.model_dump()` instead. |
+| Options classes (`options_models.SamplerOptions` and so on) are now Pydantic models instead of dataclasses. Converting them to Python dictionaries by using `asdict()` is deprecated in v0.50.x and v0.51.x and was removed in v0.52.0. | Use `options.model_dump()` instead. |
 | Options classes that previously had the `V2` suffix (`ExecutionOptionsV2` and so on) no longer do, since V1 primitives are no longer supported. | Remove the `V2` suffix of these options classes: replace `ExecutionOptionsV2` with `ExecutionOptions`, `ResilienceOptionsV2` with `ResilienceOptions`, and `SamplerExecutionOptionsV2` with `SamplerExecutionOptions`. |
 | If `twirling` is enabled and `shots` (in the PUBs or in `run()`), `shots_per_randomization`, and `num_randomizations` are **all** specified, then `num_randomizations * shots_per_randomization` takes precedence over `shots`. | Omit `num_randomizations` and `shots_per_randomization` if you want the `shots` value to be used. |
 | Some input validation has moved to the server side and now raises `RuntimeError` instead of `IBMInputValueError`. | Update the exception types your code catches. |
@@ -93,13 +106,13 @@ from qiskit_ibm_runtime.options_models import SamplerOptions, EstimatorOptions
 | The new implementation maps Estimator inputs to Executor inputs, so `job.inputs` returns Executor inputs. |Update any code that references `job.inputs`. See [Job inputs](#job-inputs-structure). |
 | More pre- and post-processing now happens on the client side, so `estimator.run()` and `job.result()` might take longer than before. | Enable INFO logging to follow the progress of client-side processing. See [Enable INFO logging](#enable-info-logging). |
 | Circuit metadata is copied into result metadata. The data types allowed in result metadata are now limited to `str`, `float`, `int`, `bool`, and lists or dictionaries of those types. | If you need other data types, encode them as a string first (for example, with base64). |
-| Options classes (`options_models.EstimatorOptions` and so on) are now Pydantic models instead of dataclasses, so they can no longer be converted to Python dictionaries using `asdict()`. | Use `options.model_dump()` instead. |
+| Options classes (`options_models.EstimatorOptions` and so on) are now Pydantic models instead of dataclasses. Converting them to Python dictionaries by using `asdict()` is deprecated in v0.50.x and v0.51.x and was removed in v0.52.0. | Use `options.model_dump()` instead. |
 | Options classes that have `V2` suffix before (`ExecutionOptionsV2` and so on) no longer do, since V1 primitives are no longer supported. | Remove the `V2` suffix of these options classes: replace `ExecutionOptionsV2` with `ExecutionOptions` and `ResilienceOptionsV2` with `ResilienceOptions`. |
-| All input options are returned in result metadata, rather than a selected subset. | None — this is informational. |
+| All input options are returned in result metadata, rather than a selected subset. | None &mdash; this is informational. |
 | Some input validation has moved to the server side and now raises `RuntimeError` instead of `IBMInputValueError`. | Update the exception types your code catches. |
 | No more implicit noise learning for PEA and PEC. Measurement noise learning for TREX is still supported. | Learn the noise models separately and pass them to Estimator. See [Perform explicit noise learning for PEA and PEC](#perform-explicit-noise-learning-for-pea-and-pec). |
 | The input type of `ResilienceOptions.layer_noise_model` is different and can be constructed from `NoiseLearnerV3` results. | See [Perform explicit noise learning for PEA and PEC](#perform-explicit-noise-learning-for-pea-and-pec) on how to learn the noise models using `NoiseLearnerV3` and pass them to Estimator. |
-| `MeasureNoiseLearningOptions.shots_per_randomization` is no longer supported. | A single shot value is used for all circuits in the job, including measurement noise-learning circuits. If you must use a different shot value, apply TREX with `qiskit-mitigation` outside Estimator.|
+| `resilience.measure_noise_learning.shots_per_randomization` (`MeasureNoiseLearningOptions.shots_per_randomization`) is no longer supported. This does not affect `twirling.shots_per_randomization`. | A single shot value is used for all circuits in the job, including measurement noise-learning circuits. If you must use a different shot value, apply TREX with `qiskit-mitigation` outside Estimator.|
 | Mixed precision values in a single job are no longer supported. | Submit a separate job for each desired precision. See [Job splitting](#job-splitting) for considerations. |
 | The `seed_estimator` option is no longer supported. | Remove any `options.seed_estimator` assignment (setting it raises a `ValidationError`). There is no client-side equivalent, so results are no longer reproducible through this seed. |
 
@@ -136,7 +149,8 @@ For example:
 
 **Server-side Estimator (with PEC enabled):**
 ```python
-from qiskit_ibm_runtime import Estimator
+# In qiskit-ibm-runtime v0.50.x and v0.51.x, use `from qiskit_ibm_runtime import Estimator`.
+from qiskit_ibm_runtime.server_side import EstimatorV2 as Estimator
 
 pubs = [...]  # Your PUBs
 estimator = Estimator(mode, options)
@@ -148,8 +162,8 @@ job = estimator.run(pubs)
 
 **Client-side Estimator (with PEC enabled):**
 ```python
-from qiskit_ibm_runtime.executor_estimator import Estimator
-from qiskit_ibm_runtime import NoiseLearnerV3
+# In qiskit-ibm-runtime v0.50.x and v0.51.x, use `from qiskit_ibm_runtime.executor_estimator import Estimator`.
+from qiskit_ibm_runtime import Estimator, NoiseLearnerV3
 
 pubs = [...]  # Your PUBs
 estimator = Estimator(mode, options)
@@ -185,7 +199,7 @@ See the [Migrate from `NoiseLearner` to `NoiseLearnerV3`](/docs/guides/migrate-t
 When you have to split one job into several because mixed shot or precision
 values in a single job are no longer supported, consider the following:
 
-- **Group the PUBs by their target value — one job per distinct value, not one job per
+- **Group the PUBs by their target value &mdash; one job per distinct value, not one job per
   PUB.** Splitting is a regrouping, so the total number of PUBs you submit does not change.
   For example, given `[A@0.01, B@0.05, C@0.01]`, submit two jobs: `[A, C]` at `precision=0.01` and `[B]`
   at `precision=0.05`. Submitting `A` and `C` as separate jobs is less efficient, as each job comes with a fixed overhead.
@@ -238,7 +252,7 @@ The Executor job runs its work on the QPU in _chunks_. `result.metadata["executo
 
 - **The timestamps are exact.** `start` and `stop` are the actual times that the chunk started and stopped executing on the QPU, rather than upper and lower bounds.
 - **Work is described per item, not per shot.** Instead of a `mask()` method that returns a boolean mask over shots, each `ChunkSpan` has a list of `parts`. Each part gives the index of an Executor program item (`idx_item`) and the number of configurations from that item (`size`) that ran in the chunk. For Sampler, `idx_item` is the PUB index. For Estimator, it does not necessarily match a PUB index, because Estimator can add program items, such as measurement-error calibration circuits for TREX.
-- **Use a different visualization function.** Replace `draw_execution_spans` with [`draw_chunk_timings`](/docs/api/qiskit-ibm-runtime/visualization-draw-chunk-timings), which accepts the `chunk_timing` list directly.
+- **Use a different visualization function.** Replace `draw_execution_spans` with `draw_chunk_timings` from [Samplomatic](/docs/api/samplomatic/auto/quantum-program-chunk-timing), which accepts the `chunk_timing` list directly. (`qiskit_ibm_runtime.visualization.draw_chunk_timings` is deprecated as of v0.50.0.)
 
 For example:
 
@@ -254,7 +268,7 @@ fig = draw_execution_spans(spans)
 
 **Client-side Sampler or Estimator:**
 ```python
-from qiskit_ibm_runtime.visualization import draw_chunk_timings
+from samplomatic.visualization.draw_chunk_timings import draw_chunk_timings
 
 chunk_timing = job.result().metadata["executor"].chunk_timing
 
@@ -270,7 +284,7 @@ For more details, including why gaps can appear between chunks in the plot, see 
 
 The new implementation maps Sampler or Estimator inputs to Executor inputs, so `job.inputs` returns a dictionary that contains Executor inputs. This dictionary has the following keys:
 
-- `options`: The input [`ExecutorOption`](/docs/api/qiskit-ibm-runtime/options-models-executor-options).
+- `options`: The input [`ExecutorOptions`](/docs/api/qiskit-ibm-runtime/options-models-executor-options).
 - `quantum_program`: The input [`QuantumProgram`](/docs/api/qiskit-ibm-runtime/quantum-program-quantum-program)
 - `schema_version`: The server-side schema version used.
 
@@ -279,12 +293,12 @@ If your code used `job.inputs['options']` to find options specified for the job,
 ## Test locally with a fake backend
 
 Before submitting to hardware, you can validate the migrated code against a `Fake*`
-backend to catch any syntax errors early. Note the following details about local testing mode:
+backend to catch any syntax errors early. Note the following details about local mode:
 
 - **It does not reproduce hardware results.** Local noisy simulation does not perfectly
   replicate real device noise, and therefore the outputs might differ. Running does validate
   that the option paths and value types are correct.
-- `NoiseLearnerV3` has **no local testing mode**: its `mode` accepts only a real `Backend`,
+- `NoiseLearnerV3` has **no local mode**: its `mode` accepts only a real `Backend`,
 `Session`, or `Batch`, so you cannot exercise the noise-learning step against a fake
 backend. Verify that part of your code against the
 [`NoiseLearnerV3` API reference](/docs/api/qiskit-ibm-runtime/noise-learner-v3-noise-learner-v3) instead. Confirm that the constructor,
@@ -295,7 +309,7 @@ used as documented.
 
 A fake backend uses a statevector (noisy) simulator, whose cost grows exponentially with
 qubit count and depth. Thus, a realistic workload circuit can hang or exhaust memory. Since
-local testing only needs to exercise the option paths (not reproduce physical results),
+local mode only needs to exercise the option paths (not reproduce physical results),
 reduce the circuit to a Clifford one first with
 [`ConvertISAToClifford`](/docs/api/qiskit-ibm-runtime/transpiler-passes-convert-isa-to-clifford),
 which rounds each `RZ`/`RZZ`/`RX` angle to the nearest multiple of π/2. Clifford circuits

@@ -50,17 +50,15 @@ const IGNORE_TITLE_MISMATCHES: string[] = [
   "docs/guides/qiskit-backendv1-to-v2.mdx", // ok
   "docs/ibm-quantum-compute/execution-modes.mdx", // ok
   "docs/guides/faq.mdx", // ok
-  "docs/guides/algorithmiq-tem.ipynb", // ok
   "docs/guides/classical-feedforward-and-control-flow.ipynb", // ok
   "docs/guides/colibritd-pde.ipynb", // ok
   "docs/guides/defaults-and-configuration-options.ipynb", // ok
   "docs/guides/function-template-chemistry-workflow.ipynb", // ok
   "docs/guides/function-template-hamiltonian-simulation.ipynb", // ok
-  "docs/guides/global-data-quantum-optimizer.ipynb", // ok
-  "docs/guides/multiverse-computing-singularity.ipynb", // ok
-  "docs/guides/q-ctrl-optimization-solver.ipynb", // ok
-  "docs/guides/q-ctrl-performance-management.ipynb", // ok
+  "docs/functions/global-data-quantum-optimizer/index.ipynb", // ok
+  "docs/functions/multiverse-computing-singularity/index.ipynb", // ok
   "docs/guides/qedma-qesem.ipynb", // ok
   "docs/guides/changelog-qiskit.mdx",
   "docs/guides/changelog-quantum-compute.mdx",
+  "docs/ibm-quantum-platform/index.mdx",
 ];

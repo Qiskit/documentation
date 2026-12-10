@@ -64,7 +64,7 @@ async function main() {
       : checkMetadata(metadata, file);
 
     const mathPeriodErrors =
-      file.startsWith("docs/api/") || file.includes("/addons/")
+      file.startsWith("docs/api/") || file.includes("/tools/")
         ? []
         : collectInlineDelimiterErrors(content);
 

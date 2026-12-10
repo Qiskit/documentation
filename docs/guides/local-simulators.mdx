@@ -1,6 +1,6 @@
 ---
 title: Migrate to local simulators
-description: Migrate from using the IBM Quantum cloud simulators to using `qiskit-ibm-runtime` local testing mode.
+description: Migrate from using the IBM Quantum cloud simulators to using `qiskit-ibm-runtime` local mode.
 ---
 
 # Migrate to local simulators
@@ -50,12 +50,12 @@ Successful quantum algorithms must be adapted to exploit the capabilities of qua
 Quantum simulators should be used to help develop and test programs before fine-tuning them and sending them to quantum hardware. Local simulators can do this with good performance and efficiency.  Clifford circuits can be simulated very efficiently, and results can be verified, which is a useful way to gain confidence in an experiment.
 
 <Admonition type="note">
-Local testing mode does not have built-in error suppression or mitigation.  Instead, you must specify those options explicitly. See [Configure error mitigation](/docs/guides/error-mitigation-and-suppression-techniques) for details.
+Local mode does not have built-in error suppression or mitigation.  Instead, you must specify those options explicitly. See [Configure error mitigation](/docs/guides/error-mitigation-and-suppression-techniques) for details.
 </Admonition>
 
 ## Migrate to local simulators
 
-With `qiskit-ibm-runtime` 0.22.0 or later, you can use local testing mode to replace cloud simulators. Depending on your needs, there are several ways to use local testing mode.  To begin, specify one of the fake backends in ``qiskit_ibm_runtime.fake_provider`` or specify a Qiskit Aer backend when instantiating a primitive or a session.
+With `qiskit-ibm-runtime` 0.22.0 or later, you can use local mode to replace cloud simulators. Depending on your needs, there are several ways to use local mode.  To begin, specify one of the fake backends in ``qiskit_ibm_runtime.fake_provider`` or specify a Qiskit Aer backend when instantiating a primitive or a session.
 
 ### Guidance for choosing a simulator
 
@@ -74,7 +74,7 @@ Use the following table to help choose a simulator.
 <Admonition type="note">
 For most users, `AerSimulator` is a good choice, due to its flexibility and performance. However, if your work targets a specific QPU, a fake backend might be a better choice.
 
-These simulators run on your own machine, so they cannot tell you what the real QPU would charge or whether the service will accept the job. To see the number of [resource units (RUs)](/docs/guides/plans-overview#rus) that a job would incur on the real QPU, along with service-side validation, run a [dry-run job](/docs/ibm-quantum-compute/dry-run-jobs) without spending QPU time.
+These simulators run on your own machine, so they cannot tell you what the real QPU would charge or whether the service will accept the job. To see the number of [resource units (RUs)](/docs/ibm-quantum-platform/plans-overview#resource-units) that a job would incur on the real QPU, along with service-side validation, run a [dry-run job](/docs/ibm-quantum-compute/dry-run-jobs) without spending QPU time.
 </Admonition>
 
 ### Fake backends
@@ -119,46 +119,53 @@ result = sampler.run([isa_qc]).result()
 
 ### AerSimulator
 
-You can use local testing mode with simulators from [Qiskit Aer](/docs/qiskit/simulate-with-qiskit-aer), which provides higher-performance simulation that can handle larger circuits and [custom noise models](/docs/qiskit/build-noise-models). It also supports Clifford simulation mode, which can efficiently simulate Clifford circuits with a large number of qubits.
+You can use local mode with simulators from [Qiskit Aer](/docs/qiskit/simulate-with-qiskit-aer), which provides higher-performance simulation that can handle larger circuits and [custom noise models](/docs/qiskit/build-noise-models). It also supports Clifford simulation mode, which can efficiently simulate Clifford circuits with a large number of qubits.
 
 Example with sessions, without noise:
 
 
-<Admonition type="caution">
-The following code block will return an error for users on the Open Plan, because it uses sessions. Workloads on the Open Plan can run only in [job mode](/docs/ibm-quantum-compute/execution-modes#job-mode) or [batch mode](/docs/ibm-quantum-compute/execution-modes#batch-mode).
+<Admonition type="note">
+Open Plan users cannot submit session jobs, so the following code block returns an error if an Open Plan user runs it on a real QPU.
+Workloads on the Open Plan can run only in [job mode](/docs/ibm-quantum-compute/execution-modes#job-mode) or [batch mode](/docs/ibm-quantum-compute/execution-modes#batch-mode). Use job mode to submit a single job, and use batch mode only for workloads with multiple jobs.
 </Admonition>
 
 
 ```python
 from qiskit_aer import AerSimulator
-from qiskit.circuit.library import RealAmplitudes
-from qiskit.circuit import QuantumCircuit, QuantumRegister, ClassicalRegister
+from qiskit.circuit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
-from qiskit_ibm_runtime import Session, QiskitRuntimeService
+from qiskit_ibm_runtime import Session
 
-# Legacy server-side primitive before qiskit-ibm-runtime v0.50.0
-# from qiskit_ibm_runtime import Sampler
+# Legacy server-side primitives before qiskit-ibm-runtime v0.50.0
+# from qiskit_ibm_runtime import Sampler, Estimator
 
-# Client-side primitive introduced in qiskit-ibm-runtime v0.50.0
+# Client-side primitives introduced in qiskit-ibm-runtime v0.50.0
 from qiskit_ibm_runtime.executor_sampler import Sampler
-
-service = QiskitRuntimeService()
+from qiskit_ibm_runtime.executor_estimator import Estimator
 
 # Bell Circuit
 qc = QuantumCircuit(2)
 qc.h(0)
 qc.cx(0, 1)
-qc.measure_all()
 
-# Run the Sampler job locally using AerSimulator.
-# Session syntax is supported but ignored because local mode doesn't support sessions.
+# Transpile the circuit for Estimator, and a measured copy of it for Sampler.
 aer_sim = AerSimulator()
 pm = generate_preset_pass_manager(backend=aer_sim, optimization_level=1)
 isa_qc = pm.run(qc)
-with Session(backend=aer_sim) as session:
+qc.measure_all()
+isa_qc_measured = pm.run(qc)
+observable = SparsePauliOp("ZZ").apply_layout(isa_qc.layout)
+
+# Run a Sampler job and an Estimator job in the same session locally using AerSimulator.
+# Session syntax is supported but ignored because there is no scheduling in local mode.
+with Session(backend=aer_sim):
     sampler = Sampler()
-    result = sampler.run([isa_qc]).result()
+    estimator = Estimator()
+    sampler_job = sampler.run([isa_qc_measured])
+    estimator_job = estimator.run([(isa_qc, observable)])
+    sampler_result = sampler_job.result()
+    estimator_result = estimator_job.result()
 ```
 
 To simulate with noise, specify a QPU (quantum hardware) and submit it to Aer.  Aer builds a noise model based on the calibration data from that QPU and instantiates an Aer backend with that model.  If you prefer, you can [build a noise model](/docs/qiskit/build-noise-models).
