@@ -1,6 +1,18 @@
 ---
-title: Qiskit v1.0 feature changes
-description: Description of feature changes introduced in Qiskit v1.0 and how to update your code to work with them.
+# Core Metadata (REQUIRED)
+title: "Qiskit v1.0 feature changes"
+description: "Description of feature changes introduced in Qiskit v1.0 and how to update your code to work with them."
+keywords: ["aer", "estimator", "noise", "primitives", "qiskit", "quantum circuits", "sampler"]
+category: ["Guides", "Additional resources"]
+creation_date: "2026-10-22"
+
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+
+# Reading Time
+reading_time: "20 min"
 ---
 
 {/* cspell:ignore nbqa, ipynb, tqdm */}
@@ -1120,3 +1132,99 @@ These functions were used exclusively in the `qiskit.algorithms` and
 
 The `qiskit.visualization.qcstyle` module has been removed. Use
 `qiskit.visualization.circuit.qcstyle` as direct replacement.
+
+{/*
+# Related Information (RECOMMENDED)
+related_docs:
+  - "https://github.com/qiskit-community/flake8-qiskit-migration"
+  - "https://github.com/pypa/pipx"
+  - "https://github.com/nbQA-dev/nbQA"
+  - "/docs/api/qiskit/compiler#transpile"
+  - "/docs/api/qiskit/qiskit.providers.BackendV2#run"
+  - "/docs/api/qiskit/1.4/qiskit.primitives.Sampler"
+  - "/docs/api/qiskit/1.4/qiskit.primitives.BackendSampler"
+  - "/docs/api/qiskit/qasm2#dump"
+  - "/docs/api/qiskit/qasm2#dumps"
+  - "https://pypi.org/project/openqasm-pygments/"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit#cx"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit#ccx"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit#cswap"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit#mcx"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit#id"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit#unitary"
+  - "/docs/api/qiskit/qiskit.circuit.library.DiagonalGate"
+  - "/docs/api/qiskit/qiskit.circuit.library.HamiltonianGate"
+  - "/docs/api/qiskit/qiskit.circuit.library.Isometry"
+  - "/docs/api/qiskit/qiskit.circuit.library.UCGate"
+  - "/docs/api/qiskit/qiskit.circuit.library.UCRXGate"
+  - "/docs/api/qiskit/qiskit.circuit.library.UCRYGate"
+  - "/docs/api/qiskit/qiskit.circuit.library.UCRZGate"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit#assign_parameters"
+  - "https://qiskit.org/ecosystem/aer/apidocs/circuit.html#saving-simulator-data"
+  - "/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit#from_qasm_file"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit#from_qasm_str"
+  - "/docs/api/qiskit/qasm2"
+  - "/docs/api/qiskit/converters#circuit_to_dag"
+  - "/docs/api/qiskit/circuit_library"
+  - "/docs/api/qiskit/qiskit.circuit.library.Initialize"
+  - "/docs/api/qiskit/qiskit.circuit.library.UCPauliRotGate"
+  - "/docs/api/qiskit/qiskit.circuit.library.UnitaryGate"
+  - "/docs/api/qiskit/primitives"
+  - "/docs/api/qiskit/qiskit.primitives.BaseEstimatorV2"
+  - "/docs/api/qiskit/qiskit.primitives.BaseSamplerV2"
+  - "/docs/api/qiskit/qiskit.primitives.StatevectorEstimator"
+  - "/docs/api/qiskit/qiskit.primitives.StatevectorSampler"
+  - "/docs/api/qiskit/qiskit.primitives.BaseSamplerV2#run"
+  - "/docs/api/qiskit/qiskit.primitives.BaseEstimatorV2#run"
+  - "/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp"
+  - "/docs/api/qiskit/1.4/qiskit.primitives.Estimator"
+  - "/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp#from_operator"
+  - "/docs/api/qiskit/qiskit.quantum_info.PauliList"
+  - "/docs/api/qiskit/providers_basic_provider"
+  - "/docs/api/qiskit/quantum_info"
+  - "/docs/api/qiskit/qiskit.providers.basic_provider.BasicProvider"
+  - "/docs/api/qiskit/qiskit.providers.basic_provider.BasicProviderJob"
+  - "/docs/api/qiskit/qiskit.providers.basic_provider.BasicSimulator"
+  - "/docs/api/qiskit/qiskit.quantum_info.Operator"
+  - "/docs/api/qiskit/qiskit.quantum_info.Statevector"
+  - "/docs/api/qiskit/1.4/qiskit.providers.fake_provider.Fake5QV1"
+  - "/docs/api/qiskit/1.4/qiskit.providers.fake_provider.Fake20QV1"
+  - "/docs/api/qiskit/1.4/qiskit.providers.fake_provider.Fake7QPulseV1"
+  - "/docs/api/qiskit/1.4/qiskit.providers.fake_provider.Fake27QPulseV1"
+  - "/docs/api/qiskit/1.4/qiskit.providers.fake_provider.Fake127QPulseV1"
+  - "/docs/api/qiskit/qiskit.providers.fake_provider.GenericBackendV2"
+  - "/docs/api/qiskit/providers_fake_provider"
+  - "https://qiskit-extensions.github.io/qiskit-dynamics/"
+  - "/docs/api/qiskit/1.4/qiskit.pulse.library.SymbolicPulse"
+  - "/docs/api/qiskit/qpy"
+  - "/docs/api/qiskit/1.4/qiskit.pulse.library.Constant"
+  - "/docs/api/qiskit/1.4/qiskit.pulse.library.Drag"
+  - "/docs/api/qiskit/1.4/qiskit.pulse.library.Gaussian"
+  - "/docs/api/qiskit/1.4/qiskit.pulse.library.GaussianSquare"
+  - "/docs/api/qiskit/1.4/pulse#call"
+  - "/docs/api/qiskit/qiskit.circuit.QuantumCircuit"
+  - "/docs/api/qiskit/1.4/qiskit.circuit.QuantumCircuit#add_calibration"
+  - "/docs/api/qiskit/1.4/qiskit.pulse.library.SymbolicPulse#get_waveform"
+  - "/docs/api/qiskit/1.4/qiskit.pulse.library.Sawtooth"
+  - "/docs/api/qiskit/1.4/qiskit.pulse.library.Square"
+  - "/docs/api/qiskit/synthesis"
+  - "/docs/api/qiskit/qiskit.synthesis.OneQubitEulerDecomposer"
+  - "/docs/api/qiskit/qiskit.synthesis.TwoQubitBasisDecomposer"
+  - "/docs/api/qiskit/qiskit.synthesis.XXDecomposer"
+  - "/docs/api/qiskit/synthesis#qiskit.synthesis.two_qubit_cnot_decompose"
+  - "/docs/api/qiskit/qiskit.quantum_info.Quaternion"
+  - "/docs/api/qiskit/utils#parallel_map"
+  - "/docs/api/qiskit/qiskit.providers.BackendV2"
+  - "/docs/api/qiskit/visualization"
+  - "https://github.com/tqdm/tqdm"
+  - "/docs/api/qiskit/qiskit.transpiler.passes.synthesis.aqc_plugin.AQCSynthesisPlugin"
+  - "/docs/api/qiskit/qiskit.synthesis.unitary.aqc"
+  - "/docs/api/qiskit/synthesis#synth_cnot_phase_aam"
+  - "/docs/api/qiskit/synthesis#synth_cnot_count_full_pmh"
+  - "/docs/api/qiskit/qiskit.transpiler.passes.VF2Layout"
+  - "/docs/api/qiskit/qiskit.transpiler.passes.VF2PostLayout"
+  - "/docs/api/qiskit/qiskit.passmanager.ConditionalController"
+  - "/docs/api/qiskit/qiskit.passmanager.FlowControllerLinear"
+  - "/docs/api/qiskit/qiskit.passmanager.DoWhileController"
+*/}
