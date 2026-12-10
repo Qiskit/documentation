@@ -402,6 +402,8 @@ True
 
 Second, a product formula synthesizes the terms in the order it receives them, and the order a mapper produces is not guaranteed to be stable. The helpers [`simplify()`](/docs/api/qiskit-bosons/transpiler-passes-synthesis-simplify#qiskit_bosons.transpiler.passes.synthesis.simplify "qiskit_bosons.transpiler.passes.synthesis.simplify") and [`group_wise()`](/docs/api/qiskit-bosons/transpiler-passes-synthesis-group-wise#qiskit_bosons.transpiler.passes.synthesis.group_wise "qiskit_bosons.transpiler.passes.synthesis.group_wise") wrap a mapper function to control it: `simplify` merges duplicate strings and sorts the terms into a canonical order, whereas `group_wise` maps one group of the operator at a time so that the terms of a group stay adjacent. Do not combine the two, because sorting discards the grouping. The [grouping guide](grouping#grouping-explanation) shows how to assign groups, and the [synthesis guide](bosonic-synthesis#bosonic-synthesis-explanation) shows how the order affects the circuit.
 
+A third helper, [`expand_projectors()`](/docs/api/qiskit-bosons/transpiler-passes-synthesis-expand-projectors#qiskit_bosons.transpiler.passes.synthesis.expand_projectors "qiskit_bosons.transpiler.passes.synthesis.expand_projectors"), addresses a different problem. The occupation encodings write a number operator as a projector, and [`PauliEvolutionGate`](/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) expands it into Paulis only while it synthesizes the gate, one term at a time. The pieces that cancel in the sum are then rotated separately, between terms that do not commute with them, and a group that is meant to evolve as a whole does not. The helper expands the projectors up front and merges the Pauli strings, each taking the place of its first occurrence, so it keeps the order that the mapper or `group_wise` chose. Wrap it inside `group_wise`, as in `group_wise(expand_projectors(mapper_fn))`. The other order merges terms across the groups. The expansion grows exponentially with the number of qubits that a diagonal term acts on, so use it with care under a unary encoding. The [spin chain guide](spin-models#spin-models-getting-started) shows the effect on the Trotter error.
+
 ## Next steps
 
 *   Follow [Simulate Bose-Hubbard dynamics with a choice of encoding](bose-hubbard#bose-hubbard-getting-started) for a full simulation that sweeps the cutoff and compares the encodings against exact dynamics.
@@ -412,13 +414,13 @@ Second, a product formula synthesizes the terms in the order it receives them, a
 
 <span id="id4" />
 
-\[[1](#id1)]
+\[1]
 
 R. Somma, G. Ortiz, E. Knill, and J. Gubernatis, Quantum Simulations of Physics Problems (2003), [arXiv:quant-ph/0304063](https://arxiv.org/abs/quant-ph/0304063), Sec. 4, Eq. 22.
 
 <span id="id5" />
 
-\[2] ([1](#id2),[2](#id3))
+\[2]
 
 N. P. D. Sawaya, T. Menke, T. H. Kyaw, S. Johri, A. Aspuru-Guzik, and G. G. Guerreschi, Resource-efficient digital quantum simulation of d-level systems for photonic, vibrational, and spin-s Hamiltonians, npj Quantum Information 6, 49 (2020), [arXiv:1909.12847](https://arxiv.org/abs/1909.12847).
 

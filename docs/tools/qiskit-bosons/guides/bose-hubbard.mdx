@@ -94,7 +94,7 @@ The evolution is Trotterized, and how the Hamiltonian is partitioned decides wha
 
 First, a physical one: the individual hopping term $b^\dagger_i b_j$ is **not Hermitian**. Only the pair $b^\dagger_i b_j + b^\dagger_j b_i$ is. If you evolve under a single non-Hermitian term, the operation is not unitary, and the mapped operator would carry complex coefficients that [`PauliEvolutionGate`](/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) rejects. Each bond’s two hopping terms must therefore stay together.
 
-Second, an efficiency one: all the on-site interaction terms are diagonal in the occupation basis and mutually commute, so they can share a single group and be synthesized together. The same holds for the bonds that touch no common site. On a chain, every second bond is such a set: bonds 0 and 2 act on disjoint pairs of modes, so their hopping terms commute and can share a group, and bond 1 forms a group of its own. If you group the even and the odd bonds, you therefore need three groups, where one group per bond needs four. Fewer groups mean fewer factors, and also a shallower circuit: with the Gray code at `max_occupation = 2` the two-qubit depth is 95 against 139. The lattice decides which bonds can share a group, which is why the partition is chosen here.
+Second, an efficiency one: all the on-site interaction terms are diagonal in the occupation basis and mutually commute, so they can share a single group and be synthesized together. The same holds for the bonds that touch no common site. On a chain, every second bond is such a set: bonds 0 and 2 act on disjoint pairs of modes, so their hopping terms commute and can share a group, and bond 1 forms a group of its own. If you group the even and the odd bonds, you therefore need three groups, where one group per bond needs four. Fewer groups mean fewer factors, and also a shallower circuit: with the Gray code at `max_occupation = 2` the two-qubit depth drops by about a third. The lattice decides which bonds can share a group, which is why the partition is chosen here.
 
 The [`groups`](/docs/api/qiskit-bosons/operators-boson-operator#qiskit_bosons.operators.BosonOperator.groups "qiskit_bosons.operators.BosonOperator.groups") attribute carries that decision into the circuit: an [`Evolution`](/docs/api/qiskit-bosons/circuit-library-evolution#qiskit_bosons.circuit.library.Evolution "qiskit_bosons.circuit.library.Evolution") gate over a grouped operator decomposes into one sub-evolution per group. The partition is chosen at the bosonic level, while the lattice structure is still visible, and it survives untouched through the mapping. The [grouping guide](grouping#grouping-explanation) covers the checks a grouping should pass.
 
@@ -131,7 +131,7 @@ group 1: 2 terms, hermitian=True
 group 2: 4 terms, hermitian=True
 ```
 
-The even-and-odd grouping is a choice, and the alternative is easy to measure. If you give every bond a group of its own, you need four groups, and the same circuit then costs more two-qubit depth. The depth is counted after the circuit is lowered with the Gray code at `max_occupation = 2`, which step 4 explains:
+The even-and-odd grouping is a choice, and the alternative is easy to measure. If you give every bond a group of its own, you need four groups, and the same circuit then costs more two-qubit depth. The depth is counted after the circuit is lowered with the Gray code at `max_occupation = 2`, which step 4 explains. The exact depths depend on how your Qiskit version synthesizes each evolution gate, so the following check compares them instead of printing them:
 
 ```python
 >>> from qiskit.transpiler import PassManager
@@ -155,10 +155,11 @@ The even-and-odd grouping is a choice, and the alternative is easy to measure. I
 ...     else edges.index(tuple(sorted({m for _, m in actions})))
 ...     for actions, _ in per_bond.iter_terms()
 ... ]
->>> per_bond.num_groups(), two_qubit_depth(per_bond)
-(4, 139)
->>> hamiltonian.num_groups(), two_qubit_depth(hamiltonian)
-(3, 95)
+>>> per_bond.num_groups(), hamiltonian.num_groups()
+(4, 3)
+>>> ratio = two_qubit_depth(hamiltonian) / two_qubit_depth(per_bond)
+>>> bool(0.6 < ratio < 0.75)  # the even-and-odd grouping is about a third shallower
+True
 ```
 
 <span id="the-bosonic-circuit" />
@@ -439,6 +440,7 @@ What does push the requirement up is the **number of bosons**. Three bosons on t
 The sweep has a price on the circuit side too, which is what the exact reference does not show. The same bosonic circuit, lowered with the Gray code at each cutoff:
 
 ```python
+>>> depths = []
 >>> for max_occ in (1, 2, 3, 4):
 ...     pass_manager = generate_preset_occupation_pass_manager(
 ...         LevelSpec(max_occ, LevelEncoding.GRAY)
@@ -446,14 +448,19 @@ The sweep has a price on the circuit side too, which is what the exact reference
 ...     pass_manager.qubit = PassManager()
 ...     lowered = pass_manager.run(decomposed)
 ...     depth = lowered.decompose(reps=6).depth(lambda instruction: len(instruction.qubits) == 2)
-...     print(f"d={max_occ + 1}  qubits={lowered.num_qubits:2d}  2q-depth={depth:4d}")
-d=2  qubits= 4  2q-depth=   8
-d=3  qubits= 8  2q-depth=  95
-d=4  qubits= 8  2q-depth= 217
-d=5  qubits=12  2q-depth=1176
+...     depths.append(depth)
+...     print(f"d={max_occ + 1}  qubits={lowered.num_qubits:2d}")
+d=2  qubits= 4
+d=3  qubits= 8
+d=4  qubits= 8
+d=5  qubits=12
+>>> bool(all(shallower < deeper for shallower, deeper in zip(depths, depths[1:])))
+True
+>>> bool(depths[-1] > 10 * depths[1])  # d=5 against d=3
+True
 ```
 
-Each extra level costs depth, and the qubit count jumps whenever $d$ passes a power of two. When you converge in $d$, you therefore trade accuracy against circuit size, so the sweep is more than a numerical check.
+The exact depths again depend on the Qiskit version, but their growth does not: each extra level costs depth, and at $d = 5$ the circuit is more than ten times as deep as at $d = 3$. The qubit count jumps whenever $d$ passes a power of two. When you converge in $d$, you therefore trade accuracy against circuit size, so the sweep is more than a numerical check.
 
 Note also that $d = 2$ being nearly right is a coincidence of the observable: the site *densities* barely move, while the underlying state is qualitatively wrong (it has no doubly-occupied component). If one observable converges, that does not show that another has converged.
 
@@ -480,13 +487,13 @@ Two directions extend this example. If you replace the chain’s edge list with 
 
 <span id="id3" />
 
-\[[1](#id1)]
+\[1]
 
 R. Somma, G. Ortiz, E. Knill, and J. Gubernatis, Quantum Simulations of Physics Problems (2003), [arXiv:quant-ph/0304063](https://arxiv.org/abs/quant-ph/0304063), Sec. 4, Eq. 22.
 
 <span id="id4" />
 
-\[[2](#id2)]
+\[2]
 
 N. P. D. Sawaya, T. Menke, T. H. Kyaw, S. Johri, A. Aspuru-Guzik, and G. G. Guerreschi, Resource-efficient digital quantum simulation of d-level systems for photonic, vibrational, and spin-s Hamiltonians, npj Quantum Information 6, 49 (2020), [arXiv:1909.12847](https://arxiv.org/abs/1909.12847).
 
