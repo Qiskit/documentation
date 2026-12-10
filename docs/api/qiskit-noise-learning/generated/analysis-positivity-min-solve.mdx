@@ -10,7 +10,7 @@ python_api_name: qiskit_noise_learning.analysis.PositivityMinSolve
 
 # qiskit\_noise\_learning.analysis.PositivityMinSolve
 
-<Class id="qiskit_noise_learning.analysis.PositivityMinSolve" isDedicatedPage={true} github="https://github.com/Qiskit/qiskit-noise-learning/tree/stable/0.1/qiskit_noise_learning/analysis/model_solve.py" signature="qiskit_noise_learning.analysis.PositivityMinSolve(coefficients: dict[str, float], epsilon: Callable[[LinearSystemData], float] | None = None, deltas: Callable[[LinearSystemData], Mapping[Hashable, float]] | None = None, weights: Callable[[LinearSystemData], IndexedMatrix] | None = None, non_negative: bool = False)" modifiers="class">
+<Class id="qiskit_noise_learning.analysis.PositivityMinSolve" isDedicatedPage={true} github="https://github.com/Qiskit/qiskit-noise-learning/tree/stable/0.2/qiskit_noise_learning/analysis/model_solve.py" signature="qiskit_noise_learning.analysis.PositivityMinSolve(coefficients: dict[str, float], epsilon: Callable[[LinearSystemData], float] | None = None, deltas: Callable[[LinearSystemData], Mapping[Hashable, float]] | None = None, weights: Callable[[LinearSystemData], IndexedMatrix] | None = None, non_negative: bool = False)" modifiers="class">
   Bases: `ModelSolve`
 
   Solves for the [`ModelData`](data-model-data "qiskit_noise_learning.data.ModelData") while minimizing Pauli-Lindblad rate positivity.
@@ -49,9 +49,9 @@ $$
 
   **Raises**
 
-  *   [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError) – If `epsilon`, `deltas` or `weights` is given as a fixed value rather than a policy. Use [`from_constants()`](#qiskit_noise_learning.analysis.PositivityMinSolve.from_constants "qiskit_noise_learning.analysis.PositivityMinSolve.from_constants") for fixed values.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – At solve time, if the `deltas` or `weights` policy produces a label that is not a row of the linear system, or if `deltas` omits one.
-  *   [**RuntimeError**](https://docs.python.org/3/library/exceptions.html#RuntimeError) – At solve time, if the convex solver does not return a solution, for instance because the constraints are infeasible.
+  *   [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – If `epsilon`, `deltas` or `weights` is given as a fixed value rather than a policy. Use [`from_constants()`](#qiskit_noise_learning.analysis.PositivityMinSolve.from_constants "qiskit_noise_learning.analysis.PositivityMinSolve.from_constants") for fixed values.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – At solve time, if the `deltas` or `weights` policy produces a label that is not a row of the linear system, or if `deltas` omits one.
+  *   [**RuntimeError**](https://docs.python.org/3/builtins/exceptions.html#RuntimeError) – At solve time, if the convex solver does not return a solution, for instance because the constraints are infeasible.
 
   ### \_\_init\_\_
 
@@ -105,7 +105,7 @@ $$
 
     **Raises**
 
-    [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – At solve time, if no row of the linear system has a positive, finite uncertainty, leaving nothing to derive tolerances from.
+    [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – At solve time, if no row of the linear system has a positive, finite uncertainty, leaving nothing to derive tolerances from.
   </Function>
 </Class>
 

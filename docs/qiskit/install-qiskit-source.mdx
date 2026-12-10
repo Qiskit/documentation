@@ -1,0 +1,154 @@
+---
+title: Install the Qiskit SDK from source
+description: Learn how to install the development version of Qiskit.
+
+---
+{/* cspell:ignore rustup mimalloc */}
+
+# Install the Qiskit SDK from source
+
+When you install the Qiskit SDK from source, you can access the current development version, instead of using the version in the Python Package Index (PyPI) repository. You can therefore inspect and extend the latest version of the Qiskit code more efficiently.
+
+## Create and activate a new virtual environment
+
+1. Navigate to your project directory and create a minimal environment with only Python installed in it.
+
+        <OperatingSystemTabs>
+          <TabItem value="mac" label="macOS">
+            ```shell
+            python3 -m venv .venv
+            ```
+          </TabItem>
+
+          <TabItem value="linux" label="Linux">
+            ```shell
+            python3 -m venv .venv
+            ```
+          </TabItem>
+
+          <TabItem value="win" label="Windows">
+            ```text
+            python -m venv .venv
+            ```
+          </TabItem>
+         </OperatingSystemTabs>
+
+1. Activate your new environment.
+
+         <OperatingSystemTabs>
+           <TabItem value="mac" label="macOS">
+             ```shell
+             source .venv/bin/activate
+             ```
+           </TabItem>
+
+           <TabItem value="linux" label="Linux">
+             ```shell
+             source .venv/bin/activate
+             ```
+           </TabItem>
+
+           <TabItem value="win" label="Windows">
+             ```text
+             .venv\Scripts\Activate.ps1
+             ```
+           </TabItem>
+         </OperatingSystemTabs>
+
+## Install the Rust compiler
+
+A Rust compiler must be installed on your system to compile Qiskit. To install the Rust compiler, use the cross-platform Rust installer [`rustup`](https://rustup.rs/) or [another install method](https://forge.rust-lang.org/infra/other-installation-methods.html).
+
+## Install Qiskit
+
+<Admonition type="note">
+Qiskit SDK maintains [its own documentation on from-source
+builds](https://github.com/Qiskit/qiskit/blob/main/docs/devguide/contributing.md#installing-qiskit-from-source)
+for developers, which might be more up-to-date than these instructions.
+</Admonition>
+
+Follow these steps to install Qiskit:
+
+1. Clone the Qiskit repository.
+
+```bash
+git clone https://github.com/Qiskit/qiskit.git
+```
+
+2. Change to the `qiskit` directory.
+
+```bash
+cd qiskit
+```
+
+3. (Optional) If you want to run tests or linting checks, install the developer requirements.
+
+```bash
+pip install --group dev
+```
+
+4. Install `qiskit`.  (Optional: read [Configuring the build process](#configuration) for ways you
+  can modify these commands.)
+
+  * **Standard install**.
+
+    Use a [PEP-517-compatible builder][pep517] to build the package.  For example, if using `pip`:
+
+    ```bash
+    pip install .
+    ```
+
+    This builds the compiled extensions in "release" mode by default, with optimizations enabled.
+
+  * **Editable mode**: In this mode, you don't need to reinstall Qiskit when there are code changes
+    to the Python files in the project.
+
+    Use a [PEP-660-compatible builder][pep660] to build the package.  For example, if using `pip`:
+
+    ```bash
+    pip install -e .
+    ```
+
+    This builds the compiled extensions in "debug" mode by default, with optimizations disabled.
+    This will be significantly slower than standard builds of Qiskit.
+
+    <Admonition type="note">
+    If you are working on Rust code in Qiskit, you must manually rebuild the extension modules after
+    changing the Rust files.  You can do this by re-running the `pip install -e .` command.
+    </Admonition>
+
+
+<span id="configuration"></span>
+## Configuring the build process
+
+Qiskit reads several environment variables during its build process, when using a [PEP-517][pep517]
+or [PEP-660][pep660] builder.  You can set these to configure the build.
+
+* `QISKIT_BUILD_PROFILE` (values: `release` or `debug`).
+
+  Choose the build profile.  If unset, then `release` in standard-mode builds and `debug` in
+  editable-mode builds.  `release` turns on optimizations, and is necessary for good performance.
+  `debug` does minimal optimization, and leaves debugging symbols in the compiled extensions.
+
+* `QISKIT_BUILD_WITH_MIMALLOC` (values: `0` or `1`, default `0`).
+
+  If set to `1`, then use [mimalloc](https://github.com/microsoft/mimalloc) as the global allocator
+  in the library, rather than the system default.  Requires a C compiler.
+
+* `QISKIT_NO_CACHE_GATES` (values: `0` or `1`, default `0`).
+
+  If set to `1`, then suppress the runtime caching of Python instruction objects in the internal
+  Rust code.  This is typically more memory-efficient, but in Python-heavy workflows it is less
+  performant.
+
+
+[pep517]: https://peps.python.org/pep-0517/
+[pep660]: https://peps.python.org/pep-0660/
+
+## Next steps
+
+<Admonition type="tip" title="Recommendations">
+  - Read the [contributing guidelines](https://github.com/Qiskit/qiskit/blob/main/CONTRIBUTING.md) to contribute to the open-source Qiskit SDK.
+  - [Run your first quantum circuit](/docs/guides/quick-start).
+  - Try a tutorial, such as [Grover's algorithm](/docs/tutorials/grovers-algorithm).
+</Admonition>

@@ -34,7 +34,11 @@ import { ObjectsInv } from "./objectsInv.js";
 import { Pkg } from "./Pkg.js";
 import { transformSpecialCaseUrl } from "./specialCaseResults.js";
 import { kebabCaseAndShortenPage } from "./normalizeResultUrls.js";
-import { DOCS_BASE_PATH, C_API_BASE_PATH } from "./paths.js";
+import {
+  DOCS_BASE_PATH,
+  C_API_BASE_PATH,
+  PYTHON_API_FOLDERS,
+} from "./paths.js";
 
 export interface Link {
   url: string; // Where the link goes
@@ -56,11 +60,11 @@ function lowerCaseIfMarkdownAnchor(url: string): string {
     return url;
   }
   const [base, anchor] = url.split("#");
-  if (anchor.includes(".")) {
-    return url;
-  }
-  const newAnchor = anchor.toLowerCase();
-  return `${base}#${newAnchor}`;
+  return `${base}#${normalizeSphinxAnchor(anchor)}`;
+}
+
+export function normalizeSphinxAnchor(anchor: string): string {
+  return anchor.includes(".") ? anchor : anchor.toLowerCase();
 }
 
 function hasDefinitionAncestor(node: any): boolean {
@@ -109,12 +113,11 @@ export function normalizeUrl(
 
   // The C API uses the same artifact as the Python API, but all its pages are
   // located under the `cdoc` folder.
-  const pythonApiFolders = ["stubs", "apidocs", "apidoc", "pydoc"];
   const addQiskitPrefix =
     kwargs.pkgName == "qiskit-c" &&
-    pythonApiFolders.some((f) => url.split("/").includes(f));
+    PYTHON_API_FOLDERS.some((f) => url.split("/").includes(f));
 
-  url = removePart(url, "/", [...pythonApiFolders, ".."]);
+  url = removePart(url, "/", [...PYTHON_API_FOLDERS, ".."]);
 
   // Some packages link to the C API via relative `cdoc/` paths
   // (e.g. `../cdoc/qk-circuit.html#c.qk_circuit_new` in the Sphinx artifact, which
@@ -253,10 +256,16 @@ function rewriteQiskitAddonLinks(link: Link) {
   if (!addonName || !Pkg.ADDON_NAMES.includes(addonName)) return;
 
   const anchor = rest.includes("#") ? rest.split("#")[1] : undefined;
-  const pagePath = pathParts.map((s) => removeSuffix(s, ".html")).join("/");
+  // Guide pages on disk use kebab-case slugs (see hrefToSlug in
+  // generateAddonToc.ts), so kebab-case the final segment to match, e.g.
+  // `guides/trim_sqd.html` → `guides/trim-sqd`.
+  const segments = pathParts.map((s) => removeSuffix(s, ".html"));
+  const page = segments.pop();
+  if (page) segments.push(kebabCaseAndShortenPage(page, addonName));
+  const pagePath = segments.join("/");
   const url = anchor
-    ? `/docs/addons/${addonName}/${pagePath}#${anchor}`
-    : `/docs/addons/${addonName}/${pagePath}`;
+    ? `/docs/tools/${addonName}/${pagePath}#${anchor}`
+    : `/docs/tools/${addonName}/${pagePath}`;
   const newText = link.url === link.text ? url : undefined;
   return { url, text: newText };
 }

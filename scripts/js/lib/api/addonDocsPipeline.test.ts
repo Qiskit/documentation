@@ -17,7 +17,11 @@ import { mkdtemp, readFile, mkdir, copyFile } from "fs/promises";
 import { globby } from "globby";
 import { expect, test } from "@playwright/test";
 
-import { runAddonDocsPipeline } from "./addonDocsPipeline.js";
+import {
+  resolveParentRelativeLinks,
+  runAddonDocsPipeline,
+} from "./addonDocsPipeline.js";
+import { HtmlToMdResultWithUrl } from "./HtmlToMdResult.js";
 import { Pkg, ReleaseNotesConfig } from "./Pkg.js";
 
 // Snapshot test for the addon non-API docs pipeline. If output changes
@@ -25,8 +29,9 @@ import { Pkg, ReleaseNotesConfig } from "./Pkg.js";
 //
 // The fixture under `testdata/qiskit-addon-smoke/` covers the pipeline's key
 // concerns: article extraction, relative-apidocs link rewriting, cross-package
-// stub resolution via `ObjectsInv.loadPublishedApis`, notebook processing, and
-// image routing to `public/docs/images/addons/{pkg}/`.
+// stub resolution via `ObjectsInv.loadPublishedApis`, notebook processing
+// (including relative links between the `guides/` notebooks), and image routing
+// to `public/docs/images/tools/{pkg}/`.
 
 const FIXTURE_DIR = "scripts/js/lib/api/testdata/qiskit-addon-smoke";
 const PUBLISHED_APIS_SEED =
@@ -36,7 +41,7 @@ test("qiskit-addon-smoke addon docs pipeline", async ({}, testInfo) => {
   testInfo.snapshotSuffix = "";
 
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), "addon-smoke-"));
-  const docsBaseFolder = path.join(tmpDir, "docs", "addons");
+  const docsBaseFolder = path.join(tmpDir, "docs", "tools");
   const publicBaseFolder = path.join(tmpDir, "public", "docs");
 
   // Seed public/docs/api/<pkg>/objects.inv so that loadPublishedApis()
@@ -71,14 +76,14 @@ test("qiskit-addon-smoke addon docs pipeline", async ({}, testInfo) => {
 
   // Invariant: the addon pipeline must never write API-shaped output under its
   // own docs root. Guards against the class of bug that produced the stray
-  // `docs/addons/api/qiskit-addon-obp/` directory in the repo.
+  // `docs/tools/api/qiskit-addon-obp/` directory in the repo.
   const strayUnderAddonsApi = await globby([`${docsBaseFolder}/api/**`]);
   expect(
     strayUnderAddonsApi,
-    "addon pipeline must not write to docs/addons/api/**",
+    "addon pipeline must not write to docs/tools/api/**",
   ).toEqual([]);
 
-  // Invariant: addon images must land under `public/docs/images/addons/{pkg}/`,
+  // Invariant: addon images must land under `public/docs/images/tools/{pkg}/`,
   // not under `public/docs/images/api/{pkg}/`. The inverse was the bug before
   // `saveImages` was parameterized.
   const imagesUnderApi = await globby([`${publicBaseFolder}/images/api/**`]);
@@ -88,11 +93,11 @@ test("qiskit-addon-smoke addon docs pipeline", async ({}, testInfo) => {
   ).toEqual([]);
 
   const imagesUnderAddons = await globby([
-    `${publicBaseFolder}/images/addons/**`,
+    `${publicBaseFolder}/images/tools/**`,
   ]);
   expect(
     imagesUnderAddons.length,
-    "addon-run images must land under public/docs/images/addons/**",
+    "addon-run images must land under public/docs/images/tools/**",
   ).toBeGreaterThan(0);
 
   // --- Snapshot of every generated file under the addon output folder ---
@@ -107,4 +112,77 @@ test("qiskit-addon-smoke addon docs pipeline", async ({}, testInfo) => {
     const fileName = path.parse(file).name;
     expect(contents).toMatchSnapshot(fileName);
   }
+});
+
+test.describe("resolveParentRelativeLinks", () => {
+  const pkg = new Pkg({
+    name: "my-addon",
+    title: "My Addon",
+    version: "1.2.0",
+    versionWithoutPatch: "1.2",
+    type: "latest",
+    language: "Python",
+    releaseNotesConfig: new ReleaseNotesConfig({ enabled: false }),
+    kebabCaseAndShortenUrls: true,
+  });
+  const ingestedFiles = [
+    "index.html",
+    "install.html",
+    "guides/index.html",
+    "guides/fermi_hubbard.ipynb",
+    "how_tos/foo.html",
+  ];
+
+  function resolve(markdown: string, url = "/my-addon/guides/my_guide") {
+    const results = [{ markdown, url }] as HtmlToMdResultWithUrl[];
+    resolveParentRelativeLinks(results, pkg, ingestedFiles);
+    return results[0].markdown;
+  }
+
+  test("../ link to a page in a parent folder", () => {
+    expect(resolve("[a](../install)")).toBe(
+      "[a](/docs/tools/my-addon/install)",
+    );
+  });
+
+  test("../ link into a sibling folder is kebab-cased", () => {
+    expect(resolve("[a](../how_tos/foo)")).toBe(
+      "[a](/docs/tools/my-addon/how_tos/foo)",
+    );
+    expect(
+      resolve("[a](../guides/fermi_hubbard)", "/my-addon/how_tos/foo"),
+    ).toBe("[a](/docs/tools/my-addon/guides/fermi-hubbard)");
+  });
+
+  test("index pages map to their directory", () => {
+    expect(resolve("[a](../index)")).toBe("[a](/docs/tools/my-addon)");
+  });
+
+  test("anchors follow the same casing rules as other links", () => {
+    expect(resolve("[a](../install#Some-Heading)")).toBe(
+      "[a](/docs/tools/my-addon/install#some-heading)",
+    );
+    expect(resolve("[a](../install#my_addon.Foo)")).toBe(
+      "[a](/docs/tools/my-addon/install#my_addon.Foo)",
+    );
+  });
+
+  test("links into the API reference keep their existing mapping", () => {
+    expect(resolve("[a](../apidocs/my_addon.Foo)")).toBe(
+      "[a](/docs/api/my-addon/foo)",
+    );
+  });
+
+  test("leaves other links unchanged", () => {
+    for (const link of [
+      "[a](sibling)",
+      "[a](#local)",
+      "[a](https://example.com/../x)",
+      "[a](/docs/api/qiskit)",
+      "[a](../not_published)",
+      "[a](../../outside)",
+    ]) {
+      expect(resolve(link)).toBe(link);
+    }
+  });
 });

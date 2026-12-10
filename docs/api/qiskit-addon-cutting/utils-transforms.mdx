@@ -47,12 +47,12 @@ Functions for manipulating quantum circuits.
 
   **Parameters**
 
-  *   **circuit** (QuantumCircuit) – The circuit to separate into disconnected subcircuits
-  *   **partition\_labels** (Sequence\[Hashable] | None) – A sequence of length `num_qubits`. Qubits with the same label will end up in the same subcircuit.
+  *   **circuit** ([`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – The circuit to separate into disconnected subcircuits
+  *   **partition\_labels** ([`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – A sequence of length `num_qubits`. Qubits with the same label will end up in the same subcircuit.
 
   **Return type**
 
-  SeparatedCircuits
+  [`SeparatedCircuits`](#qiskit_addon_cutting.utils.transforms.SeparatedCircuits "qiskit_addon_cutting.utils.transforms.SeparatedCircuits")
 
   **Returns**
 
@@ -60,8 +60,8 @@ Functions for manipulating quantum circuits.
 
   **Raises**
 
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – The number of partition labels does not equal the number of qubits in the input circuit.
-  *   [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – Operation spans more than one partition.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The number of partition labels does not equal the number of qubits in the input circuit.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – Operation spans more than one partition.
 </Function>
 
 ### SeparatedCircuits
@@ -77,8 +77,8 @@ Functions for manipulating quantum circuits.
 
   **Parameters**
 
-  *   **subcircuits** ([*dict*](https://docs.python.org/3/library/stdtypes.html#dict)*\[Hashable, QuantumCircuit]*)
-  *   **qubit\_map** ([*list*](https://docs.python.org/3/library/stdtypes.html#list)*\[*[*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple)*\[Hashable,* [*int*](https://docs.python.org/3/library/functions.html#int)*] |* [*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple)*\[None, None]]*)
+  *   **subcircuits** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)*\[*[*Hashable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable)*,* [*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)*]*)
+  *   **qubit\_map** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*Hashable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable)*,* [*int*](https://docs.python.org/3/builtins/functions.html#int)*] |* [*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[None, None]]*)
 
   #### count
 
@@ -96,13 +96,17 @@ Functions for manipulating quantum circuits.
 
   #### qubit\_map
 
-  <Attribute id="qiskit_addon_cutting.utils.transforms.SeparatedCircuits.qubit_map" attributeTypeHint="list[tuple[Hashable, int] | tuple[None, None]]">
+  <Attribute id="qiskit_addon_cutting.utils.transforms.SeparatedCircuits.qubit_map">
+    Type: [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable), [`int`](https://docs.python.org/3/builtins/functions.html#int)] | [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`None`](https://docs.python.org/3/builtins/constants.html#None), [`None`](https://docs.python.org/3/builtins/constants.html#None)]]
+
     Alias for field number 1
   </Attribute>
 
   #### subcircuits
 
-  <Attribute id="qiskit_addon_cutting.utils.transforms.SeparatedCircuits.subcircuits" attributeTypeHint="dict[Hashable, QuantumCircuit]">
+  <Attribute id="qiskit_addon_cutting.utils.transforms.SeparatedCircuits.subcircuits">
+    Type: [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)\[[`Hashable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Hashable), [`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)]
+
     Alias for field number 0
   </Attribute>
 </Class>
