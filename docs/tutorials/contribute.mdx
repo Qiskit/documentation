@@ -3,32 +3,21 @@ title: Contribute a tutorial
 description: Learn which tutorials the community can contribute, the requirements for each kind of tutorial, and how to propose one
 ---
 
-{/* cspell:ignore Birkhoff Danve Floquet initio Keerthi Kumaran Loschmidt Parth Polaron QOBLIB Steane VASP VLSI */}
+{/* cspell:ignore Birkhoff Danve Floquet initio Keerthi Kumaran Loschmidt Parth Polaron QOBLIB Steane uncomputation VASP VLSI */}
 
 # Contribute a tutorial
 
 Tutorials on IBM Quantum&reg; Platform are open to community contributions. This page explains which tutorials you can contribute, what each kind of tutorial must show, and how to propose one.
 
-Every tutorial belongs to a domain: optimization, Hamiltonian simulation, quantum machine learning, partial differential equations, or quantum computing research tools. In the application domains, each tutorial is either Foundational or Applied:
-
-- **Foundational tutorials** teach the core ideas and canonical methods of a domain. They use well-known teaching problems, so that the method is the focus rather than the problem.
-- **Applied tutorials** are built around a specific goal: solving a particular problem from the problem classes on this page, or applying a specialized technique or tool in the setting where it can be used successfully. They assume strong familiarity with the fundamentals.
-
-In short, Foundational tutorials show how to use a method or tool, and Applied tutorials show the best current results on a specific problem.
-
-Quantum computing research tools tutorials teach general-purpose techniques that tutorials in every domain use, such as compilation and error mitigation. Instead of being Foundational or Applied, each one belongs to a [topic category](#quantum-computing-research-tools).
-
 ## What you can contribute
 
-Optimization, Hamiltonian simulation, and quantum machine learning are open to both Foundational and Applied tutorials:
+Community tutorials show how to solve the problems that the IBM Quantum working groups have identified as important, with the best methods available today. You can contribute the following kinds of tutorials:
 
-| Domain | Foundational tutorials | Applied tutorials |
-| --- | --- | --- |
-| [Optimization](#optimization) | 1 problem class | 10 problem classes |
-| [Hamiltonian simulation](#hamiltonian-simulation) | 3 problem classes | 8 problem classes |
-| [Quantum machine learning](#quantum-machine-learning) | 4 problem classes | 3 problem classes |
+- **Applied tutorials** solve a real instance of one of the [problem classes](#problem-classes) in optimization, Hamiltonian simulation, or quantum machine learning.
+- **Quantum computing research tools tutorials** show a general-purpose technique, such as error mitigation or benchmarking, at a scale where it matters. They cover one of the [topics we're seeking](#quantum-computing-research-tools).
+- **Improvements to an existing tutorial** fix a tutorial, or improve its results on the same problem, such as reaching a larger scale or better accuracy. You can propose an improvement to any tutorial.
 
-You can submit contributions to the [Quantum computing research tools](#quantum-computing-research-tools) tutorials in five topic categories, from building blocks to error correction.
+To learn how the tutorials are organized, including the difference between Foundational and Applied tutorials, see the [Tutorials](/docs/tutorials) overview.
 
 Community contributions to the [Partial differential equations](/docs/tutorials/differential-equations) tutorials are not yet open. Once contributing is open, the relevant problem classes will be added to this page.
 
@@ -41,11 +30,11 @@ Your tutorial must do the following:
 - Verify a small instance against a known answer (exact, analytic, or published) within a stated tolerance before scaling up.
 - Run on IBM Quantum hardware at about 50 qubits or more, and report the error mitigation settings and QPU time.
 
-Beyond these, each kind of tutorial covers different ground and meets a different bar:
+Beyond these, each kind of tutorial meets a different bar:
 
-- **Foundational tutorials** teach how to use a method or tool on one of the domain's [foundational problem classes](#problem-classes), show its trade-offs against a default approach, and point readers to where the method leads next.
 - **Applied tutorials** solve a real instance from a [problem class](#problem-classes). They compare against a classical method and meet a state-of-the-art bar.
-- **Quantum computing research tools tutorials** teach a technique from one of the [topic categories](#quantum-computing-research-tools), compare it against the category's default approach, and point readers to where the technique leads next.
+- **Quantum computing research tools tutorials** apply a technique from one of the [topics we're seeking](#quantum-computing-research-tools) at a scale where it makes a measurable difference, compare it against the category's default approach, and point readers to where the technique leads next. A tutorial that mainly introduces an IBM Quantum tool, addon, or function doesn't meet this bar.
+- **Improvements** fix an existing tutorial, such as by replacing deprecated code, or measurably improve its results on the same problem and metric. They keep the tutorial's purpose and the tools that it shows how to use.
 
 For the detailed requirements and how reviewers check them, see the [guide to adding tutorials](https://github.com/Qiskit/documentation/blob/main/adding-tutorials.md).
 
@@ -71,95 +60,430 @@ You can use AI tools to help write your tutorial, but you're responsible for eve
 
 ## Problem classes
 
-For optimization, Hamiltonian simulation, and quantum machine learning, this section lists the foundational problem classes for Foundational tutorials and the problem classes for Applied tutorials. For quantum computing research tools, it lists the topic categories. Each table shows the tutorials that already cover each class or category, and the community members who contributed to it. To propose a new problem class or topic category, open a [proposal](#how-to-propose-a-tutorial) and explain the gap it fills.
+This section lists the problem classes for Applied tutorials in optimization, Hamiltonian simulation, and quantum machine learning, and the topics we're seeking in quantum computing research tools. Expand a problem class or topic category to see its description, the tutorials that already cover it, and the community members who contributed to it. To propose a new problem class or topic, open a [proposal](#how-to-propose-a-tutorial) and explain the gap it fills.
 
 ### Optimization
 
-Foundational tutorials target the following problem class:
-
-| Problem class | Description | Existing tutorials | Community contributors |
-| --- | --- | --- | --- |
-| Max-cut | Partition a graph's nodes into two sets to maximize the weight of the edges between them | <ul><li>[Quantum approximate optimization algorithm](/docs/tutorials/quantum-approximate-optimization-algorithm)</li><li>[Advanced techniques for QAOA](/docs/tutorials/advanced-techniques-for-qaoa)</li><li>[Warm-start QAOA with the Optimization Mapper Qiskit addon](/docs/tutorials/warm-start-qaoa)</li><li>[Pauli correlation encoding to reduce max-cut requirements](/docs/tutorials/pauli-correlation-encoding-for-qaoa)</li></ul> | None yet |
-
 Applied tutorials target one of the ten problem classes in the [Quantum Optimization Benchmarking Library (QOBLIB)](https://arxiv.org/abs/2504.03832):
 
-| Problem class | Description | Existing tutorials | Community contributors |
-| --- | --- | --- | --- |
-| Market split | Multi-dimensional subset sum | <ul><li>[Solve the Market Split problem with Kipu Quantum's Iskay Quantum Optimizer](/docs/tutorials/solve-market-split-problem-with-iskay-quantum-optimizer)</li><li>[Solve the market split problem with the ParityQC Parity Twine Optimizer](/docs/tutorials/parity-twine-optimizer-ms)</li></ul> | None yet |
-| Low autocorrelation binary sequences | Radar and communications sequence design | None yet | None yet |
-| Minimum Birkhoff decomposition | Doubly stochastic matrix decomposition | None yet | None yet |
-| Steiner tree packing | VLSI design and wire routing | None yet | None yet |
-| Sports tournament scheduling | Constraint satisfaction | None yet | None yet |
-| Portfolio optimization | Multi-period portfolios with transaction costs and short selling | <ul><li>[Dynamic portfolio optimization with Global Data Quantum's Portfolio Optimizer](/docs/tutorials/global-data-quantum-optimizer)</li></ul> | None yet |
-| Maximum independent set | Unweighted maximum independent set on graphs | <ul><li>[Find the Maximum Independent Set with the Aqarios Constrained Quantum Optimizer](/docs/tutorials/find-the-maximum-independent-set-with-aqarios-constrained-quantum-optimizer)</li><li>[Solve a maximum independent set problem with more variables than qubits using JIJ's SQOA Solver](/docs/tutorials/maximum-independent-set-jij-sqoa)</li></ul> | None yet |
-| Network design | Telecommunications network planning | None yet | None yet |
-| Vehicle routing | Vehicle routing with time windows and knapsack constraints | None yet | None yet |
-| Topology design | Graph golf (the degree-diameter problem) | None yet | None yet |
+<Accordion>
+<AccordionItem title="Market split">
+
+Multi-dimensional subset sum.
+
+**Existing tutorials:**
+
+- [Solve the Market Split problem with Kipu Quantum's Iskay Quantum Optimizer](/docs/tutorials/solve-market-split-problem-with-iskay-quantum-optimizer)
+- [Solve the market split problem with the ParityQC Parity Twine Optimizer](/docs/tutorials/parity-twine-optimizer-ms)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Low autocorrelation binary sequences">
+
+Radar and communications sequence design.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Minimum Birkhoff decomposition">
+
+Doubly stochastic matrix decomposition.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Steiner tree packing">
+
+VLSI design and wire routing.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Sports tournament scheduling">
+
+Constraint satisfaction.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Portfolio optimization">
+
+Multi-period portfolios with transaction costs and short selling.
+
+**Existing tutorials:**
+
+- [Dynamic portfolio optimization with Global Data Quantum's Portfolio Optimizer](/docs/tutorials/global-data-quantum-optimizer)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Maximum independent set">
+
+Unweighted maximum independent set on graphs.
+
+**Existing tutorials:**
+
+- [Find the Maximum Independent Set with the Aqarios Constrained Quantum Optimizer](/docs/tutorials/find-the-maximum-independent-set-with-aqarios-constrained-quantum-optimizer)
+- [Solve a maximum independent set problem with more variables than qubits using JIJ's SQOA Solver](/docs/tutorials/maximum-independent-set-jij-sqoa)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Network design">
+
+Telecommunications network planning.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Vehicle routing">
+
+Vehicle routing with time windows and knapsack constraints.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Topology design">
+
+Graph golf (the degree-diameter problem).
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+</Accordion>
 
 ### Hamiltonian simulation
 
 The [Hamiltonian simulation problem classes](https://github.com/Qiskit/documentation/blob/main/tutorial-problem-classes.md#hamiltonian-simulation) define each class in detail.
 
-Foundational tutorials target one of the following problem classes, which group related systems:
+<Accordion>
+<AccordionItem title="Electron-phonon dynamics">
 
-| Problem class | Description | Existing tutorials | Community contributors |
-| --- | --- | --- | --- |
-| Molecular electronic structure | Ground-state energies of molecules, from N<sub>2</sub> in a minimal basis to strongly correlated molecules across geometries | <ul><li>[Sample-based quantum diagonalization of a chemistry Hamiltonian](/docs/tutorials/sample-based-quantum-diagonalization)</li><li>[SqDRIFT algorithm for ground state estimation](/docs/tutorials/sqdrift)</li></ul> | None yet |
-| Nuclear structure | Ground-state energies of nuclei in the shell model | <ul><li>[Pooled sample-based quantum diagonalization of a nuclear Hamiltonian](/docs/tutorials/nuclear-sqd-pooled)</li></ul> | None yet |
-| Spin chains | Ground-state energies and time evolution of one-dimensional Heisenberg-type and Ising chains | <ul><li>[Krylov quantum diagonalization of lattice Hamiltonians](/docs/tutorials/krylov-quantum-diagonalization)</li><li>[Ground-state energy estimation of the Heisenberg chain with VQE](/docs/tutorials/spin-chain-vqe)</li><li>[Multi-product formulas to reduce Trotter error](/docs/tutorials/multi-product-formula)</li><li>[Approximate quantum compilation for time evolution circuits](/docs/tutorials/approximate-quantum-compilation-for-time-evolution)</li><li>[Operator backpropagation (OBP) for estimation of expectation values](/docs/tutorials/operator-back-propagation)</li><li>[Simulate time evolution of the transverse-field Ising model](/docs/tutorials/time-evolution)</li></ul> | None yet |
+Real-time dynamics of electrons coupled to lattice vibrations, such as polaron formation after a quench.
 
-Applied tutorials target one of the following problem classes:
+**Existing tutorials:**
 
-| Problem class | Description | Existing tutorials | Community contributors |
-| --- | --- | --- | --- |
-| Electron-phonon dynamics | Real-time dynamics of electrons coupled to lattice vibrations, such as polaron formation after a quench | None yet | None yet |
-| Lattice gauge real-time dynamics | Real-time dynamics of lattice gauge theories, such as string breaking and hadron dynamics | <ul><li>[Observation of robust and coherent non-Abelian hadron dynamics on noisy quantum processors](/docs/tutorials/loop-string-hadron-dynamics)</li></ul> | None yet |
-| Chaotic Hamiltonian | Scrambling in chaotic many-body systems, such as the SYK model, measured by out-of-time-order correlators and the spectral form factor | None yet | None yet |
-| Frustrated magnets | Ground-state and finite-temperature properties of spin systems with competing interactions | None yet | None yet |
-| Kicked and Floquet spin dynamics | Dynamics of periodically driven spin systems, such as kicked Ising models | <ul><li>[Simulation of kicked Ising Hamiltonian with dynamic circuits](/docs/tutorials/dc-hex-ising)</li><li>[Transverse-Field Ising Model with Q-CTRL's Performance Management](/docs/tutorials/transverse-field-ising-model)</li><li>[Simulate 2D tilted-field Ising with the QESEM function](/docs/tutorials/qedma-2d-ising-with-qesem)</li><li>[Simulate a kicked Ising model with the TEM function](/docs/tutorials/simulate-kicked-ising-tem)</li><li>[Onset of ergodicity across scales](/docs/tutorials/onset-of-ergodicity)</li><li>[Trotterized time evolution of the 2D tilted-field Ising model with LTM AI-QEM](/docs/tutorials/trotterized-time-evolution-ltm)</li></ul> | None yet |
-| Symmetric spin dynamics | Dynamical structure factors of spin systems with symmetries, as measured in neutron scattering | <ul><li>[Simulate neutron scattering in quantum materials with quantum circuits](/docs/tutorials/simulate-neutron-scattering)</li><li>[Simulate neutron scattering with an AQC + Trotter dynamics Serverless workflow](/docs/tutorials/simulate-neutron-scattering-with-a-serverless-workflow)</li></ul> | <ul><li>Yi-Ting Lee (University of Illinois Urbana-Champaign)</li><li>Keerthi Kumaran (Purdue University)</li><li>Parth Danve (University of Connecticut)</li></ul> |
-| Doped 2D Fermi-Hubbard dynamics | Charge and spin dynamics of the doped two-dimensional Fermi-Hubbard model after a quench | None yet | None yet |
-| Quantum impurity models | Green's functions of impurity models, such as the Anderson impurity model | <ul><li>[Sample-based Krylov quantum diagonalization of a fermionic lattice model](/docs/tutorials/sample-based-krylov-quantum-diagonalization) (ground state only)</li></ul> | None yet |
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Lattice gauge real-time dynamics">
+
+Real-time dynamics of lattice gauge theories, such as string breaking and hadron dynamics.
+
+**Existing tutorials:**
+
+- [Observation of robust and coherent non-Abelian hadron dynamics on noisy quantum processors](/docs/tutorials/loop-string-hadron-dynamics)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Chaotic Hamiltonian">
+
+Scrambling in chaotic many-body systems, such as the SYK model, measured by out-of-time-order correlators and the spectral form factor.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Frustrated magnets">
+
+Ground-state and finite-temperature properties of spin systems with competing interactions.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Kicked and Floquet spin dynamics">
+
+Dynamics of periodically driven spin systems, such as kicked Ising models.
+
+**Existing tutorials:**
+
+- [Simulation of kicked Ising Hamiltonian with dynamic circuits](/docs/tutorials/dc-hex-ising)
+- [Transverse-Field Ising Model with Q-CTRL's Performance Management](/docs/tutorials/transverse-field-ising-model)
+- [Simulate 2D tilted-field Ising with the QESEM function](/docs/tutorials/qedma-2d-ising-with-qesem)
+- [Simulate a kicked Ising model with the TEM function](/docs/tutorials/simulate-kicked-ising-tem)
+- [Onset of ergodicity across scales](/docs/tutorials/onset-of-ergodicity)
+- [Trotterized time evolution of the 2D tilted-field Ising model with LTM AI-QEM](/docs/tutorials/trotterized-time-evolution-ltm)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Symmetric spin dynamics">
+
+Dynamical structure factors of spin systems with symmetries, as measured in neutron scattering.
+
+**Existing tutorials:**
+
+- [Simulate neutron scattering in quantum materials with quantum circuits](/docs/tutorials/simulate-neutron-scattering)
+- [Simulate neutron scattering with an AQC + Trotter dynamics Serverless workflow](/docs/tutorials/simulate-neutron-scattering-with-a-serverless-workflow)
+
+**Community contributors:**
+
+- Yi-Ting Lee (University of Illinois Urbana-Champaign)
+- Keerthi Kumaran (Purdue University)
+- Parth Danve (University of Connecticut)
+
+</AccordionItem>
+<AccordionItem title="Doped 2D Fermi-Hubbard dynamics">
+
+Charge and spin dynamics of the doped two-dimensional Fermi-Hubbard model after a quench.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Quantum impurity models">
+
+Green's functions of impurity models, such as the Anderson impurity model.
+
+**Existing tutorials:**
+
+- [Sample-based Krylov quantum diagonalization of a fermionic lattice model](/docs/tutorials/sample-based-krylov-quantum-diagonalization) (ground state only)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+</Accordion>
 
 ### Quantum machine learning
 
 The [quantum machine learning problem classes](https://github.com/Qiskit/documentation/blob/main/tutorial-problem-classes.md#quantum-machine-learning) define each class in detail. Applied classes are problems where the best classical methods already struggle at the sizes current hardware can reach, so learning from quantum data counts only when that data comes from states or dynamics too large to simulate classically.
 
-Foundational tutorials target one of the following problem classes:
+<Accordion>
+<AccordionItem title="Quantum property prediction">
 
-| Problem class | Description | Existing tutorials | Community contributors |
-| --- | --- | --- | --- |
-| Classical data classification | Train a quantum classifier, such as a quantum kernel, on a small or real-world classical dataset, and compare against a matched classical model | <ul><li>[Quantum kernel training](/docs/tutorials/quantum-kernel-training)</li><li>[Enhance feature classification using projected quantum kernels](/docs/tutorials/projected-quantum-kernels)</li></ul> | None yet |
-| Time-series prediction | Forecast future values of a classical time series with a quantum model, such as a quantum reservoir, and compare against a matched classical model | None yet | None yet |
-| Quantum phase classification | Classify phases of matter from measurements of quantum states, and compare against classical machine learning on classical shadows | None yet | None yet |
-| Group-structured classification | Classify data with group structure, where covariant quantum kernels apply | None yet | None yet |
+Predict properties of quantum states from measurements, when the states come from circuits too large to simulate classically.
 
-Applied tutorials target one of the following problem classes:
+**Existing tutorials:**
 
-| Problem class | Description | Existing tutorials | Community contributors |
-| --- | --- | --- | --- |
-| Quantum property prediction | Predict properties of quantum states from measurements, when the states come from circuits too large to simulate classically | None yet | None yet |
-| Hamiltonian learning | Learn the unknown parameters of a Hamiltonian from measurements of dynamics too large to simulate classically | None yet | None yet |
-| Generative learning of hard distributions | Learn to sample from distributions that are hard to sample classically | None yet | None yet |
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Hamiltonian learning">
+
+Learn the unknown parameters of a Hamiltonian from measurements of dynamics too large to simulate classically.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Generative learning of hard distributions">
+
+Learn to sample from distributions that are hard to sample classically.
+
+**Existing tutorials:**
+
+None yet.
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+</Accordion>
 
 ### Quantum computing research tools
 
-Quantum computing research tools tutorials belong to one of the following topic categories instead of a problem class. The first four categories follow the order that you meet them in when you run circuits on hardware.
+Quantum computing research tools tutorials don't target a problem class. Instead, they cover one of the following topics, grouped by topic category. The first four categories follow the order that you meet them in when you run circuits on hardware.
 
-| Topic category | Description | Existing tutorials | Community contributors |
-| --- | --- | --- | --- |
-| Building blocks | Prepare states and entanglement, and run the standard subroutines that larger algorithms are built from, such as phase estimation and amplitude amplification | <ul><li>[CHSH inequality](/docs/tutorials/chsh-inequality)</li><li>[Grover's algorithm](/docs/tutorials/grovers-algorithm)</li><li>[Shor's algorithm](/docs/tutorials/shors-algorithm)</li><li>[Quantum Phase Estimation with Q-CTRL's quantum functions](/docs/tutorials/quantum-phase-estimation-qctrl)</li></ul> | None yet |
-| Characterization and benchmarking | Measure how well a device, or a state prepared on it, performs | <ul><li>[Refresh backend properties with real-time benchmarking](/docs/tutorials/refresh-backend-properties-with-real-time-benchmarking)</li><li>[Benchmark dynamic circuits with cut Bell pairs](/docs/tutorials/edc-cut-bell-pair-benchmarking)</li><li>[Benchmark QFT process fidelity with Orbit by Quantum Elements](/docs/tutorials/quantum-elements-orbit-qft-with-dynamic-circuits)</li><li>[Shadow tomography of the Greenberger-Horne-Zeilinger state](/docs/tutorials/shadow-tomography)</li><li>[Learn noisy quantum states with classical shadows](/docs/tutorials/classical-shadows)</li><li>[Tools to profile, customize, and inspect experiments](/docs/tutorials/profiling-tools)</li></ul> | None yet |
-| Compilation and circuit synthesis | Map circuits to hardware through layout, routing, circuit synthesis, native gates, and dynamic circuits for long-range gates | <ul><li>[Transpilation optimization with SABRE](/docs/tutorials/transpilation-optimizations-with-sabre)</li><li>[Qiskit AI-powered transpiler introduction](/docs/tutorials/ai-transpiler-introduction)</li><li>[Compilation methods for Hamiltonian simulation circuits](/docs/tutorials/compilation-methods-for-hamiltonian-simulation-circuits)</li><li>[Quantum kernels with fractional gates](/docs/tutorials/fractional-gates)</li><li>[Long-range entanglement with dynamic circuits](/docs/tutorials/long-range-entanglement)</li><li>[Circuit cutting for depth reduction](/docs/tutorials/depth-reduction-with-circuit-cutting)</li><li>[Wire cutting for expectation values estimation](/docs/tutorials/wire-cutting)</li><li>[Circuit cutting for periodic boundary conditions](/docs/tutorials/periodic-boundary-conditions-with-circuit-cutting)</li></ul> | None yet |
-| Error mitigation to error correction | Handle noise along a continuous path, from mitigating errors with extra sampling and post-processing to detecting and correcting them with extra qubits or checks | <ul><li>[Readout error mitigation for the Sampler primitive using M3](/docs/tutorials/readout-error-mitigation-sampler)</li><li>[Combine error mitigation options with the Estimator primitive](/docs/tutorials/combine-error-mitigation-techniques)</li><li>[Utility-scale error mitigation with probabilistic error amplification](/docs/tutorials/probabilistic-error-amplification)</li><li>[Probabilistic error cancellation with shaded lightcones](/docs/tutorials/pec-with-shaded-lightcones)</li><li>[Improve expectation values with propagated noise absorption (PNA)](/docs/tutorials/propagated-noise-absorption)</li><li>[Repetition codes](/docs/tutorials/repetition-codes)</li><li>[Low-overhead error detection with spacetime codes](/docs/tutorials/spacetime-codes)</li><li>[Probabilistic error cancellation with logical noise models](/docs/tutorials/probabilistic-error-cancellation-with-logical-noise-models)</li><li>[Estimate an operator Loschmidt echo without classical verification](/docs/tutorials/operator-loschmidt-echo)</li><li>[Error-detected preparation of the W state with dynamic circuits](/docs/tutorials/error-detected-w-state)</li></ul> | None yet |
-| HPC integration | Run quantum workloads from high-performance computing (HPC) schedulers and classical workflows | <ul><li>[Run quantum workloads with QRMI](/docs/tutorials/run-quantum-workloads-with-qrmi)</li><li>[Manage a quantum-centric supercomputing workflow with QCSC-Prefect](/docs/tutorials/manage-qcsc-workflow-with-qcsc-prefect)</li></ul> | None yet |
+<Accordion>
+<AccordionItem title="Building blocks">
 
-The following topics fill known gaps in the catalog:
+Prepare states and entanglement, and run the standard subroutines that larger algorithms are built from, such as phase estimation and amplitude amplification.
 
-- **Building blocks:** phase estimation at scale without vendor tools, such as iterative phase estimation with dynamic circuits.
-- **Characterization and benchmarking:** device benchmarking with cross-entropy benchmarking and random circuit sampling, and fidelity estimation and certification of large entangled states, such as GHZ and graph states.
-- **Error mitigation to error correction:** predicting how noise affects a workload and choosing mitigation settings before running it on hardware, such as with the [Noisy Estimator Analyzer Tool (NEAT)](/docs/ibm-quantum-compute/debug-qiskit-runtime-jobs), and error correction beyond the repetition code, such as syndrome extraction for the Steane code or the distance-3 surface code.
-- **HPC integration:** workflows that run their quantum and classical steps together on an HPC system, such as a materials workflow that combines a quantum calculation with the Vienna Ab initio Simulation Package (VASP).
+**Topics we're seeking:**
+
+- Phase estimation at scale without vendor tools, such as iterative phase estimation with dynamic circuits
+
+**Existing tutorials:**
+
+- [CHSH inequality](/docs/tutorials/chsh-inequality)
+- [Grover's algorithm](/docs/tutorials/grovers-algorithm)
+- [Shor's algorithm](/docs/tutorials/shors-algorithm)
+- [Quantum Phase Estimation with Q-CTRL's quantum functions](/docs/tutorials/quantum-phase-estimation-qctrl)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Characterization and benchmarking">
+
+Measure how well a device, or a state prepared on it, performs.
+
+**Topics we're seeking:**
+
+- Device benchmarking with cross-entropy benchmarking and random circuit sampling
+- Fidelity estimation and certification of large entangled states, such as GHZ and graph states
+
+**Existing tutorials:**
+
+- [Refresh backend properties with real-time benchmarking](/docs/tutorials/refresh-backend-properties-with-real-time-benchmarking)
+- [Benchmark dynamic circuits with cut Bell pairs](/docs/tutorials/edc-cut-bell-pair-benchmarking)
+- [Benchmark QFT process fidelity with Orbit by Quantum Elements](/docs/tutorials/quantum-elements-orbit-qft-with-dynamic-circuits)
+- [Shadow tomography of the Greenberger-Horne-Zeilinger state](/docs/tutorials/shadow-tomography)
+- [Learn noisy quantum states with classical shadows](/docs/tutorials/classical-shadows)
+- [Tools to profile, customize, and inspect experiments](/docs/tutorials/profiling-tools)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Compilation and circuit synthesis">
+
+Map circuits to hardware through layout, routing, circuit synthesis, native gates, and dynamic circuits for long-range gates.
+
+**Topics we're seeking:**
+
+- Synthesis of multi-controlled gates and reversible arithmetic at scale, such as using clean or dirty ancilla qubits, or mid-circuit measurement for uncomputation, to reduce two-qubit depth compared with the default synthesis
+
+**Existing tutorials:**
+
+- [Transpilation optimization with SABRE](/docs/tutorials/transpilation-optimizations-with-sabre)
+- [Qiskit AI-powered transpiler introduction](/docs/tutorials/ai-transpiler-introduction)
+- [Compilation methods for Hamiltonian simulation circuits](/docs/tutorials/compilation-methods-for-hamiltonian-simulation-circuits)
+- [Quantum kernels with fractional gates](/docs/tutorials/fractional-gates)
+- [Long-range entanglement with dynamic circuits](/docs/tutorials/long-range-entanglement)
+- [Circuit cutting for depth reduction](/docs/tutorials/depth-reduction-with-circuit-cutting)
+- [Wire cutting for expectation values estimation](/docs/tutorials/wire-cutting)
+- [Circuit cutting for periodic boundary conditions](/docs/tutorials/periodic-boundary-conditions-with-circuit-cutting)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="Error mitigation to error correction">
+
+Handle noise along a continuous path, from mitigating errors with extra sampling and post-processing to detecting and correcting them with extra qubits or checks.
+
+**Topics we're seeking:**
+
+- Predicting how noise affects a workload and choosing mitigation settings before running it on hardware, such as with the [Noisy Estimator Analyzer Tool (NEAT)](/docs/ibm-quantum-compute/debug-qiskit-runtime-jobs)
+- Error correction beyond the repetition code, such as syndrome extraction for the Steane code or the distance-3 surface code
+
+**Existing tutorials:**
+
+- [Readout error mitigation for the Sampler primitive using M3](/docs/tutorials/readout-error-mitigation-sampler)
+- [Combine error mitigation options with the Estimator primitive](/docs/tutorials/combine-error-mitigation-techniques)
+- [Utility-scale error mitigation with probabilistic error amplification](/docs/tutorials/probabilistic-error-amplification)
+- [Probabilistic error cancellation with shaded lightcones](/docs/tutorials/pec-with-shaded-lightcones)
+- [Improve expectation values with propagated noise absorption (PNA)](/docs/tutorials/propagated-noise-absorption)
+- [Repetition codes](/docs/tutorials/repetition-codes)
+- [Low-overhead error detection with spacetime codes](/docs/tutorials/spacetime-codes)
+- [Probabilistic error cancellation with logical noise models](/docs/tutorials/probabilistic-error-cancellation-with-logical-noise-models)
+- [Estimate an operator Loschmidt echo without classical verification](/docs/tutorials/operator-loschmidt-echo)
+- [Error-detected preparation of the W state with dynamic circuits](/docs/tutorials/error-detected-w-state)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+<AccordionItem title="HPC integration">
+
+Run quantum workloads from high-performance computing (HPC) schedulers and classical workflows.
+
+**Topics we're seeking:**
+
+- Workflows that run their quantum and classical steps together on an HPC system, such as a materials workflow that combines a quantum calculation with the Vienna Ab initio Simulation Package (VASP)
+
+**Existing tutorials:**
+
+- [Run quantum workloads with QRMI](/docs/tutorials/run-quantum-workloads-with-qrmi)
+- [Manage a quantum-centric supercomputing workflow with QCSC-Prefect](/docs/tutorials/manage-qcsc-workflow-with-qcsc-prefect)
+
+**Community contributors:**
+
+None yet.
+
+</AccordionItem>
+</Accordion>
 
 ## How to propose a tutorial
 
@@ -168,7 +492,7 @@ Contributions go through two stages, so that you get feedback before you write t
 1. **Propose.** Open a [tutorial proposal issue](https://github.com/Qiskit/documentation/issues/new?template=tutorial-proposal.yaml) in the Qiskit documentation repository. The IBM Quantum tutorials team and a member of the relevant working group review it against these requirements.
 2. **Submit.** After your proposal is approved, open a pull request from your fork that adds the notebook, and sign the [Contributor License Agreement](https://qisk.it/cla).
 
-To improve an existing tutorial, propose the improvement the same way. The [guide to adding tutorials](https://github.com/Qiskit/documentation/blob/main/adding-tutorials.md) describes the review process and how to add your notebook.
+To improve an existing tutorial, propose the improvement the same way. For a tutorial built around a Qiskit Function, the function's provider also reviews the proposal. The [guide to adding tutorials](https://github.com/Qiskit/documentation/blob/main/adding-tutorials.md) describes the review process and how to add your notebook.
 
 ## Authorship
 
