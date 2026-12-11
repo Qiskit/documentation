@@ -28,10 +28,12 @@ Set `eigensolver` in `hivqe_options` to choose how the subspace is diagonalized.
 | --- | --- | --- |
 | Subspace | Every pairing of the sampled alpha and beta strings (tensor product) | The sampled, carried, and connected determinants |
 | Solver | Matrix-free, in the function | Qunova Sparse Solver, distributed (MPI and OpenMP) |
-| Classical expansion | Single and double excitations of the leading configuration, up to `max_expansion_states` | Heat-bath configuration interaction (HCI): configurations whose coupling to the current state exceeds $\epsilon = 10^{-7}$ Ha; `max_expansion_states` is ignored |
+| Classical expansion | Single and double excitations of the leading configuration, up to `max_expansion_states` | Heat-bath configuration interaction (HCI): configurations whose coupling to the current state exceeds a threshold $\epsilon$, $10^{-7}$ Ha by default; `max_expansion_states` is ignored |
 | Returns | Energy, variance, states, eigenvector | Energy, states, eigenvector; ENPT2 and variance on request |
 
 If the sampled configurations hold $|S_\alpha|$ distinct alpha strings and $|S_\beta|$ distinct beta strings, the `"standard"` eigensolver diagonalizes a space of $|S_\alpha| \times |S_\beta|$ determinants, which grows much faster than the number of configurations that matter. `"sparse-det"` keeps only those that are captured and connected. On a 44-qubit FeP-NO model, its subspace was ten times smaller, and its runtime about 22 times shorter, than the tensor-product subspace of HI-VQE 1.0, at a lower error; see [Performance](/docs/functions/qunova-chemistry#performance).
+
+The HCI threshold is set with [`hci_expand_eps_var_rounds`](/docs/functions/qunova-chemistry/api-reference#hci_expand_eps_var_rounds) in `hivqe_options`. Lower it to add more configurations in each evaluation, at the cost of a larger subspace and a longer diagonalization, or raise it to add fewer; the subspace stays within `max_states_total` either way.
 
 On small problems, `"sparse-det"` can end a little above `"standard"`, because each evaluation expands only from its own samples. Both return the lowest state with $M_s = 0$, which can be a triplet as well as a singlet.
 

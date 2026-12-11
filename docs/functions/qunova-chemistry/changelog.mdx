@@ -11,8 +11,7 @@ description: Updates to Qunova Nebula | HI-VQE Chemistry, the quantum chemistry 
 
 - HI-VQE Chemistry is now called Qunova Nebula | HI-VQE Chemistry. The function name `qunova/hivqe-chemistry`, its inputs and outputs, and the documentation links are unchanged.
 
-{/* TODO(Qunova): confirm the version released to production; 5.2.12 is the version the notebook outputs were run with. */}
-## 5.2.12 (HI-VQE 2.0)
+## 5.2.13 (HI-VQE 2.0)
 
 Changes to defaults:
 
@@ -23,7 +22,7 @@ Changes to defaults:
 New features:
 
 - Two subspace caps: `max_states_sampling` caps the sampled configurations handed to the solver in each iteration, and `max_states_total` caps the subspace it diagonalizes and sets the function size. `max_states` is still accepted, as one cap on both. See [Control the subspace size](/docs/functions/qunova-chemistry/performance-tuning#control-the-subspace-size).
-- Qunova Sparse Solver: set `"eigensolver": "sparse-det"` in `hivqe_options` to diagonalize on determinants with a distributed solver that expands the subspace by heat-bath configuration interaction. On a 44-qubit FeP-NO model, it reaches 0.17 mHa from CASCI-DMRG with a subspace ten times smaller than the tensor-product eigensolver. See [Choose an eigensolver](/docs/functions/qunova-chemistry/performance-tuning#choose-an-eigensolver).
+- Qunova Sparse Solver: set `"eigensolver": "sparse-det"` in `hivqe_options` to diagonalize on determinants with a distributed solver that expands the subspace by heat-bath configuration interaction, with a threshold of $10^{-7}$ Ha that `"hci_expand_eps_var_rounds"` changes. On a 44-qubit FeP-NO model, it reaches 0.17 mHa from CASCI-DMRG with a subspace ten times smaller than the tensor-product eigensolver. See [Choose an eigensolver](/docs/functions/qunova-chemistry/performance-tuning#choose-an-eigensolver).
 - ENPT2 correction and energy variance: `"enpt2": True` and `"sigma2": True` add the Epstein-Nesbet PT2 correction, with its error bar, and the energy variance of the final state. See [Correct the energy with ENPT2](/docs/functions/qunova-chemistry/performance-tuning#correct-the-energy-with-enpt2).
 - Bring your own circuit: upload a parameterized circuit as a QPY file and pass it as `circuit_file_name`. Every run returns its final circuit as `"used_circuit_file_name"`, from which a later run can resume, and `initial_parameters` sets the starting parameter values. See [Bring your own circuit](/docs/functions/qunova-chemistry/get-started#example-bring-your-own-circuit).
 - Hardware-aware LUCJ: on heavy-hex devices the `"lucj"` ansatz is laid out as a zigzag on the lowest-error qubits, and on square-lattice devices its alpha-beta interactions are spaced so that it needs no routing up to 72 qubits. See [Place the circuit on the device](/docs/functions/qunova-chemistry/performance-tuning#place-the-circuit-on-the-device).

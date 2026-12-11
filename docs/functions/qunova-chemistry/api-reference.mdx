@@ -82,7 +82,7 @@ The form of the subspace cap before `max_states_sampling` and `max_states_total`
 
 ### `max_expansion_states`
 <Attribute attributeTypeHint="`int`">
-The maximum number of classically generated configurations, single and double excitations of the leading configuration, added in each iteration by the `"standard"` [eigensolver](#eigensolver). The `"sparse-det"` eigensolver ignores it and uses a heat-bath configuration interaction (HCI) threshold instead: it adds every configuration whose coupling to the current state exceeds $\epsilon = 10^{-7}$ Ha, so the expansion follows the state rather than a fixed count. The threshold is set by the function. The argument is still required with `"sparse-det"`.
+The maximum number of classically generated configurations, single and double excitations of the leading configuration, added in each iteration by the `"standard"` [eigensolver](#eigensolver). The `"sparse-det"` eigensolver ignores it and uses a heat-bath configuration interaction (HCI) threshold instead: it adds every configuration whose coupling to the current state exceeds a threshold $\epsilon$, so the expansion follows the state rather than a fixed count. The threshold is $10^{-7}$ Ha by default; set it with [`hci_expand_eps_var_rounds`](#hci_expand_eps_var_rounds) in `hivqe_options`. The argument is still required with `"sparse-det"`.
 - Required: Yes
 - Valid range: At least 1, and at most `max_states_total`
 - Example: `10`
@@ -231,6 +231,13 @@ If `True`, the final evaluation also computes the Epstein-Nesbet second-order pe
 <Attribute attributeTypeHint="`bool`" attributeValue="`False`">
 If `True`, the final evaluation also computes the energy variance $\langle H^2 \rangle - \langle H \rangle^2$ of the final state, returned as `"energy_variance"`, and makes the `enpt2` correction exact. This walks the whole space connected to the subspace, so it can take much longer than `enpt2` alone. Requires `"eigensolver": "sparse-det"`; the `"standard"` eigensolver always returns the variance.
 - Valid range: `True` or `False`
+</Attribute>
+
+#### `hci_expand_eps_var_rounds`
+<Attribute attributeTypeHint="`float`" attributeValue="`1e-7`">
+The heat-bath configuration interaction (HCI) threshold $\epsilon$ of the `"sparse-det"` eigensolver, in Hartree. In each evaluation, the classical expansion adds every configuration whose coupling to the current state exceeds $\epsilon$. A smaller threshold adds more configurations, which gives a larger subspace and a longer diagonalization; a larger threshold adds fewer. The subspace stays within `max_states_total` either way. The expansion runs once per evaluation, so give one value. Ignored by the `"standard"` eigensolver, which expands by [`max_expansion_states`](#max_expansion_states).
+- Valid range: A positive number
+- Example: `1e-6`
 </Attribute>
 
 #### `freeze_circuit`
