@@ -27,6 +27,17 @@ Add the extension to your `conf.py`:
 extensions = ["sphinx_quantum_docs_builder"]
 ```
 
+To also place type-hint parameter lists before a class's members, add the optional `typehints_order` extension. Use it with `autodoc_typehints = "description"` when your class template puts a rubric, such as `Attributes`, before the members:
+
+```python
+extensions = [
+    "sphinx_quantum_docs_builder",
+    "sphinx_quantum_docs_builder.typehints_order",
+]
+```
+
+It changes the content for every builder, HTML included.
+
 Then build the project with the `quantum-docs` builder:
 
 ```sh
@@ -38,15 +49,6 @@ sphinx-build -b quantum-docs <docs dir> <output dir>
 - An `.mdx` file per document, at its Sphinx docname path.
 - `manifest.json`: every page's title and toctrees, used by the site's tables of contents.
 - `_images/`: the images the pages use.
-
-## Options
-
-The builder has no settings of its own. It reads these standard Sphinx options from `conf.py`:
-
-| Option                                     | Effect                                                                                        |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `linkcode_resolve` (`sphinx.ext.linkcode`) | Each API signature gets a "View source on GitHub" link.                                       |
-| `maximum_signature_line_length`            | Signatures longer than this show one parameter per line. Without it, signatures are one line. |
 
 ## Warnings
 
