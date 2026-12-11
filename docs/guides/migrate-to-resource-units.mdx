@@ -1,7 +1,18 @@
 ---
-title: Migrate to resource units (RUs) in the IBM Quantum Compute API
-description: Learn which time-based usage fields in the IBM Quantum Compute API to disregard, and which resource unit (RU) fields replace them.
+# Core Metadata (REQUIRED)
+title: "Migrate to resource units (RUs) in the IBM Quantum Compute API"
+description: "Learn which time-based usage fields in the IBM Quantum Compute API to disregard, and which resource unit (RU) fields replace them."
+keywords: ["ibm quantum", "qiskit", "qpu", "quantum hardware"]
+category: ["Guides", "Additional resources"]
+creation_date: "2026-12-02"
 
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+
+# Reading Time
+reading_time: "7 min"
 ---
 
 # Migrate to resource units (RUs) in the IBM Quantum Compute API
@@ -214,3 +225,14 @@ These fields contain time values, but they do not measure usage. IBM Quantum doe
 5. If you read `usage.details[]`, use `value` for the usage in RUs. Do not use `metric.value`, because its unit is the unit of the metric.
 6. If `usage.status` is `"pending"`, show the value as provisional.
 7. If an RU field is missing or `null`, use the same logic that you use for the old field today.
+
+{/*
+# Related Information (RECOMMENDED)
+related_docs:
+  - "/docs/ibm-quantum-platform/plans-overview#resource-units"
+  - "https://quantum.cloud.ibm.com/api/openapi.json"
+  - "/docs/ibm-quantum-compute/execution-modes"
+  - "/docs/managed-workflows/managed-workflow-compute-profiles"
+  - "/docs/guides/functions#overview-of-available-functions"
+  - "/docs/api/qiskit-runtime-rest"
+*/}

@@ -1,6 +1,18 @@
 ---
-title: Set up QCSC-Prefect on a Slurm cluster
-description: Prepare a Slurm login node as a workflow host with Python environments, a Prefect login, and IBM Quantum credentials for QRMI
+# Core Metadata (REQUIRED)
+title: "Set up QCSC-Prefect on a Slurm cluster"
+description: "Prepare a Slurm login node as a workflow host with Python environments, a Prefect login, and IBM Quantum credentials for QRMI"
+keywords: ["api-key", "ibm quantum", "qiskit", "qpu", "quantum hardware", "sampler"]
+category: ["Guides", "HPC integration"]
+creation_date: "2026-12-02"
+
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+
+# Reading Time
+reading_time: "7 min"
 ---
 
 {/* cspell:ignore QRMI SPANK Slurm srun sbatch PMIx plugstack slurmstepd bashrc LAPACK mkdir deps kingston marrakesh pittsburgh */}
@@ -316,3 +328,23 @@ srun -N1 ls -ld "$QCSC_WORK_DIR"
   for the QRMI worker and the layout of `qrmi_config.json`.
 
 </Admonition>
+
+{/*
+# Related Information (RECOMMENDED)
+related_docs:
+  - "/docs/guides/qrmi"
+  - "/docs/guides/slurm-plugin"
+  - "/docs/guides/slurm-hpc-ux"
+  - "https://docs.astral.sh/uv/"
+  - "https://qiskit-community.github.io/qcsc-prefect/howto/howto_setup_prefect_server_slurm/"
+prerequisites:
+  - "A Slurm cluster with OpenMPI, PMIx, and the QRMI SPANK plugin, which the cluster administrator installs. The following guides describe these components:"
+  - "Quantum resource management interface (QRMI)"
+  - "SPANK plugin for QRMI"
+  - "SPANK plugin user guide"
+  - "A home directory and a work directory that the login node and the compute nodes see at the same absolute paths"
+  - "Outbound HTTPS access to GitHub, PyPI, IBM Quantum, and Prefect Cloud from the login node, and to IBM Quantum from the compute nodes"
+  - "An IBM Quantum Platform account with an IBM Cloud API key and at least one instance"
+  - "A Prefect Cloud account, or a Prefect server that you host"
+  - "Git, C and C++ compilers, CMake, BLAS, LAPACK, and MPI on the cluster, for the solver builds of the tutorial"
+*/}
