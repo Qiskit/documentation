@@ -22,7 +22,6 @@ from sphinx_quantum_docs_builder.mdx import (
 from sphinx_quantum_docs_builder.pages import DESCRIPTION_META
 from sphinx_quantum_docs_builder.translator.fields import (
     field_definitions,
-    parameter_field_labels,
     type_field_labels,
 )
 
@@ -152,7 +151,7 @@ class CoreMixin(MarkdownTranslator):
 
     # definition lists as <dl>/<dt>/<dd>, MDX has no definition-list syntax, and the stock form doesn't render.
     def visit_definition_list(self, node: nodes.definition_list) -> None:
-        self.add_block(open_tag("dl", {"className": " ".join(node["classes"])}))
+        self.add_block("<dl>")
 
     def depart_definition_list(self, node: nodes.definition_list) -> None:
         self.add_block("</dl>")
@@ -193,14 +192,8 @@ class CoreMixin(MarkdownTranslator):
     def type_field_labels(self) -> set[str]:
         return type_field_labels(self.builder.env)
 
-    @cached_property
-    def parameter_field_labels(self) -> set[str]:
-        return parameter_field_labels(self.builder.env)
-
     def visit_field_body(self, node: nodes.field_body) -> None:
-        definitions = field_definitions(
-            node, self.type_field_labels, self.parameter_field_labels
-        )
+        definitions = field_definitions(node, self.type_field_labels)
         if definitions is not None:
             node.children = []
             node += definitions

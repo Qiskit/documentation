@@ -1,12 +1,9 @@
 from docutils import nodes
 from sphinx import addnodes
 from sphinx.environment import BuildEnvironment
-from sphinx.util.docfields import Field, GroupedField, TypedField
+from sphinx.util.docfields import Field, GroupedField
 
 SEPARATORS = (" -- ", " – ")
-
-
-PARAMETERS_CLASS = "api-parameters"
 
 
 def doc_fields(env: BuildEnvironment) -> list[Field]:
@@ -26,16 +23,8 @@ def type_field_labels(env: BuildEnvironment) -> set[str]:
     }
 
 
-def parameter_field_labels(env: BuildEnvironment) -> set[str]:
-    return {
-        str(field.label)
-        for field in doc_fields(env)
-        if isinstance(field, TypedField)
-    }
-
-
 def field_definitions(
-    body: nodes.field_body, type_labels: set[str], parameter_labels: set[str]
+    body: nodes.field_body, type_labels: set[str]
 ) -> nodes.definition_list | None:
     if len(body.children) != 1:
         return None
@@ -56,8 +45,6 @@ def field_definitions(
     if any(item is None for item in items):
         return None
     definitions = nodes.definition_list()
-    if body.parent[0].astext() in parameter_labels:
-        definitions["classes"].append(PARAMETERS_CLASS)
     for name, types, description in items:
         term = nodes.term("", "", name)
         if types:

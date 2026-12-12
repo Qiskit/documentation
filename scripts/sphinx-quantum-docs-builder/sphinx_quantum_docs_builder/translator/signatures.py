@@ -19,22 +19,11 @@ SIGNATURE_NODES = (
     addnodes.desc_annotation,
     addnodes.desc_returns,
 )
-WRITER_CLASSES = {
-    addnodes.desc_parameter: "sig-param",
-    addnodes.desc_annotation: "property",
-}
-RETURNS_OPEN = (
-    ' <span className="sig-return"><span className="sig-return-icon">→</span>'
-    ' <span className="sig-return-typehint">'
-)
+WRITER_CLASSES = {addnodes.desc_annotation: "property"}
 
 
 def span_open(classes: str) -> str:
     return open_tag("span", {"className": classes})
-
-
-def span(classes: str, text: str) -> str:
-    return f"{span_open(classes)}{text}</span>"
 
 
 class ParameterList(SubContext):
@@ -95,19 +84,15 @@ class SignatureMixin(CoreMixin):
         if isinstance(node, addnodes.desc_parameterlist):
             if self.is_multiline(node):
                 return ParameterList(
-                    span("sig-paren", "(") + span_open("sig-params"),
-                    "</span>" + span("sig-paren", ")"),
-                    ",<br />",
+                    "(" + span_open("sig-params"), "</span>)", ",<br />"
                 )
-            return ParameterList(span("sig-paren", "("), span("sig-paren", ")"))
+            return ParameterList("(", ")")
         if isinstance(node, addnodes.desc_optional):
             return ParameterList(
-                span("optional", "[") + separator,
-                span("optional", "]"),
-                parent.separator if parent else ", ",
+                "[" + separator, "]", parent.separator if parent else ", "
             )
         if isinstance(node, addnodes.desc_returns):
-            return WrappedContext(RETURNS_OPEN, "</span></span>")
+            return WrappedContext(" → ", "")
         classes = WRITER_CLASSES.get(type(node)) or " ".join(node.get("classes", []))
         if not classes:
             return WrappedContext(separator, "")
