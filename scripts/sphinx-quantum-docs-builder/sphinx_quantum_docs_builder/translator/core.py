@@ -1,12 +1,14 @@
+from functools import cached_property
+
 from docutils import nodes
 from sphinx import addnodes
 from sphinx.util import logging
 from sphinx_markdown_builder.contexts import (
     IndentContext,
     PushContext,
-    SubContext,
     SubContextParams,
     TableContext,
+    TitleContext,
     WrappedContext,
 )
 from sphinx_markdown_builder.translator import MarkdownTranslator, pushing_context
@@ -18,8 +20,15 @@ from sphinx_quantum_docs_builder.mdx import (
     open_tag,
 )
 from sphinx_quantum_docs_builder.pages import DESCRIPTION_META
+from sphinx_quantum_docs_builder.translator.fields import (
+    field_definitions,
+    parameter_field_labels,
+    type_field_labels,
+)
 
 logger = logging.getLogger(__name__)
+
+HEADING_LEVELS = range(1, 7)
 
 # sphinx-markdown-builder's `*…*` adds a space before `*` when the text starts with
 # a non-letter (e.g. a link), causing stray spaces. `<em>` needs no such rule.
@@ -108,7 +117,17 @@ class CoreMixin(MarkdownTranslator):
 
     @pushing_context
     def visit_rubric(self, node: nodes.rubric) -> None:
-        self._push_context(SubContext(SubContextParams(2, 2)))
+        level = node.get("heading-level")
+        if level in HEADING_LEVELS:
+            self._push_context(TitleContext(level))
+        else:
+            self._push_context(
+                WrappedContext(
+                    "<ApiSectionLabel>",
+                    "</ApiSectionLabel>",
+                    params=SubContextParams(2, 2),
+                )
+            )
 
     @pushing_context
     def visit_abbreviation(self, node: nodes.abbreviation) -> None:
@@ -133,7 +152,7 @@ class CoreMixin(MarkdownTranslator):
 
     # definition lists as <dl>/<dt>/<dd>, MDX has no definition-list syntax, and the stock form doesn't render.
     def visit_definition_list(self, node: nodes.definition_list) -> None:
-        self.add_block("<dl>")
+        self.add_block(open_tag("dl", {"className": " ".join(node["classes"])}))
 
     def depart_definition_list(self, node: nodes.definition_list) -> None:
         self.add_block("</dl>")
@@ -152,12 +171,11 @@ class CoreMixin(MarkdownTranslator):
     def depart_definition(self, node: nodes.definition) -> None:
         self.add_block("</dd>")
 
-    # Field lists as <dl>/<dt>/<dd> too, as in Sphinx's HTML.
     def visit_field_list(self, node: nodes.field_list) -> None:
-        self.add_block("<dl>")
+        self.add_block("<ApiFields>")
 
     def depart_field_list(self, node: nodes.field_list) -> None:
-        self.add_block("</dl>")
+        self.add_block("</ApiFields>")
 
     def visit_field(self, node: nodes.field) -> None:
         pass
@@ -171,7 +189,21 @@ class CoreMixin(MarkdownTranslator):
             WrappedContext("<dt>", "</dt>", params=SubContextParams(2, 2))
         )
 
+    @cached_property
+    def type_field_labels(self) -> set[str]:
+        return type_field_labels(self.builder.env)
+
+    @cached_property
+    def parameter_field_labels(self) -> set[str]:
+        return parameter_field_labels(self.builder.env)
+
     def visit_field_body(self, node: nodes.field_body) -> None:
+        definitions = field_definitions(
+            node, self.type_field_labels, self.parameter_field_labels
+        )
+        if definitions is not None:
+            node.children = []
+            node += definitions
         self.add_block("<dd>")
 
     def depart_field_body(self, node: nodes.field_body) -> None:

@@ -5,6 +5,7 @@ from sphinx import addnodes
 from sphinx.domains import python
 
 from sphinx_quantum_docs_builder.mdx import escape_mdx_chars, open_tag
+from sphinx_quantum_docs_builder.translator.core import HEADING_LEVELS
 from sphinx_quantum_docs_builder.translator.signatures import SignatureMixin
 
 COMPONENTS = (
@@ -16,6 +17,13 @@ COMPONENTS = (
     (python.PyVariable, "ApiAttribute"),
 )
 MAX_HEADING_LEVEL = 6
+INVISIBLE = (
+    nodes.title,
+    nodes.target,
+    nodes.comment,
+    nodes.substitution_definition,
+    addnodes.index,
+)
 
 
 @dataclass
@@ -29,6 +37,29 @@ def has_toc_entry(node: addnodes.desc, signature: addnodes.desc_signature) -> bo
         signature.get("_toc_name")
         and signature.get("ids")
         and not node.get("no-contents-entry")
+    )
+
+
+def is_page_object(node: addnodes.desc) -> bool:
+    section = node.parent
+    if not isinstance(section, nodes.section) or not isinstance(
+        section.parent, nodes.document
+    ):
+        return False
+    content = [c for c in section.children if not isinstance(c, INVISIBLE)]
+    return content == [node]
+
+
+def rubric_level(node: addnodes.desc) -> int | None:
+    siblings = node.parent.children[: node.parent.index(node)]
+    return next(
+        (
+            sibling["heading-level"]
+            for sibling in reversed(siblings)
+            if isinstance(sibling, nodes.rubric)
+            and sibling.get("heading-level") in HEADING_LEVELS
+        ),
+        None,
     )
 
 
@@ -64,10 +95,14 @@ class ApiMixin(SignatureMixin):
             return
         parent = next((o for o in reversed(self.objects) if o is not None), None)
         level = parent.level if parent else self.status.section_level
-        if has_toc_entry(node, signature):
+        rubric = rubric_level(node)
+        if rubric is not None:
+            level = max(level, rubric)
+        if has_toc_entry(node, signature) and not is_page_object(node):
             level += 1
             heading = "#" * min(level, MAX_HEADING_LEVEL)
-            self.add_block(f"{heading} {escape_mdx_chars(signature['_toc_name'])}")
+            name = signature["_toc_parts"][-1]
+            self.add_block(f"{heading} {escape_mdx_chars(name)}")
         self.objects.append(ApiObject(component, level))
         ids = signature.get("ids") or []
         self.add_block(open_tag(component, {"id": ids[0] if ids else None}))

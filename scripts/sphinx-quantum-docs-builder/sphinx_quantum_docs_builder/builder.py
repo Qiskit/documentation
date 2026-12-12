@@ -3,6 +3,7 @@ from pathlib import Path
 
 from docutils import nodes
 from docutils.io import StringOutput
+from sphinx import addnodes
 from sphinx.errors import ExtensionError
 from sphinx.util import logging
 from sphinx.util.osutil import copyfile
@@ -54,6 +55,8 @@ class QuantumDocsBuilder(MarkdownBuilder):
         description = page_description(doctree)
         if description is not None:
             fields["description"] = description
+        if next(doctree.findall(addnodes.desc), None) is not None:
+            fields["in_page_toc_min_heading_level"] = 1
         lines = [
             f"{key}: {json.dumps(value, ensure_ascii=False)}"
             for key, value in fields.items()
