@@ -8,7 +8,7 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
 # GateFolding
 
-<Class id="qiskit_mitigation.zne.GateFolding" isDedicatedPage={true} github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/zne/gate_folding.py#L181-L1090" signature="GateFolding" modifiers="class">
+<Class id="qiskit_mitigation.zne.GateFolding" isDedicatedPage={true} github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/zne/gate_folding.py#L181-L1154" signature="GateFolding" modifiers="class">
   Bases: [`MitigationTask`](/docs/api/qiskit-mitigation/mitigation-task#qiskit_mitigation.MitigationTask "qiskit_mitigation.mitigation_task.MitigationTask")
 
   Calculates expectation values of observables using Zero Noise Extrapolation (ZNE) with gate folding mitigation method.
@@ -54,18 +54,26 @@ python_api_name: qiskit_mitigation.zne.GateFolding
     Default value: `'0.2'`
   </Attribute>
 
+  ### program\_item\_index
+
+  <Attribute id="qiskit_mitigation.zne.GateFolding.program_item_index">
+    The index of this task’s first item in the quantum program.
+
+    `None` if the task has not been added to a quantum program yet.
+  </Attribute>
+
   ## Methods
 
   ### compute\_expectation\_value
 
-  <Function id="qiskit_mitigation.zne.GateFolding.compute_expectation_value" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/mitigation_task.py#L1058-L1179" signature="compute_expectation_value(item_result, observables, param_shape=None, param_basis_pairs=None, meas_bases=None, broadcast_obs_and_params=False, measure_noise_data=None, meas_qubits=None, circuit_num_qubits=None)" modifiers="static">
+  <Function id="qiskit_mitigation.zne.GateFolding.compute_expectation_value" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/mitigation_task.py#L1181-L1312" signature="compute_expectation_value(item_result, observables, param_shape=None, param_basis_pairs=None, meas_bases=None, broadcast_obs_and_params=False, measure_noise_data=None, meas_qubits=None, circuit_num_qubits=None, postselect_mask_function=None)" modifiers="static">
     Process expectation values for a single item result.
 
     This function can be used to calculate expectation values for a single unmitigated item result without instantiating a new class instance.
 
     **Parameters**
 
-    *   **item\_result** ([*QuantumProgramItemResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")) – The item result.
+    *   **item\_result** ([*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")) – The item result.
     *   **observables** ([*ObservablesArray*](/docs/api/qiskit/qiskit.primitives.ObservablesArray)  *|*[*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)*\[*[*SparsePauliOp*](/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp)*]*) – The observables to calculate expectation values for.
     *   **param\_shape** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*, ...] | None*) – The shape of the parameter values.
     *   **param\_basis\_pairs** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*, ...],* [*str*](https://docs.python.org/3/builtins/stdtypes.html#str)*]] | None*) – The map between params ndindexes to measure basis.
@@ -74,6 +82,7 @@ python_api_name: qiskit_mitigation.zne.GateFolding
     *   **measure\_noise\_data** ([*PauliLindbladMap*](/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap)  *|*[*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) *| None*) – Measurement noise calibration data for TREX mitigation.
     *   **meas\_qubits** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*] | None*) – Sorted list of the circuit qubit indices that were measured, if the task was prepared with `trim_measurements=True` (available as `task.meas_qubits`). Must be given together with `circuit_num_qubits`. If `None`, all the qubits are assumed to be measured, which gives wrong results for trimmed data.
     *   **circuit\_num\_qubits** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *| None*) – The total number of qubits in the circuit. Used together with `meas_qubits` to expand the data back to the full width. Must be given together with `meas_qubits`.
+    *   **postselect\_mask\_function** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*] | None*) – A function that computes a postselection mask from the item result, used to filter shots from the result. For example, [`PostSelector.compute_mask()`](/docs/api/qiskit-mitigation/postselection#qiskit_mitigation.postselection.PostSelector.compute_mask "qiskit_mitigation.postselection.PostSelector.compute_mask").
 
     **Returns**
 
@@ -93,14 +102,14 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
   ### compute\_expectation\_value\_gate\_folding
 
-  <Function id="qiskit_mitigation.zne.GateFolding.compute_expectation_value_gate_folding" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/zne/gate_folding.py#L874-L1090" signature="compute_expectation_value_gate_folding(item_results, observables, param_shape, param_basis_pairs, noise_factors, extrapolator, extrapolated_noise_factors=None, meas_bases=None, broadcast_obs_and_params=False, measure_noise_data=None, custom_fit=None, meas_qubits=None, circuit_num_qubits=None)" modifiers="static">
+  <Function id="qiskit_mitigation.zne.GateFolding.compute_expectation_value_gate_folding" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/zne/gate_folding.py#L930-L1154" signature="compute_expectation_value_gate_folding(item_results, observables, param_shape, param_basis_pairs, noise_factors, extrapolator, extrapolated_noise_factors=None, meas_bases=None, broadcast_obs_and_params=False, measure_noise_data=None, custom_fit=None, meas_qubits=None, circuit_num_qubits=None, postselect_mask_function=None)" modifiers="static">
     Process expectation values for a single item result.
 
     This function can be used to calculate expectation values for a single gate\_folding mitigated item result without instantiating a new class instance.
 
     **Parameters**
 
-    *   **item\_results** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*QuantumProgramItemResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*]*) – List of the item results - one for each noise factor.
+    *   **item\_results** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*]*) – List of the item results - one for each noise factor.
 
     *   **observables** ([*ObservablesArray*](/docs/api/qiskit/qiskit.primitives.ObservablesArray)  *|*[*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)*\[*[*SparsePauliOp*](/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp)*]*) – The observables to calculate expectation values for.
 
@@ -134,6 +143,8 @@ python_api_name: qiskit_mitigation.zne.GateFolding
     *   **meas\_qubits** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*] | None*) – Sorted list of the circuit qubit indices that were measured, if the task was prepared with `trim_measurements=True` (available as `task.meas_qubits`). Must be given together with `circuit_num_qubits`. If `None`, all the qubits are assumed to be measured.
 
     *   **circuit\_num\_qubits** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *| None*) – The total number of qubits in the circuit. Used together with `meas_qubits` to expand the data back to the full width. Must be given together with `meas_qubits`.
+
+    *   **postselect\_mask\_function** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*] | None*) – A function that computes a postselection mask from an item result, used to filter shots from the result. For example, [`PostSelector.compute_mask()`](/docs/api/qiskit-mitigation/postselection#qiskit_mitigation.postselection.PostSelector.compute_mask "qiskit_mitigation.postselection.PostSelector.compute_mask").
 
     **Returns**
 
@@ -174,13 +185,13 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
   ### create\_instance\_from\_passthrough\_data
 
-  <Function id="qiskit_mitigation.zne.GateFolding.create_instance_from_passthrough_data" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/zne/gate_folding.py#L818-L872" signature="create_instance_from_passthrough_data(passthrough, trex=None)" modifiers="static">
+  <Function id="qiskit_mitigation.zne.GateFolding.create_instance_from_passthrough_data" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/zne/gate_folding.py#L874-L928" signature="create_instance_from_passthrough_data(passthrough, trex=None)" modifiers="static">
     Create a GateFolding instance from a passthrough dictionary loaded from a quantum program execution result.
 
     **Parameters**
 
     *   **passthrough** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)*\[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str)*,* [*Any*](https://docs.python.org/3/library/typing.html#typing.Any)*]*) – Passthrough\_data dictionary loaded from a quantum program execution result.
-    *   **trex** ([*TREX*](/docs/api/qiskit-mitigation/trex#qiskit_mitigation.TREX "qiskit_mitigation.trex.TREX") *| None*) – A TREX instance containing a calibration circuit results executed in the same quantum program. Should remain `None` in case TREX mitigation was not used or a TREX calibration was not executed as part of thq same quantum program.
+    *   **trex** ([*TREX*](/docs/api/qiskit-mitigation/trex#qiskit_mitigation.TREX "qiskit_mitigation.trex.TREX") *| None*) – A TREX instance containing a calibration circuit results executed in the same quantum program. Should remain `None` in case TREX mitigation was not used or a TREX calibration was not executed as part of the same quantum program.
 
     **Returns**
 
@@ -193,7 +204,7 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
   ### find\_unique\_layers
 
-  <Function id="qiskit_mitigation.zne.GateFolding.find_unique_layers" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/mitigation_task.py#L650-L717" signature="find_unique_layers(circuit, custom_boxing_options=None, box_types='all', observables=None, trex=None)">
+  <Function id="qiskit_mitigation.zne.GateFolding.find_unique_layers" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/mitigation_task.py#L733-L801" signature="find_unique_layers(circuit, custom_boxing_options=None, box_types='all', observables=None, trex=None)">
     Return the unique boxed layers of the given circuit using the given boxing options.
 
     If the instance already holds a boxed circuit of the given `circuit` (for example, after calling `prepare`), and `custom_boxing_options` is `None` or equal to the saved boxing options, the saved boxed circuit is used instead of boxing the circuit again.
@@ -202,7 +213,7 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
     *   **circuit** ([*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – The circuit to found its unique layers.
 
-    *   **custom\_boxing\_options** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *| None*) – The custom boxing options that will be used by `generate_boxing_pass_manager()` function.
+    *   **custom\_boxing\_options** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)  *|*[*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)*],* [*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)*] | None*) – The custom boxing options that will be used by `generate_boxing_pass_manager()` function.
 
     *   **box\_types** ([*Literal*](https://docs.python.org/3/library/typing.html#typing.Literal)*\['gates', 'measurement', 'all']*) – Can be either `"gates"`, `"measurement"` or `"all"`, corresponding to filter boxes with only gate layers, only measurement layers or all layers, respectively.
 
@@ -231,12 +242,12 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
   ### postprocess
 
-  <Function id="qiskit_mitigation.zne.GateFolding.postprocess" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/zne/gate_folding.py#L477-L572" signature="postprocess(results, measure_noise_data=None, *, noise_factors=None, extrapolator=None, extrapolated_noise_factors=None, custom_fit=None)">
+  <Function id="qiskit_mitigation.zne.GateFolding.postprocess" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/zne/gate_folding.py#L506-L605" signature="postprocess(results, measure_noise_data=None, *, noise_factors=None, extrapolator=None, extrapolated_noise_factors=None, custom_fit=None, postselect_mask_function=None)">
     Process expectation values for a single GateFolding task result.
 
     **Parameters**
 
-    *   **results** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*QuantumProgramItemResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*] |* [*QuantumProgramResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-result#samplomatic.quantum_program.QuantumProgramResult "(in samplomatic)")) – The execution results. Can be either the entire results object or the gate folding mitigated items of this task. If TREX calibration task is added to the quantum program, its results will be used to compute the measure noise data if the entire results object is provided.
+    *   **results** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*] |* [*QuantumProgramResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-result#samplomatic.quantum_program.QuantumProgramResult "(in samplomatic)")) – The execution results. Can be either the entire results object or the gate folding mitigated items of this task. If TREX calibration task is added to the quantum program, its results will be used to compute the measure noise data if the entire results object is provided.
 
     *   **noise\_factors** ([*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)*\[*[*float*](https://docs.python.org/3/builtins/functions.html#float)*] | None*) – The noise factors that were used to amplify the noise.
 
@@ -256,6 +267,8 @@ python_api_name: qiskit_mitigation.zne.GateFolding
     *   **measure\_noise\_data** ([*PauliLindbladMap*](/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap)  *|*[*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) *| None*) – Measurement noise calibration data for TREX mitigation. Can be either a PauliLindbladMap of a noise model learned upfront, or a result of a calibration circuit.
 
     *   **custom\_fit** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[...],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*],* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*float*](https://docs.python.org/3/builtins/functions.html#float)*],* [*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*float*](https://docs.python.org/3/builtins/functions.html#float)*, ...] |* [*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*float*](https://docs.python.org/3/builtins/functions.html#float)*], ...]] | None*) – A custom fitting function that will be used for extrapolation. Should include a tuple in the form of: `(function, p_0, bounds)`. The function should take the independent variable as the first argument and the parameters to fit as separate remaining arguments. p\_0 is an array of the initial guess for the parameters, and bounds are the bounds on the parameters. These parameters will be sent as arguments for `scipy.optimize.curve_fit` function.
+
+    *   **postselect\_mask\_function** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*] | None*) – A function that computes a postselection mask from an item result, used to filter shots from the result. For example, [`PostSelector.compute_mask()`](/docs/api/qiskit-mitigation/postselection#qiskit_mitigation.postselection.PostSelector.compute_mask "qiskit_mitigation.postselection.PostSelector.compute_mask").
 
     **Returns**
 
@@ -294,10 +307,10 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
   ### prepare
 
-  <Function id="qiskit_mitigation.zne.GateFolding.prepare" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/zne/gate_folding.py#L291-L475" signature="prepare(circuit, observables, parameters, custom_boxing_options=None, shots_per_randomization=64, num_randomizations=128, broadcast_obs_and_params=False, trex=None, quantum_program=None, trim_measurements=False, *, folding_method='random', noise_factors=(1, 3, 5), extrapolator=None, extrapolated_noise_factors=None)">
+  <Function id="qiskit_mitigation.zne.GateFolding.prepare" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/zne/gate_folding.py#L297-L504" signature="prepare(circuit, observables, parameters, custom_boxing_options=None, shots_per_randomization=64, num_randomizations=128, broadcast_obs_and_params=False, trex=None, quantum_program=None, trim_measurements=False, post_boxing_logic=None, *, folding_method='random', noise_factors=(1, 3, 5), extrapolator=None, extrapolated_noise_factors=None)">
     Creates a `QuantumProgram` with GateFolding mitigated item for executing via Executor.
 
-    Creates an item for a `QuantumProgram`, that can be executed via Executor and is GateFolding mitigated (amplifies the noise using gate folding techniques and extrapolates to the zero noise point). If a `quantum_program` is provided, the new item will be added to the existing program, otherwise, a new program will be created, containing only the created item. In the created program item the final measurement layer of the given circuit is removed and a new measurement layer with a dedicated classical register named `_meas` is added. If `broadcast_obs_and_params` is True, the observables and parameters will be broadcasted using the samplomatic broadcasting rules, to allow attaching some of the parameters to some of the observables. Otherwise, every parameter will be executed for each observable (outer product of the parameters and observables). Note that the post-processing of an outer product is usually faster.
+    Creates an item for a `QuantumProgram`, that can be executed via Executor and is GateFolding mitigated (amplifies the noise using gate folding techniques and extrapolates to the zero noise point). If a `quantum_program` is provided, the new item will be added to the existing program, otherwise, a new program will be created, containing only the created item. In the created program item the final measurement layer of the given circuit is removed and a new measurement layer with a dedicated classical register named `_meas` is added. If `broadcast_obs_and_params` is True, the observables and parameters will be broadcasted using the samplomatic broadcasting rules, to allow attaching some of the parameters to some of the observables. Otherwise, every parameter will be executed for each observable (outer product of the parameters and observables). Note that the post-processing of an outer product is usually faster. If a `post_boxing_logic` is provided, it is called on the template circuit after boxing and building the template circuit, and the circuit it returns is used as the template in the created program item.
 
     **Parameters**
 
@@ -307,7 +320,13 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
     *   **parameters** ([*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) *| None*) – The parameters of a parametric circuit.
 
-    *   **custom\_boxing\_options** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *| None*) – The custom boxing options that will be used by `generate_boxing_pass_manager()` function.
+    *   **custom\_boxing\_options** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)  *|*[*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)*],* [*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)*] | None*) –
+
+        The custom boxing options that will be used by `generate_boxing_pass_manager()` function. Alternatively, a callable that receives a [`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit) and returns a [`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit) can be given, for example `pass_manager.run` of a [`PassManager`](/docs/api/qiskit/qiskit.transpiler.PassManager). In this case, it replaces the boxing that is done with `generate_boxing_pass_manager()`, and the GateFolding boxing options are not enforced. The returned circuit must be a **boxed circuit**: its operations must be grouped into annotated boxes, as `generate_boxing_pass_manager()` does.
+
+            <Admonition title="Warning" type="caution">
+              Use with caution. The annotations of the boxes define important details of the way the final executed circuit is created, so the boxes produced by a custom boxing function must be consistent with the mitigation method and the rest of the workflow.
+            </Admonition>
 
     *   **shots\_per\_randomization** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – The number of shots per randomization.
 
@@ -317,9 +336,11 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
     *   **trex** ([*TREX*](/docs/api/qiskit-mitigation/trex#qiskit_mitigation.TREX "qiskit_mitigation.trex.TREX") *| None*) – A TREX mitigation instance that will be used to mitigate readout errors.
 
-    *   **quantum\_program** ([*QuantumProgram*](/docs/api/samplomatic/auto/quantum-program-quantum-program#samplomatic.quantum_program.QuantumProgram "(in samplomatic)") *| None*) – The quantum program to add an item for. If None, a new program will be created.
+    *   **quantum\_program** ([*QuantumProgram*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program#samplomatic.quantum_program.QuantumProgram "(in samplomatic)") *| None*) – The quantum program to add an item for. If None, a new program will be created.
 
     *   **trim\_measurements** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether to measure only the qubits that have instructions on them or are in the support of the observables, instead of all the qubits of the circuit. The measured qubits are available in `meas_qubits` after the call.
+
+    *   **post\_boxing\_logic** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)*],* [*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)*] | None*) – A callable that receives the template circuit created for the quantum program and returns a new circuit, for example `pass_manager.run`. Note that it is called on the circuit **after** boxing and building the template circuit. If `None`, the template circuit is not changed.
 
     *   **folding\_method** ([*Literal*](https://docs.python.org/3/library/typing.html#typing.Literal)*\['random', 'front', 'back']*) –
 
@@ -353,7 +374,7 @@ python_api_name: qiskit_mitigation.zne.GateFolding
 
     **Return type**
 
-    [*QuantumProgram*](/docs/api/samplomatic/auto/quantum-program-quantum-program#samplomatic.quantum_program.QuantumProgram "(in samplomatic)")
+    [*QuantumProgram*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program#samplomatic.quantum_program.QuantumProgram "(in samplomatic)")
   </Function>
 </Class>
 
