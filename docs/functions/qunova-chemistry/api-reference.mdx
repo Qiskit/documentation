@@ -24,21 +24,21 @@ This can be either a string or structured lists containing atom and coordinate p
 
 ### `fcidump_file_name`
 <Attribute attributeTypeHint="`str`">
-The name of an FCIDUMP file you [uploaded](/docs/managed-workflows/manage-files-across-managed-workflows) to the function with `file_upload`, without a directory part, to use in place of `geometry`. The integrals of the file are used as they are, with no mean-field calculation, so the file can hold any orbitals, active space, or embedding Hamiltonian written by PySCF, Molpro, ORCA, or your own code. If you pass `geometry` and `molecule_options` as well, they are ignored, and the job log names them. The file can be plain text or gzip-compressed, and must have `MS2=0` and an even `NELEC`. A file that would be misread, for example one with orbital-energy lines, UHF blocks, blank lines, or NaN values, is refused, and the error names the line at fault. See [Run from an FCIDUMP file](/docs/functions/qunova-chemistry/get-started#example-run-from-an-fcidump-file).
+The name of an FCIDUMP file you [uploaded](/docs/managed-workflows/manage-files-across-managed-workflows) to the function with `file_upload`, without a directory part, to use in place of `geometry`. The integrals of the file are used as they are, with no mean-field calculation, so the file can hold any orbitals, active space, or embedding Hamiltonian written by PySCF, Molpro, ORCA, or your own code. If you pass `geometry` and `molecule_options` as well, they are ignored, and the job log names them. The file can be plain text or gzip-compressed, and must have `MS2=0` and an even `NELEC`. The function refuses a file that it would misread, for example, a file with orbital-energy lines, UHF blocks, blank lines, or NaN values. The error message names the line that caused the problem. See [Run from an FCIDUMP file](/docs/functions/qunova-chemistry/get-started#example-run-from-an-fcidump-file).
 - Required: Yes, unless `geometry` is given
 - Example: `"nh3.FCIDUMP"`
 </Attribute>
 
 ### `fcidump_file_sha256`
 <Attribute attributeTypeHint="`str`">
-The SHA-256 digest, as 64 hexadecimal digits, of the file named by `fcidump_file_name`. If it is given, the job refuses a file whose digest differs, for example one replaced with `file_upload` under the same name after you submitted the job. The digest of every file a run reads is reported in the result as `"uploaded_files"`.
-- Required: No; only with `fcidump_file_name`
+The SHA-256 digest, as 64 hexadecimal digits, of the file named by `fcidump_file_name`. If you give a digest, the job refuses a file that has a different digest, for example, a file that was replaced by using `file_upload` with the same name after you submitted the job. The digest of every file a run reads is reported in the result as `"uploaded_files"`.
+- Required: No. Use only with `fcidump_file_name`
 - Example: `hashlib.sha256(open("nh3.FCIDUMP", "rb").read()).hexdigest()`
 </Attribute>
 
 ### `circuit_file_name`
 <Attribute attributeTypeHint="`str`">
-The name of a QPY file you uploaded to the function with `file_upload`, holding a parameterized circuit to use in place of the built-in ansatz. The circuit must act on 2 × the number of active orbitals qubits, alpha orbitals first, then beta; prepare its own reference state; contain no measurements; and leave every angle to optimize as a `Parameter`. Before any QPU time is used, the function checks that, with all parameters at zero, it prepares the problem's numbers of alpha and beta electrons. The `ansatz`, `ansatz_entanglement`, `ansatz_reps`, `lucj_layout`, and `lucj_alpha_beta_step` options of `hivqe_options` are ignored. You can also pass the `"used_circuit_file_name"` of an earlier run here to resume from where it stopped. See [Bring your own circuit](/docs/functions/qunova-chemistry/get-started#example-bring-your-own-circuit).
+The name of a QPY file you uploaded to the function with `file_upload`, holding a parameterized circuit to use in place of the built-in ansatz. The circuit must act on twice as many qubits as there are active orbitals (alpha orbitals first, then beta orbitals), prepare its own reference state, contain no measurements, and define every angle to optimize as a `Parameter`. Before it uses any QPU time, the function checks that the circuit, with all parameters set to zero, prepares the correct numbers of alpha and beta electrons for the problem. The function ignores the `ansatz`, `ansatz_entanglement`, `ansatz_reps`, `lucj_layout`, and `lucj_alpha_beta_step` options of `hivqe_options`. To resume an earlier run from where it stopped, pass its `"used_circuit_file_name"` here. See [Bring your own circuit](/docs/functions/qunova-chemistry/get-started#example-bring-your-own-circuit).
 - Required: No
 - Example: `"my_ansatz.qpy"`
 </Attribute>
@@ -46,7 +46,7 @@ The name of a QPY file you uploaded to the function with `file_upload`, holding 
 ### `circuit_file_sha256`
 <Attribute attributeTypeHint="`str`">
 The SHA-256 digest, as 64 hexadecimal digits, of the file named by `circuit_file_name`. If it is given, the job refuses a file whose digest differs.
-- Required: No; only with `circuit_file_name`
+- Required: No. Use only with `circuit_file_name`
 </Attribute>
 
 ### `backend_name`
@@ -58,15 +58,15 @@ Name of the IBM Quantum backend the function runs its quantum jobs on.
 
 ### `max_states_sampling`
 <Attribute attributeTypeHint="`int`" attributeValue="`max_states_total`">
-The maximum number of sampled configurations handed to the classical solver in each iteration: the configurations sampled from the device after recovery and screening, before the subspace is expanded.
-- Required: No; only with `max_states_total`
+The maximum number of sampled configurations that are passed to the classical solver in each iteration. These are the configurations sampled from the device after recovery and screening, before the subspace is expanded.
+- Required: No. Use only with `max_states_total`
 - Valid range: At least 1, and at most `max_states_total`
 - Example: `10_000`
 </Attribute>
 
 ### `max_states_total`
 <Attribute attributeTypeHint="`int`">
-The maximum dimension of the subspace the classical solver diagonalizes: the sampled configurations, the configurations carried over from earlier iterations, and those added by classical expansion. It also decides, with the number of qubits, the [function size](#function_size) the run needs.
+The maximum dimension of the subspace that the classical solver diagonalizes. The subspace includes the sampled configurations, the configurations carried over from earlier iterations, and the configurations added by classical expansion. Together with the number of qubits, this value also determines the [function size](#function_size) that the run needs.
 - Required: Yes, unless `max_states` is given
 - Valid range: Between 1 and 10,000,000,000
 - Example: `100_000`
@@ -74,7 +74,7 @@ The maximum dimension of the subspace the classical solver diagonalizes: the sam
 
 ### `max_states`
 <Attribute attributeTypeHint="`int`">
-The form of the subspace cap before `max_states_sampling` and `max_states_total`: one cap on both the sample handed to the solver and the subspace it diagonalizes. It is still accepted, but not together with `max_states_total`.
+The earlier form of the subspace cap, which replaces `max_states_sampling` and `max_states_total` with one cap on both the sample passed to the solver and the subspace that it diagonalizes. The function still accepts `max_states`, but you cannot use it together with `max_states_total`.
 - Required: Yes, unless `max_states_total` is given
 - Valid range: Between 1 and 10,000,000,000
 - Example: `100_000`
@@ -82,7 +82,7 @@ The form of the subspace cap before `max_states_sampling` and `max_states_total`
 
 ### `max_expansion_states`
 <Attribute attributeTypeHint="`int`">
-The maximum number of classically generated configurations, single and double excitations of the leading configuration, added in each iteration by the `"standard"` [eigensolver](#eigensolver). The `"sparse-det"` eigensolver ignores it and uses a heat-bath configuration interaction (HCI) threshold instead: it adds every configuration whose coupling to the current state exceeds a threshold $\epsilon$, so the expansion follows the state rather than a fixed count. The threshold is $10^{-7}$ Ha by default; set it with [`hci_expand_eps_var_rounds`](#hci_expand_eps_var_rounds) in `hivqe_options`. The argument is still required with `"sparse-det"`.
+The maximum number of classically generated configurations (single and double excitations of the leading configuration) that the `"standard"` [eigensolver](#eigensolver) adds in each iteration. The `"sparse-det"` eigensolver ignores this argument and uses a heat-bath configuration interaction (HCI) threshold instead. It adds every configuration whose coupling to the current state exceeds a threshold $\epsilon$, so the expansion follows the state rather than a fixed count. The default threshold is $10^{-7}$ Ha. To change it, set [`hci_expand_eps_var_rounds`](#hci_expand_eps_var_rounds) in `hivqe_options`. This argument is still required when you use `"sparse-det"`.
 - Required: Yes
 - Valid range: At least 1, and at most `max_states_total`
 - Example: `10`
@@ -205,44 +205,44 @@ The maximum number of iterations to run to optimize the ansatz. The algorithm ma
 
 #### `initial_basis_states`
 <Attribute attributeTypeHint="`List[str]`" attributeValue="The Hartree-Fock state">
-Can be used to restart the algorithm with classical states from a previous result. Not taken by the `"sparse-det"` eigensolver. With `target="excited_states"`, it can instead hold one entry per eigenstate: a list of bitstrings, or `None`.
+Can be used to restart the algorithm with classical states from a previous result. The `"sparse-det"` eigensolver does not use this option. With `target="excited_states"`, it can instead hold one entry per eigenstate: a list of bitstrings, or `None`.
 - Valid range: Binary strings with the number of bits matching the required number of qubits for the problem. 
 </Attribute>
 
 #### `ansatz`
 <Attribute attributeTypeHint="`str`" attributeValue="`epa`">
-This specifies the quantum ansatz to optimize to generate new states. `"epa"` selects the excitation-preserving ansatz, whose two-qubit block is an fSim gate with two parameters per qubit pair. `"hea"` selects the hardware-efficient ansatz. `"lucj"` selects the local unitary cluster Jastrow ansatz. Ignored when `circuit_file_name` is given.
+This specifies the quantum ansatz to optimize to generate new states. `"epa"` selects the excitation-preserving ansatz, whose two-qubit block is an fSim gate with two parameters per qubit pair. `"hea"` selects the hardware-efficient ansatz. `"lucj"` selects the local unitary cluster Jastrow ansatz. This option is ignored when you give `circuit_file_name`.
 - Valid range: `"epa"`, `"hea"`, or `"lucj"`
 </Attribute>
 
 #### `eigensolver`
 <Attribute attributeTypeHint="`str`" attributeValue="`standard`">
-The classical eigensolver that diagonalizes the subspace Hamiltonian. `"standard"` diagonalizes, matrix-free, the tensor product of the sampled alpha and beta strings. `"sparse-det"` runs the Qunova Sparse Solver, a distributed eigensolver that keeps only the sampled, carried, and connected determinants, expands the subspace by heat-bath configuration interaction, and can compute the [`enpt2`](#enpt2) correction and the [`sigma2`](#sigma2) energy variance. Both return the lowest state with equal numbers of alpha and beta electrons ($M_s = 0$), which can be a triplet as well as a singlet. See [Choose an eigensolver](/docs/functions/qunova-chemistry/performance-tuning#choose-an-eigensolver).
+The classical eigensolver that diagonalizes the subspace Hamiltonian. `"standard"` uses a matrix-free method to diagonalize the tensor product of the sampled alpha and beta strings. `"sparse-det"` runs the Qunova Sparse Solver, a distributed eigensolver that keeps only the sampled, carried, and connected determinants, expands the subspace by heat-bath configuration interaction, and can compute the [`enpt2`](#enpt2) correction and the [`sigma2`](#sigma2) energy variance. Both return the lowest state with equal numbers of alpha and beta electrons ($M_s = 0$), which can be a triplet as well as a singlet. See [Choose an eigensolver](/docs/functions/qunova-chemistry/performance-tuning#choose-an-eigensolver).
 - Valid range: `"standard"` or `"sparse-det"`
 </Attribute>
 
 #### `enpt2`
 <Attribute attributeTypeHint="`bool`" attributeValue="`False`">
-If `True`, the final evaluation also computes the Epstein-Nesbet second-order perturbation (ENPT2) correction from the determinants just outside the subspace, returned as `"enpt2"` with its error bar `"enpt2_error"`. `"energy"` + `"enpt2"` estimates the energy of the full active space. The correction is estimated from a fixed-size sketch, so its memory stays bounded; with `sigma2` it is computed exactly. Requires `"eigensolver": "sparse-det"`.
+If `True`, the final evaluation also computes the Epstein-Nesbet second-order perturbation (ENPT2) correction from the determinants just outside the subspace, returned as `"enpt2"` with its error bar `"enpt2_error"`. The sum of `"energy"` and `"enpt2"` estimates the energy of the full active space. The correction is estimated from a fixed-size sketch, which keeps its memory use bounded. If `sigma2` is also `True`, the correction is computed exactly. This option requires `"eigensolver": "sparse-det"`.
 - Valid range: `True` or `False`
 </Attribute>
 
 #### `sigma2`
 <Attribute attributeTypeHint="`bool`" attributeValue="`False`">
-If `True`, the final evaluation also computes the energy variance $\langle H^2 \rangle - \langle H \rangle^2$ of the final state, returned as `"energy_variance"`, and makes the `enpt2` correction exact. This walks the whole space connected to the subspace, so it can take much longer than `enpt2` alone. Requires `"eigensolver": "sparse-det"`; the `"standard"` eigensolver always returns the variance.
+If `True`, the final evaluation also computes the energy variance $\langle H^2 \rangle - \langle H \rangle^2$ of the final state, returned as `"energy_variance"`, and makes the `enpt2` correction exact. To do this, the function searches the whole space that is connected to the subspace, so it can take much longer than `enpt2` alone. This option requires `"eigensolver": "sparse-det"`. The `"standard"` eigensolver always returns the variance.
 - Valid range: `True` or `False`
 </Attribute>
 
 #### `hci_expand_eps_var_rounds`
 <Attribute attributeTypeHint="`float`" attributeValue="`1e-7`">
-The heat-bath configuration interaction (HCI) threshold $\epsilon$ of the `"sparse-det"` eigensolver, in Hartree. In each evaluation, the classical expansion adds every configuration whose coupling to the current state exceeds $\epsilon$. A smaller threshold adds more configurations, which gives a larger subspace and a longer diagonalization; a larger threshold adds fewer. The subspace stays within `max_states_total` either way. The expansion runs once per evaluation, so give one value. Ignored by the `"standard"` eigensolver, which expands by [`max_expansion_states`](#max_expansion_states).
+The heat-bath configuration interaction (HCI) threshold $\epsilon$ of the `"sparse-det"` eigensolver, in Hartree. In each evaluation, the classical expansion adds every configuration whose coupling to the current state exceeds $\epsilon$. A smaller threshold adds more configurations, which gives a larger subspace and a longer diagonalization. A larger threshold adds fewer configurations. In both cases, the subspace stays within `max_states_total`. The expansion runs one time per evaluation, so give one value. The `"standard"` eigensolver ignores this option and expands by [`max_expansion_states`](#max_expansion_states) instead.
 - Valid range: A positive number
 - Example: `1e-6`
 </Attribute>
 
 #### `freeze_circuit`
 <Attribute attributeTypeHint="`bool`" attributeValue="`True`">
-If `True`, the circuit is transpiled once per run and afterwards only its parameter values change, so every evaluation runs the same gates on the same qubits. The frozen circuit is kept and can be reused by later jobs on the same backend and ansatz; see `circuit_cache_policy`. If `False`, the circuit is transpiled again for every evaluation, as in earlier versions.
+If `True`, the circuit is transpiled once per run and afterwards only its parameter values change, so every evaluation runs the same gates on the same qubits. The frozen circuit is kept and can be reused by later jobs on the same backend and ansatz. See `circuit_cache_policy`. If `False`, the circuit is transpiled again for every evaluation, as in earlier versions.
 - Valid range: `True` or `False`
 </Attribute>
 
@@ -266,7 +266,7 @@ How the `"lucj"` ansatz is placed on a heavy-hex device. `"zigzag"` lays the alp
 
 #### `lucj_alpha_beta_step`
 <Attribute attributeTypeHint="`Optional[int]`">
-The interval, in orbitals, between the alpha-beta interactions of the `"lucj"` ansatz. By default it is chosen from the device: `4` on heavy-hex devices; on other lattices, such as a square lattice, the densest of `1`, `2`, and `4` that needs no routing gates. `None` selects the default.
+The interval, in orbitals, between the alpha-beta interactions of the `"lucj"` ansatz. By default, the function chooses the interval from the device. On heavy-hex devices, it is `4`. On other lattices, such as a square lattice, it is the smallest of `1`, `2`, and `4` that needs no routing gates. `None` selects the default.
 - Valid range: `1`, `2`, `4`, or `None`
 </Attribute>
 
@@ -296,8 +296,8 @@ Whether or not to use configuration [`recovery`](/docs/api/qiskit-addon-sqd/conf
 
 #### `ansatz_entanglement`
 <Attribute attributeTypeHint="`str`" attributeValue="`pairwise`">
-This specifies the entanglement scheme that should be used within the quantum circuit, following common Qiskit and [ffsim conventions for the LUCJ ansatz](https://qiskit-community.github.io/ffsim/how-to-guides/qiskit-lucj.html). The default is `"pairwise"` for `"epa"`, which couples only neighboring qubits along one line and needs no routing (earlier versions used `"circular"`), and `"circular"` for `"hea"`. `None` selects the default. The `"lucj"` ansatz has a fixed interaction pattern and takes only `"lucj_default"` or `None`.
-- Valid range: Any one of `"linear"`, `"reverse_linear"`, `"pairwise"`, `"circular"`, `"full"`, or `"sca"` for `"epa"` and `"hea"`; `"lucj_default"` for `"lucj"`.
+This specifies the entanglement scheme that should be used within the quantum circuit, following common Qiskit and [ffsim conventions for the LUCJ ansatz](https://qiskit-community.github.io/ffsim/how-to-guides/qiskit-lucj.html). The default is `"pairwise"` for `"epa"` and `"circular"` for `"hea"`. The `"pairwise"` scheme couples only neighboring qubits along one line and needs no routing. Earlier versions used `"circular"` for `"epa"`. `None` selects the default. The `"lucj"` ansatz has a fixed interaction pattern and takes only `"lucj_default"` or `None`.
+- Valid range: Any one of `"linear"`, `"reverse_linear"`, `"pairwise"`, `"circular"`, `"full"`, or `"sca"` for `"epa"` and `"hea"`, or `"lucj_default"` for `"lucj"`.
 </Attribute>
 
 #### `ansatz_reps`
@@ -327,7 +327,7 @@ The tolerance for predicting which states should be screened out of the subspace
 What the run computes. `"excited_states"` computes the lowest eigenstates with HI-VQD (Handover-Iterative Variational Quantum Deflation), set by `excited_state_options`.
 
 <Admonition type="caution">
-  HI-VQD is a pre-release feature. Its options and outputs may change before general availability, and its results should be checked against a reference for new systems.
+  HI-VQD is a pre-release feature. Its options and outputs might change before general availability. For new systems, check its results against a reference.
 </Admonition>
 
 - Required: No
@@ -370,7 +370,7 @@ The number of determinants the classical expansion starts from.
 
 #### `use_gpu_based_eigensolver`
 <Attribute attributeTypeHint="`bool`" attributeValue="`False`">
-Diagonalize on a GPU when the compute node has one.
+If `True`, the subspace is diagonalized on a GPU when the compute node has one.
 - Valid range: `True` or `False`
 </Attribute>
 

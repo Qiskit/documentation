@@ -16,7 +16,7 @@ Two arguments bound the classical step of each iteration:
 - `max_states_sampling` caps the sampled configurations handed to the solver.
 - `max_states_total` caps the subspace the solver diagonalizes: the sampled configurations, those carried over from earlier iterations, and those added by classical expansion.
 
-`max_states_sampling` is optional and defaults to `max_states_total`. The single `max_states` of earlier versions is still accepted, as one cap on both, but not together with `max_states_total`. `max_expansion_states` remains required; it sets the classical expansion of the `"standard"` eigensolver. The `"sparse-det"` eigensolver ignores it and expands by an HCI threshold $\epsilon$ instead.
+`max_states_sampling` is optional and defaults to `max_states_total`. The function still accepts the single `max_states` argument of earlier versions as one cap on both, but you cannot use it together with `max_states_total`. `max_expansion_states` is still required. It sets the classical expansion of the `"standard"` eigensolver. The `"sparse-det"` eigensolver ignores it and expands by an HCI threshold $\epsilon$ instead.
 
 Larger values can improve accuracy but increase the classical diagonalization cost. `max_states_total` also decides, with the number of qubits, the [function size](/docs/functions/qunova-chemistry/get-started#function-sizes) a run needs.
 
@@ -31,11 +31,11 @@ Set `eigensolver` in `hivqe_options` to choose how the subspace is diagonalized.
 | Classical expansion | Single and double excitations of the leading configuration, up to `max_expansion_states` | Heat-bath configuration interaction (HCI): configurations whose coupling to the current state exceeds a threshold $\epsilon$, $10^{-7}$ Ha by default; `max_expansion_states` is ignored |
 | Returns | Energy, variance, states, eigenvector | Energy, states, eigenvector; ENPT2 and variance on request |
 
-If the sampled configurations hold $|S_\alpha|$ distinct alpha strings and $|S_\beta|$ distinct beta strings, the `"standard"` eigensolver diagonalizes a space of $|S_\alpha| \times |S_\beta|$ determinants, which grows much faster than the number of configurations that matter. `"sparse-det"` keeps only those that are captured and connected. On a 44-qubit FeP-NO model, its subspace was ten times smaller, and its runtime about 22 times shorter, than the tensor-product subspace of HI-VQE 1.0, at a lower error; see [Performance](/docs/functions/qunova-chemistry#performance).
+If the sampled configurations hold $|S_\alpha|$ distinct alpha strings and $|S_\beta|$ distinct beta strings, the `"standard"` eigensolver diagonalizes a space of $|S_\alpha| \times |S_\beta|$ determinants, which grows much faster than the number of configurations that matter. `"sparse-det"` keeps only those that are captured and connected. On a 44-qubit FeP-NO model, its subspace was ten times smaller, its runtime was about 22 times shorter, and its error was lower than with the tensor-product subspace of HI-VQE 1.0. See [Performance](/docs/functions/qunova-chemistry#performance).
 
-The HCI threshold is set with [`hci_expand_eps_var_rounds`](/docs/functions/qunova-chemistry/api-reference#hci_expand_eps_var_rounds) in `hivqe_options`. Lower it to add more configurations in each evaluation, at the cost of a larger subspace and a longer diagonalization, or raise it to add fewer; the subspace stays within `max_states_total` either way.
+Set the HCI threshold with [`hci_expand_eps_var_rounds`](/docs/functions/qunova-chemistry/api-reference#hci_expand_eps_var_rounds) in `hivqe_options`. A lower threshold adds more configurations in each evaluation, which gives a larger subspace and a longer diagonalization. A higher threshold adds fewer configurations. In both cases, the subspace stays within `max_states_total`.
 
-On small problems, `"sparse-det"` can end a little above `"standard"`, because each evaluation expands only from its own samples. Both return the lowest state with $M_s = 0$, which can be a triplet as well as a singlet.
+On small problems, `"sparse-det"` can return a slightly higher energy than `"standard"`, because each evaluation expands only from its own samples. Both return the lowest state with $M_s = 0$, which can be a triplet as well as a singlet.
 
 ## Correct the energy with ENPT2
 
@@ -54,25 +54,25 @@ result = job.result()
 print(result["energy"] + result["enpt2"], "+/-", result["enpt2_error"])
 ```
 
-`"energy"` + `"enpt2"` estimates the energy of the full active space. `"enpt2"` alone is estimated from a fixed-size sketch, which bounds its memory and gives its error bar `"enpt2_error"`. Adding `"sigma2": True` also returns the energy variance of the final state and makes the correction exact, but it walks the whole connected space and can take much longer: in one 44-qubit run it took over 20 minutes, against about a minute for `"enpt2"` alone.
+The sum of `"energy"` and `"enpt2"` estimates the energy of the full active space. `"enpt2"` alone is estimated from a fixed-size sketch, which bounds its memory use and gives its error bar, `"enpt2_error"`. If you also set `"sigma2": True`, the function returns the energy variance of the final state and computes the correction exactly. However, the function must then search the whole connected space, so the run can take much longer. In one 44-qubit run, it took more than 20 minutes, compared to about one minute for `"enpt2"` alone.
 
 ## Choose an ansatz
 
-Set `ansatz` in `hivqe_options` to `"epa"` (excitation-preserving, the default), `"hea"` (hardware-efficient), or `"lucj"` (local unitary cluster Jastrow). Use `ansatz_entanglement` and `ansatz_reps` to adjust the entanglement scheme and the number of layer repetitions. To run a circuit of your own, upload it as a QPY file and pass `circuit_file_name`; see [Bring your own circuit](/docs/functions/qunova-chemistry/get-started#example-bring-your-own-circuit).
+Set `ansatz` in `hivqe_options` to `"epa"` (excitation-preserving, the default), `"hea"` (hardware-efficient), or `"lucj"` (local unitary cluster Jastrow). Use `ansatz_entanglement` and `ansatz_reps` to adjust the entanglement scheme and the number of layer repetitions. To run your own circuit, upload it as a QPY file and pass `circuit_file_name`. See [Bring your own circuit](/docs/functions/qunova-chemistry/get-started#example-bring-your-own-circuit).
 
 ## Place the circuit on the device
 
-Two-qubit gates dominate the error on today's devices, so the function places each circuit to keep their number low:
+On current devices, two-qubit gates cause most of the error, so the function places each circuit to keep the number of two-qubit gates low:
 
-- **LUCJ on heavy-hex devices.** The `"zigzag"` [`lucj_layout`](/docs/functions/qunova-chemistry/api-reference#lucj_layout), the default, lays the alpha and beta orbital chains across neighboring rows of qubits, with the alpha-beta interactions on the connector qubits between them, on the qubits and couplers with the lowest reported errors. For a 72-qubit LUCJ circuit it needs 16 to 26% fewer two-qubit gates, and less than half the depth, than the transpiler's placement, and it does not change from one run to the next. Set `"lucj_layout": "sabre"` to leave the placement to the transpiler, as in earlier versions.
+- **LUCJ on heavy-hex devices.** The `"zigzag"` [`lucj_layout`](/docs/functions/qunova-chemistry/api-reference#lucj_layout), the default, lays the alpha and beta orbital chains across neighboring rows of qubits, with the alpha-beta interactions on the connector qubits between them, on the qubits and couplers with the lowest reported errors. For a 72-qubit LUCJ circuit, this placement needs 16% to 26% fewer two-qubit gates and less than half the depth compared to the placement by the transpiler. The placement is also the same in every run. Set `"lucj_layout": "sabre"` to leave the placement to the transpiler, as in earlier versions.
 - **LUCJ on square-lattice devices.** The interval between alpha-beta interactions is chosen so that the circuit needs no routing up to 72 qubits. On heavy-hex devices it is every fourth orbital. Set [`lucj_alpha_beta_step`](/docs/functions/qunova-chemistry/api-reference#lucj_alpha_beta_step) to `1`, `2`, or `4` to choose it yourself.
-- **EPA and your own circuits.** With `"pairwise"` entanglement, the default, the EPA circuit couples only neighboring qubits along one line, which any long enough path on the device holds without routing. Circuits you upload are placed by the transpiler.
+- **EPA and your own circuits.** With `"pairwise"` entanglement, the default, the EPA circuit couples only neighboring qubits along one line, so any path of enough qubits on the device can hold it without routing. Circuits you upload are placed by the transpiler.
 
-The result's `"circuit_mapping"` gives the qubits used and the two-qubit gate count and depth of the placed circuit.
+The `"circuit_mapping"` value in the result gives the qubits used, and the two-qubit gate count and depth of the placed circuit.
 
 ## Freeze circuits
 
-By default each circuit is transpiled once per run and frozen: afterwards only its parameter values change, so the two energies of each gradient estimate come from the same gates, which steadies the optimization on noisy hardware. The frozen circuit is kept, named in the result as `"frozen_circuit_file_name"`, and can be reused by later jobs on the same backend and ansatz; `circuit_cache_policy` chooses whether it is reused (`"reuse"`, the default), rebuilt after a recalibration (`"calibration"`), or always rebuilt (`"refresh"`). Set `"freeze_circuit": False` to transpile for every evaluation instead.
+By default, each circuit is transpiled one time per run and then frozen. After that, only its parameter values change, so the two energies of each gradient estimate come from the same gates. This makes the optimization more stable on noisy hardware. The function keeps the frozen circuit, names it in the result as `"frozen_circuit_file_name"`, and can reuse it in later jobs on the same backend and ansatz. Use `circuit_cache_policy` to choose whether the circuit is reused (`"reuse"`, the default), rebuilt after a recalibration (`"calibration"`), or always rebuilt (`"refresh"`). Set `"freeze_circuit": False` to transpile for every evaluation instead.
 
 ## Set shots and convergence
 
@@ -86,18 +86,18 @@ Use `overlap_screening_tolerance` to remove configurations predicted to contribu
 
 ## Choose the orbitals
 
-An FCIDUMP file is used exactly as uploaded, so you choose the orbitals: canonical, natural, or localized orbitals, a different active space, or the Hamiltonian of an embedded fragment. The choice can change how compact the ground state is, and with it the subspace HI-VQE needs. For heptacene at 44 qubits, whose correlation spreads along the chain, split-localized orbitals (localized within the occupied and within the virtual orbitals, which leaves the exact energy unchanged) ended 0.90 mHa above the reference against 1.38 mHa for canonical orbitals, with half the carried configurations. For correlation centered on one site, canonical or natural orbitals can be the more compact choice.
+The function uses an FCIDUMP file as uploaded, so you choose the orbitals. You can use canonical, natural, or localized orbitals, a different active space, or the Hamiltonian of an embedded fragment. This choice can change how compact the ground state is, and therefore the size of the subspace that HI-VQE needs. For example, in heptacene at 44 qubits, the correlation spreads along the chain. Split-localized orbitals are localized separately within the occupied orbitals and within the virtual orbitals, which leaves the exact energy unchanged. With split-localized orbitals, the final energy was 0.90 mHa above the reference, compared to 1.38 mHa for canonical orbitals, and the run needed half as many carried configurations. For correlation centered on one site, canonical or natural orbitals can be the more compact choice.
 
 ## Restart from a previous result
 
-To resume the optimization where a run stopped, upload its `"used_circuit_file_name"` and pass it as `circuit_file_name`: the circuit carries the run's final parameter values, and reproduces its final state. To start the built-in circuit from given values instead, pass them as `initial_parameters`, one per circuit parameter, for example the `"final_parameters"` of an earlier run.
+To resume the optimization where a run stopped, upload its `"used_circuit_file_name"` and pass it as `circuit_file_name`. The circuit contains the final parameter values of the run and reproduces its final state. To start the built-in circuit from given values instead, pass them as `initial_parameters`, one per circuit parameter, for example the `"final_parameters"` of an earlier run.
 
 To restart from the configurations of a previous run, pass the `"states"` saved in its results file (see [Download the results file](/docs/functions/qunova-chemistry/get-started#download-the-results-file)) as `initial_basis_states`.
 
 ## Compute excited states (pre-release)
 
 <Admonition type="caution">
-  HI-VQD is a pre-release feature. Its options and outputs may change before general availability, and its results should be checked against a reference for new systems.
+  HI-VQD is a pre-release feature. Its options and outputs might change before general availability. For new systems, check its results against a reference.
 </Admonition>
 
 With `target="excited_states"`, the Handover-Iterative Variational Quantum Deflation (HI-VQD) module computes the lowest eigenstates, up to 10, in one job. After each state converges, a penalty proportional to its overlap with the trial state is added to the energy, so that the next optimization finds the next state:
