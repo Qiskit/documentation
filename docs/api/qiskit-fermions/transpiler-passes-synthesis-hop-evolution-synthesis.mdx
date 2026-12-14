@@ -13,7 +13,7 @@ python_api_name: qiskit_fermions.transpiler.passes.synthesis.HopEvolutionSynthes
 
   A high-level synthesis plugin for the evolution under a hop between two qubits.
 
-  A [`PauliEvolutionGate`](/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) whose operator is a hop (see `match_hop()`), such as the image of a fermionic hop between adjacent modes under Jordan-Wigner, is synthesized as a single [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate). That is the exact evolution. The generic synthesis of the same operator costs several times as many two-qubit gates, and a target whose only two-qubit gate is the [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate) cannot be reached by it at all.
+  A [`PauliEvolutionGate`](/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) whose operator is a hop (see `match_hop()`), such as the image of a fermionic hop under Jordan-Wigner, is synthesized exactly around a single [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate). A hop between adjacent modes becomes that gate alone, and a hop across other modes adds the two [`CZGate`](/docs/api/qiskit/qiskit.circuit.library.CZGate) and the [`CXGate`](/docs/api/qiskit/qiskit.circuit.library.CXGate) ladder that account for its Z-string. The generic synthesis of the same operator costs more two-qubit gates, and a target whose only two-qubit gate is the [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate) cannot be reached by it for an adjacent hop at all.
 
   Any other gate is declined (the plugin returns `None`), so that the next method of the [`HLSConfig`](/docs/api/qiskit/qiskit.transpiler.passes.HLSConfig) is tried.
 
@@ -27,7 +27,7 @@ python_api_name: qiskit_fermions.transpiler.passes.synthesis.HopEvolutionSynthes
   HLSConfig(PauliEvolution=[HopEvolutionSynthesis(), "default"])
   ```
 
-  The [`generate_preset_jw_pass_manager()`](transpiler-presets-generate-preset-jw-pass-manager "qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager") does so unconditionally, and merges the entry into any `hls_config` passed to it. That mirrors how the preset has always lowered an orbital rotation: it emits an [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate) for each Givens factor, and the configuration cannot turn that off.
+  The [`generate_preset_jw_pass_manager()`](transpiler-presets-generate-preset-jw-pass-manager "qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager") does so unconditionally, and merges the entry into any `hls_config` passed to it. That mirrors how the preset has always lowered an orbital rotation: it emits an [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate) for each Givens factor, and the configuration cannot turn that off. A factor between modes that are adjacent in the [`OrbitalRotation`](circuit-library-orbital-rotation "qiskit_fermions.circuit.library.OrbitalRotation") but not on the register, because its wires are permuted or not contiguous, is a hop across the modes in between and is synthesized exactly, too.
 
   Initializing this plugin can be done with the arguments listed below.
 
@@ -60,7 +60,7 @@ python_api_name: qiskit_fermions.transpiler.passes.synthesis.HopEvolutionSynthes
 
     **Returns**
 
-    A circuit with a single [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate) if `high_level_object` is a [`PauliEvolutionGate`](/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) of a hop with a fixed evolution time, and `None` otherwise.
+    The circuit of `match_hop()` if `high_level_object` is a [`PauliEvolutionGate`](/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) of a hop with a fixed evolution time, and `None` otherwise.
   </Function>
 </Class>
 

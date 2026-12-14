@@ -62,6 +62,7 @@ IBM Quantum content follows IBM style guidelines, which include rules for ensuri
 
 - "and/or" is very hard to translate, so do not use
 - Don't rely only on color to describe something. Instead, use at least one other way (thickness, pattern, and so forth) to distinguish an item
+- Write em dashes as the `&mdash;` entity, not the `—` character, because machine translation can change the character to a hyphen. In code blocks and inline code, the entity shows as literal text, so use the character there.
 
 ### Word choices that affect machine translation
 

@@ -24,11 +24,11 @@ In addition to the standard Resource Controller fields, the response includes qu
 
 The `extensions` object includes these fields:
 
-- `instance_limit_ru` — Float, or `null`. The usage limit for the instance, in resource units (RUs). See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits).
-- `instance_limit_seconds` — Deprecated. Use `instance_limit_ru` instead. Integer, or `null`. The usage time limit for the instance, in seconds.
-- `usage_allocation_ru` — Float, or `null`. The allocation for this instance, in resource units (RUs), used by the [fair-share scheduler](/docs/ibm-quantum-platform/fair-share-scheduler) to determine queue priority. See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits).
-- `usage_allocation_seconds` — Deprecated. Use `usage_allocation_ru` instead. Integer, or `null`. The time allocated to this instance, in seconds.
-- `backends` — Array of strings. The allowlist of backend names available to this instance. `["ANY"]` means all backends on the plan are available (the default). `[]` means no backends are available.
+- `instance_limit_ru` &mdash; Float, or `null`. The usage limit for the instance, in resource units (RUs). See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits).
+- `instance_limit_seconds` &mdash; Deprecated. Use `instance_limit_ru` instead. Integer, or `null`. The usage time limit for the instance, in seconds.
+- `usage_allocation_ru` &mdash; Float, or `null`. The allocation for this instance, in resource units (RUs), used by the [fair-share scheduler](/docs/ibm-quantum-platform/fair-share-scheduler) to determine queue priority. See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits).
+- `usage_allocation_seconds` &mdash; Deprecated. Use `usage_allocation_ru` instead. Integer, or `null`. The time allocated to this instance, in seconds.
+- `backends` &mdash; Array of strings. The allowlist of backend names available to this instance. `["ANY"]` means all backends on the plan are available (the default). `[]` means no backends are available.
 
 <Admonition type="caution" title="The backends field may be outdated">
   The `backends` field in the `extensions` object may be outdated. This can happen when IBM Quantum Support changes your account in a way that impacts instances. For example, when a backend is removed from an account, it will update the `backends` for the instance, but that change is currently not yet reflected in the Resource Controller API.
@@ -117,11 +117,11 @@ Use the [`PATCH /v2/resource_instances/{crn}`](https://cloud.ibm.com/apidocs/res
 
 Pass a `parameters` JSON object in the request body with the fields you want to change, along with the header `"Content-Type: application/json"`. Omitted fields are left unchanged.
 
-- `instance_limit_ru` — Float, or `null`. The usage limit for the instance, in resource units (RUs). See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits).
-- `instance_limit_seconds` — Deprecated. Use `instance_limit_ru` instead. Integer, or `null`. The usage time limit for the instance, in seconds.
-- `usage_allocation_ru` — Float, or `null`. The allocation for this instance, in resource units (RUs), used by the [fair-share scheduler](/docs/ibm-quantum-platform/fair-share-scheduler) to determine queue priority. See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits). Not applicable to Pay-As-You-Go instances.
-- `usage_allocation_seconds` — Deprecated. Use `usage_allocation_ru` instead. Integer, or `null`. The time allocated to this instance, in seconds.
-- `backends` — Array of strings. The allowlist of backend names available to this instance. `["ANY"]` means all backends on the plan are available. `[]` means no backends are available.
+- `instance_limit_ru` &mdash; Float, or `null`. The usage limit for the instance, in resource units (RUs). See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits).
+- `instance_limit_seconds` &mdash; Deprecated. Use `instance_limit_ru` instead. Integer, or `null`. The usage time limit for the instance, in seconds.
+- `usage_allocation_ru` &mdash; Float, or `null`. The allocation for this instance, in resource units (RUs), used by the [fair-share scheduler](/docs/ibm-quantum-platform/fair-share-scheduler) to determine queue priority. See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits). Not applicable to Pay-As-You-Go instances.
+- `usage_allocation_seconds` &mdash; Deprecated. Use `usage_allocation_ru` instead. Integer, or `null`. The time allocated to this instance, in seconds.
+- `backends` &mdash; Array of strings. The allowlist of backend names available to this instance. `["ANY"]` means all backends on the plan are available. `[]` means no backends are available.
 
 <Admonition type="note" title="Resource units and seconds">
  You cannot specify parameters that use both seconds and RUs in the same request; specifying both returns an error. If you specify seconds, the corresponding RU value is automatically computed, and vice versa.
@@ -194,18 +194,18 @@ Use the [`POST /v2/resource_instances`](https://cloud.ibm.com/apidocs/resource-c
 
 Required fields:
 
-- `name` — A human-readable name for the instance.
-- `target` — The region, such as `us-east` or `eu-de`.
-- `resource_plan_id` — The plan for this instance. See the [plan ID table](#get-a-list-of-all-instances).
-- `resource_group` — The [resource group](https://cloud.ibm.com/docs/account?topic=account-rgs) to use.
+- `name` &mdash; A human-readable name for the instance.
+- `target` &mdash; The region, such as `us-east` or `eu-de`.
+- `resource_plan_id` &mdash; The plan for this instance. See the [plan ID table](#get-a-list-of-all-instances).
+- `resource_group` &mdash; The [resource group](https://cloud.ibm.com/docs/account?topic=account-rgs) to use.
 
 You can also include a `parameters` object to set quantum-specific values:
 
-- `instance_limit_ru` — Float, or `null`. The usage limit for the instance, in resource units (RUs). See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits).
-- `instance_limit_seconds` — Deprecated. Use `instance_limit_ru` instead. Integer, or `null`. The usage time limit for the instance, in seconds.
-- `usage_allocation_ru` — Float, or `null`. The allocation for this instance, in resource units (RUs), used by the [fair-share scheduler](/docs/ibm-quantum-platform/fair-share-scheduler) to determine queue priority. See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits). Not applicable to Pay-As-You-Go instances.
-- `usage_allocation_seconds` — Deprecated. Use `usage_allocation_ru` instead. Integer, or `null`. The time allocated to this instance, in seconds.
-- `backends` — Array of strings. The allowlist of backend names available to this instance. `["ANY"]` means all backends on the plan are available. `[]` means no backends are available.
+- `instance_limit_ru` &mdash; Float, or `null`. The usage limit for the instance, in resource units (RUs). See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits).
+- `instance_limit_seconds` &mdash; Deprecated. Use `instance_limit_ru` instead. Integer, or `null`. The usage time limit for the instance, in seconds.
+- `usage_allocation_ru` &mdash; Float, or `null`. The allocation for this instance, in resource units (RUs), used by the [fair-share scheduler](/docs/ibm-quantum-platform/fair-share-scheduler) to determine queue priority. See [Set instance allocation limits](/docs/ibm-quantum-platform/allocation-limits). Not applicable to Pay-As-You-Go instances.
+- `usage_allocation_seconds` &mdash; Deprecated. Use `usage_allocation_ru` instead. Integer, or `null`. The time allocated to this instance, in seconds.
+- `backends` &mdash; Array of strings. The allowlist of backend names available to this instance. `["ANY"]` means all backends on the plan are available. `[]` means no backends are available.
 
 <Admonition type="note" title="Resource units and seconds">
  You cannot specify parameters that use both seconds and RUs in the same request; specifying both returns an error. If you specify seconds, the corresponding RU value is automatically computed, and vice versa.

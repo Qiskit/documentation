@@ -175,6 +175,7 @@ Clearing the group indices by assigning `None` is always allowed.
 [`groups_have_uniform_coeffs()`](/docs/api/qiskit-fermions/operators-terms-groups-have-uniform-coeffs#qiskit_fermions.operators.terms.groups_have_uniform_coeffs "qiskit_fermions.operators.terms.groups_have_uniform_coeffs") reports whether a group’s coefficients agree, which is the assumption [`group_coeff_means()`](/docs/api/qiskit-fermions/operators-terms-group-coeff-means#qiskit_fermions.operators.terms.group_coeff_means "qiskit_fermions.operators.terms.group_coeff_means") makes when it averages magnitudes. It is not a weaker form of the Hermiticity check: neither check implies the other, in either direction.
 
 ```python
+>>> from qiskit_fermions.operators import FermionOperator
 >>> from qiskit_fermions.operators.terms.grouping import (
 ...     groups_are_hermitian,
 ...     groups_have_uniform_coeffs,
@@ -226,7 +227,7 @@ By default the magnitudes are compared, because that is what [`group_coeff_means
 
 <span id="id3" />
 
-\[1] ([1](#id1),[2](#id2))
+\[1]
 
 A. Gandon et al., Stabilizer-based quantum simulation of fermion dynamics with local qubit encodings, [arXiv:2512.11418v2](https://arxiv.org/abs/2512.11418v2).
 

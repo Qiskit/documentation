@@ -286,7 +286,7 @@ $$
 
   <span id="id2" />
 
-  \[[1](#id1)]
+  \[1]
 
   [https://en.wikipedia.org/wiki/Second\_quantization#Boson\_creation\_and\_annihilation\_operators](https://en.wikipedia.org/wiki/Second_quantization#Boson_creation_and_annihilation_operators)
 
@@ -376,7 +376,7 @@ $$
   <Function id="qiskit_bosons.operators.BosonOperator.equiv" signature="equiv(other, atol=1e-08)">
     Checks this operator for equivalence with another operator.
 
-    Equivalence in this context means approximate equality up to the specified absolute tolerance. To be more precise, this method returns `True`, when all the absolute values of the coefficients in the difference `other - self` are below the specified threshold `atol`.
+    Equivalence in this context means approximate equality up to the specified absolute tolerance. To be more precise, this method returns `True`, when all the absolute values of the coefficients in the difference `other - self` are below the specified threshold `atol`, once that difference is brought to normal order (see [`normal_ordered()`](#qiskit_bosons.operators.BosonOperator.normal_ordered "qiskit_bosons.operators.BosonOperator.normal_ordered")). So $b b^\dagger$ and $b^\dagger b + 1$ are equivalent: they are the same operator in the untruncated algebra, although a truncation maps them to matrices that differ on the highest retained level.
 
     <Admonition title="Note" type="note">
       This is the mathematical comparison you almost always want. It differs from the `==` operator, which tests exact equality of the *stored* terms (their coefficients, actions, modes, and internal term boundaries) with no tolerance and no simplification. Two mathematically equal operators can therefore compare unequal under `==` if they are stored differently – for example an unsimplified `a + a` versus `2 * a`, or terms held in a different order. Use `equiv` to compare operators up to numerical tolerance.
