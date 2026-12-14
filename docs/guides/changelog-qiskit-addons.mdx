@@ -9,6 +9,20 @@ description: The latest updates from Qiskit addons, including the latest package
 <span id="latest-qiskit-addons"></span>
 # Qiskit addons
 
+## December 2026
+
+- **[Qiskit Mitigation 0.3.0](/docs/tools/qiskit-mitigation)** &mdash; This version integrated the `qiskit-addon-slc` package directly into `qiskit-mitigation` as the `qiskit_mitigation.slc` sub-package.
+
+Users of the `qiskit-addon-slc` package should switch to the `qiskit_mitigation.slc` sub-package, which provides the same functionality. Replace imports of `qiskit_addon_slc` with `qiskit_mitigation.slc`, for example:
+
+```python
+# before
+from qiskit_addon_slc.bounds import compute_forward_bounds
+
+# after
+from qiskit_mitigation.slc.bounds import compute_forward_bounds
+```
+
 ## November 2026
 
 - **[Qiskit Bosons](/docs/tools/qiskit-bosons) had its first alpha release this month** &mdash; This package provides similar capabilities to Qiskit Fermions, but for bosonic systems: you can build operators and circuits, implement boson-to-qubit encodings, and customize the circuit synthesis through the Qiskit transpiler integration.

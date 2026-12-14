@@ -222,8 +222,12 @@ export class ObjectsInv {
   }
 
   /**
-   * Resolve a qiskit.github.io/{stubs,apidocs,apidoc}/<symbol> URL to an
+   * Resolve a qiskit.github.io/{stubs,apidocs,apidoc,api}/<symbol> URL to an
    * internal docs path using the package's inventory.
+   *
+   * Some packages (for example, samplomatic) publish their API under `api/`
+   * on GitHub Pages, while the std:doc entries in their inventory use the
+   * `apidocs/` prefix of the Sphinx build artifact.
    *
    * Pass allInvs (from loadPublishedApis) for cross-package resolution.
    * Requires updateUris() to have been called on same-package inventory first.
@@ -233,7 +237,7 @@ export class ObjectsInv {
     allObjectInvs?: Map<string, ObjectsInv>,
   ): string | undefined {
     const match = url.match(
-      /^https:\/\/qiskit\.github\.io\/([^/]+)\/(stubs|apidocs|apidoc)\/([^"#)\s]+?)(?:\.html)?(#.*)?$/,
+      /^https:\/\/qiskit\.github\.io\/([^/]+)\/(stubs|apidocs|apidoc|api)\/([^"#)\s]+?)(?:\.html)?(#.*)?$/,
     );
     if (!match) return undefined;
     const [, pkg, kind, symbol, anchor = ""] = match;
@@ -249,6 +253,7 @@ export class ObjectsInv {
     // carries through to the rendered page.
     const entry =
       inv.entries.find((e) => e.name === `${kind}/${symbol}`) ??
+      inv.entries.find((e) => e.name === `apidocs/${symbol}`) ??
       inv.entries.find((e) => e.name === symbol);
     return entry ? `/docs/api/${pkg}/${entry.uri}${anchor}` : undefined;
   }
