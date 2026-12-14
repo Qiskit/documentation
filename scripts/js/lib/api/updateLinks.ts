@@ -248,8 +248,8 @@ export function relativizeLink(link: Link): Link | undefined {
 function rewriteQiskitAddonLinks(link: Link) {
   if (!link.url.startsWith("https://qiskit.github.io/")) return;
 
-  // github.io stubs/apidocs URLs are looked up via objects.inv by the caller
-  if (/\/(stubs|apidocs|apidoc)\//.test(link.url)) return;
+  // github.io stubs/apidocs/api URLs are looked up via objects.inv by the caller
+  if (/\/(stubs|apidocs|apidoc|api)\//.test(link.url)) return;
 
   const rest = removePrefix(link.url, "https://qiskit.github.io/");
   const [addonName, ...pathParts] = rest.split("#")[0].split("/");

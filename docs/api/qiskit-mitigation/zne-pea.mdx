@@ -73,7 +73,7 @@ python_api_name: qiskit_mitigation.zne.PEA
 
     **Parameters**
 
-    *   **item\_result** ([*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")) – The item result.
+    *   **item\_result** ([*QuantumProgramItemResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")) – The item result.
     *   **observables** ([*ObservablesArray*](/docs/api/qiskit/qiskit.primitives.ObservablesArray)  *|*[*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)*\[*[*SparsePauliOp*](/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp)*]*) – The observables to calculate expectation values for.
     *   **param\_shape** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*, ...] | None*) – The shape of the parameter values.
     *   **param\_basis\_pairs** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*, ...],* [*str*](https://docs.python.org/3/builtins/stdtypes.html#str)*]] | None*) – The map between params ndindexes to measure basis.
@@ -82,7 +82,7 @@ python_api_name: qiskit_mitigation.zne.PEA
     *   **measure\_noise\_data** ([*PauliLindbladMap*](/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap)  *|*[*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) *| None*) – Measurement noise calibration data for TREX mitigation.
     *   **meas\_qubits** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*int*](https://docs.python.org/3/builtins/functions.html#int)*] | None*) – Sorted list of the circuit qubit indices that were measured, if the task was prepared with `trim_measurements=True` (available as `task.meas_qubits`). Must be given together with `circuit_num_qubits`. If `None`, all the qubits are assumed to be measured, which gives wrong results for trimmed data.
     *   **circuit\_num\_qubits** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *| None*) – The total number of qubits in the circuit. Used together with `meas_qubits` to expand the data back to the full width. Must be given together with `meas_qubits`.
-    *   **postselect\_mask\_function** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*] | None*) – A function that computes a postselection mask from the item result, used to filter shots from the result. For example, [`PostSelector.compute_mask()`](/docs/api/qiskit-mitigation/postselection#qiskit_mitigation.postselection.PostSelector.compute_mask "qiskit_mitigation.postselection.PostSelector.compute_mask").
+    *   **postselect\_mask\_function** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumProgramItemResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*] | None*) – A function that computes a postselection mask from the item result, used to filter shots from the result. For example, [`PostSelector.compute_mask()`](/docs/api/qiskit-mitigation/postselection#qiskit_mitigation.postselection.PostSelector.compute_mask "qiskit_mitigation.postselection.PostSelector.compute_mask").
 
     **Returns**
 
@@ -109,7 +109,7 @@ python_api_name: qiskit_mitigation.zne.PEA
 
     **Parameters**
 
-    *   **item\_result** ([*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")) – The pea mitigated item result.
+    *   **item\_result** ([*QuantumProgramItemResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")) – The pea mitigated item result.
 
     *   **observables** ([*ObservablesArray*](/docs/api/qiskit/qiskit.primitives.ObservablesArray)  *|*[*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)*\[*[*SparsePauliOp*](/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp)*]*) – The observables to calculate expectation values for.
 
@@ -144,7 +144,7 @@ python_api_name: qiskit_mitigation.zne.PEA
 
     *   **circuit\_num\_qubits** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *| None*) – The total number of qubits in the circuit. Used together with `meas_qubits` to expand the data back to the full width. Must be given together with `meas_qubits`.
 
-    *   **postselect\_mask\_function** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*] | None*) – A function that computes a postselection mask from the item result, used to filter shots from the result. For example, [`PostSelector.compute_mask()`](/docs/api/qiskit-mitigation/postselection#qiskit_mitigation.postselection.PostSelector.compute_mask "qiskit_mitigation.postselection.PostSelector.compute_mask").
+    *   **postselect\_mask\_function** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumProgramItemResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*] | None*) – A function that computes a postselection mask from the item result, used to filter shots from the result. For example, [`PostSelector.compute_mask()`](/docs/api/qiskit-mitigation/postselection#qiskit_mitigation.postselection.PostSelector.compute_mask "qiskit_mitigation.postselection.PostSelector.compute_mask").
 
     **Returns**
 
@@ -247,7 +247,7 @@ python_api_name: qiskit_mitigation.zne.PEA
 
     **Parameters**
 
-    *   **results** ([*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")  *|*[*QuantumProgramResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-result#samplomatic.quantum_program.QuantumProgramResult "(in samplomatic)")) – The execution results. Can be either the entire results object or the pea mitigated item result of this task. If TREX calibration task is added to the quantum program, its results will be used to compute the measure noise data if the entire results object is provided.
+    *   **results** ([*QuantumProgramItemResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")  *|*[*QuantumProgramResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-result#samplomatic.quantum_program.QuantumProgramResult "(in samplomatic)")) – The execution results. Can be either the entire results object or the pea mitigated item result of this task. If TREX calibration task is added to the quantum program, its results will be used to compute the measure noise data if the entire results object is provided.
 
     *   **noise\_factors** ([*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)*\[*[*float*](https://docs.python.org/3/builtins/functions.html#float)*] | None*) – The noise factors that were used to amplify the noise.
 
@@ -268,7 +268,7 @@ python_api_name: qiskit_mitigation.zne.PEA
 
     *   **custom\_fit** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[...],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*],* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*float*](https://docs.python.org/3/builtins/functions.html#float)*],* [*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*float*](https://docs.python.org/3/builtins/functions.html#float)*, ...] |* [*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*list*](https://docs.python.org/3/builtins/stdtypes.html#list)*\[*[*float*](https://docs.python.org/3/builtins/functions.html#float)*], ...]] | None*) – A custom fitting function that will be used for extrapolation. Should include a tuple in the form of: `(function, p_0, bounds)`. The function should take the independent variable as the first argument and the parameters to fit as separate remaining arguments. p\_0 is an array of the initial guess for the parameters, and bounds are the bounds on the parameters. These parameters will be sent as arguments for `scipy.optimize.curve_fit` function.
 
-    *   **postselect\_mask\_function** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumProgramItemResult*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*] | None*) – A function that computes a postselection mask from the item result, used to filter shots from the result. For example, [`PostSelector.compute_mask()`](/docs/api/qiskit-mitigation/postselection#qiskit_mitigation.postselection.PostSelector.compute_mask "qiskit_mitigation.postselection.PostSelector.compute_mask").
+    *   **postselect\_mask\_function** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumProgramItemResult*](/docs/api/samplomatic/auto/quantum-program-quantum-program-item-result#samplomatic.quantum_program.QuantumProgramItemResult "(in samplomatic)")*],* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*] | None*) – A function that computes a postselection mask from the item result, used to filter shots from the result. For example, [`PostSelector.compute_mask()`](/docs/api/qiskit-mitigation/postselection#qiskit_mitigation.postselection.PostSelector.compute_mask "qiskit_mitigation.postselection.PostSelector.compute_mask").
 
     **Returns**
 
@@ -336,7 +336,7 @@ python_api_name: qiskit_mitigation.zne.PEA
 
     *   **trex** ([*TREX*](/docs/api/qiskit-mitigation/trex#qiskit_mitigation.TREX "qiskit_mitigation.trex.TREX") *| None*) – A TREX mitigation instance that will be used to mitigate readout errors.
 
-    *   **quantum\_program** ([*QuantumProgram*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program#samplomatic.quantum_program.QuantumProgram "(in samplomatic)") *| None*) – The quantum program to add an item for. If None, a new program will be created.
+    *   **quantum\_program** ([*QuantumProgram*](/docs/api/samplomatic/auto/quantum-program-quantum-program#samplomatic.quantum_program.QuantumProgram "(in samplomatic)") *| None*) – The quantum program to add an item for. If None, a new program will be created.
 
     *   **trim\_measurements** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) –
 
@@ -374,7 +374,7 @@ python_api_name: qiskit_mitigation.zne.PEA
 
     **Return type**
 
-    [*QuantumProgram*](/docs/tools/samplomatic/api/auto/quantum-program-quantum-program#samplomatic.quantum_program.QuantumProgram "(in samplomatic)")
+    [*QuantumProgram*](/docs/api/samplomatic/auto/quantum-program-quantum-program#samplomatic.quantum_program.QuantumProgram "(in samplomatic)")
   </Function>
 </Class>
 
