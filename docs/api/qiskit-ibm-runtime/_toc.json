@@ -1,12 +1,33 @@
 {
   "title": "IBM Quantum Compute client (builder preview)",
   "manifest": "manifest.json",
-  "rewrite": { "apidocs/": "", "stubs/": "", "index": "preview-home", "release_notes": "release-notes" },
+  "rewrite": {
+    "apidocs/": "",
+    "stubs/": "",
+    "release_notes": "release-notes"
+  },
   "children": [
-    { "page": "apidocs/index", "title": "API index" },
-    { "page": "release_notes", "title": "Release notes", "useDivider": true },
-    { "page": "index", "title": "Preview home" },
-    { "title": "Guides", "children": [{ "include": { "toctree": "guides/index" } }] },
-    { "include": { "toctree": "apidocs/index" } }
+    {
+      "page": "apidocs/index",
+      "title": "API index"
+    },
+    {
+      "page": "release_notes",
+      "title": "Release notes",
+      "useDivider": true
+    },
+    {
+      "include": {
+        "toctree": "apidocs/index"
+      }
+    }
+  ],
+  "exclude": [
+    {
+      "page": "index"
+    },
+    {
+      "toctree": "guides/index"
+    }
   ]
 }
