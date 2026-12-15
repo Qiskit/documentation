@@ -1,0 +1,111 @@
+---
+title: "ibm_quantum_schemas.common.PauliLindbladMapModel"
+---
+
+# ibm_quantum_schemas.common.PauliLindbladMapModel
+
+<ApiObject id="ibm_quantum_schemas.common.PauliLindbladMapModel">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/common/pauli_lindblad_map.py#L19-L40"><span className="property">pydantic model</span> <span className="sig-prename descclassname">ibm_quantum_schemas.common.</span><span className="sig-name descname">PauliLindbladMapModel</span></ApiSignature>
+
+Bases: `BaseModel`
+
+Encoding of a sparse Pauli Lindblad map.
+
+## num_qubits
+
+<ApiObject id="ibm_quantum_schemas.common.PauliLindbladMapModel.num_qubits">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">PauliLindbladMapModel.</span><span className="sig-name descname">num_qubits</span><span className="property"><span className="p">:</span> int</span> <span className="property">[Required]</span></ApiSignature>
+
+The total number of qubits the map applies to.
+
+<ApiFields>
+
+<dt>Constraints</dt>
+
+<dd>
+
+- **ge** = 0
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## sparse_terms
+
+<ApiObject id="ibm_quantum_schemas.common.PauliLindbladMapModel.sparse_terms">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">PauliLindbladMapModel.</span><span className="sig-name descname">sparse_terms</span><span className="property"><span className="p">:</span> list<span className="p">[</span>tuple<span className="p">[</span>str<span className="p">,</span> list<span className="p">[</span>int<span className="p">]</span><span className="p">,</span> float<span className="p">]</span><span className="p">]</span></span> <span className="property">[Required]</span></ApiSignature>
+
+The Pauli Lindblad terms in the sparse form `(pauli_string, qubit_idxs, rate)`.
+
+</ApiObject>
+
+## from_pauli_lindblad_map
+
+<ApiObject id="ibm_quantum_schemas.common.PauliLindbladMapModel.from_pauli_lindblad_map">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/common/pauli_lindblad_map.py#L28-L36"><span className="property"><span className="k">classmethod</span></span> <span className="sig-prename descclassname">PauliLindbladMapModel.</span><span className="sig-name descname">from_pauli_lindblad_map</span>(<span className="sig-params"><span className="n">pauli_lindblad_map</span></span>)</ApiSignature>
+
+Encode a [`qiskit.quantum_info.PauliLindbladMap`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap) into this model.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **pauli_lindblad_map**: [<em>PauliLindbladMap</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap)
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>PauliLindbladMapModel</em>](#ibm_quantum_schemas.common.PauliLindbladMapModel)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## to_pauli_lindblad_map
+
+<ApiObject id="ibm_quantum_schemas.common.PauliLindbladMapModel.to_pauli_lindblad_map">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/common/pauli_lindblad_map.py#L38-L40"><span className="sig-prename descclassname">PauliLindbladMapModel.</span><span className="sig-name descname">to_pauli_lindblad_map</span>()</ApiSignature>
+
+Decode this model into a [`qiskit.quantum_info.PauliLindbladMap`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap).
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>PauliLindbladMap</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

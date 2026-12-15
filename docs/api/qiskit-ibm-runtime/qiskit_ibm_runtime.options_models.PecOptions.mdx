@@ -1,0 +1,101 @@
+---
+title: "qiskit_ibm_runtime.options_models.PecOptions"
+---
+
+# qiskit_ibm_runtime.options_models.PecOptions
+
+<ApiObject id="qiskit_ibm_runtime.options_models.PecOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/pec.py#L24-L48"><span className="property">pydantic model</span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options_models.</span><span className="sig-name descname">PecOptions</span></ApiSignature>
+
+Bases: `BaseOptionsModel`
+
+Probabalistic error cancellation mitigation options. This is only used by V2 Estimator.
+
+<ApiFields>
+
+<dt>Config</dt>
+
+<dd>
+
+- **validate_assignment**: <em>bool = True</em>
+- **extra**: <em>str = forbid</em>
+
+</dd>
+
+</ApiFields>
+
+## max_overhead
+
+<ApiObject id="qiskit_ibm_runtime.options_models.PecOptions.max_overhead">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">PecOptions.</span><span className="sig-name descname">max_overhead</span><span className="property"><span className="p">:</span> Annotated<span className="p">[</span>float<span className="p">,</span> Field<span className="p">(</span><span className="n">gt</span><span className="o">=</span><span className="m">0</span><span className="p">)</span><span className="p">]</span> <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> 100</span></ApiSignature>
+
+The maximum circuit sampling overhead allowed, or `None` for no maximum.
+
+In order to remove the full learned noise, the number of randomizations should be multiplied by
+the sampling overhead, which is `gamma^2`.
+
+The maximum overhead limits the sampling overhead allowed.
+
+</ApiObject>
+
+## noise_gain
+
+<ApiObject id="qiskit_ibm_runtime.options_models.PecOptions.noise_gain">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">PecOptions.</span><span className="sig-name descname">noise_gain</span><span className="property"><span className="p">:</span> Annotated<span className="p">[</span>float<span className="p">,</span> Field<span className="p">(</span><span className="n">ge</span><span className="o">=</span><span className="m">0</span><span className="p">)</span><span className="p">]</span> <span className="p">|</span> Literal<span className="p">[</span><span className="s">'auto'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'auto'</span></ApiSignature>
+
+The amount by which to scale the noise.
+
+The amount by which to scale the noise, where:
+
+* A value of `0` corresponds to removing the full learned noise.
+* A value of `1` corresponds to no removal of the learned noise.
+* A value between `0` and `1` corresponds to partially removing the learned noise.
+* A value greater than one corresponds to amplifying the learned noise.
+
+If `"auto"`, the value in the range `[0, 1]` will be chosen automatically for each input
+PUB by the formula `1 - log(max_overhead) / log(gamma^2)`.
+
+</ApiObject>
+
+## update
+
+<ApiObject id="qiskit_ibm_runtime.options_models.PecOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/base.py#L43-L51"><span className="sig-prename descclassname">PecOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

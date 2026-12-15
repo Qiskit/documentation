@@ -1,0 +1,153 @@
+---
+title: "SimulatorOptions"
+---
+
+# SimulatorOptions
+
+<ApiObject id="qiskit_ibm_runtime.options.SimulatorOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/simulator_options.py#L30-L110"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options.</span><span className="sig-name descname">SimulatorOptions</span>(<span className="sig-params"><span className="n">noise_model</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">seed_simulator</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">coupling_map</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">basis_gates</span><span className="o">=</span><span className="default_value">Unset</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Simulator options.
+
+For best practice in simulating a backend make sure to pass the
+basis gates and coupling map of that backend.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **noise_model**: <em>UnsetType</em> <em>|</em> <em>dict</em> <em>|</em> <em>NoiseModel</em> <em>|</em> <em>None</em>
+* **seed_simulator**: <em>UnsetType</em> <em>|</em> <em>int</em>
+* **coupling_map**: <em>UnsetType</em> <em>|</em> <em>list</em><em>[</em><em>list</em><em>[</em><em>int</em><em>]</em><em>]</em> <em>|</em> [<em>CouplingMap</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.CouplingMap)
+* **basis_gates**: <em>UnsetType</em> <em>|</em> <em>list</em><em>[</em><em>str</em><em>]</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### basis_gates
+
+<ApiObject id="qiskit_ibm_runtime.options.SimulatorOptions.basis_gates">
+
+<ApiSignature><span className="sig-prename descclassname">SimulatorOptions.</span><span className="sig-name descname">basis_gates</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> list<span className="p">[</span>str<span className="p">]</span></span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+List of basis gate names to unroll to.
+
+For example, `['u1', 'u2', 'u3', 'cx']`. Unrolling is not done if not set.
+
+Default: all basis gates supported by the simulator.
+
+</ApiObject>
+
+### coupling_map
+
+<ApiObject id="qiskit_ibm_runtime.options.SimulatorOptions.coupling_map">
+
+<ApiSignature><span className="sig-prename descclassname">SimulatorOptions.</span><span className="sig-name descname">coupling_map</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> list<span className="p">[</span>list<span className="p">[</span>int<span className="p">]</span><span className="p">]</span> <span className="p">|</span> [CouplingMap](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.CouplingMap)</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Directed coupling map to target in mapping.
+
+If the coupling map is symmetric, both directions need to be specified.
+Each entry in the list specifies a directed two-qubit interaction,
+e.g: `[[0, 1], [0, 3], [1, 2], [1, 5], [2, 5], [4, 1], [5, 3]]`.
+
+Default: `None`, which implies no connectivity constraints.
+
+</ApiObject>
+
+### noise_model
+
+<ApiObject id="qiskit_ibm_runtime.options.SimulatorOptions.noise_model">
+
+<ApiSignature><span className="sig-prename descclassname">SimulatorOptions.</span><span className="sig-name descname">noise_model</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> dict <span className="p">|</span> NoiseModel <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Noise model for the simulator.
+
+This option is only supported in local testing mode.
+
+Default: `None`.
+
+</ApiObject>
+
+### seed_simulator
+
+<ApiObject id="qiskit_ibm_runtime.options.SimulatorOptions.seed_simulator">
+
+<ApiSignature><span className="sig-prename descclassname">SimulatorOptions.</span><span className="sig-name descname">seed_simulator</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> int</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Random seed to control sampling.
+
+Default: `None`.
+
+</ApiObject>
+
+## Methods
+
+### set_backend
+
+<ApiObject id="qiskit_ibm_runtime.options.SimulatorOptions.set_backend">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/simulator_options.py#L88-L110"><span className="sig-prename descclassname">SimulatorOptions.</span><span className="sig-name descname">set_backend</span>(<span className="n">backend</span>)</ApiSignature>
+
+Set backend for simulation.
+
+This method changes noise_model, coupling_map, basis_gates according to given backend.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **backend**: [<em>BackendV2</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.BackendV2)
+
+  backend to be set.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **MissingOptionalLibraryError**
+
+  if qiskit-aer is not found.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

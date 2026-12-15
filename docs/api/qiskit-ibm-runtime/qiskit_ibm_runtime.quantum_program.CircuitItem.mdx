@@ -1,0 +1,86 @@
+---
+title: "CircuitItem"
+---
+
+# CircuitItem
+
+<ApiObject id="qiskit_ibm_runtime.quantum_program.CircuitItem">
+
+<ApiSignature><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.quantum_program.</span><span className="sig-name descname">CircuitItem</span>(<span className="sig-params"><span className="n">circuit</span>,<br /><span className="keyword-only-separator o"><DefinitionTooltip definition="Keyword-only parameters separator (PEP 3102)">\*</DefinitionTooltip></span>,<br /><span className="n">circuit_arguments</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">chunk_size</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Bases: [`QuantumProgramItem`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.quantum_program.QuantumProgramItem#qiskit_ibm_runtime.quantum_program.QuantumProgramItem)
+
+An item of a [`QuantumProgram`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.quantum_program.QuantumProgram#qiskit_ibm_runtime.quantum_program.QuantumProgram) containing a circuit and its arguments.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **circuit**: [<em>QuantumCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)
+
+  The circuit to be executed.
+* **circuit_arguments**: [<em>ndarray</em>](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) <em>|</em> <em>None</em>
+
+  A real-valued array of parameter values for the circuit. The last axis
+  is intrinsic with size equal to the number of circuit parameters. Leading axes are
+  extrinsic and define the sweep grid. For example, shape `(5, 3, n)` means 5×3=15
+  configurations for a circuit with `n` parameters.
+* **chunk_size**: <em>int</em> <em>|</em> <em>None</em>
+
+  The maximum number of bound circuits in each shot loop execution, or
+  `None` to use a server-side heuristic to optimize speed. When not executing
+  in a session, the server-side heuristic is always used and this value is ignored.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### shape
+
+<ApiObject id="qiskit_ibm_runtime.quantum_program.CircuitItem.shape">
+
+<ApiSignature><span className="sig-prename descclassname">CircuitItem.</span><span className="sig-name descname">shape</span></ApiSignature>
+
+The extrinsic shape of this item, i.e. the broadcasted extrinsic shapes of all inputs.
+
+</ApiObject>
+
+## Methods
+
+### size
+
+<ApiObject id="qiskit_ibm_runtime.quantum_program.CircuitItem.size">
+
+<ApiSignature><span className="sig-prename descclassname">CircuitItem.</span><span className="sig-name descname">size</span>()</ApiSignature>
+
+Return the total number elements in this item.
+
+The size is calculated as the product of the entries of [`shape`](#qiskit_ibm_runtime.quantum_program.CircuitItem.shape).
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* int
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

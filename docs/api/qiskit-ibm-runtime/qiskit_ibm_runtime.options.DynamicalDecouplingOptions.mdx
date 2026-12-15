@@ -1,0 +1,123 @@
+---
+title: "DynamicalDecouplingOptions"
+---
+
+# DynamicalDecouplingOptions
+
+<ApiObject id="qiskit_ibm_runtime.options.DynamicalDecouplingOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/dynamical_decoupling_options.py#L20-L67"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options.</span><span className="sig-name descname">DynamicalDecouplingOptions</span>(<span className="sig-params"><span className="n">enable</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">sequence_type</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">extra_slack_distribution</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">scheduling_method</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">skip_reset_qubits</span><span className="o">=</span><span className="default_value">Unset</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Options for dynamical decoupling (DD).
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **enable**: <em>UnsetType</em> <em>|</em> <em>bool</em>
+* **sequence_type**: <em>UnsetType</em> <em>|</em> <em>Literal</em><em>[</em><em>'XX'</em><em>,</em> <em>'XpXm'</em><em>,</em> <em>'XY4'</em><em>]</em>
+* **extra_slack_distribution**: <em>UnsetType</em> <em>|</em> <em>Literal</em><em>[</em><em>'middle'</em><em>,</em> <em>'edges'</em><em>]</em>
+* **scheduling_method**: <em>UnsetType</em> <em>|</em> <em>Literal</em><em>[</em><em>'alap'</em><em>,</em> <em>'asap'</em><em>]</em>
+* **skip_reset_qubits**: <em>UnsetType</em> <em>|</em> <em>bool</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### enable
+
+<ApiObject id="qiskit_ibm_runtime.options.DynamicalDecouplingOptions.enable">
+
+<ApiSignature><span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">enable</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> bool</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Whether to enable DD as specified by the other options in this class.
+
+Default: `False`.
+
+</ApiObject>
+
+### extra_slack_distribution
+
+<ApiObject id="qiskit_ibm_runtime.options.DynamicalDecouplingOptions.extra_slack_distribution">
+
+<ApiSignature><span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">extra_slack_distribution</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> Literal<span className="p">[</span><span className="s">'middle'</span><span className="p">,</span> <span className="s">'edges'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Where to put extra timing delays due to rounding issues.
+
+Rounding issues arise because the discrete time step `dt` of the system cannot
+be divided. This option takes following values.
+
+Default: `"middle"`.
+
+* `"middle"`: Put the extra slack to the interval at the middle of the sequence.
+* <dl>
+
+  <dt>`"edges"`: Divide the extra slack as evenly as possible into intervals at</dt>
+
+  <dd>
+
+  beginning and end of the sequence.
+
+  </dd>
+
+  </dl>
+
+</ApiObject>
+
+### scheduling_method
+
+<ApiObject id="qiskit_ibm_runtime.options.DynamicalDecouplingOptions.scheduling_method">
+
+<ApiSignature><span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">scheduling_method</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> Literal<span className="p">[</span><span className="s">'alap'</span><span className="p">,</span> <span className="s">'asap'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Whether to schedule gates as soon as (“asap”) or as late as (“alap”) possible.
+
+Default: `"alap"`.
+
+</ApiObject>
+
+### sequence_type
+
+<ApiObject id="qiskit_ibm_runtime.options.DynamicalDecouplingOptions.sequence_type">
+
+<ApiSignature><span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">sequence_type</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> Literal<span className="p">[</span><span className="s">'XX'</span><span className="p">,</span> <span className="s">'XpXm'</span><span className="p">,</span> <span className="s">'XY4'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Which dynamical decoupling sequence to use.
+
+Default: `"XX"`.
+
+* `"XX"`: use the sequence `tau/2 - (+X) - tau - (+X) - tau/2`
+* `"XpXm"`: use the sequence `tau/2 - (+X) - tau - (-X) - tau/2`
+* `"XY4"`: use the sequence
+  `tau/2 - (+X) - tau - (+Y) - tau (-X) - tau - (-Y) - tau/2`
+
+</ApiObject>
+
+### skip_reset_qubits
+
+<ApiObject id="qiskit_ibm_runtime.options.DynamicalDecouplingOptions.skip_reset_qubits">
+
+<ApiSignature><span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">skip_reset_qubits</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> bool</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Whether to insert DD on idle periods that immediately follow initialized/reset qubits.
+
+Since qubits in the ground state are less susceptible to decoherence, it can be beneficial
+to let them be while they are known to be in this state.
+
+Default: `False`.
+
+</ApiObject>
+
+## Methods
+
+</ApiObject>

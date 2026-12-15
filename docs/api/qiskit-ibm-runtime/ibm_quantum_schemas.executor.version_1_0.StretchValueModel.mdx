@@ -1,0 +1,61 @@
+---
+title: "ibm_quantum_schemas.executor.version_1_0.StretchValueModel"
+---
+
+# ibm_quantum_schemas.executor.version_1_0.StretchValueModel
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.StretchValueModel">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/executor/version_1_0/models.py#L239-L260"><span className="property">pydantic model</span> <span className="sig-prename descclassname">ibm_quantum_schemas.executor.version_1_0.</span><span className="sig-name descname">StretchValueModel</span></ApiSignature>
+
+Bases: `BaseModel`
+
+Describes circuit stretch value resolutions.
+
+All timing information is expressed in terms of multiples of the quantity `dt`, time step
+duration of the control electronics, which can be queried in backend and target properties.
+
+## expanded_values
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.StretchValueModel.expanded_values">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">StretchValueModel.</span><span className="sig-name descname">expanded_values</span><span className="property"><span className="p">:</span> list<span className="p">[</span>tuple<span className="p">[</span>int<span className="p">,</span> int<span className="p">]</span><span className="p">]</span></span> <span className="property">[Required]</span></ApiSignature>
+
+A sequence of pairs `(time, duration)` indicating the time and duration of each delay.
+
+All units are `dt`, where the `time` denotes the absolute time of a delay in the circuit
+schedule, and the `duration` denotes the total duration of the delay.
+
+</ApiObject>
+
+## name
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.StretchValueModel.name">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">StretchValueModel.</span><span className="sig-name descname">name</span><span className="property"><span className="p">:</span> str</span> <span className="property">[Required]</span></ApiSignature>
+
+The name of the stretch.
+
+</ApiObject>
+
+## remainder
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.StretchValueModel.remainder">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">StretchValueModel.</span><span className="sig-name descname">remainder</span><span className="property"><span className="p">:</span> int</span> <span className="property">[Required]</span></ApiSignature>
+
+The time left over if `value` were to be used each stretch, in units of `dt`.
+
+</ApiObject>
+
+## value
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.StretchValueModel.value">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">StretchValueModel.</span><span className="sig-name descname">value</span><span className="property"><span className="p">:</span> int</span> <span className="property">[Required]</span></ApiSignature>
+
+The resolved stretch value, up to the remainder, in units of `dt`.
+
+</ApiObject>
+
+</ApiObject>

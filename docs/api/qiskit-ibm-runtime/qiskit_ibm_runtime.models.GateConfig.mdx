@@ -1,0 +1,173 @@
+---
+title: "GateConfig"
+---
+
+# GateConfig
+
+<ApiObject id="qiskit_ibm_runtime.models.GateConfig">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_configuration.py#L31-L126"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.models.</span><span className="sig-name descname">GateConfig</span>(<span className="sig-params"><span className="n">name</span>,<br /><span className="n">parameters</span>,<br /><span className="n">qasm_def</span>,<br /><span className="n">coupling_map</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">latency_map</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">conditional</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">description</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Class representing a Gate Configuration.
+
+## name
+
+<ApiObject id="qiskit_ibm_runtime.models.GateConfig.name">
+
+<ApiSignature><span className="sig-prename descclassname">GateConfig.</span><span className="sig-name descname">name</span></ApiSignature>
+
+the gate name as it will be referred to in OpenQASM.
+
+</ApiObject>
+
+## parameters
+
+<ApiObject id="qiskit_ibm_runtime.models.GateConfig.parameters">
+
+<ApiSignature><span className="sig-prename descclassname">GateConfig.</span><span className="sig-name descname">parameters</span></ApiSignature>
+
+variable names for the gate parameters (if any).
+
+</ApiObject>
+
+## qasm_def
+
+<ApiObject id="qiskit_ibm_runtime.models.GateConfig.qasm_def">
+
+<ApiSignature><span className="sig-prename descclassname">GateConfig.</span><span className="sig-name descname">qasm_def</span></ApiSignature>
+
+definition of this gate in terms of OpenQASM 2 primitives U
+and CX.
+
+</ApiObject>
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **name**: <em>str</em>
+
+  the gate name as it will be referred to in OpenQASM.
+* **parameters**: <em>list</em><em>[</em><em>str</em><em>]</em>
+
+  variable names for the gate parameters (if any) as a list of strings.
+* **qasm_def**: <em>str</em>
+
+  definition of this gate in terms of OpenQASM 2 primitives U and CX.
+* **coupling_map**: <em>list</em> <em>|</em> <em>None</em>
+
+  An optional coupling map for the gate. In the form of a list of lists of
+  integers representing the qubit groupings which are coupled by this gate.
+* **latency_map**: <em>list</em> <em>|</em> <em>None</em>
+
+  An optional map of latency for the gate. In the form of a list of
+  lists of integers of either 0 or 1 representing an array of dimension
+  len(coupling_map) X n_registers that specifies the register latency
+  (1: fast, 0: slow) conditional operations on the gate.
+* **conditional**: <em>bool</em> <em>|</em> <em>None</em>
+
+  Optionally specify whether this gate supports conditional operations
+  (true/false). If this is not specified, then the gate inherits the conditional
+  property of the backend.
+* **description**: <em>str</em> <em>|</em> <em>None</em>
+
+  Description of the gate operation
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Methods
+
+### from_dict
+
+<ApiObject id="qiskit_ibm_runtime.models.GateConfig.from_dict">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_configuration.py#L80-L91"><span className="property"><span className="k">classmethod</span></span> <span className="sig-prename descclassname">GateConfig.</span><span className="sig-name descname">from_dict</span>(<span className="n">data</span>)</ApiSignature>
+
+Create a new GateConfig object from a dictionary.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **data**: <em>dict</em><em>[</em><em>str</em><em>,</em> <em>Any</em><em>]</em>
+
+  A dictionary representing the GateConfig to create. It will be in the same format
+  as output by [`to_dict()`](#qiskit_ibm_runtime.models.GateConfig.to_dict).
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The GateConfig from the input dictionary.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* <em>GateConfigT</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### to_dict
+
+<ApiObject id="qiskit_ibm_runtime.models.GateConfig.to_dict">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_configuration.py#L93-L112"><span className="sig-prename descclassname">GateConfig.</span><span className="sig-name descname">to_dict</span>()</ApiSignature>
+
+Return a dictionary format representation of the GateConfig.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The dictionary form of the GateConfig.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* dict[str, <em>Any</em>]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

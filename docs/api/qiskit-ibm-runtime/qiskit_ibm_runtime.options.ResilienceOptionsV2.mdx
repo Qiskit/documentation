@@ -1,0 +1,158 @@
+---
+title: "ResilienceOptionsV2"
+---
+
+# ResilienceOptionsV2
+
+<ApiObject id="qiskit_ibm_runtime.options.ResilienceOptionsV2">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/resilience_options.py#L39-L134"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options.</span><span className="sig-name descname">ResilienceOptionsV2</span>(<span className="sig-params"><span className="n">measure_mitigation=Unset</span>,<br /><span className="n">measure_noise_learning=\<factory></span>,<br /><span className="n">zne_mitigation=Unset</span>,<br /><span className="n">zne=\<factory></span>,<br /><span className="n">pec_mitigation=Unset</span>,<br /><span className="n">pec=\<factory></span>,<br /><span className="n">layer_noise_learning=\<factory></span>,<br /><span className="n">layer_noise_model=Unset</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Resilience options for V2 Estimator.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **measure_mitigation**: <em>UnsetType</em> <em>|</em> <em>bool</em>
+* **measure_noise_learning**: [<em>MeasureNoiseLearningOptions</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.MeasureNoiseLearningOptions#qiskit_ibm_runtime.options.MeasureNoiseLearningOptions) <em>|</em> <em>Dict</em>
+* **zne_mitigation**: <em>UnsetType</em> <em>|</em> <em>bool</em>
+* **zne**: [<em>ZneOptions</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.ZneOptions#qiskit_ibm_runtime.options.ZneOptions) <em>|</em> <em>Dict</em>
+* **pec_mitigation**: <em>UnsetType</em> <em>|</em> <em>bool</em>
+* **pec**: [<em>PecOptions</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.PecOptions#qiskit_ibm_runtime.options.PecOptions) <em>|</em> <em>Dict</em>
+* **layer_noise_learning**: [<em>LayerNoiseLearningOptions</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.LayerNoiseLearningOptions#qiskit_ibm_runtime.options.LayerNoiseLearningOptions) <em>|</em> <em>Dict</em>
+* **layer_noise_model**: <em>UnsetType</em> <em>|</em> [<em>NoiseLearnerResult</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.NoiseLearnerResult#qiskit_ibm_runtime.results.NoiseLearnerResult) <em>|</em> <em>Sequence</em><em>[</em>[<em>LayerError</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.LayerError#qiskit_ibm_runtime.results.LayerError)<em>]</em> <em>|</em> <em>None</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### layer_noise_learning
+
+<ApiObject id="qiskit_ibm_runtime.options.ResilienceOptionsV2.layer_noise_learning">
+
+<ApiSignature><span className="sig-prename descclassname">ResilienceOptionsV2.</span><span className="sig-name descname">layer_noise_learning</span><span className="property"><span className="p">:</span> [LayerNoiseLearningOptions](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.LayerNoiseLearningOptions#qiskit_ibm_runtime.options.LayerNoiseLearningOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=LayerNoiseLearningOptions)</span></ApiSignature>
+
+Layer noise learning options.
+
+See [`LayerNoiseLearningOptions`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.LayerNoiseLearningOptions#qiskit_ibm_runtime.options.LayerNoiseLearningOptions) for all options.
+
+</ApiObject>
+
+### layer_noise_model
+
+<ApiObject id="qiskit_ibm_runtime.options.ResilienceOptionsV2.layer_noise_model">
+
+<ApiSignature><span className="sig-prename descclassname">ResilienceOptionsV2.</span><span className="sig-name descname">layer_noise_model</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> [NoiseLearnerResult](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.NoiseLearnerResult#qiskit_ibm_runtime.results.NoiseLearnerResult) <span className="p">|</span> Sequence<span className="p">[</span>[LayerError](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.LayerError#qiskit_ibm_runtime.results.LayerError)<span className="p">]</span> <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+A `NoiseLearnerResult` or a sequence of `LayerError` objects.
+
+If `None`, all the mitigation strategies that require noise data (e.g., PEC
+and PEA) perform a noise-learning stage. Otherwise, this noise-learning stage is skipped,
+and instead gather the required information from `layer_noise_model`. Layers whose
+information is missing in `layer_noise_model` are treated as noiseless and their noise is
+not mitigated.
+
+Default: `None`.
+
+</ApiObject>
+
+### measure_mitigation
+
+<ApiObject id="qiskit_ibm_runtime.options.ResilienceOptionsV2.measure_mitigation">
+
+<ApiSignature><span className="sig-prename descclassname">ResilienceOptionsV2.</span><span className="sig-name descname">measure_mitigation</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> bool</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Whether to enable measurement error mitigation method.
+
+If you enable measurement mitigation, you can fine-tune its noise learning
+by using [`measure_noise_learning`](#qiskit_ibm_runtime.options.ResilienceOptionsV2.measure_noise_learning). See [`MeasureNoiseLearningOptions`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.MeasureNoiseLearningOptions#qiskit_ibm_runtime.options.MeasureNoiseLearningOptions)
+for all measurement mitigation noise learning options.
+
+If `measure_mitigation` is `Unset`, it is determined by the server according to the
+resilience level: it is `False` for resilience level 0, and `True` for resilience
+levels 1 and 2.
+
+</ApiObject>
+
+### measure_noise_learning
+
+<ApiObject id="qiskit_ibm_runtime.options.ResilienceOptionsV2.measure_noise_learning">
+
+<ApiSignature><span className="sig-prename descclassname">ResilienceOptionsV2.</span><span className="sig-name descname">measure_noise_learning</span><span className="property"><span className="p">:</span> [MeasureNoiseLearningOptions](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.MeasureNoiseLearningOptions#qiskit_ibm_runtime.options.MeasureNoiseLearningOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=MeasureNoiseLearningOptions)</span></ApiSignature>
+
+Additional measurement noise learning options.
+
+See [`MeasureNoiseLearningOptions`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.MeasureNoiseLearningOptions#qiskit_ibm_runtime.options.MeasureNoiseLearningOptions) for all options.
+
+</ApiObject>
+
+### pec
+
+<ApiObject id="qiskit_ibm_runtime.options.ResilienceOptionsV2.pec">
+
+<ApiSignature><span className="sig-prename descclassname">ResilienceOptionsV2.</span><span className="sig-name descname">pec</span><span className="property"><span className="p">:</span> [PecOptions](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.PecOptions#qiskit_ibm_runtime.options.PecOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=PecOptions)</span></ApiSignature>
+
+Additional probabalistic error cancellation mitigation options.
+
+See [`PecOptions`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.PecOptions#qiskit_ibm_runtime.options.PecOptions) for all options.
+
+</ApiObject>
+
+### pec_mitigation
+
+<ApiObject id="qiskit_ibm_runtime.options.ResilienceOptionsV2.pec_mitigation">
+
+<ApiSignature><span className="sig-prename descclassname">ResilienceOptionsV2.</span><span className="sig-name descname">pec_mitigation</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> bool</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Whether to turn on Probabilistic Error Cancellation error mitigation method.
+
+If you enable PEC, you can fine-tune its options by using [`pec`](#qiskit_ibm_runtime.options.ResilienceOptionsV2.pec).
+See [`PecOptions`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.PecOptions#qiskit_ibm_runtime.options.PecOptions) for additional PEC-related options.
+
+Default: False.
+
+</ApiObject>
+
+### zne
+
+<ApiObject id="qiskit_ibm_runtime.options.ResilienceOptionsV2.zne">
+
+<ApiSignature><span className="sig-prename descclassname">ResilienceOptionsV2.</span><span className="sig-name descname">zne</span><span className="property"><span className="p">:</span> [ZneOptions](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.ZneOptions#qiskit_ibm_runtime.options.ZneOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=ZneOptions)</span></ApiSignature>
+
+Additional zero-noise extrapolation mitigation options.
+
+See [`ZneOptions`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.ZneOptions#qiskit_ibm_runtime.options.ZneOptions) for all options.
+
+</ApiObject>
+
+### zne_mitigation
+
+<ApiObject id="qiskit_ibm_runtime.options.ResilienceOptionsV2.zne_mitigation">
+
+<ApiSignature><span className="sig-prename descclassname">ResilienceOptionsV2.</span><span className="sig-name descname">zne_mitigation</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> bool</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Whether to turn on Zero-Noise Extrapolation error mitigation method.
+
+If you enable ZNE, you can fine-tune its options by using [`zne`](#qiskit_ibm_runtime.options.ResilienceOptionsV2.zne).
+See [`ZneOptions`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.ZneOptions#qiskit_ibm_runtime.options.ZneOptions) for additional ZNE related options.
+
+If `zne_mitigation` is `Unset`, it is determined by the server according to the
+resilience level: it is `False` for resilience levels 0 and 1, and `True` for resilience
+level 2.
+
+</ApiObject>
+
+## Methods
+
+</ApiObject>

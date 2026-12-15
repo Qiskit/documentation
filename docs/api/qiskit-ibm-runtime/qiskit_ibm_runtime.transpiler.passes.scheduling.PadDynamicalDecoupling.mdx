@@ -1,0 +1,505 @@
+---
+title: "PadDynamicalDecoupling"
+---
+
+# PadDynamicalDecoupling
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/transpiler/passes/scheduling/dynamical_decoupling.py#L47-L595"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.transpiler.passes.scheduling.</span><span className="sig-name descname">PadDynamicalDecoupling</span>(<span className="sig-params"><span className="o">\*</span><span className="n">args</span>,<br /><span className="o">\*\*</span><span className="n">kwargs</span></span>)</ApiSignature>
+
+Bases: [`BlockBasePadder`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder#qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder)
+
+Dynamical decoupling insertion pass for IBM dynamic circuit backends.
+
+This pass works on a scheduled, physical circuit. It scans the circuit for
+idle periods of time (i.e. those containing delay instructions) and inserts
+a DD sequence of gates in those spots. These gates amount to the identity,
+so do not alter the logical action of the circuit, but have the effect of
+mitigating decoherence in those idle periods.
+As a special case, the pass allows a length-1 sequence (e.g. [XGate()]).
+In this case the DD insertion happens only when the gate inverse can be
+absorbed into a neighboring gate in the circuit (so we would still be
+replacing Delay with something that is equivalent to the identity).
+This can be used, for instance, as a Hahn echo.
+This pass ensures that the inserted sequence preserves the circuit exactly
+(including global phase).
+
+```python
+import numpy as np
+from qiskit.circuit import QuantumCircuit
+from qiskit.circuit.library import XGate
+from qiskit.transpiler import PassManager, InstructionDurations
+from qiskit.visualization import timeline_drawer
+
+from qiskit_ibm_runtime.fake_provider import FakeMarrakesh
+from qiskit_ibm_runtime.transpiler.passes.scheduling import ALAPScheduleAnalysis
+from qiskit_ibm_runtime.transpiler.passes.scheduling import PadDynamicalDecoupling
+
+backend = FakeMarrakesh()
+
+circ = QuantumCircuit(4)
+circ.x(0)
+circ.cz(0, 1)
+circ.cz(1, 2)
+circ.cz(2, 3)
+circ.measure_all()
+
+# balanced X-X sequence on all qubits
+dd_sequence = [XGate(), XGate()]
+pm = PassManager(
+    [
+        ALAPScheduleAnalysis(target=backend.target),
+        PadDynamicalDecoupling(dd_sequence, target=backend.target)
+    ]
+)
+circ_dd = pm.run(circ)
+circ_dd.draw('mpl', style="iqp")
+```
+
+![Circuit diagram output by the previous code.](/docs/images/tools/qiskit-ibm-runtime/qiskit_ibm_runtime-transpiler-passes-scheduling-PadDynamicalDecoupling-1.png)
+```python
+# Uhrig sequence on qubit 0
+n = 8
+dd_sequence = [XGate()] * n
+def uhrig_pulse_location(k):
+    return np.sin(np.pi * (k + 1) / (2 * n + 2)) ** 2
+spacings = []
+for k in range(n):
+    spacings.append(uhrig_pulse_location(k) - sum(spacings))
+spacings.append(1 - sum(spacings))
+pm = PassManager(
+    [
+        ALAPScheduleAnalysis(target=backend.target),
+        PadDynamicalDecoupling(
+            dd_sequence,
+            qubits=[0],
+            spacings=spacings,
+            target=backend.target,
+        ),
+    ]
+)
+circ_dd = pm.run(circ)
+circ_dd.draw('mpl', style="iqp")
+```
+
+![Circuit diagram output by the previous code.](/docs/images/tools/qiskit-ibm-runtime/qiskit_ibm_runtime-transpiler-passes-scheduling-PadDynamicalDecoupling-2.png)
+
+<Admonition type="note" title="Note">
+
+You need to call
+[`ALAPScheduleAnalysis`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.ALAPScheduleAnalysis#qiskit_ibm_runtime.transpiler.passes.scheduling.ALAPScheduleAnalysis)
+before running dynamical decoupling to guarantee your circuit satisfies acquisition
+alignment constraints for dynamic circuit backends.
+
+</Admonition>
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **dd_sequences**
+
+  Sequence of gates to apply in idle spots.
+  Alternatively a list of gate sequences may be supplied that
+  will preferentially be inserted if there is a delay of sufficient
+  duration. This may be tuned by the optionally supplied
+  `sequence_min_length_ratios`.
+* **qubits**
+
+  Physical qubits on which to apply DD.
+  If None, all qubits will undergo DD (when possible).
+* **spacings**
+
+  A list of lists of spacings between the DD gates.
+  The available slack will be divided according to this.
+  The list length must be one more than the length of dd_sequence,
+  and the elements must sum to 1. If None, a balanced spacing
+  will be used [d/2, d, d, …, d, d, d/2]. This spacing only
+  applies to the first subcircuit, if a `coupling_map` is
+  specified
+* **skip_reset_qubits**
+
+  If True, does not insert DD on idle periods that
+  immediately follow initialized/reset qubits
+  (as qubits in the ground state are less susceptible to decoherence).
+* **pulse_alignment**
+
+  The hardware constraints for gate timing allocation.
+  This is usually provided from `backend.configuration().timing_constraints`.
+  If provided, the delay length, i.e. `spacing`, is implicitly adjusted to
+  satisfy this constraint.
+* **extra_slack_distribution**
+
+  The option to control the behavior of DD sequence generation.
+  The duration of the DD sequence should be identical to an idle time in the
+  scheduled quantum circuit, however, the delay in between gates comprising the
+  sequence should be integer number in units of dt, and it might be further truncated
+  when `pulse_alignment` is specified. This sometimes results in the duration of
+  the created sequence being shorter than the idle time
+  that you want to fill with the sequence, i.e. extra slack.
+  This option takes following values.
+  > * ”middle”: Put the extra slack to the interval at the middle of the sequence.
+  > * <dl>
+  > 
+  >   <dt>”edges”: Divide the extra slack as evenly as possible into</dt>
+  > 
+  >   <dd>
+  > 
+  >   intervals at beginning and end of the sequence.
+  > 
+  >   </dd>
+  > 
+  >   </dl>
+* **sequence_min_length_ratios**
+
+  List of minimum delay length to DD sequence ratio to
+  satisfy in order to insert the DD sequence. For example if the X-X dynamical
+  decoupling sequence is 320dt samples long and the available delay is 384dt it has a
+  ratio of 384dt/320dt=1.2. From the perspective of dynamical decoupling this is
+  likely to add more control noise than decoupling error rate reductions. The defaults
+  value is 2.0.
+* **insert_multiple_cycles**
+
+  If the available duration exceeds
+  2\*sequence_min_length_ratio\*duration(dd_sequence) enable the insertion of multiple
+  rounds of the dynamical decoupling sequence in that delay.
+* **coupling_map**
+
+  directed graph representing the coupling map for the device. Specifying a
+  coupling map partitions the device into subcircuits, in order to apply DD sequences
+  with different pulse spacings within each. Currently support 2 subcircuits.
+* **alt_spacings**
+
+  A list of lists of spacings between the DD gates, for the second
+  subcircuit, as determined by the coupling map. If None, a balanced spacing that is
+  staggered with respect to the first subcircuit will be used [d, d, d, …, d, d, 0].
+* **schedule_idle_qubits**
+
+  Set to true if you’d like a delay inserted on idle qubits.
+  This is useful for timeline visualizations, but may cause issues
+  for execution on large backends.
+* **dd_barrier**
+
+  only apply DD to delays terminating with a barrier
+  whose label contains the specified string
+* **block_ordering_callable**
+
+  A callable used to produce an ordering of the nodes to
+  minimize the number of blocks needed. If not provided,
+  `block_order_op_nodes()` will be used.
+* **target**
+
+  The backend compilation target.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **TranspilerError**
+
+  When invalid DD sequence is specified.
+* **TranspilerError**
+
+  When pulse gate with the duration which is
+      non-multiple of the alignment constraint value is found.
+* **TranspilerError**
+
+  When the coupling map is not supported (i.e., if degree > 3)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### is_analysis_pass
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling.is_analysis_pass">
+
+<ApiSignature><span className="sig-prename descclassname">PadDynamicalDecoupling.</span><span className="sig-name descname">is_analysis_pass</span></ApiSignature>
+
+Check if the pass is an analysis pass.
+
+If the pass is an AnalysisPass, that means that the pass can analyze the DAG and write
+the results of that analysis in the property set. Modifications on the DAG are not allowed
+by this kind of pass.
+
+</ApiObject>
+
+### is_transformation_pass
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling.is_transformation_pass">
+
+<ApiSignature><span className="sig-prename descclassname">PadDynamicalDecoupling.</span><span className="sig-name descname">is_transformation_pass</span></ApiSignature>
+
+Check if the pass is a transformation pass.
+
+If the pass is a TransformationPass, that means that the pass can manipulate the DAG,
+but cannot modify the property set (but it can be read).
+
+</ApiObject>
+
+## Methods
+
+### \_\_call_\_
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling.__call__">
+
+<ApiSignature><span className="sig-prename descclassname">PadDynamicalDecoupling.</span><span className="sig-name descname">\_\_call_\_</span>(<span className="n">circuit</span>, <span className="n">property_set</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Runs the pass on circuit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **circuit**: [<em>QuantumCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)
+
+  The dag on which the pass is run.
+* **property_set**: [<em>PropertySet</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PropertySet) <em>|</em> <em>dict</em> <em>|</em> <em>None</em>
+
+  Input/output property set. An analysis pass might change the property set
+  in-place.  If not given, the existing `property_set` attribute of the pass will
+  be used (if set).
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+If a transformation pass, the resulting QuantumCircuit.
+If analysis pass, the input circuit.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>QuantumCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### execute
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling.execute">
+
+<ApiSignature><span className="sig-prename descclassname">PadDynamicalDecoupling.</span><span className="sig-name descname">execute</span>(<span className="n">passmanager_ir</span>, <span className="n">state</span>, <span className="n">callback</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Execute optimization task for input Qiskit IR.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **passmanager_ir**: [<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)
+
+  Qiskit IR to optimize.
+* **state**: [<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)
+
+  State associated with workflow execution by the pass manager itself.
+* **callback**: <em>Callable</em><em>[</em><em>[</em>[<em>Task</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task)<em>,</em> [<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)<em>,</em> [<em>PropertySet</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PropertySet)<em>,</em> <em>float</em><em>,</em> <em>int</em><em>]</em><em>,</em> <em>None</em><em>]</em> <em>|</em> <em>None</em>
+
+  A callback function which is called per execution of optimization task.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Optimized Qiskit IR and state of the workflow.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* tuple[[<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit), [<em>PassManagerState</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### name
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling.name">
+
+<ApiSignature><span className="sig-prename descclassname">PadDynamicalDecoupling.</span><span className="sig-name descname">name</span>()</ApiSignature>
+
+Name of the pass.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* str
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### run
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling.run">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/transpiler/passes/scheduling/block_base_padder.py#L106-L130"><span className="sig-prename descclassname">PadDynamicalDecoupling.</span><span className="sig-name descname">run</span>(<span className="n">dag</span>)</ApiSignature>
+
+Run the padding pass on `dag`.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **dag**: [<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)
+
+  DAG to be checked.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+DAG with idle time filled with instructions.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **TranspilerError**
+
+  When a particular node is not scheduled, likely some transform pass
+      is inserted before this node is called.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### update_status
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling.update_status">
+
+<ApiSignature><span className="sig-prename descclassname">PadDynamicalDecoupling.</span><span className="sig-name descname">update_status</span>(<span className="n">state</span>, <span className="n">run_state</span>)</ApiSignature>
+
+Update workflow status.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **state**: [<em>PassManagerState</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)
+
+  Pass manager state to update.
+* **run_state**: <em>RunState</em>
+
+  Completion status of current task.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Updated pass manager state.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>PassManagerState</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

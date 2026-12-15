@@ -1,0 +1,219 @@
+---
+title: "NoiseLearnerV3"
+---
+
+# NoiseLearnerV3
+
+<ApiObject id="qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/noise_learner_v3/noise_learner_v3.py#L40-L198"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.noise_learner_v3.</span><span className="sig-name descname">NoiseLearnerV3</span>(<span className="sig-params"><span className="n">mode</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">options</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Class for executing noise learning experiments.
+
+The noise learner allows characterizing the noise processes affecting target instructions, based
+on the Pauli-Lindblad noise model described in [1]. The instructions provided to the
+[`run()`](#qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3.run) method must contain a twirled-annotated [`BoxOp`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.BoxOp) containing
+ISA operations. The result of a noise learner job contains a list of
+[`NoiseLearnerV3Result`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.NoiseLearnerV3Result#qiskit_ibm_runtime.results.NoiseLearnerV3Result) objects, one for each given instruction.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **mode**: <em>BackendV2</em> <em>|</em> [<em>Session</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session) <em>|</em> [<em>Batch</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch) <em>|</em> <em>None</em>
+
+  The execution mode used to make the primitive query. It can be:
+  * A `Backend` if you are using job mode.
+  * A `Session` if you are using session execution mode.
+  * A `Batch` if you are using batch execution mode.
+
+  Refer to the
+  [IBM Quantum Compute (formerly Qiskit Runtime) documentation](https://quantum.cloud.ibm.com/docs/guides/execution-modes)
+  for more information about the execution modes.
+* **options**: [<em>NoiseLearnerV3Options</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options_models.NoiseLearnerV3Options#qiskit_ibm_runtime.options_models.NoiseLearnerV3Options)
+
+  The desired options.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+<ApiSectionLabel>References</ApiSectionLabel>
+
+1. E. van den Berg, Z. Minev, A. Kandala, K. Temme, <em>Probabilistic error
+   cancellation with sparse Pauli–Lindblad models on noisy quantum processors</em>,
+   Nature Physics volume 19, pages 1116–1121 (2023).
+   [arXiv:2201.09866 [quant-ph]](https://arxiv.org/abs/2201.09866)
+
+## Attributes
+
+### mode
+
+<ApiObject id="qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3.mode">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerV3.</span><span className="sig-name descname">mode</span></ApiSignature>
+
+Return the execution mode used by this primitive.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Mode used by this primitive, or `None` if an execution mode is not used.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### options
+
+<ApiObject id="qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3.options">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerV3.</span><span className="sig-name descname">options</span><span className="property"><span className="p">:</span> [NoiseLearnerV3Options](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options_models.NoiseLearnerV3Options#qiskit_ibm_runtime.options_models.NoiseLearnerV3Options)</span></ApiSignature>
+
+The options in this noise learner.
+
+</ApiObject>
+
+## Methods
+
+### backend
+
+<ApiObject id="qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3.backend">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/noise_learner_v3/noise_learner_v3.py#L103-L105"><span className="sig-prename descclassname">NoiseLearnerV3.</span><span className="sig-name descname">backend</span>()</ApiSignature>
+
+Return the backend the primitive query will be run on.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* BackendV2
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### run
+
+<ApiObject id="qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3.run">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/noise_learner_v3/noise_learner_v3.py#L116-L198"><span className="sig-prename descclassname">NoiseLearnerV3.</span><span className="sig-name descname">run</span>(<span className="n">instructions</span>, <span className="n">dry_run</span><span className="o">=</span><span className="default_value">False</span>)</ApiSignature>
+
+Submit a request to the noise learner program.
+
+Two protocols are supported:
+
+- <dl>
+
+  <dt>Lindblad: for boxed instructions which content can be cast to</dt>
+
+  <dd>
+
+  [`Clifford`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.Clifford) and contain a single layer of
+  (up to) two qubit gates.
+
+  </dd>
+
+  </dl>
+- TREX: for boxed instructions which content can contain exactly one measurement per qubit.
+
+<Admonition type="note" title="Note">
+
+To minimize the number of noise learning experiments, call
+`find_unique_box_instructions()` before
+running the noise learning job.
+
+</Admonition>
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **instructions**: <em>Iterable</em><em>[</em><em>CircuitInstruction</em><em>]</em>
+
+  The instructions to learn the noise of.
+* **dry_run**: <em>bool</em>
+
+  If `True`, performs a dry run without executing the job on a QPU. This mode
+  can be used to validate the job, estimate usage consumption, and retrieve circuit
+  timing metadata. Returned results preserve the expected schema but contain
+  **randomized mock data** rather than actual or simulated measurement results.
+  Unlike the fake backends, the processing of this dry run happens on the server-side,
+  so the job may not finish immediately and access to this feature may be restricted.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The submitted job.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMInputValueError**
+
+  If the instructions cannot be used with the noise learner, such as:
+    
+      \* If an instruction contains a box without twirl annotation.
+      \* If an instruction contains unphysical qubits, i.e., qubits that do not belong to
+        the “physical” register `QuantumRegister(backend.num_qubits, 'q')`
+        for the backend in use.
+      \* If an instruction contains a box with non-ISA gates.
+      \* If an instruction cannot be learned by any of the supported learning protocols.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [RuntimeJobV2](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

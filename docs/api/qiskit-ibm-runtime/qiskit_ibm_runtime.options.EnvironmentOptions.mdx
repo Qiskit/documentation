@@ -1,0 +1,84 @@
+---
+title: "EnvironmentOptions"
+---
+
+# EnvironmentOptions
+
+<ApiObject id="qiskit_ibm_runtime.options.EnvironmentOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/environment_options.py#L28-L59"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options.</span><span className="sig-name descname">EnvironmentOptions</span>(<span className="sig-params"><span className="n">log_level</span><span className="o">=</span><span className="default_value">'WARNING'</span>,<br /><span className="n">job_tags</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">private</span><span className="o">=</span><span className="default_value">False</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Options related to the execution environment.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **log_level**: <em>Literal</em><em>[</em><em>'DEBUG'</em><em>,</em> <em>'INFO'</em><em>,</em> <em>'WARNING'</em><em>,</em> <em>'ERROR'</em><em>,</em> <em>'CRITICAL'</em><em>]</em>
+* **job_tags**: <em>list</em> <em>|</em> <em>None</em>
+* **private**: <em>bool</em> <em>|</em> <em>None</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### job_tags
+
+<ApiObject id="qiskit_ibm_runtime.options.EnvironmentOptions.job_tags">
+
+<ApiSignature><span className="sig-prename descclassname">EnvironmentOptions.</span><span className="sig-name descname">job_tags</span><span className="property"><span className="p">:</span> list <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+Tags to be assigned to the job.
+
+The tags can subsequently be used as a filter in the
+`qiskit_ibm_runtime.qiskit_runtime_service.jobs()` function call.
+
+Default: `None`.
+
+</ApiObject>
+
+### log_level
+
+<ApiObject id="qiskit_ibm_runtime.options.EnvironmentOptions.log_level">
+
+<ApiSignature><span className="sig-prename descclassname">EnvironmentOptions.</span><span className="sig-name descname">log_level</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'DEBUG'</span><span className="p">,</span> <span className="s">'INFO'</span><span className="p">,</span> <span className="s">'WARNING'</span><span className="p">,</span> <span className="s">'ERROR'</span><span className="p">,</span> <span className="s">'CRITICAL'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'WARNING'</span></ApiSignature>
+
+logging level to set in the execution environment.
+
+The valid log levels are: `DEBUG`, `INFO`, `WARNING`, `ERROR`, and `CRITICAL`.
+
+Default: `WARNING`.
+
+</ApiObject>
+
+### private
+
+<ApiObject id="qiskit_ibm_runtime.options.EnvironmentOptions.private">
+
+<ApiSignature><span className="sig-prename descclassname">EnvironmentOptions.</span><span className="sig-name descname">private</span><span className="property"><span className="p">:</span> bool <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> False</span></ApiSignature>
+
+Boolean that indicates whether the job is marked as private.
+
+When set to true, input parameters are not returned, and the results can only be read once.
+After the job is completed, input parameters are deleted from the service.
+After the results are read, these are also deleted from the service.
+When set to false, the input parameters and results follow the
+standard retention behavior of the API.
+
+Default: False.
+
+</ApiObject>
+
+## Methods
+
+</ApiObject>

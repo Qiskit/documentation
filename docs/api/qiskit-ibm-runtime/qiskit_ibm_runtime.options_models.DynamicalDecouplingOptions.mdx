@@ -1,0 +1,138 @@
+---
+title: "qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions"
+---
+
+# qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions
+
+<ApiObject id="qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/dynamical_decoupling.py#L22-L54"><span className="property">pydantic model</span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options_models.</span><span className="sig-name descname">DynamicalDecouplingOptions</span></ApiSignature>
+
+Bases: `BaseOptionsModel`
+
+Options for dynamical decoupling (DD).
+
+<ApiFields>
+
+<dt>Config</dt>
+
+<dd>
+
+- **validate_assignment**: <em>bool = True</em>
+- **extra**: <em>str = forbid</em>
+
+</dd>
+
+</ApiFields>
+
+## enable
+
+<ApiObject id="qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions.enable">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">enable</span><span className="property"><span className="p">:</span> bool</span> <span className="property"><span className="p">=</span> False</span></ApiSignature>
+
+Whether to enable DD as specified by the other options in this class.
+
+</ApiObject>
+
+## extra_slack_distribution
+
+<ApiObject id="qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions.extra_slack_distribution">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">extra_slack_distribution</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'middle'</span><span className="p">,</span> <span className="s">'edges'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'middle'</span></ApiSignature>
+
+Where to put extra timing delays due to rounding issues.
+
+Rounding issues arise because the discrete time step `dt` of the system cannot be divided.
+
+* `"middle"`: Put the extra slack to the interval at the middle of the sequence.
+* <dl>
+
+  <dt>`"edges"`: Divide the extra slack as evenly as possible into intervals at beginning and end</dt>
+
+  <dd>
+
+  of the sequence.
+
+  </dd>
+
+  </dl>
+
+</ApiObject>
+
+## scheduling_method
+
+<ApiObject id="qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions.scheduling_method">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">scheduling_method</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'alap'</span><span className="p">,</span> <span className="s">'asap'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'alap'</span></ApiSignature>
+
+Whether to schedule gates as soon as (“asap”) or as late as (“alap”) possible.
+
+</ApiObject>
+
+## sequence_type
+
+<ApiObject id="qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions.sequence_type">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">sequence_type</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'XX'</span><span className="p">,</span> <span className="s">'XpXm'</span><span className="p">,</span> <span className="s">'XY4'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'XX'</span></ApiSignature>
+
+Which dynamical decoupling sequence to use.
+
+* `"XX"`: use the sequence `tau/2 - (+X) - tau - (+X) - tau/2`
+* `"XpXm"`: use the sequence `tau/2 - (+X) - tau - (-X) - tau/2`
+* `"XY4"`: use the sequence `tau/2 - (+X) - tau - (+Y) - tau (-X) - tau - (-Y) - tau/2`
+
+</ApiObject>
+
+## skip_reset_qubits
+
+<ApiObject id="qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions.skip_reset_qubits">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">skip_reset_qubits</span><span className="property"><span className="p">:</span> bool</span> <span className="property"><span className="p">=</span> False</span></ApiSignature>
+
+Whether to insert DD on idle periods that immediately follow initialized/reset qubits.
+
+Since qubits in the ground state are less susceptible to decoherence, it can be beneficial to
+let them be while they are known to be in this state.
+
+</ApiObject>
+
+## update
+
+<ApiObject id="qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/base.py#L43-L51"><span className="sig-prename descclassname">DynamicalDecouplingOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

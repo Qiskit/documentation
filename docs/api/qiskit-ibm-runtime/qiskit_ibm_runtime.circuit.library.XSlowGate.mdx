@@ -1,0 +1,756 @@
+---
+title: "XSlowGate"
+---
+
+# XSlowGate
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/circuit/library/xslow.py#L18-L22"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.circuit.library.</span><span className="sig-name descname">XSlowGate</span></ApiSignature>
+
+Bases: [`Gate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Gate)
+
+A class for a `xslow` gate.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **name**
+
+  The name of the gate.
+* **num_qubits**
+
+  The number of qubits the gate acts on.
+* **params**
+
+  A list of parameters.
+* **label**
+
+  An optional label for the gate.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### base_class
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.base_class">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">base_class</span></ApiSignature>
+
+Get the base class of this instruction.  This is guaranteed to be in the inheritance tree
+of `self`.
+
+The “base class” of an instruction is the lowest class in its inheritance tree that the
+object should be considered entirely compatible with for \_all_ circuit applications.  This
+typically means that the subclass is defined purely to offer some sort of programmer
+convenience over the base class, and the base class is the “true” class for a behavioral
+perspective.  In particular, you should <em>not</em> override [`base_class`](#qiskit_ibm_runtime.circuit.library.XSlowGate.base_class) if you are
+defining a custom version of an instruction that will be implemented differently by
+hardware, such as an alternative measurement strategy, or a version of a parametrized gate
+with a particular set of parameters for the purposes of distinguishing it in a
+`Target` from the full parametrized gate.
+
+This is often exactly equivalent to `type(obj)`, except in the case of singleton instances
+of standard-library instructions.  These singleton instances are special subclasses of their
+base class, and this property will return that base.  For example:
+
+```python
+>>> isinstance(XGate(), XGate)
+True
+>>> type(XGate()) is XGate
+False
+>>> XGate().base_class is XGate
+True
+```
+
+In general, you should not rely on the precise class of an instruction; within a given
+circuit, it is expected that `Instruction.name` should be a more suitable
+discriminator in most situations.
+
+</ApiObject>
+
+### decompositions
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.decompositions">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">decompositions</span></ApiSignature>
+
+Get the decompositions of the instruction from the SessionEquivalenceLibrary.
+
+</ApiObject>
+
+### definition
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.definition">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">definition</span></ApiSignature>
+
+Return definition in terms of other basic gates.
+
+</ApiObject>
+
+### label
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.label">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">label</span></ApiSignature>
+
+Return instruction label
+
+</ApiObject>
+
+### mutable
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.mutable">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">mutable</span></ApiSignature>
+
+Is this instance is a mutable unique instance or not.
+
+If this attribute is `False` the gate instance is a shared singleton
+and is not mutable.
+
+</ApiObject>
+
+### name
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.name">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">name</span></ApiSignature>
+
+Return the name.
+
+</ApiObject>
+
+### num_clbits
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.num_clbits">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">num_clbits</span></ApiSignature>
+
+Return the number of clbits.
+
+</ApiObject>
+
+### num_qubits
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.num_qubits">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">num_qubits</span></ApiSignature>
+
+Return the number of qubits.
+
+</ApiObject>
+
+### params
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.params">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">params</span></ApiSignature>
+
+The parameters of this `Instruction`.  Ideally these will be gate angles.
+
+</ApiObject>
+
+## Methods
+
+### add_decomposition
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.add_decomposition">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">add_decomposition</span>(<span className="n">decomposition</span>)</ApiSignature>
+
+Add a decomposition of the instruction to the SessionEquivalenceLibrary.
+
+</ApiObject>
+
+### broadcast_arguments
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.broadcast_arguments">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">broadcast_arguments</span>(<span className="n">qargs</span>, <span className="n">cargs</span>)</ApiSignature>
+
+Validation and handling of the arguments and its relationship.
+
+For example, `cx([q[0],q[1]], q[2])` means `cx(q[0], q[2]); cx(q[1], q[2])`. This
+method yields the arguments in the right grouping. In the given example:
+
+```python
+in: [[q[0],q[1]], q[2]],[]
+outs: [q[0], q[2]], []
+      [q[1], q[2]], []
+```
+
+The general broadcasting rules are:
+
+> * If len(qargs) == 1:
+>   ```python
+>   [q[0], q[1]] -> [q[0]],[q[1]]
+>   ```
+> * If len(qargs) == 2:
+>   ```python
+>   [[q[0], q[1]], [r[0], r[1]]] -> [q[0], r[0]], [q[1], r[1]]
+>   [[q[0]], [r[0], r[1]]]       -> [q[0], r[0]], [q[0], r[1]]
+>   [[q[0], q[1]], [r[0]]]       -> [q[0], r[0]], [q[1], r[0]]
+>   ```
+> * If len(qargs) >= 3:
+>   ```python
+>   [q[0], q[1]], [r[0], r[1]],  ...] -> [q[0], r[0], ...], [q[1], r[1], ...]
+>   ```
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qargs**: <em>list</em>
+
+  List of quantum bit arguments.
+* **cargs**: <em>list</em>
+
+  List of classical bit arguments.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A tuple with single arguments.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **CircuitError**
+
+  If the input is not valid. For example, the number of
+      arguments does not match the gate expectation.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* <em>Iterable</em>[tuple[list, list]]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### control
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.control">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">control</span>(<span className="sig-params"><span className="n">num_ctrl_qubits</span><span className="o">=</span><span className="default_value">1</span>,<br /><span className="n">label</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">ctrl_state</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">annotated</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Return the controlled version of itself.
+
+The controlled gate is implemented as `ControlledGate` when `annotated`
+is `False`, and as `AnnotatedOperation` when `annotated` is `True`.
+
+Deprecated since version 2.3: `qiskit.circuit.gate.Gate.control()`’s argument `annotated` is deprecated as of Qiskit 2.3. It will be removed in Qiskit 3.0. The method Gate.control() no longer accepts annotated=None. The new default is annotated=True, which represents the controlled gate as an AnnotatedOperation (unless a dedicated controlled-gate class already exists). You can explicitly set annotated=False to preserve the previous behavior. However, using annotated=True is recommended, as it defers construction of the controlled circuit to transpiler, and furthermore enables additional controlled-gate optimizations (typically leading to higher-quality circuits).
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **num_ctrl_qubits**: <em>int</em>
+
+  Number of controls to add. Defaults to `1`.
+* **label**: <em>str</em> <em>|</em> <em>None</em>
+
+  Optional gate label. Defaults to `None`.
+  Ignored if the controlled gate is implemented as an annotated operation.
+* **ctrl_state**: <em>int</em> <em>|</em> <em>str</em> <em>|</em> <em>None</em>
+
+  The control state of the gate, specified either as an integer or a bitstring
+  (e.g. `"110"`). If `None`, defaults to the all-ones state `2**num_ctrl_qubits - 1`.
+* **annotated**: <em>bool</em> <em>|</em> <em>None</em>
+
+  Indicates whether the controlled gate should be implemented as a controlled gate
+  or as an annotated operation. If `None`, treated as `False`.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A controlled version of this gate.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **QiskitError**
+
+  invalid `num_ctrl_qubits` or `ctrl_state`.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### copy
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.copy">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">copy</span>(<span className="n">name</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Copy of the instruction.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **name**: <em>str</em>
+
+  name to be given to the copied circuit, if `None` then the name stays the same.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+a copy of the current instruction, with the name updated if it
+was provided
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### inverse
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.inverse">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">inverse</span>(<span className="n">annotated</span><span className="o">=</span><span className="default_value">False</span>)</ApiSignature>
+
+Invert this instruction.
+
+If annotated is False, the inverse instruction is implemented as
+a fresh instruction with the recursively inverted definition.
+
+If annotated is True, the inverse instruction is implemented as
+`AnnotatedOperation`, and corresponds to the given instruction
+annotated with the “inverse modifier”.
+
+Special instructions inheriting from Instruction can
+implement their own inverse (e.g. T and Tdg, Barrier, etc.)
+In particular, they can choose how to handle the argument `annotated`
+which may include ignoring it and always returning a concrete gate class
+if the inverse is defined as a standard gate.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **annotated**: <em>bool</em>
+
+  if set to True the output inverse gate will be returned
+  as `AnnotatedOperation`.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The inverse operation.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **CircuitError**
+
+  if the instruction is not composite
+      and an inverse has not been implemented for it.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### is_parameterized
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.is_parameterized">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">is_parameterized</span>()</ApiSignature>
+
+Return whether the `Instruction` contains [compile-time parameters](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#circuit-compile-time-parameters).
+
+</ApiObject>
+
+### power
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.power">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">power</span>(<span className="n">exponent</span>, <span className="n">annotated</span><span className="o">=</span><span className="default_value">False</span>)</ApiSignature>
+
+Raise this gate to the power of `exponent`.
+
+Implemented either as a unitary gate (ref. `UnitaryGate`)
+or as an annotated operation (ref. `AnnotatedOperation`). In the case of several standard
+gates, such as `RXGate`, when the power of a gate can be expressed in terms of another
+standard gate that is returned directly.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **exponent**: <em>float</em>
+
+  the power to raise the gate to
+* **annotated**: <em>bool</em>
+
+  indicates whether the power gate can be implemented
+  as an annotated operation. In the case of several standard
+  gates, such as `RXGate`, this argument is ignored when
+  the power of a gate can be expressed in terms of another
+  standard gate.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+An operation implementing `gate^exponent`
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **CircuitError**
+
+  If gate is not unitary
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### repeat
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.repeat">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">repeat</span>(<span className="n">n</span>)</ApiSignature>
+
+Creates an instruction with `self` repeated $n$ times.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **n**: <em>int</em>
+
+  Number of times to repeat the instruction
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Containing the definition.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **CircuitError**
+
+  If n \< 1.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### reverse_ops
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.reverse_ops">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">reverse_ops</span>()</ApiSignature>
+
+For a composite instruction, reverse the order of sub-instructions.
+
+This is done by recursively reversing all sub-instructions.
+It does not invert any gate.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+<dl>
+
+<dt>a new instruction with</dt>
+
+<dd>
+
+sub-instructions reversed.
+
+</dd>
+
+</dl>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### soft_compare
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.soft_compare">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">soft_compare</span>(<span className="n">other</span>)</ApiSignature>
+
+Soft comparison between gates. Their names, number of qubits, and classical
+bit numbers must match. The number of parameters must match. Each parameter
+is compared. If one is a ParameterExpression then it is not taken into
+account.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **other**: <em>instruction</em>
+
+  other instruction.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+are self and other equal up to parameter expressions.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### to_matrix
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.to_matrix">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">to_matrix</span>()</ApiSignature>
+
+Return a Numpy.array for the gate unitary matrix.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+if the Gate subclass has a matrix definition.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* np.ndarray
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **CircuitError**
+
+  If a Gate subclass does not implement this method an
+      exception will be raised when this base class method is called.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### to_mutable
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.to_mutable">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">to_mutable</span>()</ApiSignature>
+
+Return a mutable copy of this gate.
+
+This method will return a new mutable copy of this gate instance.
+If a singleton instance is being used this will be a new unique
+instance that can be mutated. If the instance is already mutable it
+will be a deepcopy of that instance.
+
+</ApiObject>
+
+### validate_parameter
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.XSlowGate.validate_parameter">
+
+<ApiSignature><span className="sig-prename descclassname">XSlowGate.</span><span className="sig-name descname">validate_parameter</span>(<span className="n">parameter</span>)</ApiSignature>
+
+Gate parameters should be int, float, or ParameterExpression
+
+</ApiObject>
+
+</ApiObject>

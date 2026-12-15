@@ -1,0 +1,84 @@
+---
+title: "StretchValues"
+---
+
+# StretchValues
+
+<ApiObject id="qiskit_ibm_runtime.results.StretchValues">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/quantum_program.py#L46-L68"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.results.</span><span className="sig-name descname">StretchValues</span>(<span className="sig-params"><span className="n">name</span>,<br /><span className="n">value</span>,<br /><span className="n">remainder</span>,<br /><span className="n">expanded_values</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Circuit stretch value resolutions.
+
+All timing information is expressed in terms of multiples of the quantity `dt`, time step
+duration of the control electronics, which can be queried in backend and target properties.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **name**: <em>str</em>
+* **value**: <em>int</em>
+* **remainder**: <em>int</em>
+* **expanded_values**: <em>list</em><em>[</em><em>tuple</em><em>[</em><em>int</em><em>,</em> <em>int</em><em>]</em><em>]</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### name
+
+<ApiObject id="qiskit_ibm_runtime.results.StretchValues.name">
+
+<ApiSignature><span className="sig-prename descclassname">StretchValues.</span><span className="sig-name descname">name</span><span className="property"><span className="p">:</span> str</span></ApiSignature>
+
+The name of the stretch.
+
+</ApiObject>
+
+### value
+
+<ApiObject id="qiskit_ibm_runtime.results.StretchValues.value">
+
+<ApiSignature><span className="sig-prename descclassname">StretchValues.</span><span className="sig-name descname">value</span><span className="property"><span className="p">:</span> int</span></ApiSignature>
+
+The resolved stretch value, up to the remainder, in units of `dt`.
+
+</ApiObject>
+
+### remainder
+
+<ApiObject id="qiskit_ibm_runtime.results.StretchValues.remainder">
+
+<ApiSignature><span className="sig-prename descclassname">StretchValues.</span><span className="sig-name descname">remainder</span><span className="property"><span className="p">:</span> int</span></ApiSignature>
+
+The time left over if `value` were to be used each stretch, in units of `dt`.
+
+</ApiObject>
+
+### expanded_values
+
+<ApiObject id="qiskit_ibm_runtime.results.StretchValues.expanded_values">
+
+<ApiSignature><span className="sig-prename descclassname">StretchValues.</span><span className="sig-name descname">expanded_values</span><span className="property"><span className="p">:</span> list<span className="p">[</span>tuple<span className="p">[</span>int<span className="p">,</span> int<span className="p">]</span><span className="p">]</span></span></ApiSignature>
+
+A sequence of pairs `(time, duration)` indicating the time and duration of each delay.
+
+All units are `dt`, where the `time` denotes the absolute time of a delay in the circuit
+schedule, and the `duration` denotes the total duration of the delay.
+
+</ApiObject>
+
+## Methods
+
+</ApiObject>

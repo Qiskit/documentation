@@ -1,0 +1,140 @@
+---
+title: "qiskit_ibm_runtime.options_models.EnvironmentOptions"
+---
+
+# qiskit_ibm_runtime.options_models.EnvironmentOptions
+
+<ApiObject id="qiskit_ibm_runtime.options_models.EnvironmentOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/environment.py#L54-L93"><span className="property">pydantic model</span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options_models.</span><span className="sig-name descname">EnvironmentOptions</span></ApiSignature>
+
+Bases: `BaseOptionsModel`
+
+Options related to the execution environment.
+
+<ApiFields>
+
+<dt>Config</dt>
+
+<dd>
+
+- **validate_assignment**: <em>bool = True</em>
+- **extra**: <em>str = forbid</em>
+
+</dd>
+
+</ApiFields>
+
+## image
+
+<ApiObject id="qiskit_ibm_runtime.options_models.EnvironmentOptions.image">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">EnvironmentOptions.</span><span className="sig-name descname">image</span><span className="property"><span className="p">:</span> Annotated<span className="p">[</span>str<span className="p">,</span> Field<span className="p">(</span><span className="n">pattern</span><span className="o">=</span><span className="s">'[a-zA-Z0-9]+([/.\\\\-_][a-zA-Z0-9]+)\*:[a-zA-Z0-9]+([.\\\\-_][a-zA-Z0-9]+)\*$'</span><span className="p">)</span><span className="p">]</span> <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+IBM Quantum Compute (formerly Qiskit Runtime) image used for this job.
+
+</ApiObject>
+
+## job_tags
+
+<ApiObject id="qiskit_ibm_runtime.options_models.EnvironmentOptions.job_tags">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">EnvironmentOptions.</span><span className="sig-name descname">job_tags</span><span className="property"><span className="p">:</span> list<span className="p">[</span>str<span className="p">]</span></span> <span className="property"><span className="p">=</span> []</span></ApiSignature>
+
+Tags to be assigned to the job.
+
+The tags can subsequently be used as a filter in the
+`qiskit_ibm_runtime.qiskit_runtime_service.jobs()` function call.
+
+</ApiObject>
+
+## log_level
+
+<ApiObject id="qiskit_ibm_runtime.options_models.EnvironmentOptions.log_level">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">EnvironmentOptions.</span><span className="sig-name descname">log_level</span><span className="property"><span className="p">:</span> LogLevelType</span> <span className="property"><span className="p">=</span> 'WARNING'</span></ApiSignature>
+
+Logging level to set in the execution environment.
+
+</ApiObject>
+
+## max_execution_time
+
+<ApiObject id="qiskit_ibm_runtime.options_models.EnvironmentOptions.max_execution_time">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">EnvironmentOptions.</span><span className="sig-name descname">max_execution_time</span><span className="property"><span className="p">:</span> Annotated<span className="p">[</span>int <span className="p">|</span> None<span className="p">,</span> AfterValidator<span className="p">(</span>warn_max_execution_time<span className="p">)</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+Maximum execution time in seconds.
+
+This value bounds system execution time (not wall clock time). System execution time is the
+amount of time that the system is dedicated to processing your job. If a job exceeds this time
+limit, it is forcibly cancelled.
+
+<ApiFields>
+
+<dt>Constraints</dt>
+
+<dd>
+
+- **func** = \<function warn_max_execution_time at 0x110aff060>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## private
+
+<ApiObject id="qiskit_ibm_runtime.options_models.EnvironmentOptions.private">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">EnvironmentOptions.</span><span className="sig-name descname">private</span><span className="property"><span className="p">:</span> bool</span> <span className="property"><span className="p">=</span> False</span></ApiSignature>
+
+Boolean that indicates whether the job is marked as private.
+
+When set to true, input parameters are not returned, and the results can only be read once.
+After the job is completed, input parameters are deleted from the service. After the results are
+read, these are also deleted from the service. When set to false, the input parameters and
+results follow the standard retention behavior of the API.
+
+</ApiObject>
+
+## update
+
+<ApiObject id="qiskit_ibm_runtime.options_models.EnvironmentOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/base.py#L43-L51"><span className="sig-prename descclassname">EnvironmentOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

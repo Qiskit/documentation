@@ -1,0 +1,86 @@
+---
+title: "qiskit_ibm_runtime.options_models.MeasureNoiseLearningOptions"
+---
+
+# qiskit_ibm_runtime.options_models.MeasureNoiseLearningOptions
+
+<ApiObject id="qiskit_ibm_runtime.options_models.MeasureNoiseLearningOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/measure_noise_learning.py#L24-L37"><span className="property">pydantic model</span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options_models.</span><span className="sig-name descname">MeasureNoiseLearningOptions</span></ApiSignature>
+
+Bases: `BaseOptionsModel`
+
+Options for measurement noise learning. This is only used by V2 Estimator.
+
+<Admonition type="note" title="Note">
+
+These options are only used when the resilience level or options specify a technique that
+requires measurement noise learning.
+
+</Admonition>
+
+<ApiFields>
+
+<dt>Config</dt>
+
+<dd>
+
+- **validate_assignment**: <em>bool = True</em>
+- **extra**: <em>str = forbid</em>
+
+</dd>
+
+</ApiFields>
+
+## num_randomizations
+
+<ApiObject id="qiskit_ibm_runtime.options_models.MeasureNoiseLearningOptions.num_randomizations">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">MeasureNoiseLearningOptions.</span><span className="sig-name descname">num_randomizations</span><span className="property"><span className="p">:</span> Annotated<span className="p">[</span>int<span className="p">,</span> Field<span className="p">(</span><span className="n">ge</span><span className="o">=</span><span className="m">1</span><span className="p">)</span><span className="p">]</span> <span className="p">|</span> Literal<span className="p">[</span><span className="s">'auto'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'auto'</span></ApiSignature>
+
+The number of random circuits to draw for the measurement learning experiment.
+
+If `"auto"`, the calibration uses the same number of randomizations
+as specified in the estimator’s twirling options.
+
+</ApiObject>
+
+## update
+
+<ApiObject id="qiskit_ibm_runtime.options_models.MeasureNoiseLearningOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/base.py#L43-L51"><span className="sig-prename descclassname">MeasureNoiseLearningOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

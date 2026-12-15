@@ -1,0 +1,181 @@
+---
+title: "ibm_quantum_schemas.executor.version_0_2.SamplexItemModel"
+---
+
+# ibm_quantum_schemas.executor.version_0_2.SamplexItemModel
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_2.SamplexItemModel">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/executor/version_0_2/models.py#L132-L179"><span className="property">pydantic model</span> <span className="sig-prename descclassname">ibm_quantum_schemas.executor.version_0_2.</span><span className="sig-name descname">SamplexItemModel</span></ApiSignature>
+
+Bases: `BaseModel`
+
+Execution specifications for a single quantum circuit.
+
+## chunk_size
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_2.SamplexItemModel.chunk_size">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplexItemModel.</span><span className="sig-name descname">chunk_size</span><span className="property"><span className="p">:</span> Annotated<span className="p">[</span>int<span className="p">,</span> Field<span className="p">(</span><span className="n">ge</span><span className="o">=</span><span className="m">1</span><span className="p">)</span><span className="p">]</span> <span className="p">|</span> Literal<span className="p">[</span><span className="s">'auto'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'auto'</span></ApiSignature>
+
+The maximum number circuit arguments to bind to the circuit per shot loop.
+
+When `"auto"`, the number is chosen server-side with heuristics designed to optimize
+execution speed. A quantum program must have items where either all chunk sizes are
+integer-valued, or all chunk sizes are `"auto"`. Integer values are only allowed inside of
+session exection mode.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## circuit
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_2.SamplexItemModel.circuit">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplexItemModel.</span><span className="sig-name descname">circuit</span><span className="property"><span className="p">:</span> [QpyModelV13ToV17](/docs/api/qiskit-ibm-runtime/ibm_quantum_schemas.common.QpyModelV13ToV17#ibm_quantum_schemas.common.QpyModelV13ToV17)</span> <span className="property">[Required]</span></ApiSignature>
+
+A QPY-encoded circuit.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## item_type
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_2.SamplexItemModel.item_type">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplexItemModel.</span><span className="sig-name descname">item_type</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'samplex'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'samplex'</span></ApiSignature>
+
+The type of quantum program item.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## samplex
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_2.SamplexItemModel.samplex">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplexItemModel.</span><span className="sig-name descname">samplex</span><span className="property"><span className="p">:</span> [SamplexModel](/docs/api/qiskit-ibm-runtime/ibm_quantum_schemas.common.SamplexModel#ibm_quantum_schemas.common.SamplexModel)</span> <span className="property">[Required]</span></ApiSignature>
+
+A JSON-encoded samplex.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## samplex_arguments
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_2.SamplexItemModel.samplex_arguments">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplexItemModel.</span><span className="sig-name descname">samplex_arguments</span><span className="property"><span className="p">:</span> dict<span className="p">[</span>str<span className="p">,</span> bool <span className="p">|</span> int <span className="p">|</span> [PauliLindbladMapModel](/docs/api/qiskit-ibm-runtime/ibm_quantum_schemas.common.PauliLindbladMapModel#ibm_quantum_schemas.common.PauliLindbladMapModel) <span className="p">|</span> [TensorModel](/docs/api/qiskit-ibm-runtime/ibm_quantum_schemas.common.TensorModel#ibm_quantum_schemas.common.TensorModel)<span className="p">]</span></span> <span className="property">[Required]</span></ApiSignature>
+
+Arguments to the samplex.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## shape
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_2.SamplexItemModel.shape">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplexItemModel.</span><span className="sig-name descname">shape</span><span className="property"><span className="p">:</span> list<span className="p">[</span>int<span className="p">]</span></span> <span className="property">[Required]</span></ApiSignature>
+
+The shape of this item.
+
+This shape must extend (via broadcasting) the implicit shape of the :attr:~samplex_arguments\`.
+The non-trivial axes it introduces enumerate randomizations.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## cross_validate
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_2.SamplexItemModel.cross_validate">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/executor/version_0_2/models.py#L163-L179"><span className="property">validator</span> <span className="sig-prename descclassname">SamplexItemModel.</span><span className="sig-name descname">cross_validate</span>  <span className="property">»</span>  <em>all fields</em></ApiSignature>
+
+Check for mutual compatibility of types and shapes of attributes.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* <em>Self</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

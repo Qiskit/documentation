@@ -1,0 +1,769 @@
+---
+title: "BackendProperties"
+---
+
+# BackendProperties
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L168-L491"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.models.</span><span className="sig-name descname">BackendProperties</span>(<span className="sig-params"><span className="n">backend_name</span>,<br /><span className="n">backend_version</span>,<br /><span className="n">last_update_date</span>,<br /><span className="n">qubits</span>,<br /><span className="n">gates</span>,<br /><span className="n">general</span>,<br /><span className="o">\*\*</span><span className="n">kwargs</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Class representing backend properties.
+
+This holds backend properties measured by the provider. All properties
+which are provided optionally. These properties may describe qubits, gates,
+or other general properties of the backend.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **backend_name**: <em>str</em>
+
+  Backend name.
+* **backend_version**: <em>str</em>
+
+  Backend version in the form X.Y.Z.
+* **last_update_date**: <em>datetime.datetime</em> <em>|</em> <em>str</em>
+
+  Last date/time that a property was updated. If specified as a
+  `str`, it must be in ISO format.
+* **qubits**: <em>list</em>
+
+  System qubit parameters as a list of lists of [`Nduv`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.models.Nduv#qiskit_ibm_runtime.models.Nduv) instances
+* **gates**: <em>list</em>
+
+  System gate parameters as a list of [`GateProperties`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.models.GateProperties#qiskit_ibm_runtime.models.GateProperties) objects
+* **general**: <em>list</em>
+
+  General parameters as a list of [`Nduv`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.models.Nduv#qiskit_ibm_runtime.models.Nduv) objects
+* **kwargs**: <em>Any</em>
+
+  optional additional fields
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Methods
+
+### faulty_gates
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.faulty_gates">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L330-L336"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">faulty_gates</span>()</ApiSignature>
+
+Return a list of faulty gates.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* list
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### faulty_qubits
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.faulty_qubits">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L322-L328"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">faulty_qubits</span>()</ApiSignature>
+
+Return a list of faulty qubits.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* list
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### frequency
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.frequency">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L428-L437"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">frequency</span>(<span className="n">qubit</span>)</ApiSignature>
+
+Return the frequency of the given qubit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qubit**: <em>int</em>
+
+  Qubit for which to return frequency of.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Frequency of the given qubit.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* float
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### from_dict
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.from_dict">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L233-L258"><span className="property"><span className="k">classmethod</span></span> <span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">from_dict</span>(<span className="n">data</span>)</ApiSignature>
+
+Create a new BackendProperties object from a dictionary.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **data**: <em>dict</em>
+
+  A dictionary representing the BackendProperties to create.  It will be in
+  the same format as output by [`to_dict()`](#qiskit_ibm_runtime.models.BackendProperties.to_dict).
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The BackendProperties from the input dictionary.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* <em>BackendPropertiesT</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### gate_error
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.gate_error">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L354-L364"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">gate_error</span>(<span className="n">gate</span>, <span className="n">qubits</span>)</ApiSignature>
+
+Return gate error estimates from backend properties.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **gate**: <em>str</em>
+
+  The gate for which to get the error.
+* **qubits**: <em>int</em> <em>|</em> <em>Iterable</em><em>[</em><em>int</em><em>]</em>
+
+  The specific qubits for the gate.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Gate error of the given gate and qubit(s).
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* float
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### gate_length
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.gate_length">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L366-L376"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">gate_length</span>(<span className="n">gate</span>, <span className="n">qubits</span>)</ApiSignature>
+
+Return the duration of the gate in units of seconds.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **gate**: <em>str</em>
+
+  The gate for which to get the duration.
+* **qubits**: <em>int</em> <em>|</em> <em>Iterable</em><em>[</em><em>int</em><em>]</em>
+
+  The specific qubits for the gate.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Gate length of the given gate and qubit(s).
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* float
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### gate_property
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.gate_property">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L288-L320"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">gate_property</span>(<span className="n">gate</span>, <span className="n">qubits</span><span className="o">=</span><span className="default_value">None</span>, <span className="n">name</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Return the property of the given gate.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **gate**: <em>str</em>
+
+  Name of the gate.
+* **qubits**: <em>int</em> <em>|</em> <em>Iterable</em><em>[</em><em>int</em><em>]</em> <em>|</em> <em>None</em>
+
+  The qubit to find the property for.
+* **name**: <em>str</em> <em>|</em> <em>None</em>
+
+  Optionally used to specify which gate property to return.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Gate property as a tuple of the value and the time it was measured.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **BackendPropertyError**
+
+  If the property is not found or name is
+      specified but qubit is not.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* dict[tuple[int, …], dict[str, PropertyT]] | dict[str, PropertyT] | PropertyT
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### is_gate_operational
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.is_gate_operational">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L338-L352"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">is_gate_operational</span>(<span className="n">gate</span>, <span className="n">qubits</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Return the operational status of the given gate.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **gate**: <em>str</em>
+
+  Name of the gate.
+* **qubits**: <em>int</em> <em>|</em> <em>Iterable</em><em>[</em><em>int</em><em>]</em> <em>|</em> <em>None</em>
+
+  The qubit to find the operational status for.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Operational status of the given gate. True if the gate is operational,
+False otherwise.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### is_qubit_operational
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.is_qubit_operational">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L461-L473"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">is_qubit_operational</span>(<span className="n">qubit</span>)</ApiSignature>
+
+Return the operational status of the given qubit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qubit**: <em>int</em>
+
+  Qubit for which to return operational status of.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Operational status of the given qubit.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### qubit_property
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.qubit_property">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L378-L404"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">qubit_property</span>(<span className="n">qubit</span>, <span className="n">name</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Return the property of the given qubit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qubit**: <em>int</em>
+
+  The property to look for.
+* **name**: <em>str</em> <em>|</em> <em>None</em>
+
+  Optionally used to specify within the hierarchy which property to return.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Qubit property as a tuple of the value and the time it was measured.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **BackendPropertyError**
+
+  If the property is not found.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* dict[str, tuple[<em>Any</em>, <em>datetime</em>]] | tuple[<em>Any</em>, <em>datetime</em>]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### readout_error
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.readout_error">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L439-L448"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">readout_error</span>(<span className="n">qubit</span>)</ApiSignature>
+
+Return the readout error of the given qubit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qubit**: <em>int</em>
+
+  Qubit for which to return the readout error of.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Readout error of the given qubit.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* float
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### readout_length
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.readout_length">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L450-L459"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">readout_length</span>(<span className="n">qubit</span>)</ApiSignature>
+
+Return the readout length [sec] of the given qubit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qubit**: <em>int</em>
+
+  Qubit for which to return the readout length of.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Readout length of the given qubit.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* float
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### t1
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.t1">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L406-L415"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">t1</span>(<span className="n">qubit</span>)</ApiSignature>
+
+Return the T1 time of the given qubit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qubit**: <em>int</em>
+
+  Qubit for which to return the T1 time of.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+T1 time of the given qubit.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* float
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### t2
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.t2">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L417-L426"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">t2</span>(<span className="n">qubit</span>)</ApiSignature>
+
+Return the T2 time of the given qubit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qubit**: <em>int</em>
+
+  Qubit for which to return the T2 time of.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+T2 time of the given qubit.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* float
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### to_dict
+
+<ApiObject id="qiskit_ibm_runtime.models.BackendProperties.to_dict">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/models/backend_properties.py#L260-L280"><span className="sig-prename descclassname">BackendProperties.</span><span className="sig-name descname">to_dict</span>()</ApiSignature>
+
+Return a dictionary format representation of the BackendProperties.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The dictionary form of the BackendProperties.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* dict
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

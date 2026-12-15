@@ -1,0 +1,167 @@
+---
+title: "RuntimeDecoder"
+---
+
+# RuntimeDecoder
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeDecoder">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/json.py#L465-L678"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.</span><span className="sig-name descname">RuntimeDecoder</span>(<span className="o">\*</span><span className="n">args</span>, <span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Bases: `JSONDecoder`
+
+JSON Decoder used by IBM Quantum Compute service.
+
+This class has been designed for using as part of IBM Quantum Compute client. When using as
+standalone or outside the regular flow of the `qiskit_ibm_runtime` package, it provides no
+guarantees on the safety, validity and potential side effects. It is recommended to only use
+this class and its functions on trusted input.
+
+`object_hook`, if specified, will be called with the result
+of every JSON object decoded and its return value will be used in
+place of the given `dict`.  This can be used to provide custom
+deserializations (e.g. to support JSON-RPC class hinting).
+
+`object_pairs_hook`, if specified will be called with the result
+of every JSON object decoded with an ordered list of pairs.  The
+return value of `object_pairs_hook` will be used instead of the
+`dict`.  This feature can be used to implement custom decoders.
+If `object_hook` is also defined, the `object_pairs_hook` takes
+priority.
+
+`parse_float`, if specified, will be called with the string
+of every JSON float to be decoded. By default this is equivalent to
+float(num_str). This can be used to use another datatype or parser
+for JSON floats (e.g. decimal.Decimal).
+
+`parse_int`, if specified, will be called with the string
+of every JSON int to be decoded. By default this is equivalent to
+int(num_str). This can be used to use another datatype or parser
+for JSON integers (e.g. float).
+
+`parse_constant`, if specified, will be called with one of the
+following strings: -Infinity, Infinity, NaN.
+This can be used to raise an exception if invalid JSON numbers
+are encountered.
+
+If `strict` is false (true is the default), then control
+characters will be allowed inside strings.  Control characters in
+this context are those with character codes in the 0-31 range,
+including `'\t'` (tab), `'\n'`, `'\r'` and `'\0'`.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **args**: <em>Any</em>
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Methods
+
+### decode
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeDecoder.decode">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/json.py#L479-L538"><span className="sig-prename descclassname">RuntimeDecoder.</span><span className="sig-name descname">decode</span>(<span className="n">s</span>)</ApiSignature>
+
+Return the Python representation of a string `s` containing a JSON document.
+
+Applies additional conversion for executor program and NLV3’s `params`, preserving the
+superclass `decode()` output in all other cases.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **s**: <em>str</em>
+
+  a string containing a JSON document.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### object_hook
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeDecoder.object_hook">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/json.py#L540-L678"><span className="sig-prename descclassname">RuntimeDecoder.</span><span className="sig-name descname">object_hook</span>(<span className="n">obj</span>)</ApiSignature>
+
+Called to decode object.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **obj**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### raw_decode
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeDecoder.raw_decode">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeDecoder.</span><span className="sig-name descname">raw_decode</span>(<span className="n">s</span>, <span className="n">idx</span><span className="o">=</span><span className="default_value">0</span>)</ApiSignature>
+
+Decode a JSON document from `s` (a `str` beginning with
+a JSON document) and return a 2-tuple of the Python
+representation and the index in `s` where the document ended.
+
+This can be used to decode a JSON document from a string that may
+have extraneous data at the end.
+
+</ApiObject>
+
+</ApiObject>

@@ -1,0 +1,165 @@
+---
+title: "ibm_quantum_schemas.executor.version_1_0.ChunkPart"
+---
+
+# ibm_quantum_schemas.executor.version_1_0.ChunkPart
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.ChunkPart">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/executor/version_1_0/models.py#L283-L341"><span className="property">pydantic model</span> <span className="sig-prename descclassname">ibm_quantum_schemas.executor.version_1_0.</span><span className="sig-name descname">ChunkPart</span></ApiSignature>
+
+Bases: `BaseModel`
+
+A description of the contents of a single part of an execution chunk.
+
+## element_range
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.ChunkPart.element_range">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ChunkPart.</span><span className="sig-name descname">element_range</span><span className="property"><span className="p">:</span> tuple<span className="p">[</span>int<span className="p">,</span> int<span className="p">,</span> int<span className="p">]</span></span> <span className="property">[Required]</span></ApiSignature>
+
+Which elements of the item were executed in this chunk part.
+
+This range has entries `(start_idx, stop_idx, step)` that slice the flattened shape of the
+corresponding quantum program item, after the `permutation` has been applied. That is,
+this part corresponds to the data elements `flatten(permute(arr))[start_idx:stop_idx:step]`
+for some data array `arr` whose shape matches the corresponding item shape. The lower index
+is inclusive, the upper index is exclusive, and the step must be positive.
+
+It should hold that `size == max(0, ceil((stop_idx - start_idx) / step))`.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+- `must_be_a_valid_range`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## idx_item
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.ChunkPart.idx_item">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ChunkPart.</span><span className="sig-name descname">idx_item</span><span className="property"><span className="p">:</span> int</span> <span className="property">[Required]</span></ApiSignature>
+
+The index of an item in a quantum program.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## permutation
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.ChunkPart.permutation">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ChunkPart.</span><span className="sig-name descname">permutation</span><span className="property"><span className="p">:</span> list<span className="p">[</span>int<span className="p">]</span></span> <span className="property">[Required]</span></ApiSignature>
+
+A permutation vector of the item shape before slicing elements with the `element_range`.
+
+This list should hold contiguous integers starting at 0, in some order. The convention is
+that `permuted_shape[i] = shape[permutation[i]]` for every dimension index `i`.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+- `must_be_permutation_of_range`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## size
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.ChunkPart.size">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ChunkPart.</span><span className="sig-name descname">size</span><span className="property"><span className="p">:</span> int</span> <span className="property">[Required]</span></ApiSignature>
+
+The number of elements from the quantum program item that were executed.
+
+For example, if a quantum program item has shape `(10, 5)`, then it has a total of `50`
+elements, so that if this `size` is `10`, it constitutes 20% of the total work for the item.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `cross_validate`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## must_be_a_valid_range
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.ChunkPart.must_be_a_valid_range">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/executor/version_1_0/models.py#L323-L330"><span className="property">validator</span> <span className="sig-prename descclassname">ChunkPart.</span><span className="sig-name descname">must_be_a_valid_range</span>  <span className="property">»</span>  <em>element_range</em></ApiSignature>
+
+Check that we have a valid range tuple.
+
+</ApiObject>
+
+## must_be_permutation_of_range
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.ChunkPart.must_be_permutation_of_range">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/executor/version_1_0/models.py#L315-L321"><span className="property">validator</span> <span className="sig-prename descclassname">ChunkPart.</span><span className="sig-name descname">must_be_permutation_of_range</span>  <span className="property">»</span>  <em>permutation</em></ApiSignature>
+
+Check that we have a valid permutation vector.
+
+</ApiObject>
+
+## cross_validate
+
+<ApiObject id="ibm_quantum_schemas.executor.version_1_0.ChunkPart.cross_validate">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/executor/version_1_0/models.py#L332-L341"><span className="property">validator</span> <span className="sig-prename descclassname">ChunkPart.</span><span className="sig-name descname">cross_validate</span>  <span className="property">»</span>  <em>all fields</em></ApiSignature>
+
+Check for mutual compatibility of types and shapes of attributes.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* <em>Self</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

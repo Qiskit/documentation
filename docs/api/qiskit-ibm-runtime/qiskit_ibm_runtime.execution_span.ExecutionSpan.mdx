@@ -1,0 +1,268 @@
+---
+title: "ExecutionSpan"
+---
+
+# ExecutionSpan
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpan">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_span.py#L33-L142"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.execution_span.</span><span className="sig-name descname">ExecutionSpan</span>(<span className="n">start</span>, <span className="n">stop</span>)</ApiSignature>
+
+Bases: `ABC`
+
+Abstract parent for classes that store an execution time span for a subset of job data.
+
+A pub is said to have dependence on an execution span if the corresponding execution includes
+data that forms any part of the pub’s results.
+
+Execution spans are equality checkable, and they implement a comparison operator based on
+the tuple `(start, stop)`, so can be sorted.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **start**: <em>datetime</em>
+
+  The start time of the span, in UTC.
+* **stop**: <em>datetime</em>
+
+  The stop time of the span, in UTC.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### duration
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpan.duration">
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpan.</span><span className="sig-name descname">duration</span></ApiSignature>
+
+The duration of this span, in seconds.
+
+</ApiObject>
+
+### pub_idxs
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpan.pub_idxs">
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpan.</span><span className="sig-name descname">pub_idxs</span></ApiSignature>
+
+Which pubs, by index, have dependence on this execution span.
+
+</ApiObject>
+
+### size
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpan.size">
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpan.</span><span className="sig-name descname">size</span></ApiSignature>
+
+The total number of results with dependence on this execution span, across all pubs.
+
+This attribute is equivalent to the sum of the elements of all present [`mask()`](#qiskit_ibm_runtime.execution_span.ExecutionSpan.mask)\\s.
+For sampler results, it represents the total number of shots with dependence on this
+execution span.
+
+Combine this attribute with [`filter_by_pub()`](#qiskit_ibm_runtime.execution_span.ExecutionSpan.filter_by_pub) to find the size of some particular pub:
+
+```python
+span.filter_by_pub(2).size
+```
+
+</ApiObject>
+
+### start
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpan.start">
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpan.</span><span className="sig-name descname">start</span></ApiSignature>
+
+The start time of the span, in UTC.
+
+</ApiObject>
+
+### stop
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpan.stop">
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpan.</span><span className="sig-name descname">stop</span></ApiSignature>
+
+The stop time of the span, in UTC.
+
+</ApiObject>
+
+## Methods
+
+### contains_pub
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpan.contains_pub">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_span.py#L117-L127"><span className="sig-prename descclassname">ExecutionSpan.</span><span className="sig-name descname">contains_pub</span>(<span className="n">pub_idx</span>)</ApiSignature>
+
+Return whether the pub with the given index has data with dependence on this span.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **pub_idx**: <em>int</em> <em>|</em> <em>Iterable</em><em>[</em><em>int</em><em>]</em>
+
+  One or more pub indices from the original primitive call.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Whether there is dependence on this span.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### filter_by_pub
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpan.filter_by_pub">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_span.py#L129-L142"><span className="property"><span className="k">abstractmethod</span></span> <span className="sig-prename descclassname">ExecutionSpan.</span><span className="sig-name descname">filter_by_pub</span>(<span className="n">pub_idx</span>)</ApiSignature>
+
+Return a new span whose slices are filtered to the provided pub indices.
+
+For example, if this span contains slice information for pubs with indices 1, 3, 4 and
+`[1, 4]` is provided, then the span returned by this method will contain slice information
+for only those two indices, but be identical otherwise.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **pub_idx**: <em>int</em> <em>|</em> <em>Iterable</em><em>[</em><em>int</em><em>]</em>
+
+  One or more pub indices from the original primitive call.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A new filtered span.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [ExecutionSpan](#qiskit_ibm_runtime.execution_span.ExecutionSpan)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### mask
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpan.mask">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_span.py#L103-L115"><span className="property"><span className="k">abstractmethod</span></span> <span className="sig-prename descclassname">ExecutionSpan.</span><span className="sig-name descname">mask</span>(<span className="n">pub_idx</span>)</ApiSignature>
+
+Return an array-valued mask specifying which parts of a pub result depend on this span.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **pub_idx**: <em>int</em>
+
+  The index of the pub to return a mask for.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+An array with the same shape as the pub data.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **KeyError**
+
+  if the pub is not included in the span
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* npt.NDArray[np.bool_]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

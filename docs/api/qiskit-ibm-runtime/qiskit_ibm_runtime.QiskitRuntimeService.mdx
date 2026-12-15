@@ -1,0 +1,1156 @@
+---
+title: "QiskitRuntimeService"
+---
+
+# QiskitRuntimeService
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L58-L1536"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.</span><span className="sig-name descname">QiskitRuntimeService</span>(<span className="o">\*</span><span className="n">args</span>, <span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Bases: `object`
+
+Class for interacting with the IBM Quantum Compute (formerly Qiskit Runtime) service.
+
+Recommended uses:
+
+* Direct instantiation:
+  > ```python
+  > from qiskit_ibm_runtime import QiskitRuntimeService
+  > 
+  > service = QiskitRuntimeService(
+  >     channel="ibm_quantum_platform", # optional
+  >     token="API_KEY",
+  >     instance="CRN" # recommended
+  >     )
+  > ```
+* Saving default acccount:
+  > ```python
+  > from qiskit_ibm_runtime import QiskitRuntimeService
+  > 
+  > QiskitRuntimeService.save_account(
+  >     token="API_KEY",
+  >     instance="CRN",
+  >     set_as_default = True
+  >     )
+  > 
+  > service = QiskitRuntimeService()
+  > ```
+
+The minimum required information for service authentication to a non-local channel is the
+`token`. The `local` channel doesn’t require authentication.
+For non-local channels, it is recommended to always provide the relevant `instance`
+to minimize API calls. If an `instance` is not defined, the service will fetch all
+instances accessible within the account, filtered by `region`, `plans_preference`, and
+`tags`. If `plans_preference` is not set, free and trial instances will be prioritized
+over paid instances.
+
+When using multiple instances, [`QiskitRuntimeService`](#qiskit_ibm_runtime.QiskitRuntimeService) will internally manage which
+instance is active at a given time. Methods such as [`backend()`](#qiskit_ibm_runtime.QiskitRuntimeService.backend), [`backends()`](#qiskit_ibm_runtime.QiskitRuntimeService.backends),
+[`job()`](#qiskit_ibm_runtime.QiskitRuntimeService.job) and [`jobs()`](#qiskit_ibm_runtime.QiskitRuntimeService.jobs) can result in changing the active instance. It is recommended
+to use the [`active_instance()`](#qiskit_ibm_runtime.QiskitRuntimeService.active_instance) method for checking which instance is active, or use a
+separate [`QiskitRuntimeService`](#qiskit_ibm_runtime.QiskitRuntimeService) object per instance for more fine-grained control.
+
+Also note that only one account per API token can be used. The API token is linked to the
+account it was created in. If you want to use multiple accounts, you must create multiple
+API tokens.
+
+The service will attempt to load an account from file if (a) no explicit `token`
+was provided during instantiation  or (b) a `name` is specified, even if an explicit
+`token` was provided to the service constructor. The account will be selected based on
+the following criteria:
+
+- <dl>
+
+  <dt>If a `filename` is specified, account details will be loaded from `filename`,</dt>
+
+  <dd>
+
+  else they will be loaded from the default configuration file.
+
+  </dd>
+
+  </dl>
+- <dl>
+
+  <dt>If a `name` is specified, the corresponding account details will be loaded from</dt>
+
+  <dd>
+
+  the configuration file, including `channel`, `token`, `instance`, `region`,
+  `plans_preference`, and the advanced configuration parameters: `url`,
+  `url_resolver`, `private_endpoint`,  `verify`, and  `proxies`.
+  **Important Note**: An explicit `instance` value provided during instantiation
+  will **overwrite** the value of the loaded `instance`.
+
+  </dd>
+
+  </dl>
+- <dl>
+
+  <dt>If no `name` is specified: if `channel` is specified, the service will load the</dt>
+
+  <dd>
+
+  default account associated with that channel from the configuration file. Else,
+  it will fall back to the overall default account, defined when calling
+  [`save_account()`](#qiskit_ibm_runtime.QiskitRuntimeService.save_account) with `set_as_default=True`.
+
+  </dd>
+
+  </dl>
+
+Since `qiskit-ibm-runtime` `0.49`, this class can also be accessed as
+`qiskit_ibm_runtime.IBMQuantumComputeService`.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **channel**
+
+  String that identifies the service platform. This is
+  set to `ibm_quantum_platform` by default, but can additionally take `local`
+  and `ibm_cloud` as values. `ibm_cloud` is a legacy option and points to the same
+  path as `ibm_quantum_platform`, the recommended value is ibm_quantum_platform\`.
+  If `local` is selected, the local testing mode will be used, and
+  primitive queries will run on a local simulator. For more details, check the
+  [IBM Quantum Compute local testing mode](https://quantum.cloud.ibm.com/docs/guides/local-testing-mode)  documentation.
+  For non-local modes, the channel is used to resolve the default API URL value.
+  `ibm_cloud` was the identifier for the legacy IBM Cloud platform, and
+  its URL will be redirected to the new `ibm_quantum_platform` address.
+* **token**
+
+  IBM Cloud API key. Providing an API key is required for IQP
+  authentication. If not provided explicitly, the default saved account will be
+  queried for this API key.
+* **url**
+
+  Base API URL. Defaults to `https://cloud.ibm.com` for non-local
+  channels accessing the IBM Quantum Platform (e.g., `ibm_quantum_platform`,
+  `ibm_cloud`).
+  This URL is processed by a `url_resolver` to route requests to the correct
+  service entrypoint. If you provide a custom `url`, you must also supply a
+  matching `url_resolver`. The default resolver rewrites the base URL to
+  `https://quantum.cloud.ibm.com/api/v[x]`.
+* **filename**
+
+  Full path of the file where the account is created.
+  Default: \_DEFAULT_ACCOUNT_CONFIG_JSON_FILE.
+* **name**
+
+  Name of the account to load from file.
+* **instance**
+
+  The service instance to use.
+  For `ibm_cloud` and `ibm_quantum_platform`, this is the Cloud Resource
+  Name (CRN) or the service name. If set, it will define an instance for
+  service instantiation, if not set, the service will fetch all instances accessible
+  within the account following the specified filtering criteria.
+  Pass `"auto"` to explicitly request auto-selection without triggering the
+  “instance not set” warning. This value can also be saved to the account file
+  via [`save_account()`](#qiskit_ibm_runtime.QiskitRuntimeService.save_account) so it takes effect automatically on every
+  instantiation.
+* **proxies**
+
+  Proxy configuration. Supported optional keys are `urls` (a
+  dictionary mapping protocol or protocol and host to the URL of the proxy, documented
+  at [https://requests.readthedocs.io/en/latest/api/#requests.Session.proxies](https://requests.readthedocs.io/en/latest/api/#requests.Session.proxies)),
+  `username_ntlm`, `password_ntlm` (username and password to enable NTLM user
+  authentication)
+* **verify**
+
+  Whether to verify the server’s TLS certificate.
+* **private_endpoint**
+
+  Connect to private API URL.
+* **url_resolver**
+
+  Function used to resolve the IBM Quantum Compute URL. If not
+  provided, a default resolver will be used to access different service endpoints.
+* **region**
+
+  Set a region preference for automatic instance selection.
+  This argument is **ignored** if an `instance` is specified.
+  Accepted values are `us-east` or `eu-de`.
+  An instance with this region will be prioritized if an instance is not passed in.
+* **plans_preference**
+
+  A list of account plan names
+  ordered by priority for automatic instance selection.
+  This argument is **ignored** if an `instance` is specified.
+  Only instances with the given plan names will be considered.
+  For example, if you want to avoid using your premium accounts you can just
+  pass in `"open"` to only use your open plan instances.
+  Accepted values include (but are not limited to): `open`, `premium`,
+  `flex`, `on-prem`, `pay-as-you-go`.
+* **tags**
+
+  Set a list of tags to filter available instances for automatic
+  instance selection. This argument is **ignored** if an `instance` is specified.
+* **args**: <em>Any</em>
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+An instance of [`QiskitRuntimeService`](#qiskit_ibm_runtime.QiskitRuntimeService) or `QiskitRuntimeLocalService`
+if local channel is set.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMInputValueError**
+
+  If an input is invalid.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [QiskitRuntimeService](#qiskit_ibm_runtime.QiskitRuntimeService)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+Construct a `QiskitRuntimeService` instance.
+
+## Attributes
+
+### channel
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.channel">
+
+<ApiSignature><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">channel</span></ApiSignature>
+
+Return the channel type used.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The channel type used.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### is_local
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.is_local">
+
+<ApiSignature><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">is_local</span><span className="property"><span className="p">:</span> bool</span> <span className="property"><span className="p">=</span> False</span></ApiSignature>
+
+Whether the service is local or remote.
+
+</ApiObject>
+
+## Methods
+
+### active_account
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.active_account">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L860-L866"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">active_account</span>()</ApiSignature>
+
+Return the IBM Quantum account currently in use for the session.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+A dictionary with information about the account currently in the session.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* dict[str, str] | None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### active_instance
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.active_instance">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L1515-L1517"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">active_instance</span>()</ApiSignature>
+
+Return the crn of the current active instance.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* str
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### backend
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.backend">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L986-L1052"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">backend</span>(<span className="sig-params"><span className="n">name</span>,<br /><span className="n">instance</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">use_fractional_gates</span><span className="o">=</span><span className="default_value">False</span>,<br /><span className="n">calibration_id</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Return a single backend matching the specified filtering.
+
+Note that backend availability is only verified upon circuit submission.
+To check the backend status ahead of time, use the
+[`status()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend.status) method on the backend object:
+
+```python
+from qiskit_ibm_runtime import QiskitRuntimeService
+
+service = QiskitRuntimeService()
+backend = service.backend("ibm_kingston")
+
+status = backend.status()
+assert status.operational and status.status_msg == "active"
+```
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **name**: <em>str</em>
+
+  Name of the backend.
+* **instance**: <em>str</em> <em>|</em> <em>None</em>
+
+  Specify the IBM Cloud account CRN.
+* **use_fractional_gates**: <em>bool</em> <em>|</em> <em>None</em>
+
+  Set True to allow for the backends to include
+  fractional gates. See
+  [When not to use fractional gates](https://quantum.cloud.ibm.com/docs/guides/fractional-gates#when-not-to-use-fractional-gates)
+  for limitations.
+* **calibration_id**: <em>str</em> <em>|</em> <em>None</em>
+
+  The calibration id used for instantiating the backend.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A backend matching the filtering.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **QiskitBackendNotFoundError**
+
+  if no backend could be found.
+* **IBMInputValueError**
+
+  if fractional gates are requested but not supported by the backend.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* Backend
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### backends
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.backends">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L557-L689"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">backends</span>(<span className="sig-params"><span className="n">name</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">min_num_qubits</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">instance</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">dynamic_circuits</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">filters</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="keyword-only-separator o"><DefinitionTooltip definition="Keyword-only parameters separator (PEP 3102)">\*</DefinitionTooltip></span>,<br /><span className="n">use_fractional_gates</span><span className="o">=</span><span className="default_value">False</span>,<br /><span className="n">calibration_id</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">include_mocks</span><span className="o">=</span><span className="default_value">False</span>,<br /><span className="o">\*\*</span><span className="n">kwargs</span></span>)</ApiSignature>
+
+Return all backends accessible via this account, subject to optional filtering.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **name**: <em>str</em> <em>|</em> <em>None</em>
+
+  Backend name to filter by.
+* **min_num_qubits**: <em>int</em> <em>|</em> <em>None</em>
+
+  Minimum number of qubits the backend has to have.
+* **instance**: <em>str</em> <em>|</em> <em>None</em>
+
+  IBM Cloud account CRN
+* **dynamic_circuits**: <em>bool</em> <em>|</em> <em>None</em>
+
+  Filter by whether the backend supports dynamic circuits.
+* **filters**: <em>Callable</em><em>[</em><em>[</em>[<em>IBMBackend</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend)<em>]</em><em>,</em> <em>bool</em><em>]</em> <em>|</em> <em>None</em>
+
+  More complex filters, such as lambda functions.
+  For example:
+  ```python
+  QiskitRuntimeService.backends(
+      filters=lambda backend: (
+          (status := backend.status()).operational
+          and status.status_msg == "active"
+      )
+  )
+  ```
+
+  will only return backends that are operational and active.
+* **use_fractional_gates**: <em>bool</em> <em>|</em> <em>None</em>
+
+  Set True to allow for the backends to include
+  fractional gates. Note that our backends now
+  support dynamic circuits and fractional gates simultaneously.
+  You no longer have to disable this flag when
+  using dynamic circuits features (e.g. `if_else`) in your
+  algorithm. Control flow instructions are not removed from the
+  backend when this flag is set to True.
+  If `None`, then both fractional gates and control flow operations are
+  included in the backends.
+* **calibration_id**: <em>str</em> <em>|</em> <em>None</em>
+
+  The calibration id used for instantiating the backend. This should only
+  be used when selecting a single backend as the calibration id is defined per
+  backend.
+* **include_mocks**: <em>bool</em>
+
+  If `True`, include mock backends in the results.
+* **\*\*kwargs**: <em>Any</em>
+
+  Simple filters that require a specific value for an attribute in
+  backend configuration or status.
+  Examples:
+  ```python
+  # Get the operational real backends
+  QiskitRuntimeService.backends(simulator=False, operational=True)
+
+  # Get the backends with at least 127 qubits
+  QiskitRuntimeService.backends(min_num_qubits=127)
+
+  # Get the backends that support OpenPulse
+  QiskitRuntimeService.backends(open_pulse=True)
+  ```
+
+  For the full list of backend attributes, see the [IBMBackend class documentation](https://quantum.cloud.ibm.com/docs/api/qiskit-ibm-runtime)
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The list of available backends that match the filter.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMInputValueError**
+
+  If an input is invalid.
+* **QiskitBackendNotFoundError**
+
+  If the backend is not in any instance.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* list[[IBMBackend](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend)]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### delete_account
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.delete_account">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L868-L886"><span className="property"><span className="k">static</span></span> <span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">delete_account</span>(<span className="sig-params"><span className="n">filename</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">name</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">channel</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Delete a saved account from disk.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **filename**: <em>str</em> <em>|</em> <em>None</em>
+
+  Name of file from which to delete the account.
+* **name**: <em>str</em> <em>|</em> <em>None</em>
+
+  Name of the saved account to delete.
+* **channel**: <em>ChannelType</em> <em>|</em> <em>None</em>
+
+  Channel type of the default account to delete.
+  Ignored if account name is provided.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+True if the account was deleted.
+False if no account was found.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### delete_job
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.delete_job">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L1303-L1320"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">delete_job</span>(<span className="n">job_id</span>)</ApiSignature>
+
+Delete a IBM Quantum Compute job.
+
+Note that this operation cannot be reversed.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **job_id**: <em>str</em>
+
+  ID of the job to delete.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **RuntimeJobNotFound**
+
+  The job doesn’t exist.
+* **IBMRuntimeError**
+
+  Method is not supported.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### instances
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.instances">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L1502-L1513"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">instances</span>()</ApiSignature>
+
+Return a list of instances available for the active account.
+
+Return a list that contains a series of dictionaries with the following instance
+identifiers per instance: “crn”, “plan”, “name”.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+A list with instances available for the active account.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* Sequence[dict[str, Any]]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### job
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.job">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L1173-L1204"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">job</span>(<span className="n">job_id</span>)</ApiSignature>
+
+Retrieve a IBM Quantum Compute job.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **job_id**: <em>str</em>
+
+  Job ID.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+IBM Quantum Compute job retrieved.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **RuntimeJobNotFound**
+
+  If the job doesn’t exist.
+* **IBMRuntimeError**
+
+  If the request failed.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>RuntimeJobV2</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### jobs
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.jobs">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L1206-L1301"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">jobs</span>(<span className="sig-params"><span className="n">limit</span><span className="o">=</span><span className="default_value">10</span>,<br /><span className="n">skip</span><span className="o">=</span><span className="default_value">0</span>,<br /><span className="n">backend_name</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">pending</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">program_id</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">instance</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">job_tags</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">session_id</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">created_after</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">created_before</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">descending</span><span className="o">=</span><span className="default_value">True</span>,<br /><span className="n">include_mocks</span><span className="o">=</span><span className="default_value">False</span></span>)</ApiSignature>
+
+Retrieve all IBM Quantum Compute jobs, subject to optional filtering.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **limit**: <em>int</em> <em>|</em> <em>None</em>
+
+  Number of jobs to retrieve. `None` means no limit.
+* **skip**: <em>int</em>
+
+  Starting index for the job retrieval.
+* **backend_name**: <em>str</em> <em>|</em> <em>None</em>
+
+  Name of the backend to retrieve jobs from.
+* **pending**: <em>bool</em> <em>|</em> <em>None</em>
+
+  Filter by job pending state. If `True`, ‘QUEUED’ and ‘RUNNING’
+  jobs are included. If `False`, ‘DONE’, ‘CANCELLED’ and ‘ERROR’ jobs
+  are included.
+* **program_id**: <em>str</em> <em>|</em> <em>None</em>
+
+  Filter by Program ID.
+* **instance**: <em>str</em> <em>|</em> <em>None</em>
+
+  Filter by IBM Cloud instance crn. If not specified, the jobs returned will be
+  the ones of the active instance.
+* **job_tags**: <em>list</em><em>[</em><em>str</em><em>]</em> <em>|</em> <em>None</em>
+
+  Filter by tags assigned to jobs. Matched jobs are associated with all tags.
+* **session_id**: <em>str</em> <em>|</em> <em>None</em>
+
+  Filter by session id. All jobs in the session will be
+  returned in desceding order of the job creation date.
+* **created_after**: <em>datetime</em> <em>|</em> <em>None</em>
+
+  Filter by the given start date, in local time. This is used to
+  find jobs whose creation dates are after (greater than or equal to) this
+  local date/time.
+* **created_before**: <em>datetime</em> <em>|</em> <em>None</em>
+
+  Filter by the given end date, in local time. This is used to
+  find jobs whose creation dates are before (less than or equal to) this
+  local date/time.
+* **descending**: <em>bool</em>
+
+  If `True`, return the jobs in descending order of the job
+  creation date (i.e. newest first) until the limit is reached.
+* **include_mocks**: <em>bool</em>
+
+  If `True`, include mock backends in the results.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A list of IBM Quantum Compute jobs.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMInputValueError**
+
+  If an input value is invalid.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* list[[RuntimeJobV2](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2)]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### least_busy
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.least_busy">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L1422-L1500"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">least_busy</span>(<span className="sig-params"><span className="n">min_num_qubits</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">instance</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">filters</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">use_fractional_gates</span><span className="o">=</span><span className="default_value">False</span>,<br /><span className="o">\*\*</span><span className="n">kwargs</span></span>)</ApiSignature>
+
+Return the least busy available backend.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **min_num_qubits**: <em>int</em> <em>|</em> <em>None</em>
+
+  Minimum number of qubits the backend has to have.
+* **instance**: <em>str</em> <em>|</em> <em>None</em>
+
+  IBM Cloud account CRN.
+* **filters**: <em>Callable</em><em>[</em><em>[</em>[<em>IBMBackend</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend)<em>]</em><em>,</em> <em>bool</em><em>]</em> <em>|</em> <em>None</em>
+
+  Filters can be defined as for the [`backends()`](#qiskit_ibm_runtime.QiskitRuntimeService.backends) method.
+  An example to get the operational backends with 5 qubits:
+  ```python
+  QiskitRuntimeService.least_busy(n_qubits=5, operational=True)
+  ```
+* **use_fractional_gates**: <em>bool</em> <em>|</em> <em>None</em>
+
+  When `True`, only backends that include
+  fractional gates are considered, and fractional gates are included
+  in the returned backend. See
+  [When not to use fractional gates](https://quantum.cloud.ibm.com/docs/guides/fractional-gates#when-not-to-use-fractional-gates)
+  for limitations.
+* **kwargs**: <em>Any</em>
+
+  Additional arguments passed to the backend query.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The backend with the fewest number of pending jobs.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **QiskitBackendNotFoundError**
+
+  If no backend matches the criteria.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [IBMBackend](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### save_account
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.save_account">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L888-L956"><span className="property"><span className="k">static</span></span> <span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">save_account</span>(<span className="sig-params"><span className="n">token</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">url</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">instance</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">channel</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">filename</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">name</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">proxies</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">verify</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">overwrite</span><span className="o">=</span><span className="default_value">False</span>,<br /><span className="n">set_as_default</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">private_endpoint</span><span className="o">=</span><span className="default_value">False</span>,<br /><span className="n">region</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">plans_preference</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">tags</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Save the account to disk for future use.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **token**: <em>str</em> <em>|</em> <em>None</em>
+
+  IBM Cloud API key.
+* **url**: <em>str</em> <em>|</em> <em>None</em>
+
+  The API URL. Defaults to [https://cloud.ibm.com](https://cloud.ibm.com).
+* **instance**: <em>str</em> <em>|</em> <em>None</em>
+
+  This is an optional parameter to specify the CRN  or service name.
+  If set, it will define a default instance for service instantiation,
+  if not set, the service will fetch all instances accessible within the account.
+  Set to `"auto"` to explicitly save auto-selection as the preference, which
+  suppresses the “instance not set” warning on subsequent instantiations.
+* **channel**: <em>ChannelType</em> <em>|</em> <em>None</em>
+
+  Channel type. `ibm_cloud` or `ibm_quantum_platform`.
+* **filename**: <em>str</em> <em>|</em> <em>None</em>
+
+  Full path of the file where the account is saved.
+* **name**: <em>str</em> <em>|</em> <em>None</em>
+
+  Name of the account to save.
+* **proxies**: <em>dict</em> <em>|</em> <em>None</em>
+
+  Proxy configuration. Supported optional keys are
+  `urls` (a dictionary mapping protocol or protocol and host to the URL of the
+  proxy, documented at
+  [https://requests.readthedocs.io/en/latest/api/#requests.Session.proxies](https://requests.readthedocs.io/en/latest/api/#requests.Session.proxies)),
+  `username_ntlm`, `password_ntlm` (username and password to enable NTLM user
+  authentication)
+* **verify**: <em>bool</em> <em>|</em> <em>None</em>
+
+  Verify the server’s TLS certificate.
+* **overwrite**: <em>bool</em> <em>|</em> <em>None</em>
+
+  `True` if the existing account is to be overwritten.
+* **set_as_default**: <em>bool</em> <em>|</em> <em>None</em>
+
+  If `True`, the account is saved in filename,
+  as the default account.
+* **private_endpoint**: <em>bool</em> <em>|</em> <em>None</em>
+
+  Connect to private API URL.
+* **region**: <em>RegionType</em> <em>|</em> <em>None</em>
+
+  Set a region preference. us-east or eu-de. An instance with this region
+  will be prioritized if an instance is not passed in.
+* **plans_preference**: <em>PlanType</em> <em>|</em> <em>None</em>
+
+  A list of account plan names
+  (`open`, `premium`, etc.), ordered by preference. An instance with the first
+  value in the list will be prioritized and only instances
+  with the given plan names will be considered. For example, if you want to avoid
+  using your premium accounts you can just pass in `"open"` to only use your open
+  plan instances. `plans_preference` is ignored if an `instance` is specified.
+* **tags**: <em>list</em><em>[</em><em>str</em><em>]</em> <em>|</em> <em>None</em>
+
+  Set a list of tags to filter available instances. Instances with these tags
+  will be prioritized if an instance is not passed in.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### saved_accounts
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.saved_accounts">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L958-L984"><span className="property"><span className="k">static</span></span> <span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">saved_accounts</span>(<span className="sig-params"><span className="n">default</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">channel</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">filename</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">name</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+List the accounts saved on disk.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **default**: <em>bool</em> <em>|</em> <em>None</em>
+
+  If set to True, only default accounts are returned.
+* **channel**: <em>ChannelType</em> <em>|</em> <em>None</em>
+
+  Channel type.\`\`ibm_cloud\`\` or `ibm_quantum_platform`.
+* **filename**: <em>str</em> <em>|</em> <em>None</em>
+
+  Name of file whose accounts are returned.
+* **name**: <em>str</em> <em>|</em> <em>None</em>
+
+  If set, only accounts with the given name are returned.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A dictionary with information about the accounts saved on disk.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **ValueError**
+
+  If an invalid account is found on disk.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* dict
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### usage
+
+<ApiObject id="qiskit_ibm_runtime.QiskitRuntimeService.usage">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/qiskit_runtime_service.py#L1322-L1344"><span className="sig-prename descclassname">QiskitRuntimeService.</span><span className="sig-name descname">usage</span>()</ApiSignature>
+
+Return usage information for the current active instance.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Dict with usage details.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* dict[str, <em>Any</em>]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

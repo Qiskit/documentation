@@ -1,0 +1,165 @@
+---
+title: "qiskit_ibm_runtime.options_models.TwirlingOptions"
+---
+
+# qiskit_ibm_runtime.options_models.TwirlingOptions
+
+<ApiObject id="qiskit_ibm_runtime.options_models.TwirlingOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/twirling.py#L24-L85"><span className="property">pydantic model</span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options_models.</span><span className="sig-name descname">TwirlingOptions</span></ApiSignature>
+
+Bases: `BaseOptionsModel`
+
+Twirling options.
+
+<ApiFields>
+
+<dt>Config</dt>
+
+<dd>
+
+- **validate_assignment**: <em>bool = True</em>
+- **extra**: <em>str = forbid</em>
+
+</dd>
+
+</ApiFields>
+
+## enable_gates
+
+<ApiObject id="qiskit_ibm_runtime.options_models.TwirlingOptions.enable_gates">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">TwirlingOptions.</span><span className="sig-name descname">enable_gates</span><span className="property"><span className="p">:</span> bool <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+Whether to apply 2-qubit Clifford gate twirling.
+
+If `None`:
+
+* For the Sampler, it defaults to `False`.
+* For the Estimator, it is determined by the server according to the resilience level: it is
+  `False` for resilience levels `0` and `1`, and `True` for resilience level `2`.
+
+</ApiObject>
+
+## enable_measure
+
+<ApiObject id="qiskit_ibm_runtime.options_models.TwirlingOptions.enable_measure">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">TwirlingOptions.</span><span className="sig-name descname">enable_measure</span><span className="property"><span className="p">:</span> bool <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+Whether to enable twirling of measurement instructions.
+
+<Admonition type="note" title="Note">
+
+Twirling is only applied to measurements that are not involved in a conditional block.
+
+</Admonition>
+
+If `None`:
+
+* For the Sampler, it defaults to `False`.
+* For the Estimator, it is determined by the server according to the resilience level: it is
+  `False` for resilience level `0`, and `True` for resilience levels `1` and `2`.
+
+</ApiObject>
+
+## group
+
+<ApiObject id="qiskit_ibm_runtime.options_models.TwirlingOptions.group">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">TwirlingOptions.</span><span className="sig-name descname">group</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'pauli'</span><span className="p">,</span> <span className="s">'balanced_pauli'</span><span className="p">,</span> <span className="s">'local_c1'</span><span className="p">,</span> <span className="s">'local_pauli'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'pauli'</span></ApiSignature>
+
+The group used to twirl the content of the identified layers.
+
+* `'pauli'` uses the Pauli group.
+* `'balanced_pauli'` uses the Pauli group with a balanced distribution.
+* `'local_c1'` uses the subgroup of single-qubit Cliffords that are conjugated to
+  single-qubit Cliffords on any entangling gates in the box, and the Pauli group
+  everywhere else.
+* `'local_pauli'` uses the Pauli subgroup that commutes with an entangler for
+  non-Clifford gates, and the Pauli group everywhere else.
+
+</ApiObject>
+
+## num_randomizations
+
+<ApiObject id="qiskit_ibm_runtime.options_models.TwirlingOptions.num_randomizations">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">TwirlingOptions.</span><span className="sig-name descname">num_randomizations</span><span className="property"><span className="p">:</span> Annotated<span className="p">[</span>int<span className="p">,</span> Field<span className="p">(</span><span className="n">ge</span><span className="o">=</span><span className="m">1</span><span className="p">)</span><span className="p">]</span> <span className="p">|</span> Literal<span className="p">[</span><span className="s">'auto'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'auto'</span></ApiSignature>
+
+The number of random samples to use when twirling or performing sampled mitigation.
+
+If `"auto"`, the value is determined automatically based on the input PUB and other options.
+
+</ApiObject>
+
+## shots_per_randomization
+
+<ApiObject id="qiskit_ibm_runtime.options_models.TwirlingOptions.shots_per_randomization">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">TwirlingOptions.</span><span className="sig-name descname">shots_per_randomization</span><span className="property"><span className="p">:</span> Annotated<span className="p">[</span>int<span className="p">,</span> Field<span className="p">(</span><span className="n">ge</span><span className="o">=</span><span className="m">1</span><span className="p">)</span><span className="p">]</span> <span className="p">|</span> Literal<span className="p">[</span><span className="s">'auto'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'auto'</span></ApiSignature>
+
+The number of shots to run for each random sample.
+
+If `"auto"`, the value is determined automatically based on the input PUB and other options.
+
+</ApiObject>
+
+## strategy
+
+<ApiObject id="qiskit_ibm_runtime.options_models.TwirlingOptions.strategy">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">TwirlingOptions.</span><span className="sig-name descname">strategy</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'active'</span><span className="p">,</span> <span className="s">'active-accum'</span><span className="p">,</span> <span className="s">'active-circuit'</span><span className="p">,</span> <span className="s">'all'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'active-accum'</span></ApiSignature>
+
+Specify the strategy of twirling qubits in identified layers of 2-qubit twirled gates.
+
+* `"active"`: Only the instruction qubits in each individual twirled
+  layer will be twirled.
+* `"active-circuit"`: The union of all instruction qubits in the circuit
+  will be twirled in each twirled layer.
+* `"active-accum"`: The union of instructions qubits in the circuit up to
+  the current twirled layer will be twirled in each individual twirled layer.
+* `"all"`: All qubits in the input circuit will be twirled in each
+  twirled layer.
+
+</ApiObject>
+
+## update
+
+<ApiObject id="qiskit_ibm_runtime.options_models.TwirlingOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/base.py#L43-L51"><span className="sig-prename descclassname">TwirlingOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

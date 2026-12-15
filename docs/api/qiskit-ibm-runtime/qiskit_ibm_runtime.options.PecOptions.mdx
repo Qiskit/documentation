@@ -1,0 +1,69 @@
+---
+title: "PecOptions"
+---
+
+# PecOptions
+
+<ApiObject id="qiskit_ibm_runtime.options.PecOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/pec_options.py#L20-L46"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options.</span><span className="sig-name descname">PecOptions</span>(<span className="sig-params"><span className="n">max_overhead</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">noise_gain</span><span className="o">=</span><span className="default_value">Unset</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Probabalistic error cancellation mitigation options. This is only used by V2 Estimator.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **max_overhead**: <em>UnsetType</em> <em>|</em> <em>float</em> <em>|</em> <em>None</em>
+* **noise_gain**: <em>UnsetType</em> <em>|</em> <em>float</em> <em>|</em> <em>Literal</em><em>[</em><em>'auto'</em><em>]</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### max_overhead
+
+<ApiObject id="qiskit_ibm_runtime.options.PecOptions.max_overhead">
+
+<ApiSignature><span className="sig-prename descclassname">PecOptions.</span><span className="sig-name descname">max_overhead</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> float <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The maximum circuit sampling overhead allowed, or `None` for no maximum.
+
+Default: 100.
+
+</ApiObject>
+
+### noise_gain
+
+<ApiObject id="qiskit_ibm_runtime.options.PecOptions.noise_gain">
+
+<ApiSignature><span className="sig-prename descclassname">PecOptions.</span><span className="sig-name descname">noise_gain</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> float <span className="p">|</span> Literal<span className="p">[</span><span className="s">'auto'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The amount by which to scale the noise, where:
+
+* A value of 0 corresponds to removing the full learned noise.
+* A value of 1 corresponds to no removal of the learned noise.
+* A value between 0 and 1 corresponds to partially removing the learned noise.
+* A value greater than one corresponds to amplifying the learned noise.
+
+If “auto”, the value in the range `[0, 1]` will be chosen automatically
+for each input PUB based on the learned noise strength, `max_overhead`,
+and the depth of the PUB.
+
+Default: “auto”.
+
+</ApiObject>
+
+## Methods
+
+</ApiObject>

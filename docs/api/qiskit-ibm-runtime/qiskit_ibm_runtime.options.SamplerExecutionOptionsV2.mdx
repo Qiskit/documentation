@@ -1,0 +1,94 @@
+---
+title: "SamplerExecutionOptionsV2"
+---
+
+# SamplerExecutionOptionsV2
+
+<ApiObject id="qiskit_ibm_runtime.options.SamplerExecutionOptionsV2">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/sampler_execution_options.py#L21-L50"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options.</span><span className="sig-name descname">SamplerExecutionOptionsV2</span>(<span className="sig-params"><span className="n">init_qubits</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">rep_delay</span><span className="o">=</span><span className="default_value">Unset</span>,<br /><span className="n">meas_type</span><span className="o">=</span><span className="default_value">Unset</span></span>)</ApiSignature>
+
+Bases: [`ExecutionOptionsV2`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.ExecutionOptionsV2#qiskit_ibm_runtime.options.ExecutionOptionsV2)
+
+Extends [`ExecutionOptionsV2`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.ExecutionOptionsV2#qiskit_ibm_runtime.options.ExecutionOptionsV2) for the sampler primitive.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **init_qubits**: <em>UnsetType</em> <em>|</em> <em>bool</em>
+* **rep_delay**: <em>UnsetType</em> <em>|</em> <em>float</em>
+* **meas_type**: <em>UnsetType</em> <em>|</em> <em>Literal</em><em>[</em><em>'classified'</em><em>,</em> <em>'kerneled'</em><em>,</em> <em>'avg_kerneled'</em><em>]</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### init_qubits
+
+<ApiObject id="qiskit_ibm_runtime.options.SamplerExecutionOptionsV2.init_qubits">
+
+<ApiSignature><span className="sig-prename descclassname">SamplerExecutionOptionsV2.</span><span className="sig-name descname">init_qubits</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> bool</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Whether to reset the qubits to the ground state for each shot. Default is `True`.
+
+</ApiObject>
+
+### meas_type
+
+<ApiObject id="qiskit_ibm_runtime.options.SamplerExecutionOptionsV2.meas_type">
+
+<ApiSignature><span className="sig-prename descclassname">SamplerExecutionOptionsV2.</span><span className="sig-name descname">meas_type</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> Literal<span className="p">[</span><span className="s">'classified'</span><span className="p">,</span> <span className="s">'kerneled'</span><span className="p">,</span> <span className="s">'avg_kerneled'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+How to process and return measurement results.
+
+This option sets the return type of all classical registers in all
+`SamplerPubResult`s.
+If a sampler pub with shape `pub_shape` has a circuit that contains a classical register
+with size `creg_size`, then the returned data associated with this register will have one of
+the following formats depending on the value of this option.
+
+* `"classified"`: A `BitArray` of
+  shape `pub_shape` over `num_shots` with a
+  number of bits equal to `creg_size`.
+* `"kerneled"`: A complex NumPy array of shape `(*pub_shape, num_shots, creg_size)`, where
+  each entry represents an IQ data point (resulting from kerneling the measurement trace) in
+  arbitrary units.
+* `"avg_kerneled"`: A complex NumPy array of shape `(*pub_shape, creg_size)`, where
+  each entry represents an IQ data point (resulting from kerneling the measurement trace and
+  averaging over shots) in arbitrary units. This option is equivalent to selecting
+  `"kerneled"` and then averaging over the shots axis, but requires less data bandwidth.
+
+Default: “classified”.
+
+See [here](https://arxiv.org/abs/1704.08314) for a description of kerneling.
+
+</ApiObject>
+
+### rep_delay
+
+<ApiObject id="qiskit_ibm_runtime.options.SamplerExecutionOptionsV2.rep_delay">
+
+<ApiSignature><span className="sig-prename descclassname">SamplerExecutionOptionsV2.</span><span className="sig-name descname">rep_delay</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> float</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The repetition delay.
+
+This is the delay between a measurement and the subsequent quantum circuit. This is only
+supported on backends that have `backend.dynamic_reprate_enabled=True`. It must be from the
+range supplied by `backend.rep_delay_range`.
+
+Default is given by `backend.default_rep_delay`.
+
+</ApiObject>
+
+## Methods
+
+</ApiObject>

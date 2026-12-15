@@ -1,0 +1,104 @@
+---
+title: "qiskit_ibm_runtime.options_models.PostCircuitBitFlipChecksOptions"
+---
+
+# qiskit_ibm_runtime.options_models.PostCircuitBitFlipChecksOptions
+
+<ApiObject id="qiskit_ibm_runtime.options_models.PostCircuitBitFlipChecksOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/bit_flip_checks.py#L20-L40"><span className="property">pydantic model</span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options_models.</span><span className="sig-name descname">PostCircuitBitFlipChecksOptions</span></ApiSignature>
+
+Bases: `BaseOptionsModel`
+
+Options to apply post-circuit bit-flip checks to the results of noise learning circuits.
+
+<ApiFields>
+
+<dt>Config</dt>
+
+<dd>
+
+- **validate_assignment**: <em>bool = True</em>
+- **extra**: <em>str = forbid</em>
+
+</dd>
+
+</ApiFields>
+
+## enable
+
+<ApiObject id="qiskit_ibm_runtime.options_models.PostCircuitBitFlipChecksOptions.enable">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">PostCircuitBitFlipChecksOptions.</span><span className="sig-name descname">enable</span><span className="property"><span className="p">:</span> bool</span> <span className="property"><span className="p">=</span> False</span></ApiSignature>
+
+Whether to apply post-circuit bit-flip checks.
+
+If `False`, all the other fields will be ignored.
+
+</ApiObject>
+
+## strategy
+
+<ApiObject id="qiskit_ibm_runtime.options_models.PostCircuitBitFlipChecksOptions.strategy">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">PostCircuitBitFlipChecksOptions.</span><span className="sig-name descname">strategy</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'node'</span><span className="p">,</span> <span className="s">'edge'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'node'</span></ApiSignature>
+
+The strategy used to decide if a shot should be kept or discarded.
+
+The available strategies are:
+
+* `'node'`: Discard every shot where one or more bits failed to flip. Keep every other shot.
+* `'edge'`: Discard every shot where there exists a pair of neighbouring qubits for which
+  both of the bits failed to flip. Keep every other shot.
+
+</ApiObject>
+
+## x_pulse_type
+
+<ApiObject id="qiskit_ibm_runtime.options_models.PostCircuitBitFlipChecksOptions.x_pulse_type">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">PostCircuitBitFlipChecksOptions.</span><span className="sig-name descname">x_pulse_type</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'xslow'</span><span className="p">,</span> <span className="s">'rx'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> 'xslow'</span></ApiSignature>
+
+The type of the X-pulse used for the post-circuit bit-flip checks.
+
+</ApiObject>
+
+## update
+
+<ApiObject id="qiskit_ibm_runtime.options_models.PostCircuitBitFlipChecksOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/base.py#L43-L51"><span className="sig-prename descclassname">PostCircuitBitFlipChecksOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

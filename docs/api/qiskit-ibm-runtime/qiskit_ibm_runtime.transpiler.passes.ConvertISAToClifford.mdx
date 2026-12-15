@@ -1,0 +1,317 @@
+---
+title: "ConvertISAToClifford"
+---
+
+# ConvertISAToClifford
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.ConvertISAToClifford">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/transpiler/passes/cliffordization/convert_isa_to_clifford.py#L54-L114"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.transpiler.passes.</span><span className="sig-name descname">ConvertISAToClifford</span>(<span className="sig-params"><span className="o">\*</span><span className="n">args</span>,<br /><span className="o">\*\*</span><span className="n">kwargs</span></span>)</ApiSignature>
+
+Bases: [`TransformationPass`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.TransformationPass)
+
+Convert the gates of an ISA circuit to Clifford gates.
+
+ISA circuits only contain Clifford gates from a restricted set or
+[`qiskit.circuit.library.RZGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.RZGate)\\s by arbitrary angles. To convert them to Clifford
+circuits, this pass rounds the angle of every [`qiskit.circuit.library.RZGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.RZGate) or
+[`qiskit.circuit.library.RZZGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.RZZGate) or [`qiskit.circuit.library.RXGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.RXGate) to the
+closest multiple of pi/2 (or to a random multiple of pi/2 if the angle is unspecified),
+while it skips every Clifford gate, measurement, and barrier.
+
+```python
+import numpy as np
+
+from qiskit.circuit import QuantumCircuit, Parameter
+from qiskit.transpiler import PassManager
+
+from qiskit_ibm_runtime.transpiler.passes import ConvertISAToClifford
+
+# An ISA circuit ending with a Z rotation by pi/3
+qc = QuantumCircuit(2, 2)
+qc.sx(0)
+qc.rz(np.pi/2, 0)
+qc.sx(0)
+qc.barrier()
+qc.cx(0, 1)
+qc.rz(np.pi/3, 0)  # non-Clifford Z rotation
+qc.rz(Parameter("th"), 0)  # Z rotation with unspecified angle
+
+# Turn into a Clifford circuit
+pm = PassManager([ConvertISAToClifford()])
+clifford_qc = pm.run(qc)
+```
+
+<ApiFields>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **ValueError**
+
+  If the given circuit contains unsupported operations, such as non-ISA gates.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### is_analysis_pass
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.ConvertISAToClifford.is_analysis_pass">
+
+<ApiSignature><span className="sig-prename descclassname">ConvertISAToClifford.</span><span className="sig-name descname">is_analysis_pass</span></ApiSignature>
+
+Check if the pass is an analysis pass.
+
+If the pass is an AnalysisPass, that means that the pass can analyze the DAG and write
+the results of that analysis in the property set. Modifications on the DAG are not allowed
+by this kind of pass.
+
+</ApiObject>
+
+### is_transformation_pass
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.ConvertISAToClifford.is_transformation_pass">
+
+<ApiSignature><span className="sig-prename descclassname">ConvertISAToClifford.</span><span className="sig-name descname">is_transformation_pass</span></ApiSignature>
+
+Check if the pass is a transformation pass.
+
+If the pass is a TransformationPass, that means that the pass can manipulate the DAG,
+but cannot modify the property set (but it can be read).
+
+</ApiObject>
+
+## Methods
+
+### \_\_call_\_
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.ConvertISAToClifford.__call__">
+
+<ApiSignature><span className="sig-prename descclassname">ConvertISAToClifford.</span><span className="sig-name descname">\_\_call_\_</span>(<span className="n">circuit</span>, <span className="n">property_set</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Runs the pass on circuit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **circuit**: [<em>QuantumCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)
+
+  The dag on which the pass is run.
+* **property_set**: [<em>PropertySet</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PropertySet) <em>|</em> <em>dict</em> <em>|</em> <em>None</em>
+
+  Input/output property set. An analysis pass might change the property set
+  in-place.  If not given, the existing `property_set` attribute of the pass will
+  be used (if set).
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+If a transformation pass, the resulting QuantumCircuit.
+If analysis pass, the input circuit.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>QuantumCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### execute
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.ConvertISAToClifford.execute">
+
+<ApiSignature><span className="sig-prename descclassname">ConvertISAToClifford.</span><span className="sig-name descname">execute</span>(<span className="n">passmanager_ir</span>, <span className="n">state</span>, <span className="n">callback</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Execute optimization task for input Qiskit IR.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **passmanager_ir**: [<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)
+
+  Qiskit IR to optimize.
+* **state**: [<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)
+
+  State associated with workflow execution by the pass manager itself.
+* **callback**: <em>Callable</em><em>[</em><em>[</em>[<em>Task</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task)<em>,</em> [<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)<em>,</em> [<em>PropertySet</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PropertySet)<em>,</em> <em>float</em><em>,</em> <em>int</em><em>]</em><em>,</em> <em>None</em><em>]</em> <em>|</em> <em>None</em>
+
+  A callback function which is called per execution of optimization task.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Optimized Qiskit IR and state of the workflow.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* tuple[[<em>DAGCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit), [<em>PassManagerState</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### name
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.ConvertISAToClifford.name">
+
+<ApiSignature><span className="sig-prename descclassname">ConvertISAToClifford.</span><span className="sig-name descname">name</span>()</ApiSignature>
+
+Name of the pass.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* str
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### run
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.ConvertISAToClifford.run">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/transpiler/passes/cliffordization/convert_isa_to_clifford.py#L91-L114"><span className="sig-prename descclassname">ConvertISAToClifford.</span><span className="sig-name descname">run</span>(<span className="n">dag</span>)</ApiSignature>
+
+Run the pass on the DAGCircuit.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **dag**: <em>DAGCircuit</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* DAGCircuit
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### update_status
+
+<ApiObject id="qiskit_ibm_runtime.transpiler.passes.ConvertISAToClifford.update_status">
+
+<ApiSignature><span className="sig-prename descclassname">ConvertISAToClifford.</span><span className="sig-name descname">update_status</span>(<span className="n">state</span>, <span className="n">run_state</span>)</ApiSignature>
+
+Update workflow status.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **state**: [<em>PassManagerState</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)
+
+  Pass manager state to update.
+* **run_state**: <em>RunState</em>
+
+  Completion status of current task.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Updated pass manager state.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>PassManagerState</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

@@ -1,0 +1,564 @@
+---
+title: "MidCircuitReset"
+---
+
+# MidCircuitReset
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/circuit/library/mid_circuit_measure.py#L36-L51"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.circuit.library.</span><span className="sig-name descname">MidCircuitReset</span>(<span className="sig-params"><span className="n">name</span><span className="o">=</span><span className="default_value">'reset_2'</span>,<br /><span className="n">label</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Bases: [`Instruction`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
+
+Alternative ‘named’ reset definition.
+
+This instruction implements an alternative ‘named’ reset definition
+(one quantum bit), whose name can be used to map to a corresponding
+mid-circuit reset instruction implementation on hardware.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **name**: <em>str</em>
+
+  instruction name
+* **num_qubits**: <em>int</em>
+
+  instruction’s qubit width
+* **num_clbits**: <em>int</em>
+
+  instruction’s clbit width
+* **params**: <em>list</em><em>[</em><em>int</em><em>|</em><em>float</em><em>|</em><em>complex</em><em>|</em><em>str</em><em>|</em><em>ndarray</em><em>|</em><em>list</em><em>|</em><em>ParameterExpression</em><em>]</em>
+
+  list of parameters
+* **label**: <em>str</em> <em>or</em> <em>None</em>
+
+  An optional label for identifying the instruction.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **CircuitError**
+
+  when the register is not in the correct format.
+* **TypeError**
+
+  when the optional label is provided, but it is not a string.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### base_class
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.base_class">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">base_class</span></ApiSignature>
+
+Get the base class of this instruction.  This is guaranteed to be in the inheritance tree
+of `self`.
+
+The “base class” of an instruction is the lowest class in its inheritance tree that the
+object should be considered entirely compatible with for \_all_ circuit applications.  This
+typically means that the subclass is defined purely to offer some sort of programmer
+convenience over the base class, and the base class is the “true” class for a behavioral
+perspective.  In particular, you should <em>not</em> override [`base_class`](#qiskit_ibm_runtime.circuit.library.MidCircuitReset.base_class) if you are
+defining a custom version of an instruction that will be implemented differently by
+hardware, such as an alternative measurement strategy, or a version of a parametrized gate
+with a particular set of parameters for the purposes of distinguishing it in a
+`Target` from the full parametrized gate.
+
+This is often exactly equivalent to `type(obj)`, except in the case of singleton instances
+of standard-library instructions.  These singleton instances are special subclasses of their
+base class, and this property will return that base.  For example:
+
+```python
+>>> isinstance(XGate(), XGate)
+True
+>>> type(XGate()) is XGate
+False
+>>> XGate().base_class is XGate
+True
+```
+
+In general, you should not rely on the precise class of an instruction; within a given
+circuit, it is expected that `Instruction.name` should be a more suitable
+discriminator in most situations.
+
+</ApiObject>
+
+### decompositions
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.decompositions">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">decompositions</span></ApiSignature>
+
+Get the decompositions of the instruction from the SessionEquivalenceLibrary.
+
+</ApiObject>
+
+### definition
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.definition">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">definition</span></ApiSignature>
+
+Return definition in terms of other basic gates.
+
+</ApiObject>
+
+### label
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.label">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">label</span></ApiSignature>
+
+Return instruction label
+
+</ApiObject>
+
+### mutable
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.mutable">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">mutable</span></ApiSignature>
+
+Is this instance is a mutable unique instance or not.
+
+If this attribute is `False` the gate instance is a shared singleton
+and is not mutable.
+
+</ApiObject>
+
+### name
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.name">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">name</span></ApiSignature>
+
+Return the name.
+
+</ApiObject>
+
+### num_clbits
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.num_clbits">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">num_clbits</span></ApiSignature>
+
+Return the number of clbits.
+
+</ApiObject>
+
+### num_qubits
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.num_qubits">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">num_qubits</span></ApiSignature>
+
+Return the number of qubits.
+
+</ApiObject>
+
+### params
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.params">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">params</span></ApiSignature>
+
+The parameters of this `Instruction`.  Ideally these will be gate angles.
+
+</ApiObject>
+
+## Methods
+
+### add_decomposition
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.add_decomposition">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">add_decomposition</span>(<span className="n">decomposition</span>)</ApiSignature>
+
+Add a decomposition of the instruction to the SessionEquivalenceLibrary.
+
+</ApiObject>
+
+### broadcast_arguments
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.broadcast_arguments">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">broadcast_arguments</span>(<span className="n">qargs</span>, <span className="n">cargs</span>)</ApiSignature>
+
+Validation of the arguments.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qargs**: <em>List</em>
+
+  List of quantum bit arguments.
+* **cargs**: <em>List</em>
+
+  List of classical bit arguments.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Yields</dt>
+
+<dd>
+
+<em>Tuple(List, List)</em> – A tuple with single arguments.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **CircuitError**
+
+  If the input is not valid. For example, the number of
+      arguments does not match the gate expectation.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### copy
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.copy">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">copy</span>(<span className="n">name</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Copy of the instruction.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **name**: <em>str</em>
+
+  name to be given to the copied circuit, if `None` then the name stays the same.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+a copy of the current instruction, with the name updated if it
+was provided
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### inverse
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.inverse">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">inverse</span>(<span className="n">annotated</span><span className="o">=</span><span className="default_value">False</span>)</ApiSignature>
+
+Invert this instruction.
+
+If annotated is False, the inverse instruction is implemented as
+a fresh instruction with the recursively inverted definition.
+
+If annotated is True, the inverse instruction is implemented as
+`AnnotatedOperation`, and corresponds to the given instruction
+annotated with the “inverse modifier”.
+
+Special instructions inheriting from Instruction can
+implement their own inverse (e.g. T and Tdg, Barrier, etc.)
+In particular, they can choose how to handle the argument `annotated`
+which may include ignoring it and always returning a concrete gate class
+if the inverse is defined as a standard gate.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **annotated**: <em>bool</em>
+
+  if set to True the output inverse gate will be returned
+  as `AnnotatedOperation`.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The inverse operation.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **CircuitError**
+
+  if the instruction is not composite
+      and an inverse has not been implemented for it.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### is_parameterized
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.is_parameterized">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">is_parameterized</span>()</ApiSignature>
+
+Return whether the `Instruction` contains [compile-time parameters](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#circuit-compile-time-parameters).
+
+</ApiObject>
+
+### repeat
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.repeat">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">repeat</span>(<span className="n">n</span>)</ApiSignature>
+
+Creates an instruction with `self` repeated $n$ times.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **n**: <em>int</em>
+
+  Number of times to repeat the instruction
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Containing the definition.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **CircuitError**
+
+  If n \< 1.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### reverse_ops
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.reverse_ops">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">reverse_ops</span>()</ApiSignature>
+
+For a composite instruction, reverse the order of sub-instructions.
+
+This is done by recursively reversing all sub-instructions.
+It does not invert any gate.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+<dl>
+
+<dt>a new instruction with</dt>
+
+<dd>
+
+sub-instructions reversed.
+
+</dd>
+
+</dl>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### soft_compare
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.soft_compare">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">soft_compare</span>(<span className="n">other</span>)</ApiSignature>
+
+Soft comparison between gates. Their names, number of qubits, and classical
+bit numbers must match. The number of parameters must match. Each parameter
+is compared. If one is a ParameterExpression then it is not taken into
+account.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **other**: <em>instruction</em>
+
+  other instruction.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+are self and other equal up to parameter expressions.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### to_mutable
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.to_mutable">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">to_mutable</span>()</ApiSignature>
+
+Return a mutable copy of this gate.
+
+This method will return a new mutable copy of this gate instance.
+If a singleton instance is being used this will be a new unique
+instance that can be mutated. If the instance is already mutable it
+will be a deepcopy of that instance.
+
+</ApiObject>
+
+### validate_parameter
+
+<ApiObject id="qiskit_ibm_runtime.circuit.library.MidCircuitReset.validate_parameter">
+
+<ApiSignature><span className="sig-prename descclassname">MidCircuitReset.</span><span className="sig-name descname">validate_parameter</span>(<span className="n">parameter</span>)</ApiSignature>
+
+Instruction parameter has no validation or normalization.
+
+</ApiObject>
+
+</ApiObject>

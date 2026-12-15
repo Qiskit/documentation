@@ -1,0 +1,848 @@
+---
+title: "FakeKawasaki"
+---
+
+# FakeKawasaki
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/backends/kawasaki/fake_kawasaki.py#L20-L26"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.fake_provider.</span><span className="sig-name descname">FakeKawasaki</span></ApiSignature>
+
+Bases: `FakeBackendV2`
+
+A fake 127 qubit backend.
+
+Initialize a BackendV2 based backend
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **provider**
+
+  An optional backwards reference to the provider
+  object that the backend is from
+* **name**
+
+  An optional name for the backend
+* **description**
+
+  An optional description of the backend
+* **online_date**
+
+  An optional datetime the backend was brought online
+* **backend_version**
+
+  An optional backend version string. This differs
+  from the [`version`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.BackendV2#version) attribute
+  as [`version`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.BackendV2#version) is for the
+  abstract `Backend` abstract interface
+  version of the object while `backend_version` is for
+  versioning the backend itself.
+* **fields**
+
+  kwargs for the values to use to override the default
+  options.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **AttributeError**
+
+  If a field is specified that’s outside the backend’s
+      options
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### backend_name
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.backend_name">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">backend_name</span><span className="property"><span className="p">:</span> str</span> <span className="property"><span className="p">=</span> 'fake_kawasaki'</span></ApiSignature>
+
+Name of the backend.
+
+</ApiObject>
+
+### conf_filename
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.conf_filename">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">conf_filename</span><span className="property"><span className="p">:</span> str</span> <span className="property"><span className="p">=</span> 'conf_kawasaki.json'</span></ApiSignature>
+
+Filename for the backend configuration.
+
+</ApiObject>
+
+### coupling_map
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.coupling_map">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">coupling_map</span></ApiSignature>
+
+Return the [`CouplingMap`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.CouplingMap) object
+
+</ApiObject>
+
+### dirname
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.dirname">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">dirname</span><span className="property"><span className="p">:</span> str</span> <span className="property"><span className="p">=</span> '/Users/eharvey/Repos/qiskit-ibm-runtime.builder/qiskit_ibm_runtime/fake_provider/backends/kawasaki'</span></ApiSignature>
+
+Directory for the real backend snapshots.
+
+</ApiObject>
+
+### dt
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.dt">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">dt</span></ApiSignature>
+
+Return the system time resolution of input signals
+
+This is required to be implemented if the backend supports Pulse
+scheduling.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The input signal timestep in seconds. If the backend doesn’t define `dt`, `None` will
+be returned.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### dtm
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.dtm">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">dtm</span></ApiSignature>
+
+Return the system time resolution of output signals.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The output signal timestep in seconds.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### instruction_durations
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.instruction_durations">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">instruction_durations</span></ApiSignature>
+
+Return the [`InstructionDurations`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.InstructionDurations) object.
+
+</ApiObject>
+
+### instructions
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.instructions">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">instructions</span></ApiSignature>
+
+A list of Instruction tuples on the backend of the form `(instruction, (qubits))`
+
+</ApiObject>
+
+### max_circuits
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.max_circuits">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">max_circuits</span></ApiSignature>
+
+Return the  maximum number of circuits that can be run in a single job.
+
+This property used to return the max_experiments value from the
+backend configuration but this value is no longer an accurate representation
+of backend circuit limits. New fields will be added to indicate new limits.
+
+</ApiObject>
+
+### meas_map
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.meas_map">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">meas_map</span></ApiSignature>
+
+Return the grouping of measurements which are multiplexed
+
+This is required to be implemented if the backend supports Pulse
+scheduling.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The grouping of measurements which are multiplexed
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **NotImplementedError**
+
+  if the backend doesn’t support querying the
+      measurement mapping
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### num_qubits
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.num_qubits">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">num_qubits</span></ApiSignature>
+
+Return the number of qubits the backend has.
+
+</ApiObject>
+
+### operation_names
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.operation_names">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">operation_names</span></ApiSignature>
+
+A list of instruction names that the backend supports.
+
+</ApiObject>
+
+### operations
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.operations">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">operations</span></ApiSignature>
+
+A list of [`Instruction`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction) instances that the backend supports.
+
+</ApiObject>
+
+### options
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.options">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">options</span></ApiSignature>
+
+Return the options for the backend
+
+The options of a backend are the dynamic parameters defining
+how the backend is used. These are used to control the [`run()`](#qiskit_ibm_runtime.fake_provider.FakeKawasaki.run)
+method.
+
+</ApiObject>
+
+### physical_qubits
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.physical_qubits">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">physical_qubits</span></ApiSignature>
+
+Return the number of physical qubits the backend has.
+
+Return the number of physical qubits for the backend (programmable qubits, reset qubits,
+and couplers combined).
+
+</ApiObject>
+
+### props_filename
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.props_filename">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">props_filename</span><span className="property"><span className="p">:</span> str</span> <span className="property"><span className="p">=</span> 'props_kawasaki.json'</span></ApiSignature>
+
+Filename for the backend properties.
+
+</ApiObject>
+
+### provider
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.provider">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">provider</span></ApiSignature>
+
+Return the backend provider.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+the provider responsible for the backend.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* provider
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### target
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.target">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">target</span></ApiSignature>
+
+A [`qiskit.transpiler.Target`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.Target) object for the backend.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* Target
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### version
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.version">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">version</span> <span className="property"><span className="p">=</span> 2</span></ApiSignature>
+
+</ApiObject>
+
+### name
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.name">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">name</span></ApiSignature>
+
+Name of the backend.
+
+</ApiObject>
+
+### description
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.description">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">description</span></ApiSignature>
+
+Optional human-readable description.
+
+</ApiObject>
+
+### online_date
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.online_date">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">online_date</span></ApiSignature>
+
+Date that the backend came online.
+
+</ApiObject>
+
+### backend_version
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.backend_version">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">backend_version</span></ApiSignature>
+
+Version of the backend being provided.  This is not the same as
+`BackendV2.version`, which is the version of the `Backend`
+abstract interface.
+
+</ApiObject>
+
+## Methods
+
+### check_faulty
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.check_faulty">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L177-L209"><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">check_faulty</span>(<span className="n">circuit</span>)</ApiSignature>
+
+Check if the input circuit uses faulty qubits or edges.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **circuit**: <em>QuantumCircuit</em>
+
+  Circuit to check.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **ValueError**
+
+  If an instruction operating on a faulty qubit or edge is found.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### configuration
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.configuration">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L173-L175"><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">configuration</span>()</ApiSignature>
+
+Return the backend configuration.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [QasmBackendConfiguration](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.models.QasmBackendConfiguration#qiskit_ibm_runtime.models.QasmBackendConfiguration)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### properties
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.properties">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L160-L171"><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">properties</span>(<span className="n">refresh</span><span className="o">=</span><span className="default_value">False</span>)</ApiSignature>
+
+Return the backend properties.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **refresh**: <em>bool</em>
+
+  If `True`, re-retrieve the backend properties from the local file.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The backend properties.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>BackendProperties</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.models.BackendProperties#qiskit_ibm_runtime.models.BackendProperties)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### qubit_properties
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.qubit_properties">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">qubit_properties</span>(<span className="n">qubit</span>)</ApiSignature>
+
+Return QubitProperties for a given qubit.
+
+If there are no defined or the backend doesn’t support querying these
+details this method does not need to be implemented.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qubit**: <em>int</em> <em>|</em> <em>list</em><em>[</em><em>int</em><em>]</em>
+
+  The qubit to get the
+  `QubitProperties` object for. This can
+  be a single integer for 1 qubit or a list of qubits and a list
+  of `QubitProperties` objects will be
+  returned in the same order
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The `QubitProperties` object for the
+specified qubit. If a list of qubits is provided a list will be
+returned. If properties are missing for a qubit this can be
+`None`.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **NotImplementedError**
+
+  if the backend doesn’t support querying the
+      qubit properties
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>QubitProperties</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.QubitProperties) | list[[<em>QubitProperties</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.QubitProperties)]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### refresh
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.refresh">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L400-L505"><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">refresh</span>(<span className="n">service</span>, <span className="n">use_fractional_gates</span><span className="o">=</span><span className="default_value">False</span>, <span className="n">persist</span><span className="o">=</span><span className="default_value">True</span>)</ApiSignature>
+
+Update the data files from its real counterpart.
+
+This method pulls the latest backend data files from their real counterpart and,
+by default (`persist=True`), overwrites the corresponding files in the local
+installation:
+
+* `../fake_provider/backends/{backend_name}/conf_{backend_name}.json`
+* `../fake_provider/backends/{backend_name}/props_{backend_name}.json`
+
+The new data files will persist through sessions so the files will stay updated unless they
+are manually reverted locally or when `qiskit-ibm-runtime` is upgraded or reinstalled.
+
+Overwriting the installed data files fails, however, when the package is installed in a
+read-only location (e.g. a system-wide `site-packages` directory). In that case, or
+whenever modifying the installed package is undesirable, pass `persist=False` to write
+the refreshed data to a temporary directory instead. The backend is still updated for the
+current session, but the changes are not persisted to disk and are lost once the backend is
+garbage collected or the process exits.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **service**: [<em>QiskitRuntimeService</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService)
+
+  A `QiskitRuntimeService` instance
+* **use_fractional_gates**: <em>bool</em>
+
+  Set True to allow for the backends to include
+  fractional gates.
+* **persist**: <em>bool</em>
+
+  If `True` (default), the refreshed data files overwrite the copies
+  bundled with the installed package so the update persists across sessions. If
+  `False`, the data is written to a temporary directory instead, which allows
+  [`refresh()`](#qiskit_ibm_runtime.fake_provider.FakeKawasaki.refresh) to succeed even when the package is installed in a read-only
+  location, at the cost of the update not persisting between sessions.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **ValueError**
+
+  if the provided service is a non-QiskitRuntimeService instance.
+* **Exception**
+
+  If the real target doesn’t exist or can’t be accessed
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### run
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.run">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L289-L318"><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">run</span>(<span className="n">run_input</span>, <span className="o">\*\*</span><span className="n">options</span>)</ApiSignature>
+
+Run on the fake backend using a simulator.
+
+This method runs circuit jobs (an individual or a list of QuantumCircuit)
+using BasicSimulator or Aer simulator and returns a
+[`Job`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.Job) object.
+
+If qiskit-aer is installed, jobs will be run using AerSimulator with
+noise model of the fake backend. Otherwise, jobs will be run using
+BasicSimulator without noise.
+
+Currently noisy simulation of a pulse job is not supported yet in
+FakeBackendV2.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **run_input**: <em>QuantumCircuit</em> <em>|</em> <em>list</em><em>[</em><em>QuantumCircuit</em><em>]</em>
+
+  An individual or a list of [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)
+* **options**: <em>dict</em>
+
+  Any kwarg options to pass to the backend for running the
+  config. If a key is also present in the options
+  attribute/object then the expectation is that the value
+  specified will be used instead of what’s set in the options
+  object.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The job object for the run
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* Job
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### set_options
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.set_options">
+
+<ApiSignature><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">set_options</span>(<span className="o">\*\*</span><span className="n">fields</span>)</ApiSignature>
+
+Set the options fields for the backend
+
+This method is used to update the options of a backend. If
+you need to change any of the options prior to running just
+pass in the kwarg with the new value for the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **fields**
+
+  The fields to update the options
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **AttributeError**
+
+  If the field passed in is not part of the
+      options
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### status
+
+<ApiObject id="qiskit_ibm_runtime.fake_provider.FakeKawasaki.status">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L143-L158"><span className="sig-prename descclassname">FakeKawasaki.</span><span className="sig-name descname">status</span>()</ApiSignature>
+
+Return the backend status.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The status of the backend.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>BackendStatus</em>](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.models.BackendStatus#qiskit_ibm_runtime.models.BackendStatus)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>
