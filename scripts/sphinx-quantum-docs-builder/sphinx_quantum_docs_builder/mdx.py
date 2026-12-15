@@ -1,24 +1,19 @@
 import re
+from urllib.parse import quote
 
 from sphinx_markdown_builder.escape import escape_markdown_chars
 
 PAGE_SCHEME = "page://"
 ASSET_SCHEME = "asset://"
 IMAGE_DIR = "_images"
-MDX_SPECIAL_CHARS = re.compile(r"([<{])")
-CODE_LANGUAGES = {
-    "default": "python",
-    "python3": "python",
-    "py3": "python",
-    "pycon": "python",
-    "ipython": "python",
-    "ipython3": "python",
-    "none": "text",
-}
 
 
 def escape_mdx_chars(text: str) -> str:
-    return MDX_SPECIAL_CHARS.sub(r"\\\1", escape_markdown_chars(text))
+    return re.sub(r"([<{])", r"\\\1", escape_markdown_chars(text))
+
+
+def escape_alt(text: str) -> str:
+    return re.sub(r"([\[\]])", r"\\\1", escape_mdx_chars(text))
 
 
 def jsx_props(props: dict[str, str | bool | None]) -> str:
@@ -38,11 +33,30 @@ def open_tag(name: str, props: dict[str, str | bool | None] | None = None) -> st
 
 
 def code_language(language: str) -> str:
-    return CODE_LANGUAGES.get(language, language)
+    aliases = {
+        "default": "python",
+        "python3": "python",
+        "py3": "python",
+        "pycon": "python",
+        "ipython": "python",
+        "ipython3": "python",
+        "none": "text",
+    }
+    return aliases.get(language, language)
+
+
+def fence_for(text: str) -> str:
+    longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
+    return "`" * max(3, longest + 1)
 
 
 def code_fence(text: str, language: str = "") -> str:
-    return f"```{language}\n{text.rstrip()}\n```"
+    fence = fence_for(text)
+    return f"{fence}{language}\n{text.rstrip()}\n{fence}"
+
+
+def link_uri(uri: str) -> str:
+    return quote(uri, safe=":/?#[]@!$&'*+,;=%~")
 
 
 def page_uri(docname: str) -> str:

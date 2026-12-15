@@ -16,8 +16,11 @@ from sphinx_markdown_builder.translator import MarkdownTranslator, pushing_conte
 
 from sphinx_quantum_docs_builder.mdx import (
     code_language,
+    escape_alt,
     escape_mdx_chars,
+    fence_for,
     image_uri,
+    link_uri,
     open_tag,
 )
 from sphinx_quantum_docs_builder.pages import DESCRIPTION_META
@@ -73,17 +76,28 @@ class CoreMixin(MarkdownTranslator):
     def add_block(self, value: str) -> None:
         self.add(value, prefix_eol=2, suffix_eol=2)
 
-    def start_code_block(self, language: str) -> None:
+    def start_code_block(self, node: nodes.Element, language: str) -> None:
+        node["fence"] = fence_for(node.astext())
         self._push_status(escape_text=False, preserve_line_breaks=True)
-        self.add(f"```{code_language(language)}", prefix_eol=1, suffix_eol=1)
+        self.add(node["fence"] + code_language(language), prefix_eol=1, suffix_eol=1)
+
+    def end_code_block(self, node: nodes.Element) -> None:
+        self.add(node["fence"], prefix_eol=1, suffix_eol=2)
+        self._pop_status()
 
     def visit_literal_block(self, node: nodes.literal_block) -> None:
         classes = node.get("classes", [])
         fallback = classes[1] if "code" in classes and len(classes) > 1 else ""
-        self.start_code_block(node.get("language") or fallback)
+        self.start_code_block(node, node.get("language") or fallback)
+
+    def depart_literal_block(self, node: nodes.literal_block) -> None:
+        self.end_code_block(node)
 
     def visit_doctest_block(self, node: nodes.doctest_block) -> None:
-        self.start_code_block("pycon")
+        self.start_code_block(node, "pycon")
+
+    def depart_doctest_block(self, node: nodes.doctest_block) -> None:
+        self.end_code_block(node)
 
     def visit_comment(self, node: nodes.comment) -> None:
         raise nodes.SkipNode
@@ -110,10 +124,10 @@ class CoreMixin(MarkdownTranslator):
         raise nodes.SkipNode
 
     def visit_image(self, node: nodes.image) -> None:
-        alt = node.get("alt", "image")
+        alt = escape_alt(node.get("alt", "image"))
         uri = node["uri"]
         name = self.builder.images.get(uri)
-        self.add(f"![{alt}]({image_uri(name)})" if name else f"![{alt}]({uri})")
+        self.add(f"![{alt}]({link_uri(image_uri(name) if name else uri)})")
 
     @pushing_context
     def visit_rubric(self, node: nodes.rubric) -> None:

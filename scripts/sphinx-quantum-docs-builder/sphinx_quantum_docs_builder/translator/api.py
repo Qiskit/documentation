@@ -6,24 +6,6 @@ from sphinx_quantum_docs_builder.mdx import escape_mdx_chars, open_tag
 from sphinx_quantum_docs_builder.translator.core import HEADING_LEVELS
 from sphinx_quantum_docs_builder.translator.signatures import SignatureMixin
 
-API_DIRECTIVES = (
-    python.PyClasslike,
-    python.PyFunction,
-    python.PyMethod,
-    python.PyProperty,
-    python.PyAttribute,
-    python.PyVariable,
-)
-MAX_HEADING_LEVEL = 6
-INVISIBLE = (
-    nodes.title,
-    nodes.target,
-    nodes.comment,
-    nodes.substitution_definition,
-    addnodes.index,
-)
-
-
 def has_toc_entry(node: addnodes.desc, signature: addnodes.desc_signature) -> bool:
     return bool(
         signature.get("_toc_name")
@@ -38,7 +20,14 @@ def is_page_object(node: addnodes.desc) -> bool:
         section.parent, nodes.document
     ):
         return False
-    content = [c for c in section.children if not isinstance(c, INVISIBLE)]
+    invisible = (
+        nodes.title,
+        nodes.target,
+        nodes.comment,
+        nodes.substitution_definition,
+        addnodes.index,
+    )
+    content = [c for c in section.children if not isinstance(c, invisible)]
     return content == [node]
 
 
@@ -70,7 +59,15 @@ class ApiMixin(SignatureMixin):
         directive = self.builder.env.get_domain("py").directives.get(
             node.get("objtype", "")
         )
-        return directive is not None and issubclass(directive, API_DIRECTIVES)
+        api_directives = (
+            python.PyClasslike,
+            python.PyFunction,
+            python.PyMethod,
+            python.PyProperty,
+            python.PyAttribute,
+            python.PyVariable,
+        )
+        return directive is not None and issubclass(directive, api_directives)
 
     def visit_desc(self, node: addnodes.desc) -> None:
         signature = next(
@@ -87,7 +84,7 @@ class ApiMixin(SignatureMixin):
             level = max(level, rubric)
         if has_toc_entry(node, signature) and not is_page_object(node):
             level += 1
-            heading = "#" * min(level, MAX_HEADING_LEVEL)
+            heading = "#" * min(level, max(HEADING_LEVELS))
             name = signature["_toc_parts"][-1]
             self.add_block(f"{heading} {escape_mdx_chars(name)}")
         self.levels.append(level)

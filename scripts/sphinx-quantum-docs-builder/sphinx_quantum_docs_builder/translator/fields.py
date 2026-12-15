@@ -20,8 +20,10 @@ def label_fields(env: BuildEnvironment) -> dict[str, Field]:
 def field_items(
     body: nodes.field_body, fields: dict[str, Field]
 ) -> nodes.bullet_list | None:
+    if not isinstance(body.parent, nodes.field) or len(body.children) != 1:
+        return None
     field = fields.get(body.parent[0].astext())
-    if field is None or len(body.children) != 1:
+    if field is None:
         return None
     child = body[0]
     if field.name == "returntype":
@@ -30,20 +32,15 @@ def field_items(
         return nodes.bullet_list("", nodes.list_item("", child.deepcopy()))
     if not isinstance(field, GroupedField):
         return None
-    if isinstance(child, nodes.paragraph):
-        paragraphs = [child]
-    elif isinstance(child, nodes.bullet_list) and all(
-        len(item.children) == 1 and isinstance(item[0], nodes.paragraph)
-        for item in child.children
-    ):
-        paragraphs = [item[0] for item in child.children]
-    else:
-        return None
-    items = [split_item(paragraph) for paragraph in paragraphs]
-    if any(item is None for item in items):
+    paragraphs = item_paragraphs(child)
+    if paragraphs is None:
         return None
     bullets = nodes.bullet_list()
-    for name, types, description in items:
+    for paragraph in paragraphs:
+        item = split_item(paragraph)
+        if item is None:
+            return None
+        name, types, description = item
         heading = nodes.paragraph("", "", name)
         if types:
             heading += nodes.Text(": ")
@@ -52,7 +49,25 @@ def field_items(
     return bullets
 
 
-def split_item(paragraph: nodes.paragraph):
+def item_paragraphs(node: nodes.Node) -> list[nodes.paragraph] | None:
+    if isinstance(node, nodes.paragraph):
+        return [node]
+    if not isinstance(node, nodes.bullet_list):
+        return None
+    paragraphs = []
+    for item in node.children:
+        if not isinstance(item, nodes.list_item) or len(item.children) != 1:
+            return None
+        first = item[0]
+        if not isinstance(first, nodes.paragraph):
+            return None
+        paragraphs.append(first)
+    return paragraphs
+
+
+def split_item(
+    paragraph: nodes.paragraph,
+) -> tuple[nodes.Node, list[nodes.Node], list[nodes.Node]] | None:
     children = list(paragraph.children)
     if not children or not is_name(children[0]):
         return None

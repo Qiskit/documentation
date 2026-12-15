@@ -19,7 +19,6 @@ SIGNATURE_NODES = (
     addnodes.desc_annotation,
     addnodes.desc_returns,
 )
-WRITER_CLASSES = {addnodes.desc_annotation: "property"}
 
 
 def span_open(classes: str) -> str:
@@ -82,7 +81,7 @@ class SignatureMixin(CoreMixin):
         parent = self.ctx if isinstance(self.ctx, ParameterList) else None
         separator = parent.separator if parent and parent.count else ""
         if isinstance(node, addnodes.desc_parameterlist):
-            if self.is_multiline(node):
+            if node.get("multi_line_parameter_list"):
                 return ParameterList(
                     "(" + span_open("sig-params"), "</span>)", ",<br />"
                 )
@@ -93,25 +92,13 @@ class SignatureMixin(CoreMixin):
             )
         if isinstance(node, addnodes.desc_returns):
             return WrappedContext(" → ", "")
-        classes = WRITER_CLASSES.get(type(node)) or " ".join(node.get("classes", []))
+        if isinstance(node, addnodes.desc_annotation):
+            classes = "property"
+        else:
+            classes = " ".join(node.get("classes", []))
         if not classes:
             return WrappedContext(separator, "")
         return WrappedContext(separator + span_open(classes), "</span>")
-
-    def is_multiline(self, node: addnodes.desc_parameterlist) -> bool:
-        max_len = (
-            self.config.python_maximum_signature_line_length
-            or self.config.maximum_signature_line_length
-            or 0
-        )
-        if max_len <= 0:
-            return False
-        signature = node.parent
-        parameters = ", ".join(child.astext() for child in node.children)
-        others = "".join(
-            child.astext() for child in signature.children if child is not node
-        )
-        return len(others) + len(parameters) + 2 > max_len
 
     def add_member_prefix(self, node: addnodes.desc_signature) -> None:
         classname = node.get("class")

@@ -18,14 +18,13 @@ ADMONITION_TYPE_MAP = {
     "error": "danger",
     "important": "danger",
 }
-GENERIC_ADMONITION_TYPE = "note"
 
 
 class AdmonitionMixin(CoreMixin):
     def open_admonition(self, kind: str, title: str) -> None:
         self.add_block(open_tag("Admonition", {"type": kind, "title": title}))
 
-    def close_admonition(self, node: nodes.Element | None = None) -> None:
+    def close_admonition(self) -> None:
         self.add_block("</Admonition>")
 
     def open_labeled_admonition(self, kind: str) -> None:
@@ -50,12 +49,13 @@ class AdmonitionMixin(CoreMixin):
                 for c in node["classes"]
                 if c in ADMONITION_TYPE_MAP
             ),
-            GENERIC_ADMONITION_TYPE,
+            "note",
         )
         title = next((c for c in node.children if isinstance(c, nodes.title)), None)
         self.open_admonition(kind, title.astext() if title else "")
 
-    depart_admonition = close_admonition
+    def depart_admonition(self, node: nodes.admonition) -> None:
+        self.close_admonition()
 
     @pushing_context
     def visit_title(self, node: nodes.title) -> None:
@@ -68,4 +68,5 @@ class AdmonitionMixin(CoreMixin):
             "warning" if "warning" in node["classes"] else "note"
         )
 
-    depart_AdmonitionNode = close_admonition
+    def depart_AdmonitionNode(self, node: nodes.Element) -> None:
+        self.close_admonition()
