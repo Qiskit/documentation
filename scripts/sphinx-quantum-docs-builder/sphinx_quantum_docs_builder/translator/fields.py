@@ -3,8 +3,6 @@ from sphinx import addnodes
 from sphinx.environment import BuildEnvironment
 from sphinx.util.docfields import Field, GroupedField
 
-SEPARATORS = (" -- ", " – ")
-
 
 def doc_fields(env: BuildEnvironment) -> list[Field]:
     return [
@@ -15,23 +13,23 @@ def doc_fields(env: BuildEnvironment) -> list[Field]:
     ]
 
 
-def type_field_labels(env: BuildEnvironment) -> set[str]:
-    return {
-        str(field.label)
-        for field in doc_fields(env)
-        if not isinstance(field, GroupedField) and field.bodyrolename
-    }
+def label_fields(env: BuildEnvironment) -> dict[str, Field]:
+    return {str(field.label): field for field in doc_fields(env)}
 
 
-def field_definitions(
-    body: nodes.field_body, type_labels: set[str]
-) -> nodes.definition_list | None:
-    if len(body.children) != 1:
+def field_items(
+    body: nodes.field_body, fields: dict[str, Field]
+) -> nodes.bullet_list | None:
+    field = fields.get(body.parent[0].astext())
+    if field is None or len(body.children) != 1:
         return None
     child = body[0]
-    if body.parent[0].astext() in type_labels and isinstance(child, nodes.paragraph):
-        term = nodes.term("", "", *child.children)
-        return nodes.definition_list("", nodes.definition_list_item("", term))
+    if field.name == "returntype":
+        if not isinstance(child, nodes.paragraph):
+            return None
+        return nodes.bullet_list("", nodes.list_item("", child.deepcopy()))
+    if not isinstance(field, GroupedField):
+        return None
     if isinstance(child, nodes.paragraph):
         paragraphs = [child]
     elif isinstance(child, nodes.bullet_list) and all(
@@ -44,17 +42,14 @@ def field_definitions(
     items = [split_item(paragraph) for paragraph in paragraphs]
     if any(item is None for item in items):
         return None
-    definitions = nodes.definition_list()
+    bullets = nodes.bullet_list()
     for name, types, description in items:
-        term = nodes.term("", "", name)
+        heading = nodes.paragraph("", "", name)
         if types:
-            term += nodes.Text(": ")
-            term.extend(types)
-        item = nodes.definition_list_item("", term)
-        if description:
-            item += nodes.definition("", *as_blocks(description))
-        definitions += item
-    return definitions
+            heading += nodes.Text(": ")
+            heading.extend(types)
+        bullets += nodes.list_item("", heading, *as_blocks(description))
+    return bullets
 
 
 def split_item(paragraph: nodes.paragraph):
@@ -116,4 +111,4 @@ def is_text(node: nodes.Node, value: str) -> bool:
 
 
 def is_separator(node: nodes.Node) -> bool:
-    return isinstance(node, nodes.Text) and node.astext() in SEPARATORS
+    return isinstance(node, nodes.Text) and node.astext() in (" -- ", " – ")

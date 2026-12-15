@@ -3,6 +3,7 @@ from functools import cached_property
 from docutils import nodes
 from sphinx import addnodes
 from sphinx.util import logging
+from sphinx.util.docfields import Field
 from sphinx_markdown_builder.contexts import (
     IndentContext,
     PushContext,
@@ -21,8 +22,8 @@ from sphinx_quantum_docs_builder.mdx import (
 )
 from sphinx_quantum_docs_builder.pages import DESCRIPTION_META
 from sphinx_quantum_docs_builder.translator.fields import (
-    field_definitions,
-    type_field_labels,
+    field_items,
+    label_fields,
 )
 
 logger = logging.getLogger(__name__)
@@ -189,15 +190,19 @@ class CoreMixin(MarkdownTranslator):
         )
 
     @cached_property
-    def type_field_labels(self) -> set[str]:
-        return type_field_labels(self.builder.env)
+    def label_fields(self) -> dict[str, Field]:
+        return label_fields(self.builder.env)
 
     def visit_field_body(self, node: nodes.field_body) -> None:
-        definitions = field_definitions(node, self.type_field_labels)
-        if definitions is not None:
-            node.children = []
-            node += definitions
         self.add_block("<dd>")
+        items = field_items(node, self.label_fields)
+        if items is not None:
+            node.children = []
+            node += items
+            node["field_items"] = True
+            self.add_block("<ApiFieldItems>")
 
     def depart_field_body(self, node: nodes.field_body) -> None:
+        if node.get("field_items"):
+            self.add_block("</ApiFieldItems>")
         self.add_block("</dd>")
