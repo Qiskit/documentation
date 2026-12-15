@@ -22,7 +22,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   `EstimatorOptions`) now import the client-side versions of the primitives and their options that
   were introduced in `v0.50.0`. The client-side primitives are implementations that perform
   pre- and post-processing on the client side and delegate execution to the
-  [`qiskit_ibm_runtime.Executor`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Executor#qiskit_ibm_runtime.Executor). Running on the client side provides greater transparency,
+  [`qiskit_ibm_runtime.Executor`](/docs/api/qiskit-ibm-runtime/executor#qiskit_ibm_runtime.Executor). Running on the client side provides greater transparency,
   faster debugging feedback, and finer control.
 
   The server-side implementations of the primitives are still available in the new
@@ -48,19 +48,19 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 
 ### New Features
 
-- [`RuntimeJobV2.usage()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2.usage), [`Session.usage()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session.usage) and [`Batch.usage()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch.usage) now support a
+- [`RuntimeJobV2.usage()`](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2.usage), [`Session.usage()`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session.usage) and [`Batch.usage()`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch.usage) now support a
   `resource_units` parameter for returning usage based on resource units, as opposed to seconds.
-  [`QiskitRuntimeService.usage()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.usage) now also returns keys specific to resource
+  [`QiskitRuntimeService.usage()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.usage) now also returns keys specific to resource
   units in the dictionary: `usage_consumed_ru`, `usage_limit_ru`, `usage_allocation_ru` and `usage_limit_ru`. ([3522](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3522))
-- Added a “client-side” implementation of [`qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3#qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3).
+- Added a “client-side” implementation of [`qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3`](/docs/api/qiskit-ibm-runtime/executor-noise-learner-noise-learner-v3#qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3).
 
-  Unlike the legacy, server-side [`qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3#qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3)
+  Unlike the legacy, server-side [`qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3`](/docs/api/qiskit-ibm-runtime/noise-learner-v3-noise-learner-v3#qiskit_ibm_runtime.noise_learner_v3.NoiseLearnerV3)
   class, it performs pre- and post-processing on the client side and delegate execution to the
-  [`qiskit_ibm_runtime.Executor`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Executor#qiskit_ibm_runtime.Executor). Running on the client side provides greater transparency, faster
+  [`qiskit_ibm_runtime.Executor`](/docs/api/qiskit-ibm-runtime/executor#qiskit_ibm_runtime.Executor). Running on the client side provides greater transparency, faster
   debugging feedback, and finer control. ([3548](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3548))
-- Added a new experimental [`Calibrator`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Calibrator#qiskit_ibm_runtime.Calibrator) class, which allows users to request that a backend be
+- Added a new experimental [`Calibrator`](/docs/api/qiskit-ibm-runtime/calibrator#qiskit_ibm_runtime.Calibrator) class, which allows users to request that a backend be
   recalibrated. A calibrator can be initialized only inside a session. Its
-  [`Calibrator.run()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Calibrator#qiskit_ibm_runtime.Calibrator.run) method submits a calibration request for a backend.  ([3490](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3490))
+  [`Calibrator.run()`](/docs/api/qiskit-ibm-runtime/calibrator#qiskit_ibm_runtime.Calibrator.run) method submits a calibration request for a backend.  ([3490](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3490))
 
 ### Bug Fixes
 
@@ -74,26 +74,26 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 
 - DynamicCircuitInstructionDurations, which was previously deprecated, is now removed,
   along with the durations arguments of PadDynamicalDecoupling, PadDelay, and BaseDynamicCircuitAnalysis. ([3381](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3381))
-- The `post_selection` field of [`NoiseLearnerV3Options`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options_models.NoiseLearnerV3Options#qiskit_ibm_runtime.options_models.NoiseLearnerV3Options), which was previously deprecated, has been
+- The `post_selection` field of [`NoiseLearnerV3Options`](/docs/api/qiskit-ibm-runtime/options-models-noise-learner-v3-options#qiskit_ibm_runtime.options_models.NoiseLearnerV3Options), which was previously deprecated, has been
   removed. ([3466](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3466))
 
 ### Deprecation Notes
 
-- [`NoiseLearner`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.noise_learner.NoiseLearner#qiskit_ibm_runtime.noise_learner.NoiseLearner) is deprecated.
+- [`NoiseLearner`](/docs/api/qiskit-ibm-runtime/noise-learner-noise-learner#qiskit_ibm_runtime.noise_learner.NoiseLearner) is deprecated.
   Use `NoiseLearnerV3` instead. ([3409](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3409))
 
 ### New Features
 
-- [`Executor.run()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Executor#qiskit_ibm_runtime.Executor.run) now accepts a `samplomatic.quantum_program.QuantumProgram`
-  as a valid input. It is automatically converted to a [`QuantumProgram`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.quantum_program.QuantumProgram#qiskit_ibm_runtime.quantum_program.QuantumProgram) using
-  the new public method [`QuantumProgram.from_()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.quantum_program.QuantumProgram#qiskit_ibm_runtime.quantum_program.QuantumProgram.from_) when run. ([3403](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3403))
-- [`Session.details()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session.details) and [`Batch.details()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch.details) now include a `timestamps` entry with
+- [`Executor.run()`](/docs/api/qiskit-ibm-runtime/executor#qiskit_ibm_runtime.Executor.run) now accepts a `samplomatic.quantum_program.QuantumProgram`
+  as a valid input. It is automatically converted to a [`QuantumProgram`](/docs/api/qiskit-ibm-runtime/quantum-program-quantum-program#qiskit_ibm_runtime.quantum_program.QuantumProgram) using
+  the new public method [`QuantumProgram.from_()`](/docs/api/qiskit-ibm-runtime/quantum-program-quantum-program#qiskit_ibm_runtime.quantum_program.QuantumProgram.from_) when run. ([3403](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3403))
+- [`Session.details()`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session.details) and [`Batch.details()`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch.details) now include a `timestamps` entry with
   the list of state transitions of the session, if available. Each entry is a dictionary with the `status` and
   the `timestamp` of when the session transitioned into it. ([3426](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3426))
-- The [`backends()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backends) and the
-  [`jobs()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.jobs) methods now allow including mock backends
+- The [`backends()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backends) and the
+  [`jobs()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.jobs) methods now allow including mock backends
   and jobs from mock backends via the `include_mocks` argument. By default, such backends and mocks
-  will be excluded from the returned results. [`IBMBackend`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend) now also has an
+  will be excluded from the returned results. [`IBMBackend`](/docs/api/qiskit-ibm-runtime/ibm-backend#qiskit_ibm_runtime.IBMBackend) now also has an
   `is_mock` property that returns whether the backend is a mock device. ([3433](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3433))
 
 ### Bug Fixes
@@ -124,8 +124,8 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 ### Deprecation Notes
 
 - `EstimatorV2` and `SamplerV2` are deprecated. Please use
-  the new client-side implementations of these primitive interfaces: [`Estimator`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.executor_estimator.Estimator#qiskit_ibm_runtime.executor_estimator.Estimator) and
-  [`Sampler`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.executor_sampler.Sampler#qiskit_ibm_runtime.executor_sampler.Sampler) instead. See the New Features section for more information about them.
+  the new client-side implementations of these primitive interfaces: [`Estimator`](/docs/api/qiskit-ibm-runtime/executor-estimator-estimator#qiskit_ibm_runtime.executor_estimator.Estimator) and
+  [`Sampler`](/docs/api/qiskit-ibm-runtime/executor-sampler-sampler#qiskit_ibm_runtime.executor_sampler.Sampler) instead. See the New Features section for more information about them.
 
   At the end of the deprecation period, the legacy server-side implementations will be removed, and the top-level
   imports (`qiskit_ibm_runtime.Sampler[V2]` and `qiskit_ibm_runtime.Estimator[V2]` will be updated to point to the client-side
@@ -153,13 +153,13 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 
 ### New Features
 
-- Added the client-side primitives [`qiskit_ibm_runtime.executor_sampler.Sampler`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.executor_sampler.Sampler#qiskit_ibm_runtime.executor_sampler.Sampler) and
-  [`qiskit_ibm_runtime.executor_estimator.Estimator`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.executor_estimator.Estimator#qiskit_ibm_runtime.executor_estimator.Estimator).
+- Added the client-side primitives [`qiskit_ibm_runtime.executor_sampler.Sampler`](/docs/api/qiskit-ibm-runtime/executor-sampler-sampler#qiskit_ibm_runtime.executor_sampler.Sampler) and
+  [`qiskit_ibm_runtime.executor_estimator.Estimator`](/docs/api/qiskit-ibm-runtime/executor-estimator-estimator#qiskit_ibm_runtime.executor_estimator.Estimator).
 
   The client-side primitives are implementations of the Sampler and Estimator abstractions in Qiskit.
   Unlike the legacy server-side `qiskit_ibm_runtime.sampler.Sampler` and
   `qiskit_ibm_runtime.estimator.Estimator` classes, they perform pre- and post-processing
-  on the client side and delegate execution to the [`qiskit_ibm_runtime.Executor`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Executor#qiskit_ibm_runtime.Executor). Running
+  on the client side and delegate execution to the [`qiskit_ibm_runtime.Executor`](/docs/api/qiskit-ibm-runtime/executor#qiskit_ibm_runtime.Executor). Running
   on the client side provides greater transparency, faster debugging feedback, and finer control.
 
   The client-side primitives share the same API as the legacy primitives, so switching from one to the
@@ -214,7 +214,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   ([3288](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3288))
 - The primitives’ `run()` methods:
   * `run()`
-  * [`run()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Executor#qiskit_ibm_runtime.Executor.run)
+  * [`run()`](/docs/api/qiskit-ibm-runtime/executor#qiskit_ibm_runtime.Executor.run)
   * `run()`
   * `run()`
   * `run()`
@@ -226,15 +226,15 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   run happens on the server side, so the job might not finish immediately.
 
   Note that access to this feature may be restricted, and it is not widely available yet. ([3314](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3314))
-- Added [`MeasureReset`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.circuit.library.MeasureReset#qiskit_ibm_runtime.circuit.library.MeasureReset) instruction to
-  the [`qiskit_ibm_runtime.circuit.library`](/docs/api/qiskit-ibm-runtime/circuit_library#module-qiskit_ibm_runtime.circuit.library) package. This instruction
+- Added [`MeasureReset`](/docs/api/qiskit-ibm-runtime/circuit-library-measure-reset#qiskit_ibm_runtime.circuit.library.MeasureReset) instruction to
+  the [`qiskit_ibm_runtime.circuit.library`](/docs/api/qiskit-ibm-runtime/circuit-library#module-qiskit_ibm_runtime.circuit.library) package. This instruction
   represents a reset operation that also exposes its intermediate measurement
   result to the user: it measures a qubit into a classical bit and then
   conditionally flips the qubit back to $|0\rangle$, so the measurement
   outcome is retained. The instruction name must start with `measure_reset`
   (for example: `measure_reset`, `measure_reset_2`), which allows it to be mapped
   to the corresponding hardware-level implementation. ([3199](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3199))
-- Added [`XSlowGate`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.circuit.library.XSlowGate#qiskit_ibm_runtime.circuit.library.XSlowGate), a single-qubit gate
+- Added [`XSlowGate`](/docs/api/qiskit-ibm-runtime/circuit-library-x-slow-gate#qiskit_ibm_runtime.circuit.library.XSlowGate), a single-qubit gate
   that represents the hardware-native `xslow` instruction. The gate can be appended
   to a [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit) and passes through the Qiskit transpiler
   unchanged when the backend target includes the `xslow` instruction.
@@ -249,7 +249,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   ([3244](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3244))
 - Added `to_pauli_lindblad_maps()`,
   a method to return the list of [`qiskit.quantum_info.PauliLindbladMap`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap) of the items stored in a
-  [`NoiseLearnerV3Results`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.NoiseLearnerV3Results#qiskit_ibm_runtime.results.NoiseLearnerV3Results). ([3257](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3257))
+  [`NoiseLearnerV3Results`](/docs/api/qiskit-ibm-runtime/results-noise-learner-v3-results#qiskit_ibm_runtime.results.NoiseLearnerV3Results). ([3257](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3257))
 - The following `QuantumProgram` related entities have been moved to the `samplomatic` package,
   and `qiskit_ibm_runtime` uses them as base classes, providing custom classes for the three of
   them:
@@ -258,18 +258,18 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   * `qiskit_ibm_runtime.results.QuantumProgramItemResult`
 
   ([3290](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3290))
-- [`Executor`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Executor#qiskit_ibm_runtime.Executor) and `NoiseLearnerV3` now have a `mode` property that returns the
+- [`Executor`](/docs/api/qiskit-ibm-runtime/executor#qiskit_ibm_runtime.Executor) and `NoiseLearnerV3` now have a `mode` property that returns the
   execution mode used by those primitives. ([3333](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3333))
 
 ### Bug Fixes
 
 - Jobs from retired backends can now be retrieved successfully via
-  [`QiskitRuntimeService.job()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.job) and [`QiskitRuntimeService.jobs()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.jobs). ([3020](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3020))
-- Fixed [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backend) so that retrieving a backend without a
+  [`QiskitRuntimeService.job()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.job) and [`QiskitRuntimeService.jobs()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.jobs). ([3020](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3020))
+- Fixed [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backend) so that retrieving a backend without a
   `calibration_id` after retrieving it with a custom calibration returns the default backend
   configuration. Calibration-specific backend configurations are no longer cached, so custom
   calibration data does not replace the cached default backend configuration. ([3275](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3275))
-- The `fallback` extrapolator in [`qiskit_ibm_runtime.options.ZneOptions`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.ZneOptions#qiskit_ibm_runtime.options.ZneOptions) now requires at least two
+- The `fallback` extrapolator in [`qiskit_ibm_runtime.options.ZneOptions`](/docs/api/qiskit-ibm-runtime/options-zne-options#qiskit_ibm_runtime.options.ZneOptions) now requires at least two
   noise factors. Previously it only required one. ([3321](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3321))
 - `resolve_crn()` now takes into account the proxies and SSL verification arguments
   set in the account when resolving the CRN. ([3353](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3353))
@@ -299,7 +299,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   instead of on `dataclass`. ([3042](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3042))
 - Switched default schema version for Executor to 2.0. ([3043](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3043))
 - The Qiskit Runtime service has been renamed to IBM Quantum Compute service, and the references to
-  it in the documentation have been updated. The [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService) class is now
+  it in the documentation have been updated. The [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) class is now
   available as `IBMQuantumComputeService`. ([3070](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3070))
 
 ### Deprecation Notes
@@ -307,14 +307,14 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 - The usage of stdlib `asdict` with option classes from the `options_models` package is now
   deprecated, as they are now Pydantic models. Instead, use `options.model_dump()` directly
   for serializing them to a `dict`. ([3042](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3042))
-- The `post_selection` field of [`NoiseLearnerV3Options`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options_models.NoiseLearnerV3Options#qiskit_ibm_runtime.options_models.NoiseLearnerV3Options) is now deprecated and will be removed in a
+- The `post_selection` field of [`NoiseLearnerV3Options`](/docs/api/qiskit-ibm-runtime/options-models-noise-learner-v3-options#qiskit_ibm_runtime.options_models.NoiseLearnerV3Options) is now deprecated and will be removed in a
   future release. ([3160](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3160))
 
 ### New Features
 
-- Added [`MidCircuitReset`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.circuit.library.MidCircuitReset#qiskit_ibm_runtime.circuit.library.MidCircuitReset) instruction and
+- Added [`MidCircuitReset`](/docs/api/qiskit-ibm-runtime/circuit-library-mid-circuit-reset#qiskit_ibm_runtime.circuit.library.MidCircuitReset) instruction and
   `ConvertToMidCircuitResetAndMeasure` transpiler pass.
-  The new pass extends the existing [`ConvertToMidCircuitMeasure`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.ConvertToMidCircuitMeasure#qiskit_ibm_runtime.transpiler.passes.ConvertToMidCircuitMeasure)
+  The new pass extends the existing [`ConvertToMidCircuitMeasure`](/docs/api/qiskit-ibm-runtime/transpiler-passes-convert-to-mid-circuit-measure#qiskit_ibm_runtime.transpiler.passes.ConvertToMidCircuitMeasure)
   functionality by also replacing non-terminal `reset` instructions with hardware-specific
   mid-circuit reset implementations. ([2903](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2903))
 - Added bit_flip_checks field to NoiseLearnerV3Options, allowing users to request bit-flip checks to the
@@ -327,10 +327,10 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   installed in a read-only location (for example,  a system-wide `site-packages` directory) where
   overwriting the bundled files would otherwise raise a `PermissionError`. In that mode, the
   backend is updated for the current session only and the changes are not persisted to disk. ([2977](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2977))
-- [`IBMBackend`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend) now has a `physical_qubits` attribute, which returns the number of physical
+- [`IBMBackend`](/docs/api/qiskit-ibm-runtime/ibm-backend#qiskit_ibm_runtime.IBMBackend) now has a `physical_qubits` attribute, which returns the number of physical
   qubits for the backend (programmable qubits, reset qubits, and couplers combined). The attribute is
   also available in `FakeBackendV2` for backends that are not retired. ([3080](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3080))
-- The IAM URL used by [`QiskitRuntimeService.instances()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.instances) can now be overridden by the
+- The IAM URL used by [`QiskitRuntimeService.instances()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.instances) can now be overridden by the
   `IAM_URL` environment variable, following the same convention as the IBM SDK’s
   `GLOBAL_SEARCH_URL` and `GLOBAL_CATALOG_URL` variables. This allows routing IAM traffic
   through a private endpoint (for example,  `https://private.iam.cloud.ibm.com`) in VPE environments
@@ -343,11 +343,11 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   `RuntimeDecoder` now emits a clear message that suggests upgrading with
   `pip install -U qiskit` when the embedded QPY format version is newer than
   what the installed Qiskit supports. ([2426](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2426))
-- [`FakeProviderForBackendV2.backends()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakeProviderForBackendV2#qiskit_ibm_runtime.fake_provider.FakeProviderForBackendV2.backends) now also returns eight fake backends that were
-  importable from [`qiskit_ibm_runtime.fake_provider`](/docs/api/qiskit-ibm-runtime/fake_provider#module-qiskit_ibm_runtime.fake_provider) but missing from the provider’s
-  backend list, in addition to the ones it already returned: [`FakeAachen`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakeAachen#qiskit_ibm_runtime.fake_provider.FakeAachen),
-  [`FakeBerlin`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakeBerlin#qiskit_ibm_runtime.fake_provider.FakeBerlin), [`FakeBoston`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakeBoston#qiskit_ibm_runtime.fake_provider.FakeBoston), [`FakeBrussels`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakeBrussels#qiskit_ibm_runtime.fake_provider.FakeBrussels), [`FakeKingston`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakeKingston#qiskit_ibm_runtime.fake_provider.FakeKingston),
-  [`FakeMiami`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakeMiami#qiskit_ibm_runtime.fake_provider.FakeMiami), [`FakePittsburgh`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakePittsburgh#qiskit_ibm_runtime.fake_provider.FakePittsburgh), and [`FakeStrasbourg`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakeStrasbourg#qiskit_ibm_runtime.fake_provider.FakeStrasbourg). Previously,
+- [`FakeProviderForBackendV2.backends()`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-provider-for-backend-v2#qiskit_ibm_runtime.fake_provider.FakeProviderForBackendV2.backends) now also returns eight fake backends that were
+  importable from [`qiskit_ibm_runtime.fake_provider`](/docs/api/qiskit-ibm-runtime/fake-provider#module-qiskit_ibm_runtime.fake_provider) but missing from the provider’s
+  backend list, in addition to the ones it already returned: [`FakeAachen`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-aachen#qiskit_ibm_runtime.fake_provider.FakeAachen),
+  [`FakeBerlin`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-berlin#qiskit_ibm_runtime.fake_provider.FakeBerlin), [`FakeBoston`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-boston#qiskit_ibm_runtime.fake_provider.FakeBoston), [`FakeBrussels`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-brussels#qiskit_ibm_runtime.fake_provider.FakeBrussels), [`FakeKingston`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-kingston#qiskit_ibm_runtime.fake_provider.FakeKingston),
+  [`FakeMiami`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-miami#qiskit_ibm_runtime.fake_provider.FakeMiami), [`FakePittsburgh`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-pittsburgh#qiskit_ibm_runtime.fake_provider.FakePittsburgh), and [`FakeStrasbourg`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-strasbourg#qiskit_ibm_runtime.fake_provider.FakeStrasbourg). Previously,
   calling `FakeProviderForBackendV2().backend(name="fake_kingston")` (and the other seven)
   raised a `QiskitBackendNotFoundError` even though the backend classes existed. ([3164](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3164))
 
@@ -382,12 +382,12 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   release. ([2835](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2835))
 - Running a `SamplerV2` job with different `pub.shots` values across PUBs is deprecated. Similarly, running an
   `EstimatorV2` job with different `pub.precision` values across PUBs is deprecated. ([2992](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2992))
-- Setting [`MeasureNoiseLearningOptions.shots_per_randomization`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.MeasureNoiseLearningOptions#qiskit_ibm_runtime.options.MeasureNoiseLearningOptions.shots_per_randomization) to an `int` value is deprecated and will be removed
+- Setting [`MeasureNoiseLearningOptions.shots_per_randomization`](/docs/api/qiskit-ibm-runtime/options-measure-noise-learning-options#qiskit_ibm_runtime.options.MeasureNoiseLearningOptions.shots_per_randomization) to an `int` value is deprecated and will be removed
   in future releases. Please use `"auto"` instead. ([3004](https://github.com/Qiskit/qiskit-ibm-runtime/pull/3004))
 
 ### New Features
 
-- The [`RuntimeJobV2.usage()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2.usage) method now supports an optional `partial`
+- The [`RuntimeJobV2.usage()`](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2.usage) method now supports an optional `partial`
   parameter ([2884](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2884)):
   * if the `partial` flag is `False`, the method will return `0` until the job usage
     calculation is completed.
@@ -395,24 +395,24 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
     regardless of the calculation being completed.
 - Added options to request circuit schedule timing and to return numeric resolutions of
   stretches for individual circuits when running Executor jobs. ([2790](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2790)) ([2789](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2789))
-- Added support for `instance="auto"` in [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService) and
-  [`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.save_account). Passing `instance="auto"` explicitly
+- Added support for `instance="auto"` in [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) and
+  [`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.save_account). Passing `instance="auto"` explicitly
   opts in to automatic instance selection without triggering the “instance was not set”
   warning or the “Loading/Using instance” warnings during backend retrieval. The value
   can be saved to the account file so it takes effect on every subsequent instantiation. ([2854](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2854))
-- Added a `use_fractional_gates` parameter to [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.least_busy),
-  matching the behavior of the same parameter in [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backend).
+- Added a `use_fractional_gates` parameter to [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.least_busy),
+  matching the behavior of the same parameter in [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backend).
   When set to `True`, only backends that include fractional gates in their basis gates are
   considered; backends without it are skipped in favor of the next least-busy qualifying
   backend. ([2855](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2855))
-- Support for passing multiple result decoders to [`RuntimeJobV2`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2) and
-  [`RuntimeJobV2.result()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2.result) has been reintroduced. ([2899](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2899))
+- Support for passing multiple result decoders to [`RuntimeJobV2`](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2) and
+  [`RuntimeJobV2.result()`](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2.result) has been reintroduced. ([2899](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2899))
 - Added support for `QuantumProgram.meas_level = "both"`, which can be used to request that
   both classified and kerneled measurements be present in the quantum program results. ([2973](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2973))
 
 ### Bug Fixes
 
-- Fixed a bug in the [`FoldRzzAngle`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.FoldRzzAngle#qiskit_ibm_runtime.transpiler.passes.FoldRzzAngle) transpiler pass where `Rzz` gates whose angle
+- Fixed a bug in the [`FoldRzzAngle`](/docs/api/qiskit-ibm-runtime/transpiler-passes-fold-rzz-angle#qiskit_ibm_runtime.transpiler.passes.FoldRzzAngle) transpiler pass where `Rzz` gates whose angle
   wraps exactly onto the `+-pi` boundary (for example `3*pi`, `-3*pi`, `7*pi`) were
   folded into a circuit that differed from the original by a global phase of `pi`. The
   pass now derives the dropped `2*pi` winding parity directly from the wrapped angle, so
@@ -428,7 +428,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   target to `(0, pi/2)` for the `rzz` gate, and
   registering an `rzz` wrapper with the transpiler’s `WrapAngles` pass.
   This mechanism replaces the usage of the `IBMDynamicFractionalTranslationPlugin`
-  plugin and the [`FoldRzzAngle`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.FoldRzzAngle#qiskit_ibm_runtime.transpiler.passes.FoldRzzAngle) transpiler pass. ([2960](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2960))
+  plugin and the [`FoldRzzAngle`](/docs/api/qiskit-ibm-runtime/transpiler-passes-fold-rzz-angle#qiskit_ibm_runtime.transpiler.passes.FoldRzzAngle) transpiler pass. ([2960](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2960))
 
 ### Other Notes
 
@@ -450,9 +450,9 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   `global_catalog` and `resource_controller`) now adhere to the
   [IBM Cloud SDK configuration mechanisms](https://github.com/IBM/ibm-cloud-sdk-common/blob/main/README.md#using-external-configuration),
   allowing for custom configuration to be passed via environment variables or credential files. ([2712](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2712))
-- Added [`draw_chunk_timings()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.visualization.draw_chunk_timings#qiskit_ibm_runtime.visualization.draw_chunk_timings) to [`qiskit_ibm_runtime.visualization`](/docs/api/qiskit-ibm-runtime/visualization#module-qiskit_ibm_runtime.visualization) for plotting
+- Added [`draw_chunk_timings()`](/docs/api/qiskit-ibm-runtime/visualization-draw-chunk-timings#qiskit_ibm_runtime.visualization.draw_chunk_timings) to [`qiskit_ibm_runtime.visualization`](/docs/api/qiskit-ibm-runtime/visualization#module-qiskit_ibm_runtime.visualization) for plotting
   the execution timing of one or more instances of the new chunk timings container class,
-  [`ChunkTiming`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.ChunkTiming#qiskit_ibm_runtime.results.ChunkTiming), on an interactive barchart. A convenience [`ChunkTiming.draw()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.ChunkTiming#qiskit_ibm_runtime.results.ChunkTiming.draw)
+  [`ChunkTiming`](/docs/api/qiskit-ibm-runtime/results-chunk-timing#qiskit_ibm_runtime.results.ChunkTiming), on an interactive barchart. A convenience [`ChunkTiming.draw()`](/docs/api/qiskit-ibm-runtime/results-chunk-timing#qiskit_ibm_runtime.results.ChunkTiming.draw)
   method is also available for the single-result case via `job.result().timing.draw()`. ([2727](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2727))
 - Building on top of the fake backend snapshot script introduced in [2711](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2736),
   the script now also generates `__init__.py` and `fake_<backend_name>.py`
@@ -529,7 +529,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 
 ### Bug Fixes
 
-- Bugfix for [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backend) when the flag `use_fractional_gates=True`
+- Bugfix for [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backend) when the flag `use_fractional_gates=True`
   checks for either or both `Rx` and `Rzz` gates as opposed to only `Rzz` gates in the backend basis. ([2520](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2520))
 
 ### Other Notes
@@ -560,7 +560,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 ### Upgrade Notes
 
 - If a backend that does not support fractional gates is requested by setting the flag
-  `use_fractional_gates=True` in [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backend),
+  `use_fractional_gates=True` in [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backend),
   `IBMInputValueError` will be raised. ([2405](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2405))
 - The URL resolver was updated so that both `ibm_cloud` and `ibm_quantum_platform` channels now generate the
   same runtime entrypoint URL (`https://quantum.cloud.ibm.com/api/v[x]`).
@@ -591,7 +591,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 
 - When a job is submitted, there will now be warnings if the instance being used
   has reached its limit. ([2458](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2458))
-- Added a “Fake Nighthawk” (`FakeNighthawk`) backend to the [`fake_provider`](/docs/api/qiskit-ibm-runtime/fake_provider#module-qiskit_ibm_runtime.fake_provider) module.
+- Added a “Fake Nighthawk” (`FakeNighthawk`) backend to the [`fake_provider`](/docs/api/qiskit-ibm-runtime/fake-provider#module-qiskit_ibm_runtime.fake_provider) module.
 
   Its coupling map and basis gates match those of a real Nighthawk backend, but
   the properties are not  intended to represent typical Nighthawk error values.
@@ -683,7 +683,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 
 ### Upgrade Notes
 
-- When initializing [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService) with a saved account, the `warning` level log messages regarding
+- When initializing [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) with a saved account, the `warning` level log messages regarding
   the saved account name (or default account) have been lowered to the `info` level. ([2445](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2445))
 
 ## 0.43 (2025-10-14)
@@ -691,7 +691,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 ### Deprecation Notes
 
 - Added a new `target` argument to the initializer following transpiler analysis and padding passes:
-  [`ALAPScheduleAnalysis`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.ALAPScheduleAnalysis#qiskit_ibm_runtime.transpiler.passes.scheduling.ALAPScheduleAnalysis), [`PadDelay`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.PadDelay#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDelay), [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling), [`BlockBasePadder`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder#qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder).
+  [`ALAPScheduleAnalysis`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-alap-schedule-analysis#qiskit_ibm_runtime.transpiler.passes.scheduling.ALAPScheduleAnalysis), [`PadDelay`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-pad-delay#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDelay), [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-pad-dynamical-decoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling), [`BlockBasePadder`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-block-base-padder#qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder).
   This change aligns these passes with the broader Qiskit transpiler architecture, and supersedes the use of the
   `durations` argument.
 
@@ -699,7 +699,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   `qiskit-ibm-runtime` v0.43. This class was optimized for scheduling operations on Eagle processors, and it
   has fallen out of date with the current offering of Heron processors. This class was used to define the ``durations`
   argument in the scheduling passes listed above
-  ([`ALAPScheduleAnalysis`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.ALAPScheduleAnalysis#qiskit_ibm_runtime.transpiler.passes.scheduling.ALAPScheduleAnalysis), [`PadDelay`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.PadDelay#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDelay), [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling), [`BlockBasePadder`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder#qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder)).
+  ([`ALAPScheduleAnalysis`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-alap-schedule-analysis#qiskit_ibm_runtime.transpiler.passes.scheduling.ALAPScheduleAnalysis), [`PadDelay`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-pad-delay#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDelay), [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-pad-dynamical-decoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling), [`BlockBasePadder`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-block-base-padder#qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder)).
   The argument is also deprecated and will be removed in a future release. Users are encouraged to migrate to
   the `target` argument. ([2403](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2403))
 - The `RuntimeOptions` class is deprecated. This class was originally only
@@ -707,12 +707,12 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 
 ### New Features
 
-- The [`qiskit_ibm_runtime`](/docs/api/qiskit-ibm-runtime/runtime_service#module-qiskit_ibm_runtime) package has been extended with two new modules: `circuit` and
-  [`circuit.library`](/docs/api/qiskit-ibm-runtime/circuit_library#module-qiskit_ibm_runtime.circuit.library). These modules are designed to mirror the structure of the
+- The [`qiskit_ibm_runtime`](/docs/api/qiskit-ibm-runtime/runtime-service#module-qiskit_ibm_runtime) package has been extended with two new modules: `circuit` and
+  [`circuit.library`](/docs/api/qiskit-ibm-runtime/circuit-library#module-qiskit_ibm_runtime.circuit.library). These modules are designed to mirror the structure of the
   corresponding `qiskit` SDK modules, while providing vendor-specific implementations of
   circuit objects and instructions.
 
-  The first addition to this new circuit library is the [`MidCircuitMeasure`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.circuit.library.MidCircuitMeasure#qiskit_ibm_runtime.circuit.library.MidCircuitMeasure) class.
+  The first addition to this new circuit library is the [`MidCircuitMeasure`](/docs/api/qiskit-ibm-runtime/circuit-library-mid-circuit-measure#qiskit_ibm_runtime.circuit.library.MidCircuitMeasure) class.
   This class enables the creation of instructions that follow the naming convention
   `measure_<identifier>`, which are mapped to specific mid-circuit measurement
   hardware instructions matching that pattern. The default name for this instruction is `"measure_2"`.
@@ -765,7 +765,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 
   In addition to this change, the `convert_to_target()` function now accepts a `custom_name_mapping` argument
   and exposes the `add_delay` and `filter_faulty` flags from the original core implementation. ([2316](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2316))
-- [`QiskitRuntimeService.backends()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backends) and [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backend) have a new parameter,
+- [`QiskitRuntimeService.backends()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backends) and [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backend) have a new parameter,
   `calibration_id`. This custom calibration will be used for constructing the target and also used
   when executing primitive jobs on the backend. ([2432](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2432))
 - Added a new function `visualization.draw_circuit_schedule_timing()` to plot circuit schedule
@@ -793,20 +793,20 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 - Virtual private endpoints for IBM Quantum Platform are now supported.
   Learn more in our [virtual private endpoints guide](https://quantum.cloud.ibm.com/docs/ibm-quantum-platform/virtual-private-endpoints). ([2367](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2367))
 - It is now possible to retrieve the job tags of a job without having to actually fetch
-  the job with [`QiskitRuntimeService.job()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.job). ([2420](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2420))
+  the job with [`QiskitRuntimeService.job()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.job). ([2420](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2420))
 - The `ConvertISAToClifford` pass now supports Cliffordization of circuits containing fractional gates. ([2427](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2427))
 
 ## 0.42.0 (2025-09-15)
 
 ### Bug Fixes
 
-- The [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.least_busy) method’s behavior was inconsistent because it expected a
+- The [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.least_busy) method’s behavior was inconsistent because it expected a
   fixed response from the API for the “reason” field, which is labeled as optional in the API schema. This has been fixed by no longer depending
   on this field. ([2411](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2411))
 
 ### Upgrade notes
 
-- When [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService) is initialized without an instance
+- When [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) is initialized without an instance
   and there is no saved account instance, there will now be a warning detailing
   the current filters (`tags`, `region`, and `plans_preference`) and available instances. If `plans_preference`
   is not set, free and trial plan instances are prioritized over paid instances.
@@ -816,7 +816,7 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
   > - When Qiskit Runtime automatically selects an instance for the requested backend, there will be a warning with
   >   the instance name and plan type.
 
-  You can now initialize [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService) with only an API token (key). Since the `ibm_quantum`
+  You can now initialize [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) with only an API token (key). Since the `ibm_quantum`
   channel name has been removed and both the `ibm_cloud` and `ibm_quantum_platform` channels point to the same
   API, the `channel` parameter is no longer required. `ibm_quantum_platform` is the default channel. ([2375](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2375))
 - Because support for streaming results was removed in `0.32.0`, the deprecated (`0.38.0`) environment option
@@ -824,14 +824,14 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 
   The `RuntimeJob` class has also been removed. All primitives return jobs as `RuntimeJobV2`. Type hints across the
   codebase have been updated to reflect this change. ([2298](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2298))
-- [`RuntimeJobV2.properties()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2.properties) will now fetch the backend properties from when the job started running
+- [`RuntimeJobV2.properties()`](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2.properties) will now fetch the backend properties from when the job started running
   instead of when the job was created. ([2369](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2369))
-- Fixed an inconsistency in the unit conversion of `rep_times` in [`QasmBackendConfiguration`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.models.QasmBackendConfiguration#qiskit_ibm_runtime.models.QasmBackendConfiguration) to maintain
+- Fixed an inconsistency in the unit conversion of `rep_times` in [`QasmBackendConfiguration`](/docs/api/qiskit-ibm-runtime/models-qasm-backend-configuration#qiskit_ibm_runtime.models.QasmBackendConfiguration) to maintain
   consistency between initialization and serialization. The parameter is now properly
   converted from microseconds to seconds during initialization and back to microseconds
   when serialized through `to_dict()`, matching the behavior of other timing parameters:
   `rep_delay_range` and `default_rep_delay`. ([2386](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2386))
-- A consistent error will now be raised during service initialization if an invalid API token is given to [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService).
+- A consistent error will now be raised during service initialization if an invalid API token is given to [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService).
 
   An error will also be raised if the account associated with the specified token does not have access to the given instance.
   This was the previously documented behavior in the `0.40.0` release notes. ([2408](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2408))
@@ -851,9 +851,9 @@ title: "IBM Quantum Compute (formerly Qiskit Runtime) Client release notes"
 ### Bug Fixes
 
 - Fixed multiple bugs where having a default saved instance or passing in the instance name would result in an
-  an `IBMInputValueError` when creating a [`Session`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session) / [`Batch`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch)
+  an `IBMInputValueError` when creating a [`Session`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session) / [`Batch`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch)
 
-  Additionally, [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.least_busy) now correctly returns the least busy
+  Additionally, [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.least_busy) now correctly returns the least busy
   backend in the cases where the `instance` parameter is passed in and when there is no default instance. ([2359](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2359))
 
 ## 0.41.0 (2025-07-24)
@@ -865,8 +865,8 @@ the user experience for the new IBM Quantum Platform. Among new features, improv
 the release highlights are:
 
 > - The `ibm_quantum` channel and IQP Classic are no longer supported.
-> - [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.least_busy) is significantly faster.
-> - [`QiskitRuntimeService.usage()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.usage) has been updated to return information regarding the current
+> - [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.least_busy) is significantly faster.
+> - [`QiskitRuntimeService.usage()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.usage) has been updated to return information regarding the current
 >   instance usage limit, consumption, and time remaining.
 
 ### Upgrade Notes
@@ -880,7 +880,7 @@ the release highlights are:
 ### New Features
 
 - A new parameter, `tags`, has been added to the
-  [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService) initializer and [`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.save_account) method.
+  [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) initializer and [`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.save_account) method.
   `tags` can be used to **filter** instances so only instances with the given tags are
   returned.
 
@@ -890,8 +890,8 @@ the release highlights are:
   plan name is passed in, instances with the matching plan name will be prioritized. ([2277](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2277))
 - With the migration to the new IBM Quantum Platform, there were a few inconsistencies with IBM Quantum
   Platform Classic that needed to be addressed:
-  > - [`QiskitRuntimeService.usage()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.usage) now returns usage information for the current active IBM Cloud instance.
-  > - [`QiskitRuntimeService.delete_job()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.delete_job) is not supported on the new platform, so it has been deprecated.
+  > - [`QiskitRuntimeService.usage()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.usage) now returns usage information for the current active IBM Cloud instance.
+  > - [`QiskitRuntimeService.delete_job()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.delete_job) is not supported on the new platform, so it has been deprecated.
   > - `RuntimeJobV2.instance()` will now return the IBM Cloud instance CRN.
   > - `RuntimeJob.queue_usage()` is not supported on the new platform, so it has been deprecated. ([2296](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2296))
 - Support for running `qiskit-ibm-runtime` with Python 3.9 has been deprecated and will
@@ -900,23 +900,23 @@ the release highlights are:
   Additionally, `qiskit-ibm-runtime` now officialy supports Python 3.13. ([2314](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2314))
 - When saving an account, there is now a validation check to make sure the `region`,
   `plans_preference`, and `tags` parameters are valid. ([2319](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2319))
-- There is a new method, [`QiskitRuntimeService.active_instance()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.active_instance) which returns the IBM Cloud CRN
+- There is a new method, [`QiskitRuntimeService.active_instance()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.active_instance) which returns the IBM Cloud CRN
   of the current active instance.
 
-  The [`QiskitRuntimeService.jobs()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.jobs) method has been updated to properly accept the `instance`
+  The [`QiskitRuntimeService.jobs()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.jobs) method has been updated to properly accept the `instance`
   parameter, which can be used to filter jobs. ([2325](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2325))
-- [`QiskitRuntimeService.usage()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.usage) has been updated to include a `usage_remaining_seconds` field.
+- [`QiskitRuntimeService.usage()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.usage) has been updated to include a `usage_remaining_seconds` field.
   This field includes the difference between the reported `usage_limit_seconds` or `usage_allocation_seconds`
   (depending on how the instance is configured) and `usage_consumed_seconds`.
   Learn more about instance allocation limits [here](https://quantum.cloud.ibm.com/docs/ibm-quantum-platform/allocation-limits). ([2329](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2329))
 - `refresh()` has a new parameter, `use_fractional_gates`, that can be set to `True`
   to allow the fake backend to include fractional gates. Note that this method only works if you have access
   to the real backend. ([2342](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2342))
-- The [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService) has been updated to use a new API version. With the new version,
-  the [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.least_busy) method has been updated to take advantage of the updated `BackendsResponseV2`
+- The [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) has been updated to use a new API version. With the new version,
+  the [`QiskitRuntimeService.least_busy()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.least_busy) method has been updated to take advantage of the updated `BackendsResponseV2`
   which makes it significantly faster. ([2323](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2323))
-- Class [`TwirledSliceSpan`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.TwirledSliceSpan#qiskit_ibm_runtime.execution_span.TwirledSliceSpan) has a new data member `data_slice_version` of type integer, with default value 1.
-  When set to 2, the data slice tuples contain information about the PUB shots, used in [`TwirledSliceSpan.mask()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.TwirledSliceSpan#qiskit_ibm_runtime.execution_span.TwirledSliceSpan.mask)
+- Class [`TwirledSliceSpan`](/docs/api/qiskit-ibm-runtime/execution-span-twirled-slice-span#qiskit_ibm_runtime.execution_span.TwirledSliceSpan) has a new data member `data_slice_version` of type integer, with default value 1.
+  When set to 2, the data slice tuples contain information about the PUB shots, used in [`TwirledSliceSpan.mask()`](/docs/api/qiskit-ibm-runtime/execution-span-twirled-slice-span#qiskit_ibm_runtime.execution_span.TwirledSliceSpan.mask)
   to shape the returned array. The last axis will be truncated, such that its length will be shortened to `pub_shots`. ([2312](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2312))
 - Added serialization for [`qiskit.quantum_info.PauliLindbladMap`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap). ([2297](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2297))
 - There is a new method `convert_to_rzz_valid_pub()`, which can be used to transform a PUB into an equivalent PUB that is compatible with Rzz constraints.
@@ -924,34 +924,34 @@ the release highlights are:
 
 ### Bug Fixes
 
-- Fixed a bug in `BasePrimitive` where primitives instantiated inside a [`Session`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session) or [`Batch`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch) context manager without the `mode`
-  parameter would fetch the backend from the service (by name) instead of using the backend passed to the [`Session`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session) or [`Batch`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch).
-  This could cause issues when the [`Session`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session) or [`Batch`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch)
+- Fixed a bug in `BasePrimitive` where primitives instantiated inside a [`Session`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session) or [`Batch`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch) context manager without the `mode`
+  parameter would fetch the backend from the service (by name) instead of using the backend passed to the [`Session`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session) or [`Batch`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch).
+  This could cause issues when the [`Session`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session) or [`Batch`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch)
   backend was modified by users (for example, by removing a gate), because the primitives
   would instead fetch the unmodified backend object from the service. After the fix, the
-  [`Session`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session) or [`Batch`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch) backend object is used directly. ([2282](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2282))
-- Fixed an issue in [`IBMBackend`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend) where property changes, such as modifications to `basis_gates`, persisted even after the backend object was renewed. ([2283](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2283))
+  [`Session`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session) or [`Batch`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch) backend object is used directly. ([2282](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2282))
+- Fixed an issue in [`IBMBackend`](/docs/api/qiskit-ibm-runtime/ibm-backend#qiskit_ibm_runtime.IBMBackend) where property changes, such as modifications to `basis_gates`, persisted even after the backend object was renewed. ([2283](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2283))
 - Fixed the serialization of execution spans, to ensure that executions of old versions of qiskit-ibm-runtime will not crash when trying to decode newly
   encoded execution spans. However the deserialization with old versions will now return the execution spans in the format of a dictionary, and not in
-  the form of an [`ExecutionSpans`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.ExecutionSpans#qiskit_ibm_runtime.execution_span.ExecutionSpans) object. As part of this work, we also removed the `data_slice_version` field
-  from [`TwirledSliceSpan`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.TwirledSliceSpan#qiskit_ibm_runtime.execution_span.TwirledSliceSpan); twirled slice spans that are aware of the pub shots are now managed by a new class `TwirledSliceSpanV2`. ([2347](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2347))
+  the form of an [`ExecutionSpans`](/docs/api/qiskit-ibm-runtime/execution-span-execution-spans#qiskit_ibm_runtime.execution_span.ExecutionSpans) object. As part of this work, we also removed the `data_slice_version` field
+  from [`TwirledSliceSpan`](/docs/api/qiskit-ibm-runtime/execution-span-twirled-slice-span#qiskit_ibm_runtime.execution_span.TwirledSliceSpan); twirled slice spans that are aware of the pub shots are now managed by a new class `TwirledSliceSpanV2`. ([2347](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2347))
 
 ### Other Notes
 
-- The deprecated [`IBMBackend`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend) attributes, `max_shots` and
+- The deprecated [`IBMBackend`](/docs/api/qiskit-ibm-runtime/ibm-backend#qiskit_ibm_runtime.IBMBackend) attributes, `max_shots` and
   `max_experiments`, have been removed and the `IBMBackend.max_circuits()` method now
   returns `None`. See the [job limits guide](https://quantum.cloud.ibm.com/docs/guides/job-limits#job-limits) for details. ([2235](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2235))
-- The deprecated [`IBMBackend`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend) and `FakeBackendV2` `defaults()` methods
+- The deprecated [`IBMBackend`](/docs/api/qiskit-ibm-runtime/ibm-backend#qiskit_ibm_runtime.IBMBackend) and `FakeBackendV2` `defaults()` methods
   have been removed. They were deprecated in the v0.38.0 release.
   Pulse defaults have also been removed from all fake backends. ([2238](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2238))
-- Improved the error message returned when [`ExecutionSpan.mask()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.ExecutionSpan#qiskit_ibm_runtime.execution_span.ExecutionSpan.mask) is called for a PUB that’s not contained in the span. ([2311](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2311))
+- Improved the error message returned when [`ExecutionSpan.mask()`](/docs/api/qiskit-ibm-runtime/execution-span-execution-span#qiskit_ibm_runtime.execution_span.ExecutionSpan.mask) is called for a PUB that’s not contained in the span. ([2311](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2311))
 
 ## 0.40.1 (2025-06-04)
 
 ### Bug Fixes
 
 - Fixed an issue where if there was no instance saved nor passed in at initialization, the service could not make
-  any API calls until [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backend) or [`QiskitRuntimeService.backends()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backends) is called first.
+  any API calls until [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backend) or [`QiskitRuntimeService.backends()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backends) is called first.
 - Fixed a bug where if `use_fractional_gates` is set but the backend configuration was already cached,
   the incorrect configuration could be returned. ([2269](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2269))
 
@@ -973,23 +973,23 @@ the release highlights are:
     `ibm_quantum_platform` is selected when no channel is specified. This new channel connects to the
     new IBM Quantum Platform API and is intended to replace `ibm_cloud`. In the meantime, the `ibm_cloud` channel will redirect to the new
     API, but its continued use is discouraged.
-  - An `instance` value is **no longer required** for saving ([`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.save_account)) or
+  - An `instance` value is **no longer required** for saving ([`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.save_account)) or
     initializing (`QiskitRuntimeService()`) an account on the new platform (`ibm_quantum_platform`, and temporarily, `ibm_cloud`
     channels). If an instance is not passed in, all instances will be checked when a backend is retrieved,
     (`service.backend("backend_name")`).  If an instance is passed
-    into [`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.save_account), or passed in
+    into [`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.save_account), or passed in
     during initialization, it will be used as the **default instance** when retrieving backends.
     The instance passed in at initialization will take **precedence** over the one saved in the account.
   - Note that the IBM Cloud API Token (`token`) is required for saving
-    ([`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.save_account)) or
+    ([`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.save_account)) or
     initializing (`QiskitRuntimeService()`) an account on the new platform. It’s treated as the account identifier
     and will unlock the resources associated with the account the token was created in. A list of tokens per account can be found [here](https://cloud.ibm.com/iam/apikeys).
     Only one account per API token can be used. If you want to use multiple accounts, you must create multiple API tokens.
-  - The [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backend) and [`QiskitRuntimeService.backends()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backends) methods have been
+  - The [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backend) and [`QiskitRuntimeService.backends()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backends) methods have been
     updated to accept an `instance` passed in explicitly when retrieving backends:
     `service.backend(name="...", instance="...")`.
   - New parameters, `region`, and `plans_preference`, have been added to the
-    [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService)   initializer and [`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.save_account) method.
+    [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService)   initializer and [`QiskitRuntimeService.save_account()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.save_account) method.
     These can be used to **prioritize** certain instances on the new platform
     (`ibm_quantum_platform`, and temporarily, `ibm_cloud` channels) without explicitly providing the CRN. In more detail:
     - `region`: Sets a region preference. `us-east` or `eu-de`.
@@ -998,11 +998,11 @@ the release highlights are:
     For example, if `region` is saved as `us-east`, only instances from `us-east` will be checked. If `plans_preference` is set,
     the instances will be prioritized in the order given, so `['Open', 'Premium']` would prioritize all Open Plan instances, then all
     Premium Plan instances, and then the rest. Note that the plan names in `plans_preference` must exactly match the API names (case insensitive).
-  - The `instance` input parameter of [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService) has been extended to accept
+  - The `instance` input parameter of [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) has been extended to accept
     new input types for the  `ibm_quantum_platform` and `ibm_cloud` channels.
     In addition to the IBM Cloud Resource Name (CRN), the instance **name** can now
     be passed in as the instance value.
-  - The [`instances()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.instances) method has been extended to show all
+  - The [`instances()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.instances) method has been extended to show all
     available instances associated to an account for the `ibm_quantum_platform` and `ibm_cloud`
     channels, in addition to the already enabled `ibm_quantum` channel.
 
@@ -1073,12 +1073,12 @@ the release highlights are:
 
 ### Bug Fixes
 
-- A new parameter `create_new` has been added to the [`Batch`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch) and [`Session`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session) classes. This parameter allows users to control whether the POST session API endpoint should be called when initializing the class.
-  It defaults to `True` as this is the case for most user-facing workflows. However, methods such as [`Session.from_id()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session.from_id) set it to `False` to avoid generating a new session when the original session is still active.
+- A new parameter `create_new` has been added to the [`Batch`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch) and [`Session`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session) classes. This parameter allows users to control whether the POST session API endpoint should be called when initializing the class.
+  It defaults to `True` as this is the case for most user-facing workflows. However, methods such as [`Session.from_id()`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session.from_id) set it to `False` to avoid generating a new session when the original session is still active.
   This fixed issues where multiple sessions were generated simultaneously when calling `.from_id()`. ([2195](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2195))
 - Removed the incorrect `Optional` type hint for the `backend`
-  parameter in [`Session`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session) and [`Batch`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Batch#qiskit_ibm_runtime.Batch). ([2222](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2222))
-- [`Session.from_id()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.Session#qiskit_ibm_runtime.Session.from_id) now raises an error if the session does not have a known backend.
+  parameter in [`Session`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session) and [`Batch`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch). ([2222](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2222))
+- [`Session.from_id()`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session.from_id) now raises an error if the session does not have a known backend.
   This is usually the case if there haven’t been any jobs run in the session yet. ([2226](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2226))
 
 ### Other Notes
@@ -1093,9 +1093,9 @@ the release highlights are:
 
 ### Deprecation Notes
 
-- `RuntimeJob` is now deprecated and will be removed no sooner than three months from this release. `RuntimeJob` was superseded by [`RuntimeJobV2`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2) in all primitive implementations, so the deprecation should not have any user impact. The major difference between the two classes is that
-  [`status()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2.status) returns a string instead of Qiskit’s `JobStatus` enum. ([2170](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2170))
-- Since pulse gates are no longer supported, the [`IBMBackend`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend) and `FakeBackendV2` `defaults()`
+- `RuntimeJob` is now deprecated and will be removed no sooner than three months from this release. `RuntimeJob` was superseded by [`RuntimeJobV2`](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2) in all primitive implementations, so the deprecation should not have any user impact. The major difference between the two classes is that
+  [`status()`](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2.status) returns a string instead of Qiskit’s `JobStatus` enum. ([2170](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2170))
+- Since pulse gates are no longer supported, the [`IBMBackend`](/docs/api/qiskit-ibm-runtime/ibm-backend#qiskit_ibm_runtime.IBMBackend) and `FakeBackendV2` `defaults()`
   method has been deprecated and will be removed no sooner than three months from this release. While the method still exists, these pulse defaults are no longer used to construct the backend target. ([2186](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2186))
 - The `ibm_quantum` channel option is deprecated and will be sunset on 1 July.
   After this date, `ibm_cloud`, `ibm_quantum_platform`, and `local` will be the only valid channels.
@@ -1146,7 +1146,7 @@ the release highlights are:
 - Fixed support for custom scheduling transpiler stages with Qiskit 2.x. ([2153](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2153))
 - [ConvertConditionsToIfOps](https://quantum.cloud.ibm.com/docs/api/qiskit/1.4/qiskit.transpiler.passes.ConvertConditionsToIfOps) now correctly runs at
   all optimization levels of the scheduling plugins for dynamic circuits, when using Qiskit 1.x. ([2154](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2154))
-- When retrieving jobs with [`jobs()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.jobs), there is no way to distinguish
+- When retrieving jobs with [`jobs()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.jobs), there is no way to distinguish
   between v1 and v2 primitives. Since the v1 primitives were completely removed over 6 months ago
   in `0.28.0`, jobs returned from `jobs()` will now default to `RuntimeJobV2`. ([2156](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2156))
 
@@ -1215,7 +1215,7 @@ the release highlights are:
   supported. ([1990](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1990))
 - A new function `validate_rzz_pubs` was added. The function verifies that `rzz` parameters are in the range between `0` and `pi/2`, for numeric parameters (e.g., `rzz(np.pi/4, 0)`), and for unbounded parameters (`rzz(theta, 0)`) with values to substitute provided in the pub. Parameter expressions (e.g., `rzz(theta + phi, 0)`) are still not validated. ([2021](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2021))
 - Added a new transpiler translation plugin `IBMFractionalTranslationPlugin`
-  and a pass [`FoldRzzAngle`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.FoldRzzAngle#qiskit_ibm_runtime.transpiler.passes.FoldRzzAngle).
+  and a pass [`FoldRzzAngle`](/docs/api/qiskit-ibm-runtime/transpiler-passes-fold-rzz-angle#qiskit_ibm_runtime.transpiler.passes.FoldRzzAngle).
   This plugin is automatically applied for backends
   retrieved with the `use_fractional_gates` opt-in,
   and the folding pass is added when the backend target includes the `RZZ` gate.
@@ -1240,10 +1240,10 @@ the release highlights are:
 
 - Fixed an issue where `FakeBackendV2.refresh()` wouldn’t always
   refresh the backend properties, defaults, and configuration. ([2020](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2020))
-- `CouplingMap` was added to [`RuntimeEncoder`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeEncoder#qiskit_ibm_runtime.RuntimeEncoder) so it can now be passed to
-  the [`NoiseLearner`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.noise_learner.NoiseLearner#qiskit_ibm_runtime.noise_learner.NoiseLearner) program. ([2026](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2026))
+- `CouplingMap` was added to [`RuntimeEncoder`](/docs/api/qiskit-ibm-runtime/runtime-encoder#qiskit_ibm_runtime.RuntimeEncoder) so it can now be passed to
+  the [`NoiseLearner`](/docs/api/qiskit-ibm-runtime/noise-learner-noise-learner#qiskit_ibm_runtime.noise_learner.NoiseLearner) program. ([2026](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2026))
 - The behavior of the `use_fractional_gates` argument of
-  [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backend) has been changed. When the option is set
+  [`QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backend) has been changed. When the option is set
   to `False`, it now filters all references to fractional gates out of the
   configuration and properties data from the API. Likewise, when the option is
   set to `True`, all dynamic circuit instructions are filtered from the
@@ -1286,10 +1286,10 @@ the release highlights are:
 
 ### New Features
 
-- Added [`draw_layer_errors_swarm()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.visualization.draw_layer_errors_swarm#qiskit_ibm_runtime.visualization.draw_layer_errors_swarm) which draws a swarm plot of one or more
-  [`LayerError`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.LayerError#qiskit_ibm_runtime.results.LayerError) objects. Also added the convenience method
-  [`draw_swarm()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.results.LayerError#qiskit_ibm_runtime.results.LayerError.draw_swarm) to invoke the drawing function on a particular instance. ([1988](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1988))
-- Added [`TwirledSliceSpan`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.TwirledSliceSpan#qiskit_ibm_runtime.execution_span.TwirledSliceSpan), an `ExecutionSpan` to be used when
+- Added [`draw_layer_errors_swarm()`](/docs/api/qiskit-ibm-runtime/visualization-draw-layer-errors-swarm#qiskit_ibm_runtime.visualization.draw_layer_errors_swarm) which draws a swarm plot of one or more
+  [`LayerError`](/docs/api/qiskit-ibm-runtime/results-layer-error#qiskit_ibm_runtime.results.LayerError) objects. Also added the convenience method
+  [`draw_swarm()`](/docs/api/qiskit-ibm-runtime/results-layer-error#qiskit_ibm_runtime.results.LayerError.draw_swarm) to invoke the drawing function on a particular instance. ([1988](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1988))
+- Added [`TwirledSliceSpan`](/docs/api/qiskit-ibm-runtime/execution-span-twirled-slice-span#qiskit_ibm_runtime.execution_span.TwirledSliceSpan), an `ExecutionSpan` to be used when
   twirling is enabled in the Sampler. In particular, it keeps track of an extra shape
   axis corresponding to twirling randomizations, and also whether this axis exists at
   the front of the shape tuple, or right before the shots axis. ([2011](https://github.com/Qiskit/qiskit-ibm-runtime/pull/2011))
@@ -1308,9 +1308,9 @@ the release highlights are:
 
 ### New Features
 
-- Added [`draw_execution_spans()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.visualization.draw_execution_spans#qiskit_ibm_runtime.visualization.draw_execution_spans), a function for creating a Plotly figure that
-  visualizes one or more [`ExecutionSpans`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.ExecutionSpans#qiskit_ibm_runtime.execution_span.ExecutionSpans) objects. Also added the convenience
-  method [`draw()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.ExecutionSpans#qiskit_ibm_runtime.execution_span.ExecutionSpans.draw) to invoke the drawing function on a
+- Added [`draw_execution_spans()`](/docs/api/qiskit-ibm-runtime/visualization-draw-execution-spans#qiskit_ibm_runtime.visualization.draw_execution_spans), a function for creating a Plotly figure that
+  visualizes one or more [`ExecutionSpans`](/docs/api/qiskit-ibm-runtime/execution-span-execution-spans#qiskit_ibm_runtime.execution_span.ExecutionSpans) objects. Also added the convenience
+  method [`draw()`](/docs/api/qiskit-ibm-runtime/execution-span-execution-spans#qiskit_ibm_runtime.execution_span.ExecutionSpans.draw) to invoke the drawing function on a
   particular instance. ([1923](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1923))
   ```python
   from qiskit_ibm_runtime.visualization import draw_execution_spans
@@ -1325,8 +1325,8 @@ the release highlights are:
   ```
 - Added a new method, `backend.refresh()` that refreshes the
   current backend target with the latest updates from the server. ([1955](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1955))
-- Added [`DoubleSliceSpan`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.DoubleSliceSpan#qiskit_ibm_runtime.execution_span.DoubleSliceSpan), an `ExecutionSpan` for batching with two slices. ([1982](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1982))
-- Each of `SamplerV2`, `EstimatorV2`, and [`noise_learner.NoiseLearner`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.noise_learner.NoiseLearner#qiskit_ibm_runtime.noise_learner.NoiseLearner) now has
+- Added [`DoubleSliceSpan`](/docs/api/qiskit-ibm-runtime/execution-span-double-slice-span#qiskit_ibm_runtime.execution_span.DoubleSliceSpan), an `ExecutionSpan` for batching with two slices. ([1982](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1982))
+- Each of `SamplerV2`, `EstimatorV2`, and [`noise_learner.NoiseLearner`](/docs/api/qiskit-ibm-runtime/noise-learner-noise-learner#qiskit_ibm_runtime.noise_learner.NoiseLearner) now has
   a `backend()` method that returns the backend that the class is configured with. ([1995](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1995))
 
 ### Upgrade Notes
@@ -1384,7 +1384,7 @@ the release highlights are:
   all return information regarding job and session usage.
   Please find more information [here](https://quantum.cloud.ibm.com/docs/guides/choose-execution-mode). ([1827](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1827))
 - Added `ConvertISAToClifford` transpilation pass to convert the gates of a circuit to Clifford gates. ([1887](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1887))
-- Added `url_resolver` optional input to [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService)
+- Added `url_resolver` optional input to [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService)
   constructor to enable custom generation of the Qiskit Runtime API URL
   based on the provided `url`, `instance` and `private_endpoint`. If
   not specified, the default resolver will be used.
@@ -1432,7 +1432,7 @@ the release highlights are:
 
 ### New Features
 
-- We added new classes, [`ExecutionSpan`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.execution_span.ExecutionSpan#qiskit_ibm_runtime.execution_span.ExecutionSpan) and `ExecutionSpanSet`. These classes are used in the primitive result metadata, to convey information about start and stop times of batch jobs. ([1833](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1833))
+- We added new classes, [`ExecutionSpan`](/docs/api/qiskit-ibm-runtime/execution-span-execution-span#qiskit_ibm_runtime.execution_span.ExecutionSpan) and `ExecutionSpanSet`. These classes are used in the primitive result metadata, to convey information about start and stop times of batch jobs. ([1833](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1833))
 - Added a new `private` option under `EnvironmentOptions`. ([1888](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1888))
 - Added `fallback` option to ZNE extrapolators. ([1902](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1902))
 
@@ -1571,9 +1571,9 @@ the release highlights are:
   and [Estimator](https://quantum.cloud.ibm.com/docs/guides/get-started-with-estimator) has also been deprecated.
   Please use `mode` instead. ([1556](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1556))
 - `qiskit_ibm_runtime.QiskitRuntimeService.get_backend()` is deprecated. Please
-  [`qiskit_ibm_runtime.QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backend) use instead.
+  [`qiskit_ibm_runtime.QiskitRuntimeService.backend()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backend) use instead.
   The V1 fake backends, `FakeBackend`, along with `FakeProvider` are also
-  being deprecated in favor of the V2 fake backends and [`FakeProviderForBackendV2`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.fake_provider.FakeProviderForBackendV2#qiskit_ibm_runtime.fake_provider.FakeProviderForBackendV2). ([1689](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1689))
+  being deprecated in favor of the V2 fake backends and [`FakeProviderForBackendV2`](/docs/api/qiskit-ibm-runtime/fake-provider-fake-provider-for-backend-v2#qiskit_ibm_runtime.fake_provider.FakeProviderForBackendV2). ([1689](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1689))
 - Specifying options without the full dictionary structure is deprecated. Instead, pass
   in a fully structured dictionary. For example, use `{'environment': {'log_level': 'INFO'}}`
   instead of `{'log_level': 'INFO'}`. ([1731](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1731))
@@ -1596,7 +1596,7 @@ the release highlights are:
 - When saving an account, there is a new parameter, `private_endpoint` that if set to `True`, allows
   users to connect to a private IBM Cloud API. This parameter can also be used when the service is initialized, for example:
   `QiskitRuntimeService(private_endpoint = True)`. ([1699](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1699))
-- New opt-in feature to support fractional gates is added to [`IBMBackend`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.IBMBackend#qiskit_ibm_runtime.IBMBackend).
+- New opt-in feature to support fractional gates is added to [`IBMBackend`](/docs/api/qiskit-ibm-runtime/ibm-backend#qiskit_ibm_runtime.IBMBackend).
   IBM backends currently support dynamic circuits and fractional gates exclusively and
   the two features cannot be used in the same primitive job.
   In addition, some error mitigation protocols you can use with the estimator primitive,
@@ -1604,7 +1604,7 @@ the release highlights are:
   Since Qiskit Target model doesn’t represent such constraint,
   we adopted the opt-in approach, where your backend target includes only
   fractional gates (control flow instructions) when the backend is (not) opted.
-  This feature is controlled when you retrieve the target backend from the [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService).
+  This feature is controlled when you retrieve the target backend from the [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService).
   ```python
   from qiskit_ibm_runtime import QiskitRuntimeService
 
@@ -1623,12 +1623,12 @@ the release highlights are:
 
   Note that this pattern may be modified or removed without deprecation
   when the IBM backends is updated in future development. ([1715](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1715))
-- You can now use the experimental option in [`qiskit_ibm_runtime.options.EstimatorOptions`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.options.EstimatorOptions#qiskit_ibm_runtime.options.EstimatorOptions) to enable Probabilistic Error Amplification (PEA) error mitigation method for your estimator jobs. ([1728](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1728))
+- You can now use the experimental option in [`qiskit_ibm_runtime.options.EstimatorOptions`](/docs/api/qiskit-ibm-runtime/options-estimator-options#qiskit_ibm_runtime.options.EstimatorOptions) to enable Probabilistic Error Amplification (PEA) error mitigation method for your estimator jobs. ([1728](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1728))
 - Qiskit version `1.1` is now supported and required. ([1700](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1700))
 
 ### Upgrade Notes
 
-- [`QiskitRuntimeService.backends()`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.QiskitRuntimeService#qiskit_ibm_runtime.QiskitRuntimeService.backends) now always returns a
+- [`QiskitRuntimeService.backends()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.backends) now always returns a
   new `IBMBackend` instance even when the same query is used.
   The backend properties and defaults data are retrieved from the server
   for every instance when they are accessed for the first time,
@@ -1643,7 +1643,7 @@ the release highlights are:
   V2 primitive jobs will be returned correctly as `RuntimeJobV2` instances. ([1471](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1471))
 - To avoid network disruptions during long job processes, websocket errors will no longer be raised. ([1518](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1518))
 - Fixed the combination of `insert_multiple_cycles` and `coupling_map` options in
-  [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling). This combination allows to select staggered
+  [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-pad-dynamical-decoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling). This combination allows to select staggered
   dynamical decoupling with multiple sequence cycles in each delay that crosses
   the threshold set by `sequence_min_length_ratios`. ([1630](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1630))
 - Fixed a serialization issue where decoding job metadata resulted in an error. ([1682](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1682))
@@ -1666,7 +1666,7 @@ the release highlights are:
 
 - Printing `Options` and `OptionsV2` will now be formatted as a table. ([1490](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1490))
 - Add `block_ordering_callable` argument to
-  [`BlockBasePadder`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder#qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder), [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling), [`PadDelay`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.PadDelay#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDelay), and
+  [`BlockBasePadder`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-block-base-padder#qiskit_ibm_runtime.transpiler.passes.scheduling.BlockBasePadder), [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-pad-dynamical-decoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling), [`PadDelay`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-pad-delay#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDelay), and
   `BaseDynamicCircuitAnalysis`. This allows the user to construct blocks using an algorithm of their
   choosing. No assumptions or checks are made on the validity of the output that the `block_ordering_callable` produces. The motivation for this argument is
   that for some families of circuits, the existing function `block_order_op_nodes` can be very slow. ([1531](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1531))
@@ -1682,13 +1682,13 @@ the release highlights are:
 
 ### Bug Fixes
 
-- [`RuntimeJobV2`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2) will no longer
+- [`RuntimeJobV2`](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2) will no longer
   error when the API returns an unknown status. Instead, the status
   from the API will directly be returned. ([1476](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1476))
 - Fixed a bug where custom headers were not being sent in the `/jobs` request. ([1508](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1508))
 - Fixed a bug with encoding/decoding `ParameterExpression`. ([1521](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1521))
 - Fixed an issue where the [in_final_state()](https://quantum.cloud.ibm.com/docs/api/qiskit-ibm-runtime/runtime-job-v2#in_final_state)
-  method in [`RuntimeJobV2`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.RuntimeJobV2#qiskit_ibm_runtime.RuntimeJobV2) would not
+  method in [`RuntimeJobV2`](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2) would not
   update the status when called. ([1547](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1547))
 
 ## 0.22.0 (2024-03-21)
@@ -1696,7 +1696,7 @@ the release highlights are:
 ### Upgrade Notes
 
 - Modify `skip_reset_qubits` optional flag to the constructor for
-  [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling). If `False`, dynamical decoupling is applied on
+  [`PadDynamicalDecoupling`](/docs/api/qiskit-ibm-runtime/transpiler-passes-scheduling-pad-dynamical-decoupling#qiskit_ibm_runtime.transpiler.passes.scheduling.PadDynamicalDecoupling). If `False`, dynamical decoupling is applied on
   qubits regardless of their state, even on delays that are at the beginning
   of a circuit. This option now matches the behavior in Qiskit. ([1409](https://github.com/Qiskit/qiskit-ibm-runtime/pull/1409))
 

@@ -1,0 +1,151 @@
+---
+title: "NoiseLearnerV3Result"
+---
+
+# NoiseLearnerV3Result
+
+<ApiObject id="qiskit_ibm_runtime.results.NoiseLearnerV3Result">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/noise_learner_v3.py#L36-L126"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.results.</span><span className="sig-name descname">NoiseLearnerV3Result</span></ApiSignature>
+
+Bases: `object`
+
+Results of a noise learner experiment for a single instruction, in Pauli Lindblad format.
+
+An error channel Pauli Lindblad $E$ acting on a state $\rho$ can be expressed in
+Pauli Lindblad format as $E(\rho) = e^{\sum_j r_j D_{P_j}}(\rho)$, $P_j$ are Pauli
+operators (or “generators”) and $r_j$ are floats (or “rates”) [1]. The equivalent Pauli
+error channel can be constructed as a composition of single-Pauli channel terms
+
+$$
+E = e^{\sum_j r_j D_{P_j}} = \prod_j e^{r_j D_{P_j}}
+= prod_j \left( (1 - p_j) S_I + p_j S_{P_j} \right)
+$$
+
+where $p_j = \frac12 - \frac12 e^{-2 r_j}$.
+
+Some strategies for learning noise channels, such as the Pauli Lindblad learning protocol in
+Ref. [1], produce degenerate terms, meaning that they learn products of rates as opposed to
+individual rates.
+
+<ApiSectionLabel>References</ApiSectionLabel>
+
+1. E. van den Berg, Z. Minev, A. Kandala, K. Temme, <em>Probabilistic error
+   cancellation with sparse Pauli–Lindblad models on noisy quantum processors</em>,
+   Nature Physics volume 19, pages 1116–1121 (2023).
+   [arXiv:2201.09866 [quant-ph]](https://arxiv.org/abs/2201.09866)
+
+<ApiFields>
+
+</ApiFields>
+
+## Methods
+
+### \_\_len_\_
+
+<ApiObject id="qiskit_ibm_runtime.results.NoiseLearnerV3Result.__len__">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/noise_learner_v3.py#L122-L123"><span className="sig-prename descclassname">NoiseLearnerV3Result.</span><span className="sig-name descname">\_\_len_\_</span>()</ApiSignature>
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* int
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### from_generators
+
+<ApiObject id="qiskit_ibm_runtime.results.NoiseLearnerV3Result.from_generators">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/noise_learner_v3.py#L68-L103"><span className="property"><span className="k">classmethod</span></span> <span className="sig-prename descclassname">NoiseLearnerV3Result.</span><span className="sig-name descname">from_generators</span>(<span className="sig-params"><span className="n">generators</span>,<br /><span className="n">rates</span>,<br /><span className="n">rates_std</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">metadata</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Construct from a collection of generators and rates.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **generators**: <em>Iterable</em><em>[</em><em>QubitSparsePauliList</em><em>]</em>
+
+  The generators describing the noise channel in the Pauli Lindblad format.
+  This is a list of [`QubitSparsePauliList`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.QubitSparsePauliList) objects, as
+  opposed to a list of [`QubitSparsePauli`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.QubitSparsePauli), in order to
+  capture degeneracies present within the model.
+* **rates**: <em>Iterable</em><em>[</em><em>float</em><em>]</em>
+
+  The rates of the individual generators. The `i`-th element in this list
+  represents the rate of all the Paulis in the `i`-th generator.
+* **rates_std**: <em>Iterable</em><em>[</em><em>float</em><em>]</em> <em>|</em> <em>None</em>
+
+  The standard deviation associated to the rates of the generators. If
+  `None`, it sets all the standard deviations to `0`.
+* **metadata**: [<em>Metadata</em>](/docs/api/qiskit-ibm-runtime/results-metadata#qiskit_ibm_runtime.results.Metadata) <em>|</em> <em>None</em>
+
+  A dictionary of metadata.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [NoiseLearnerV3Result](#qiskit_ibm_runtime.results.NoiseLearnerV3Result)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### to_pauli_lindblad_map
+
+<ApiObject id="qiskit_ibm_runtime.results.NoiseLearnerV3Result.to_pauli_lindblad_map">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/noise_learner_v3.py#L105-L120"><span className="sig-prename descclassname">NoiseLearnerV3Result.</span><span className="sig-name descname">to_pauli_lindblad_map</span>()</ApiSignature>
+
+Transform this result to a Pauli Lindblad map.
+
+The Pauli terms in the generators are indexed in physical qubit order, that is, the order
+of the qubits in the outer-most circuit.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>PauliLindbladMap</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.PauliLindbladMap)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

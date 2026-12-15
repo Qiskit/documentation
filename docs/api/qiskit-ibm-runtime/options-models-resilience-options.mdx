@@ -1,0 +1,156 @@
+---
+title: "qiskit_ibm_runtime.options_models.ResilienceOptions"
+---
+
+# qiskit_ibm_runtime.options_models.ResilienceOptions
+
+<ApiObject id="qiskit_ibm_runtime.options_models.ResilienceOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/resilience.py#L24-L69"><span className="property">pydantic model</span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options_models.</span><span className="sig-name descname">ResilienceOptions</span></ApiSignature>
+
+Bases: `BaseOptionsModel`
+
+Resilience options for V2 Estimator.
+
+<ApiFields>
+
+<dt>Config</dt>
+
+<dd>
+
+- **validate_assignment**: <em>bool = True</em>
+- **extra**: <em>str = forbid</em>
+
+</dd>
+
+</ApiFields>
+
+## layer_noise_model
+
+<ApiObject id="qiskit_ibm_runtime.options_models.ResilienceOptions.layer_noise_model">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ResilienceOptions.</span><span className="sig-name descname">layer_noise_model</span><span className="property"><span className="p">:</span> list<span className="p">[</span>LayerNoiseModel<span className="p">]</span> <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+Noise model specified by a collection of instructions and the noise that affects them.
+
+</ApiObject>
+
+## measure_mitigation
+
+<ApiObject id="qiskit_ibm_runtime.options_models.ResilienceOptions.measure_mitigation">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ResilienceOptions.</span><span className="sig-name descname">measure_mitigation</span><span className="property"><span className="p">:</span> bool <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+Whether to enable measurement error mitigation method.
+
+If you enable measurement mitigation, you can fine-tune its noise learning by using
+[`measure_noise_learning`](#qiskit_ibm_runtime.options_models.ResilienceOptions.measure_noise_learning). See [`MeasureNoiseLearningOptions`](/docs/api/qiskit-ibm-runtime/options-models-measure-noise-learning-options#qiskit_ibm_runtime.options_models.MeasureNoiseLearningOptions) for all measurement
+mitigation noise learning options.
+
+If `measure_mitigation` is `None`, it is determined by the according to the resilience
+level: it is `False` for resilience level `0`, and `True` for resilience levels `1` and
+`2`.
+
+</ApiObject>
+
+## measure_noise_learning
+
+<ApiObject id="qiskit_ibm_runtime.options_models.ResilienceOptions.measure_noise_learning">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ResilienceOptions.</span><span className="sig-name descname">measure_noise_learning</span><span className="property"><span className="p">:</span> [MeasureNoiseLearningOptions](/docs/api/qiskit-ibm-runtime/options-models-measure-noise-learning-options#qiskit_ibm_runtime.options_models.MeasureNoiseLearningOptions)</span> <span className="property"><span className="p">=</span> MeasureNoiseLearningOptions(num_randomizations='auto')</span></ApiSignature>
+
+Additional measurement noise learning options.
+
+</ApiObject>
+
+## pec
+
+<ApiObject id="qiskit_ibm_runtime.options_models.ResilienceOptions.pec">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ResilienceOptions.</span><span className="sig-name descname">pec</span><span className="property"><span className="p">:</span> [PecOptions](/docs/api/qiskit-ibm-runtime/options-models-pec-options#qiskit_ibm_runtime.options_models.PecOptions)</span> <span className="property"><span className="p">=</span> PecOptions(max_overhead=100, noise_gain='auto')</span></ApiSignature>
+
+Additional probabalistic error cancellation mitigation options.
+
+</ApiObject>
+
+## pec_mitigation
+
+<ApiObject id="qiskit_ibm_runtime.options_models.ResilienceOptions.pec_mitigation">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ResilienceOptions.</span><span className="sig-name descname">pec_mitigation</span><span className="property"><span className="p">:</span> bool</span> <span className="property"><span className="p">=</span> False</span></ApiSignature>
+
+Whether to turn on Probabilistic Error Cancellation error mitigation method.
+
+If you enable PEC, you can fine-tune its options by using [`pec`](#qiskit_ibm_runtime.options_models.ResilienceOptions.pec). See
+[`PecOptions`](/docs/api/qiskit-ibm-runtime/options-models-pec-options#qiskit_ibm_runtime.options_models.PecOptions) for additional PEC-related options.
+
+You must also provide a noise model via `noise_model` when enabling PEC.
+
+</ApiObject>
+
+## zne
+
+<ApiObject id="qiskit_ibm_runtime.options_models.ResilienceOptions.zne">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ResilienceOptions.</span><span className="sig-name descname">zne</span><span className="property"><span className="p">:</span> [ZneOptions](/docs/api/qiskit-ibm-runtime/options-models-zne-options#qiskit_ibm_runtime.options_models.ZneOptions)</span> <span className="property"><span className="p">=</span> ZneOptions(amplifier='gate_folding', noise_factors='auto', extrapolator=('exponential', 'linear'), extrapolated_noise_factors='auto')</span></ApiSignature>
+
+Additional zero noise extrapolation mitigation options.
+
+</ApiObject>
+
+## zne_mitigation
+
+<ApiObject id="qiskit_ibm_runtime.options_models.ResilienceOptions.zne_mitigation">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">ResilienceOptions.</span><span className="sig-name descname">zne_mitigation</span><span className="property"><span className="p">:</span> bool <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+Whether to turn on Zero-Noise Extrapolation error mitigation method.
+
+If you enable ZNE, you can fine-tune its options by using [`zne`](#qiskit_ibm_runtime.options_models.ResilienceOptions.zne). See
+[`ZneOptions`](/docs/api/qiskit-ibm-runtime/options-models-zne-options#qiskit_ibm_runtime.options_models.ZneOptions) for additional ZNE related options.
+
+If `zne_mitigation` is left as `None`, it inherits the default for the configured
+[`resilience_level`](/docs/api/qiskit-ibm-runtime/options-models-estimator-options#qiskit_ibm_runtime.options_models.EstimatorOptions.resilience_level): `False`
+for resilience levels `0` and `1`, and `True` for resilience level `2`.
+
+</ApiObject>
+
+## update
+
+<ApiObject id="qiskit_ibm_runtime.options_models.ResilienceOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/base.py#L43-L51"><span className="sig-prename descclassname">ResilienceOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

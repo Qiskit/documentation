@@ -1,0 +1,1042 @@
+---
+title: "RuntimeJobV2"
+---
+
+# RuntimeJobV2
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L70-L597"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.</span><span className="sig-name descname">RuntimeJobV2</span>(<span className="sig-params"><span className="n">backend</span>,<br /><span className="n">api_client</span>,<br /><span className="n">job_id</span>,<br /><span className="n">program_id</span>,<br /><span className="n">service</span>,<br /><span className="n">creation_date</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">result_decoder</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">image</span><span className="o">=</span><span className="default_value">''</span>,<br /><span className="n">session_id</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">tags</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">version</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">private</span><span className="o">=</span><span className="default_value">False</span></span>)</ApiSignature>
+
+Bases: [`BasePrimitiveJob`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.primitives.BasePrimitiveJob)[[`PrimitiveResult`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.primitives.PrimitiveResult), `Literal`[‘INITIALIZING’, ‘QUEUED’, ‘RUNNING’, ‘CANCELLED’, ‘DONE’, ‘ERROR’]]
+
+Representation of a IBM Quantum Compute (formerly Qiskit Runtime) V2 primitive execution.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **backend**: <em>Backend</em>
+
+  The backend instance used to run this job.
+* **api_client**: <em>RuntimeClient</em>
+
+  Object for connecting to the server.
+* **job_id**: <em>str</em>
+
+  Job ID.
+* **program_id**: <em>str</em>
+
+  ID of the program this job is for.
+* **creation_date**: <em>str</em> <em>|</em> <em>None</em>
+
+  Job creation date, in UTC.
+* **result_decoder**: <em>type</em><em>[</em><em>ResultDecoder</em><em>]</em> <em>|</em> <em>Sequence</em><em>[</em><em>type</em><em>[</em><em>ResultDecoder</em><em>]</em><em>]</em> <em>|</em> <em>None</em>
+
+  A `ResultDecoder` subclass used to decode job results, or a list
+  of such subclasses. If more than one decoder is specified, they will be called in
+  chain, with the output of the `n-th` decoder as the input of the `n+1-th`
+  decoder. If not specified, the default `ResultDecoder` is used.
+* **image**: <em>str</em> <em>|</em> <em>None</em>
+
+  IBM Quantum Compute image used for this job: image_name:tag.
+* **service**: [<em>QiskitRuntimeService</em>](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService)
+
+  IBM Quantum Compute service.
+* **session_id**: <em>str</em> <em>|</em> <em>None</em>
+
+  Job ID of the first job in a IBM Quantum Compute session.
+* **tags**: <em>list</em> <em>|</em> <em>None</em>
+
+  Tags assigned to the job.
+* **version**: <em>int</em> <em>|</em> <em>None</em>
+
+  Primitive version.
+* **private**: <em>bool</em> <em>|</em> <em>None</em>
+
+  Marks job as private.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+Initializes the primitive job.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **job_id**: <em>str</em>
+
+  A unique id in the context of the primitive used to run the job.
+* **kwargs**
+
+  Any key value metadata to associate with this job.
+* **backend**: <em>Backend</em>
+* **api_client**: <em>RuntimeClient</em>
+* **program_id**: <em>str</em>
+* **service**: [<em>QiskitRuntimeService</em>](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService)
+* **creation_date**: <em>str</em> <em>|</em> <em>None</em>
+* **result_decoder**: <em>type</em><em>[</em><em>ResultDecoder</em><em>]</em> <em>|</em> <em>Sequence</em><em>[</em><em>type</em><em>[</em><em>ResultDecoder</em><em>]</em><em>]</em> <em>|</em> <em>None</em>
+* **image**: <em>str</em> <em>|</em> <em>None</em>
+* **session_id**: <em>str</em> <em>|</em> <em>None</em>
+* **tags**: <em>list</em> <em>|</em> <em>None</em>
+* **version**: <em>int</em> <em>|</em> <em>None</em>
+* **private**: <em>bool</em> <em>|</em> <em>None</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### ERROR
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.ERROR">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">ERROR</span><span className="property"><span className="p">:</span> str <span className="p">|</span> RuntimeJobStatus</span> <span className="property"><span className="p">=</span> 'ERROR'</span></ApiSignature>
+
+</ApiObject>
+
+### JOB_FINAL_STATES
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.JOB_FINAL_STATES">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">JOB_FINAL_STATES</span><span className="property"><span className="p">:</span> tuple<span className="p">[</span>JobStatus<span className="p">,</span> <span className="p">...</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> ('DONE', 'CANCELLED', 'ERROR')</span></ApiSignature>
+
+</ApiObject>
+
+### creation_date
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.creation_date">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">creation_date</span></ApiSignature>
+
+Job creation date in local time.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The job creation date as a datetime object, in local time, or
+`None` if creation date is not available.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### image
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.image">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">image</span></ApiSignature>
+
+Return the IBM Quantum Compute image used for the job.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The IBM Quantum Compute image `image_name:tag` or `""` if the default image is used.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### inputs
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.inputs">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">inputs</span></ApiSignature>
+
+Job input parameters.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Input parameters used in this job.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### instance
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.instance">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">instance</span></ApiSignature>
+
+Return the IBM Cloud instance CRN.
+
+</ApiObject>
+
+### primitive_id
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.primitive_id">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">primitive_id</span></ApiSignature>
+
+Primitive name.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Primitive this job is for.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### private
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.private">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">private</span></ApiSignature>
+
+Returns a boolean indicating whether or not the job is private.
+
+</ApiObject>
+
+### session_id
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.session_id">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">session_id</span></ApiSignature>
+
+Session ID.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Session ID. None if the backend is a simulator.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### tags
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.tags">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">tags</span></ApiSignature>
+
+Job tags.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Tags assigned to the job that can be used for filtering.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### usage_estimation
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.usage_estimation">
+
+<ApiSignature><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">usage_estimation</span></ApiSignature>
+
+Return the usage estimation information for this job.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+`quantum_seconds` which is the estimated system execution time
+of the job in seconds. Quantum time represents the time that
+the system is dedicated to processing your job.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## Methods
+
+### backend
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.backend">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L472-L486"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">backend</span>(<span className="n">timeout</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Return the backend where this job was executed. Retrieve data again if backend is None.
+
+<ApiFields>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMRuntimeError**
+
+  If a network error occurred.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **timeout**: <em>float</em> <em>|</em> <em>None</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* Backend | None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### cancel
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.cancel">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L370-L383"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">cancel</span>()</ApiSignature>
+
+Cancel the job.
+
+<ApiFields>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **RuntimeInvalidStateError**
+
+  If the job is in a state that cannot be cancelled.
+* **IBMRuntimeError**
+
+  If unable to cancel job.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### cancelled
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.cancelled">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L244-L246"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">cancelled</span>()</ApiSignature>
+
+Return whether the job has been cancelled.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### done
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.done">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L248-L250"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">done</span>()</ApiSignature>
+
+Return whether the job has successfully run.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### error_message
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.error_message">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L303-L310"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">error_message</span>()</ApiSignature>
+
+Returns the reason if the job failed.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Error message string or `None`.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* str | None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### errored
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.errored">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L252-L254"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">errored</span>()</ApiSignature>
+
+Return whether the job has failed.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### in_final_state
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.in_final_state">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L256-L258"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">in_final_state</span>()</ApiSignature>
+
+Return whether the job is in a final job state such as `DONE` or `ERROR`.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### job_id
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.job_id">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L138-L140"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">job_id</span>()</ApiSignature>
+
+Return a unique id identifying the job.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* str
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### logs
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.logs">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L434-L453"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">logs</span>()</ApiSignature>
+
+Return job logs.
+
+<Admonition type="note" title="Note">
+
+Job logs are only available after the job finishes.
+
+</Admonition>
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Job logs, including standard output and error.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMRuntimeError**
+
+  If a network error occurred.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* str
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### metrics
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.metrics">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L416-L432"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">metrics</span>()</ApiSignature>
+
+Return job metrics.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+* `timestamps`: Timestamps of when the job was created, started running, and finished.
+* <dl>
+
+  <dt>`usage`: Details regarding job usage, the measurement of the amount of</dt>
+
+  <dd>
+
+  time the QPU is locked for your workload.
+
+  </dd>
+
+  </dl>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* A dictionary with job metrics including but not limited to the following
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMRuntimeError**
+
+  If a network error occurred.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### properties
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.properties">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L455-L470"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">properties</span>(<span className="n">refresh</span><span className="o">=</span><span className="default_value">False</span>)</ApiSignature>
+
+Return the backend properties for this job.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **refresh**: <em>bool</em>
+
+  If `True`, re-query the server for the backend properties.
+  Otherwise, return a cached version.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The backend properties used for this job, at the time the job started running,
+or `None` if properties are not available.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [BackendProperties](/docs/api/qiskit-ibm-runtime/models-backend-properties#qiskit_ibm_runtime.models.BackendProperties) | None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### result
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.result">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L312-L368"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">result</span>(<span className="n">timeout</span><span className="o">=</span><span className="default_value">None</span>, <span className="n">decoder</span><span className="o">=</span><span className="default_value">None</span>, <span className="n">poll_interval</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Return the results of the job.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **timeout**: <em>float</em> <em>|</em> <em>None</em>
+
+  Number of seconds to wait for job.
+* **decoder**: <em>type</em><em>[</em><em>ResultDecoder</em><em>]</em> <em>|</em> <em>Sequence</em><em>[</em><em>type</em><em>[</em><em>ResultDecoder</em><em>]</em><em>]</em> <em>|</em> <em>None</em>
+
+  A `ResultDecoder` subclass used to decode job results, or a list
+  of such subclasses. If more than one decoder is specified, they will be called in
+  chain, with the output of the `n-th` decoder as the input of the `n+1-th`
+  decoder.
+* **poll_interval**: <em>float</em> <em>|</em> <em>None</em>
+
+  Number of seconds to wait between successive queries of the job’s status.
+  of the job.
+  * For non-session jobs, the default is `500ms`, and the floor value is `100ms`.
+  * For session jobs, the default and the floor value are `100ms`.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+IBM Quantum Compute job result (post-processed if applicable).
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **RuntimeJobFailureError**
+
+  If the job failed.
+* **RuntimeJobMaxTimeoutError**
+
+  If the job does not complete within given timeout.
+* **RuntimeInvalidStateError**
+
+  If the job was cancelled, and attempting to retrieve result.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### running
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.running">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L260-L262"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">running</span>()</ApiSignature>
+
+Return whether the job is actively running.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### status
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.status">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L235-L242"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">status</span>()</ApiSignature>
+
+Return the status of the job.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Status of this job.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* <em>Literal</em>[‘INITIALIZING’, ‘QUEUED’, ‘RUNNING’, ‘CANCELLED’, ‘DONE’, ‘ERROR’]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### update_tags
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.update_tags">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L488-L515"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">update_tags</span>(<span className="n">new_tags</span>)</ApiSignature>
+
+Update the tags associated with this job.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **new_tags**: <em>list</em><em>[</em><em>str</em><em>]</em>
+
+  New tags to assign to the job.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The new tags associated with this job.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMApiError**
+
+  If an unexpected error occurred when communicating
+      with the server or updating the job tags.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* list[str]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### usage
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.usage">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L385-L414"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">usage</span>(<span className="n">partial</span><span className="o">=</span><span className="default_value">False</span>, <span className="n">resource_units</span><span className="o">=</span><span className="default_value">False</span>)</ApiSignature>
+
+Return job usage in resource units or seconds.
+
+By default, the job usage returned is `0` until the usage calculation is
+completed. Accumulated intermediate usage can be returned by the method by using the
+`partial` flag.
+
+<Admonition type="note" title="Note">
+
+When using `partial`, note that is not guaranteed that the final usage is returned as
+soon as the job is completed. It is recommended to invoke the method with
+`partial=False` for guarantees that the usage returned is final, or to use the
+[`metrics()`](#qiskit_ibm_runtime.RuntimeJobV2.metrics) method for details on the completion status.
+
+</Admonition>
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **partial**: <em>bool</em>
+
+  if `True`, return the accumulated intermediate usage thus far until final
+  usage is reached.
+* **resource_units**: <em>bool</em>
+
+  If `True`, return usage in resource units instead of seconds.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* float
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### wait_for_final_state
+
+<ApiObject id="qiskit_ibm_runtime.RuntimeJobV2.wait_for_final_state">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/runtime_job_v2.py#L264-L301"><span className="sig-prename descclassname">RuntimeJobV2.</span><span className="sig-name descname">wait_for_final_state</span>(<span className="n">timeout</span><span className="o">=</span><span className="default_value">None</span>, <span className="n">poll_interval</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Poll for the job status from the API until the status is in a final state.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **timeout**: <em>float</em> <em>|</em> <em>None</em>
+
+  Seconds to wait for the job. If `None`, wait indefinitely.
+* **poll_interval**: <em>float</em> <em>|</em> <em>None</em>
+
+  Number of seconds to wait between querying the service for the status
+  of the job.
+  * For non-session jobs, the default is `500ms`, and the floor value is `100ms`.
+  * For session jobs, the default and the floor value is `100ms`.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **RuntimeJobTimeoutError**
+
+  If the job does not complete within given timeout.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

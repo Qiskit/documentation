@@ -1,0 +1,249 @@
+---
+title: "QuantumProgram"
+---
+
+# QuantumProgram
+
+<ApiObject id="qiskit_ibm_runtime.quantum_program.QuantumProgram">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/quantum_program/quantum_program.py#L34-L102"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.quantum_program.</span><span className="sig-name descname">QuantumProgram</span>(<span className="sig-params"><span className="n">shots</span>,<br /><span className="n">items</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">noise_maps</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">meas_level</span><span className="o">=</span><span className="default_value">'classified'</span>,<br /><span className="n">passthrough_data</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Bases: `QuantumProgram`
+
+A quantum runtime executable.
+
+A quantum program consists of a list of ordered elements, each of which contains a single
+circuit and an array of associated parameter values. Executing a quantum program will
+sample the outcome of each circuit for the specified number of `shots` for each set of
+circuit arguments provided.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **shots**: <em>int</em>
+
+  The number of shots for each circuit execution.
+* **items**: <em>Iterable</em><em>[</em>[<em>QuantumProgramItem</em>](/docs/api/qiskit-ibm-runtime/quantum-program-quantum-program-item#qiskit_ibm_runtime.quantum_program.QuantumProgramItem)<em>]</em> <em>|</em> <em>None</em>
+
+  Items that comprise the program.
+* **noise_maps**: <em>dict</em><em>[</em><em>str</em><em>,</em> <em>PauliLindbladMap</em><em>]</em> <em>|</em> <em>None</em>
+
+  Noise maps to use with samplex items.
+* **meas_level**: <em>Literal</em><em>[</em><em>'classified'</em><em>,</em> <em>'kerneled'</em><em>,</em> <em>'avg_kerneled'</em><em>,</em> <em>'both'</em><em>]</em>
+
+  The level at which to return all classical register measurement results. This
+  value sets the return type of all classical registers in all quantum program items and
+  determines whether the raw complex data from low-level measurement devices is
+  discriminated into bits or not. The supported values are
+  > * <dl>
+  > 
+  >   <dt>”classified”: Classical register data is returned as boolean arrays with the</dt>
+  > 
+  >   <dd>
+  > 
+  >   intrinsic shape `(num_shots, creg_size)`.
+  > 
+  >   </dd>
+  > 
+  >   </dl>
+  > * <dl>
+  > 
+  >   <dt>”kerneled”: Classical register data is returned as a complex array with the</dt>
+  > 
+  >   <dd>
+  > 
+  >   intrinsic shape `(num_shots, creg_size)`, where each entry represents an IQ
+  >   data point (resulting from kerneling the measurement trace) in arbitrary units.
+  > 
+  >   </dd>
+  > 
+  >   </dl>
+  > * <dl>
+  > 
+  >   <dt>”avg_kerneled”: Classical register data is returned as a complex array with the</dt>
+  > 
+  >   <dd>
+  > 
+  >   intrinsic shape `(creg_size,)`, where data is equivalent to “kerneled” except
+  >   additionally averaged over shots.
+  > 
+  >   </dd>
+  > 
+  >   </dl>
+* **passthrough_data**: <em>DataTree</em> <em>|</em> <em>None</em>
+
+  Arbitrary nested data passed through execution without modification.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Methods
+
+### append_circuit_item
+
+<ApiObject id="qiskit_ibm_runtime.quantum_program.QuantumProgram.append_circuit_item">
+
+<ApiSignature><span className="sig-prename descclassname">QuantumProgram.</span><span className="sig-name descname">append_circuit_item</span>(<span className="sig-params"><span className="n">circuit</span>,<br /><span className="n">circuit_arguments</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="keyword-only-separator o"><DefinitionTooltip definition="Keyword-only parameters separator (PEP 3102)">\*</DefinitionTooltip></span>,<br /><span className="n">chunk_size</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Append a new [`CircuitItem`](/docs/api/qiskit-ibm-runtime/quantum-program-circuit-item#qiskit_ibm_runtime.quantum_program.CircuitItem) to this program.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **circuit**: [<em>QuantumCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)
+
+  The circuit of this item.
+* **circuit_arguments**: [<em>ndarray</em>](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray) <em>|</em> <em>None</em>
+
+  A real-valued array of parameter values for the circuit. The last
+  axis is intrinsic with size equal to the number of circuit parameters. Leading
+  axes are extrinsic and define the sweep grid.
+* **chunk_size**: <em>int</em> <em>|</em> <em>None</em>
+
+  The maximum number of bound circuits in each shot loop execution, or
+  `None` to use a server-side heuristic to optimize speed. When not executing
+  in a session, the server-side heuristic is always used and this value is ignored.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### append_samplex_item
+
+<ApiObject id="qiskit_ibm_runtime.quantum_program.QuantumProgram.append_samplex_item">
+
+<ApiSignature><span className="sig-prename descclassname">QuantumProgram.</span><span className="sig-name descname">append_samplex_item</span>(<span className="sig-params"><span className="n">circuit</span>,<br /><span className="n">samplex</span>,<br /><span className="n">samplex_arguments</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="keyword-only-separator o"><DefinitionTooltip definition="Keyword-only parameters separator (PEP 3102)">\*</DefinitionTooltip></span>,<br /><span className="n">shape</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">chunk_size</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Append a new [`SamplexItem`](/docs/api/qiskit-ibm-runtime/quantum-program-samplex-item#qiskit_ibm_runtime.quantum_program.SamplexItem) to this program.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **circuit**: [<em>QuantumCircuit</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit)
+
+  The circuit of this item.
+* **samplex**: <em>Samplex</em>
+
+  A samplex to draw random parameters for the circuit.
+* **samplex_arguments**: <em>dict</em><em>[</em><em>str</em><em>,</em> <em>Any</em><em>]</em> <em>|</em> <em>None</em>
+
+  A map from argument names to argument values for the samplex. Each
+  argument array has intrinsic axes determined by its type (e.g., `parameter_values`
+  has intrinsic shape `(n,)` for `n` parameters). The extrinsic shapes of all
+  arguments are broadcasted together.
+* **shape**: <em>tuple</em><em>[</em><em>int</em><em>,</em> <em>...</em><em>]</em> <em>|</em> <em>None</em>
+
+  A shape that the item’s extrinsic shape must be broadcastable to. Axes where
+  `shape` exceeds the shape implicit in `samplex_arguments` enumerate independent
+  randomizations.
+* **chunk_size**: <em>int</em> <em>|</em> <em>None</em>
+
+  The maximum number of bound circuits in each shot loop execution, or
+  `None` to use a server-side heuristic to optimize speed. When not executing
+  in a session, the server-side heuristic is always used and this value is ignored.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### from_
+
+<ApiObject id="qiskit_ibm_runtime.quantum_program.QuantumProgram.from_">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/quantum_program/quantum_program.py#L63-L81"><span className="property"><span className="k">classmethod</span></span> <span className="sig-prename descclassname">QuantumProgram.</span><span className="sig-name descname">from_</span>(<span className="n">program</span>)</ApiSignature>
+
+Convert a samplomatic `QuantumProgram` to a runtime [`QuantumProgram`](#qiskit_ibm_runtime.quantum_program.QuantumProgram).
+
+A new [`QuantumProgram`](#qiskit_ibm_runtime.quantum_program.QuantumProgram) is constructed sharing the data of the input program.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **program**: <em>SamplomaticQuantumProgram</em>
+
+  A `QuantumProgram` to convert.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A new [`QuantumProgram`](#qiskit_ibm_runtime.quantum_program.QuantumProgram) instance sharing the data of `program`.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* Self
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

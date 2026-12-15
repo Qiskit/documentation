@@ -1,0 +1,256 @@
+---
+title: "EstimatorOptions"
+---
+
+# EstimatorOptions
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/estimator_options.py#L27-L117"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options.</span><span className="sig-name descname">EstimatorOptions</span>(<span className="sig-params"><span className="n">\_VERSION=2</span>,<br /><span className="n">max_execution_time=Unset</span>,<br /><span className="n">environment=\<factory></span>,<br /><span className="n">simulator=\<factory></span>,<br /><span className="n">default_precision=Unset</span>,<br /><span className="n">default_shots=Unset</span>,<br /><span className="n">resilience_level=Unset</span>,<br /><span className="n">seed_estimator=Unset</span>,<br /><span className="n">dynamical_decoupling=\<factory></span>,<br /><span className="n">resilience=\<factory></span>,<br /><span className="n">execution=\<factory></span>,<br /><span className="n">twirling=\<factory></span>,<br /><span className="n">experimental=Unset</span></span>)</ApiSignature>
+
+Bases: `OptionsV2`
+
+Options for V2 Estimator.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **\_VERSION**: <em>int</em>
+* **max_execution_time**: <em>UnsetType</em> <em>|</em> <em>int</em>
+* **environment**: [<em>EnvironmentOptions</em>](/docs/api/qiskit-ibm-runtime/options-environment-options#qiskit_ibm_runtime.options.EnvironmentOptions) <em>|</em> <em>Dict</em>
+* **simulator**: [<em>SimulatorOptions</em>](/docs/api/qiskit-ibm-runtime/options-simulator-options#qiskit_ibm_runtime.options.SimulatorOptions) <em>|</em> <em>Dict</em>
+* **default_precision**: <em>UnsetType</em> <em>|</em> <em>float</em>
+* **default_shots**: <em>UnsetType</em> <em>|</em> <em>int</em> <em>|</em> <em>None</em>
+* **resilience_level**: <em>UnsetType</em> <em>|</em> <em>int</em>
+* **seed_estimator**: <em>UnsetType</em> <em>|</em> <em>int</em>
+* **dynamical_decoupling**: [<em>DynamicalDecouplingOptions</em>](/docs/api/qiskit-ibm-runtime/options-dynamical-decoupling-options#qiskit_ibm_runtime.options.DynamicalDecouplingOptions) <em>|</em> <em>Dict</em>
+* **resilience**: [<em>ResilienceOptionsV2</em>](/docs/api/qiskit-ibm-runtime/options-resilience-options-v2#qiskit_ibm_runtime.options.ResilienceOptionsV2) <em>|</em> <em>Dict</em>
+* **execution**: [<em>ExecutionOptionsV2</em>](/docs/api/qiskit-ibm-runtime/options-execution-options-v2#qiskit_ibm_runtime.options.ExecutionOptionsV2) <em>|</em> <em>Dict</em>
+* **twirling**: [<em>TwirlingOptions</em>](/docs/api/qiskit-ibm-runtime/options-twirling-options#qiskit_ibm_runtime.options.TwirlingOptions) <em>|</em> <em>Dict</em>
+* **experimental**: <em>UnsetType</em> <em>|</em> <em>dict</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### default_precision
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.default_precision">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">default_precision</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> float</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The default precision to use for any PUB or `run()` call that does not specify one.
+
+Each Estimator PUB can specify its own precision. If the `run()` method
+is given a precision, then that value is used for all PUBs in the `run()`
+call that do not specify their own.
+
+Default: 0.015625 (1 / sqrt(4096)).
+
+</ApiObject>
+
+### default_shots
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.default_shots">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">default_shots</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> int <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The total number of shots to use per circuit per configuration.
+
+<Admonition type="note" title="Note">
+
+If set, this value overrides [`default_precision`](#qiskit_ibm_runtime.options.EstimatorOptions.default_precision).
+
+</Admonition>
+
+A configuration is a combination of a specific parameter value binding set and a
+physical measurement basis. A physical measurement basis groups together some
+collection of qubit-wise commuting observables for some specific circuit/parameter
+value set to create a single measurement with basis rotations that is inserted into
+hardware executions.
+
+If twirling is enabled, the value of this option will be divided over circuit
+randomizations, with a smaller number of shots per randomization. See the
+[`twirling`](#qiskit_ibm_runtime.options.EstimatorOptions.twirling) options.
+
+Default: `None`.
+
+</ApiObject>
+
+### dynamical_decoupling
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.dynamical_decoupling">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">dynamical_decoupling</span><span className="property"><span className="p">:</span> [DynamicalDecouplingOptions](/docs/api/qiskit-ibm-runtime/options-dynamical-decoupling-options#qiskit_ibm_runtime.options.DynamicalDecouplingOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=DynamicalDecouplingOptions)</span></ApiSignature>
+
+Suboptions for dynamical decoupling.
+
+See [`DynamicalDecouplingOptions`](/docs/api/qiskit-ibm-runtime/options-dynamical-decoupling-options#qiskit_ibm_runtime.options.DynamicalDecouplingOptions) for all available options.
+
+</ApiObject>
+
+### environment
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.environment">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">environment</span><span className="property"><span className="p">:</span> [EnvironmentOptions](/docs/api/qiskit-ibm-runtime/options-environment-options#qiskit_ibm_runtime.options.EnvironmentOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=EnvironmentOptions)</span></ApiSignature>
+
+</ApiObject>
+
+### execution
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.execution">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">execution</span><span className="property"><span className="p">:</span> [ExecutionOptionsV2](/docs/api/qiskit-ibm-runtime/options-execution-options-v2#qiskit_ibm_runtime.options.ExecutionOptionsV2) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=ExecutionOptionsV2)</span></ApiSignature>
+
+Execution time options. See [`ExecutionOptionsV2`](/docs/api/qiskit-ibm-runtime/options-execution-options-v2#qiskit_ibm_runtime.options.ExecutionOptionsV2) for all available options.
+
+</ApiObject>
+
+### experimental
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.experimental">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">experimental</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> dict</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Experimental options.
+
+These options are subject to change without notification, and stability is not guaranteed.
+
+</ApiObject>
+
+### max_execution_time
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.max_execution_time">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">max_execution_time</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> int</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+</ApiObject>
+
+### resilience
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.resilience">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">resilience</span><span className="property"><span className="p">:</span> [ResilienceOptionsV2](/docs/api/qiskit-ibm-runtime/options-resilience-options-v2#qiskit_ibm_runtime.options.ResilienceOptionsV2) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=ResilienceOptionsV2)</span></ApiSignature>
+
+Advanced resilience options to fine-tune the resilience strategy.
+
+See [`ResilienceOptionsV2`](/docs/api/qiskit-ibm-runtime/options-resilience-options-v2#qiskit_ibm_runtime.options.ResilienceOptionsV2) for all available options.
+
+</ApiObject>
+
+### resilience_level
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.resilience_level">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">resilience_level</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> int</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+How much resilience to build against errors.
+
+Higher levels generate more accurate results,
+at the expense of longer processing times.
+
+* 0: No mitigation.
+* 1: Minimal mitigation costs. Mitigate error associated with readout errors.
+* <dl>
+
+  <dt>2: Medium mitigation costs. Typically reduces bias in estimators but</dt>
+
+  <dd>
+
+  is not guaranteed to be zero bias.
+
+  </dd>
+
+  </dl>
+
+Refer to the
+[Configure error mitigation for Qiskit Runtime](https://quantum.cloud.ibm.com/docs/guides/configure-error-mitigation) guide
+for more information about the error mitigation methods used at each level.
+
+Default: 1.
+
+</ApiObject>
+
+### seed_estimator
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.seed_estimator">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">seed_estimator</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> int</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Seed used to control sampling.
+
+Default: `None`.
+
+</ApiObject>
+
+### simulator
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.simulator">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">simulator</span><span className="property"><span className="p">:</span> [SimulatorOptions](/docs/api/qiskit-ibm-runtime/options-simulator-options#qiskit_ibm_runtime.options.SimulatorOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=SimulatorOptions)</span></ApiSignature>
+
+</ApiObject>
+
+### twirling
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.twirling">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">twirling</span><span className="property"><span className="p">:</span> [TwirlingOptions](/docs/api/qiskit-ibm-runtime/options-twirling-options#qiskit_ibm_runtime.options.TwirlingOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=TwirlingOptions)</span></ApiSignature>
+
+Pauli twirling options.
+
+See [`TwirlingOptions`](/docs/api/qiskit-ibm-runtime/options-twirling-options#qiskit_ibm_runtime.options.TwirlingOptions) for all available options.
+
+</ApiObject>
+
+## Methods
+
+### update
+
+<ApiObject id="qiskit_ibm_runtime.options.EstimatorOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/options.py#L147-L156"><span className="sig-prename descclassname">EstimatorOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

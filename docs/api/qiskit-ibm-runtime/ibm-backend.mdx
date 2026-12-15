@@ -1,0 +1,1101 @@
+---
+title: "IBMBackend"
+---
+
+# IBMBackend
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L47-L512"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.</span><span className="sig-name descname">IBMBackend</span>(<span className="sig-params"><span className="n">configuration</span>,<br /><span className="n">service</span>,<br /><span className="n">api_client</span>,<br /><span className="n">instance</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">calibration_id</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">physical_qubits</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">is_mock</span><span className="o">=</span><span className="default_value">False</span></span>)</ApiSignature>
+
+Bases: [`BackendV2`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.BackendV2)
+
+Backend class interfacing with an IBM Quantum Compute (formerly Qiskit Runtime) backend.
+
+<Admonition type="note" title="Note">
+
+* You should not instantiate the `IBMBackend` class directly. Instead, use
+  the methods provided by an [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) instance to retrieve and handle
+  backends.
+
+</Admonition>
+
+This class represents an IBM Quantum Compute backend. Its attributes
+and methods provide information about the backend. For example, the [`status()`](#qiskit_ibm_runtime.IBMBackend.status) method
+returns a `BackendStatus` instance.
+The instance contains the `operational` and `pending_jobs` attributes, which state whether
+the backend is operational and also the number of jobs in the server queue for the backend,
+respectively:
+
+```python
+status = backend.status()
+is_operational = status.operational
+jobs_in_queue = status.pending_jobs
+```
+
+Here is list of attributes available on the `IBMBackend` class:
+
+> * name: backend name.
+> * backend_version: backend version in the form X.Y.Z.
+> * num_qubits: number of qubits.
+> * target: A [`qiskit.transpiler.Target`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.Target) object for the backend.
+> * basis_gates: list of basis gates names on the backend.
+> * gates: list of basis gates on the backend.
+> * local: backend is local or remote.
+> * simulator: backend is a simulator.
+> * conditional: backend supports conditional operations.
+> * open_pulse: backend supports open pulse.
+> * memory: backend supports memory.
+> * coupling_map (list): The coupling map for the device
+> * supported_instructions (List[str]): Instructions supported by the backend.
+> * dynamic_reprate_enabled (bool): whether delay between primitives can be set dynamically
+>   (ie via `rep_delay`). Defaults to False.
+> * rep_delay_range (List[float]): 2d list defining supported range of repetition
+>   delays for backend in seconds. First entry is lower end of the range, second entry is
+>   higher end of the range. Optional, but will be specified when
+>   `dynamic_reprate_enabled=True`.
+> * default_rep_delay (float): Value of `rep_delay` in seconds if not specified by user and
+>   `dynamic_reprate_enabled=True`.
+> * n_uchannels: Number of u-channels.
+> * u_channel_lo: U-channel relationship on device los.
+> * meas_levels: Supported measurement levels.
+> * qubit_lo_range: Qubit lo ranges for each qubit with form (min, max) in GHz.
+> * meas_lo_range: Measurement lo ranges for each qubit with form (min, max) in GHz.
+> * dt: Qubit drive channel timestep in nanoseconds.
+> * dtm: Measurement drive channel timestep in nanoseconds.
+> * rep_times: Supported repetition times (program execution time) for backend in μs.
+> * meas_kernels: Supported measurement kernels.
+> * discriminators: Supported discriminators.
+> * hamiltonian: An optional dictionary with fields characterizing the system hamiltonian.
+> * channel_bandwidth (list): Bandwidth of all channels
+>   (qubit, measurement, and U)
+> * acquisition_latency (list): Array of dimension
+>   n_qubits x n_registers. Latency (in units of dt) to write a
+>   measurement result from qubit n into register slot m.
+> * conditional_latency (list): Array of dimension n_channels
+>   [d->u->m] x n_registers. Latency (in units of dt) to do a
+>   conditional operation on channel n from register slot m
+> * meas_map (list): Grouping of measurement which are multiplexed
+> * sample_name (str): Sample name for the backend
+> * n_registers (int): Number of register slots available for feedback
+>   (if conditional is True)
+> * register_map (list): An array of dimension n_qubits X
+>   n_registers that specifies whether a qubit can store a
+>   measurement in a certain register slot.
+> * configurable (bool): True if the backend is configurable, if the
+>   backend is a simulator
+> * credits_required (bool): True if backend requires credits to run a
+>   job.
+> * online_date (datetime): The date that the device went online
+> * display_name (str): Alternate name field for the backend
+> * description (str): A description for the backend
+> * tags (list): A list of string tags to describe the backend
+> * version: version of `Backend` class (Ex: 1, 2)
+> * channels: An optional dictionary containing information of each channel – their
+>   purpose, type, and qubits operated on.
+> * parametric_pulses (list): A list of pulse shapes which are supported on the backend.
+>   For example: `['gaussian', 'constant']`
+> * processor_type (dict): Processor type for this backend. A dictionary of the
+>   form `{"family": <str>, "revision": <str>, segment: <str>}` such as
+>   `{"family": "Canary", "revision": "1.0", segment: "A"}`.
+>   > * family: Processor family of this backend.
+>   > * revision: Revision version of this processor.
+>   > * segment: Segment this processor belongs to within a larger chip.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **configuration**: [<em>QasmBackendConfiguration</em>](/docs/api/qiskit-ibm-runtime/models-qasm-backend-configuration#qiskit_ibm_runtime.models.QasmBackendConfiguration)
+
+  Backend configuration.
+* **service**: [<em>QiskitRuntimeService</em>](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService)
+
+  Instance of QiskitRuntimeService.
+* **api_client**: <em>RuntimeClient</em>
+
+  IBM client used to communicate with the server.
+* **instance**: <em>str</em> <em>|</em> <em>None</em>
+
+  The service instance to use.
+* **calibration_id**: <em>str</em> <em>|</em> <em>None</em>
+
+  An optional calibration id to use for this backend
+* **physical_qubits**: <em>int</em> <em>|</em> <em>None</em>
+
+  The number of physical qubits of the backend.
+* **is_mock**: <em>bool</em>
+
+  `True` if the backend is a mock device.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+Initialize a BackendV2 based backend
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **provider**
+
+  An optional backwards reference to the provider
+  object that the backend is from
+* **name**
+
+  An optional name for the backend
+* **description**
+
+  An optional description of the backend
+* **online_date**
+
+  An optional datetime the backend was brought online
+* **backend_version**
+
+  An optional backend version string. This differs
+  from the [`version`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.BackendV2#version) attribute
+  as [`version`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.BackendV2#version) is for the
+  abstract `Backend` abstract interface
+  version of the object while `backend_version` is for
+  versioning the backend itself.
+* **fields**
+
+  kwargs for the values to use to override the default
+  options.
+* **configuration**: [<em>QasmBackendConfiguration</em>](/docs/api/qiskit-ibm-runtime/models-qasm-backend-configuration#qiskit_ibm_runtime.models.QasmBackendConfiguration)
+* **service**: [<em>QiskitRuntimeService</em>](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService)
+* **api_client**: <em>RuntimeClient</em>
+* **instance**: <em>str</em> <em>|</em> <em>None</em>
+* **calibration_id**: <em>str</em> <em>|</em> <em>None</em>
+* **physical_qubits**: <em>int</em> <em>|</em> <em>None</em>
+* **is_mock**: <em>bool</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **AttributeError**
+
+  If a field is specified that’s outside the backend’s
+      options
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### calibration_id
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.calibration_id">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">calibration_id</span></ApiSignature>
+
+The calibration id used for this backend.
+
+</ApiObject>
+
+### coupling_map
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.coupling_map">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">coupling_map</span></ApiSignature>
+
+Return the [`CouplingMap`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.CouplingMap) object
+
+</ApiObject>
+
+### dt
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.dt">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">dt</span></ApiSignature>
+
+Return the system time resolution of input signals
+
+This is required to be implemented if the backend supports Pulse
+scheduling.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The input signal timestep in seconds. If the backend doesn’t define `dt`, `None` will
+be returned.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### dtm
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.dtm">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">dtm</span></ApiSignature>
+
+Return the system time resolution of output signals.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The output signal timestep in seconds.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### id_warning_issued
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.id_warning_issued">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">id_warning_issued</span> <span className="property"><span className="p">=</span> False</span></ApiSignature>
+
+</ApiObject>
+
+### instruction_durations
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.instruction_durations">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">instruction_durations</span></ApiSignature>
+
+Return the [`InstructionDurations`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.InstructionDurations) object.
+
+</ApiObject>
+
+### instructions
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.instructions">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">instructions</span></ApiSignature>
+
+A list of Instruction tuples on the backend of the form `(instruction, (qubits))`
+
+</ApiObject>
+
+### is_mock
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.is_mock">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">is_mock</span></ApiSignature>
+
+Return whether the backend is a mock device.
+
+</ApiObject>
+
+### max_circuits
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.max_circuits">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">max_circuits</span></ApiSignature>
+
+Return the  maximum number of circuits that can be run in a single job.
+
+This property used to return the max_experiments value from the
+backend configuration but this value is no longer an accurate representation
+of backend circuit limits. New fields will be added to indicate new limits.
+
+</ApiObject>
+
+### meas_map
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.meas_map">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">meas_map</span></ApiSignature>
+
+Return the grouping of measurements which are multiplexed.
+
+This is required to be implemented if the backend supports Pulse
+scheduling.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The grouping of measurements which are multiplexed
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### num_qubits
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.num_qubits">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">num_qubits</span></ApiSignature>
+
+Return the number of qubits the backend has.
+
+</ApiObject>
+
+### operation_names
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.operation_names">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">operation_names</span></ApiSignature>
+
+A list of instruction names that the backend supports.
+
+</ApiObject>
+
+### operations
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.operations">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">operations</span></ApiSignature>
+
+A list of [`Instruction`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction) instances that the backend supports.
+
+</ApiObject>
+
+### options
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.options">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">options</span></ApiSignature>
+
+Return the options for the backend
+
+The options of a backend are the dynamic parameters defining
+how the backend is used. These are used to control the [`run()`](#qiskit_ibm_runtime.IBMBackend.run)
+method.
+
+</ApiObject>
+
+### physical_qubits
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.physical_qubits">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">physical_qubits</span></ApiSignature>
+
+Return the number of physical qubits the backend has.
+
+Return the number of physical qubits for the backend (programmable qubits, reset qubits,
+and couplers combined).
+
+</ApiObject>
+
+### provider
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.provider">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">provider</span></ApiSignature>
+
+Return the backend provider.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+the provider responsible for the backend.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* provider
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### service
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.service">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">service</span></ApiSignature>
+
+Return the `service` object.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+An instance of QiskitRuntimeService
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### target
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.target">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">target</span></ApiSignature>
+
+A [`qiskit.transpiler.Target`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.Target) object for the backend.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Target
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### version
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.version">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">version</span> <span className="property"><span className="p">=</span> 2</span></ApiSignature>
+
+</ApiObject>
+
+### name
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.name">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">name</span></ApiSignature>
+
+Name of the backend.
+
+</ApiObject>
+
+### description
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.description">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">description</span></ApiSignature>
+
+Optional human-readable description.
+
+</ApiObject>
+
+### online_date
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.online_date">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">online_date</span></ApiSignature>
+
+Date that the backend came online.
+
+</ApiObject>
+
+### backend_version
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.backend_version">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">backend_version</span></ApiSignature>
+
+Version of the backend being provided.  This is not the same as
+`BackendV2.version`, which is the version of the `Backend`
+abstract interface.
+
+</ApiObject>
+
+## Methods
+
+### \_\_call_\_
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.__call__">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L442-L445"><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">\_\_call_\_</span>()</ApiSignature>
+
+Return the backend instance when called as a function.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>IBMBackend</em>](#qiskit_ibm_runtime.IBMBackend)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### check_faulty
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.check_faulty">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L447-L479"><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">check_faulty</span>(<span className="n">circuit</span>)</ApiSignature>
+
+Check if the input circuit uses faulty qubits or edges.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **circuit**: <em>QuantumCircuit</em>
+
+  Circuit to check.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **ValueError**
+
+  If an instruction operating on a faulty qubit or edge is found.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### configuration
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.configuration">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L412-L437"><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">configuration</span>()</ApiSignature>
+
+Return the backend configuration.
+
+Backend configuration contains fixed information about the backend, such
+as its name, number of qubits, basis gates, coupling map, quantum volume, etc.
+
+Information about backend configuration can be found in the
+[Get backend configuration REST API](https://quantum.cloud.ibm.com/docs/api/qiskit-runtime-rest/tags/backends#tags__backends__operations__get_backend_configuration).
+
+More details about backend configuration properties can be found here
+[QasmBackendConfiguration](https://quantum.cloud.ibm.com/docs/api/qiskit/1.4/qiskit.providers.models.QasmBackendConfiguration).
+
+<dl>
+
+<dt>IBM backends may also include the following properties:</dt>
+
+<dd>
+
+* <dl>
+
+  <dt>`supported_features`: a list of strings of supported features like “qasm3” for</dt>
+
+  <dd>
+
+  dynamic circuits support.
+
+  </dd>
+
+  </dl>
+* <dl>
+
+  <dt>`parallel_compilation`: a boolean of whether or not the backend can process multiple</dt>
+
+  <dd>
+
+  jobs at once. Parts of the classical computation will be parallelized.
+
+  </dd>
+
+  </dl>
+
+</dd>
+
+</dl>
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The configuration for the backend.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>QasmBackendConfiguration</em>](/docs/api/qiskit-ibm-runtime/models-qasm-backend-configuration#qiskit_ibm_runtime.models.QasmBackendConfiguration)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### get_translation_stage_plugin
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.get_translation_stage_plugin">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L510-L512"><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">get_translation_stage_plugin</span>()</ApiSignature>
+
+Return the default translation stage plugin name for IBM backends.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* str
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### properties
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.properties">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L333-L386"><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">properties</span>(<span className="n">refresh</span><span className="o">=</span><span className="default_value">False</span>, <span className="n">datetime</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Return the backend properties, subject to optional filtering.
+
+This data describes qubits properties (such as T1 and T2),
+gates properties (such as gate length and error), and other general
+properties of the backend.
+
+Information about backend properties can be found in the
+[Get backend configuration REST API](https://quantum.cloud.ibm.com/docs/api/qiskit-runtime-rest/tags/backends#tags__backends__operations__get_backend_configuration).
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **refresh**: <em>bool</em>
+
+  If `True`, re-query the server for the backend properties.
+  Otherwise, return a cached version.
+* **datetime**: <em>python_datetime</em> <em>|</em> <em>None</em>
+
+  By specifying datetime, this function returns an instance
+  of the `BackendProperties`
+  whose timestamp is closest to, but older than, the specified datetime.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The backend properties or `None` if the backend properties are not
+currently available.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **TypeError**
+
+  If an input argument is not of the correct type.
+* **NotImplementedError**
+
+  If datetime is specified when IBM Quantum Compute is used.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [BackendProperties](/docs/api/qiskit-ibm-runtime/models-backend-properties#qiskit_ibm_runtime.models.BackendProperties) | None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### qubit_properties
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.qubit_properties">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">qubit_properties</span>(<span className="n">qubit</span>)</ApiSignature>
+
+Return QubitProperties for a given qubit.
+
+If there are no defined or the backend doesn’t support querying these
+details this method does not need to be implemented.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **qubit**: <em>int</em> <em>|</em> <em>list</em><em>[</em><em>int</em><em>]</em>
+
+  The qubit to get the
+  `QubitProperties` object for. This can
+  be a single integer for 1 qubit or a list of qubits and a list
+  of `QubitProperties` objects will be
+  returned in the same order
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+The `QubitProperties` object for the
+specified qubit. If a list of qubits is provided a list will be
+returned. If properties are missing for a qubit this can be
+`None`.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **NotImplementedError**
+
+  if the backend doesn’t support querying the
+      qubit properties
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>QubitProperties</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.QubitProperties) | list[[<em>QubitProperties</em>](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.providers.QubitProperties)]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### refresh
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.refresh">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L320-L331"><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">refresh</span>()</ApiSignature>
+
+Retrieve the newest backend configuration and refresh the current backend target.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### run
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.run">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L498-L508"><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">run</span>(<span className="o">\*</span><span className="n">args</span>, <span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Run a job in the backend.
+
+<ApiFields>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMBackendError**
+
+  The run() method is no longer supported.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **args**: <em>Any</em>
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### set_options
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.set_options">
+
+<ApiSignature><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">set_options</span>(<span className="o">\*\*</span><span className="n">fields</span>)</ApiSignature>
+
+Set the options fields for the backend
+
+This method is used to update the options of a backend. If
+you need to change any of the options prior to running just
+pass in the kwarg with the new value for the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **fields**
+
+  The fields to update the options
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **AttributeError**
+
+  If the field passed in is not part of the
+      options
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### status
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.status">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L388-L410"><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">status</span>()</ApiSignature>
+
+Return the backend status.
+
+<Admonition type="note" title="Note">
+
+If the returned `BackendStatus`
+instance has `operational=True` but `status_msg="internal"`,
+then the backend is accepting jobs but not processing them.
+
+</Admonition>
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+The status of the backend.
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMBackendApiProtocolError**
+
+  If the status for the backend cannot be formatted properly.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>BackendStatus</em>](/docs/api/qiskit-ibm-runtime/models-backend-status#qiskit_ibm_runtime.models.BackendStatus)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### target_history
+
+<ApiObject id="qiskit_ibm_runtime.IBMBackend.target_history">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/ibm_backend.py#L309-L318"><span className="sig-prename descclassname">IBMBackend.</span><span className="sig-name descname">target_history</span>(<span className="n">datetime</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+A [`qiskit.transpiler.Target`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.Target) object for the backend.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Target with properties found on datetime
+
+</dd>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **datetime**: <em>python_datetime</em> <em>|</em> <em>None</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* Target
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

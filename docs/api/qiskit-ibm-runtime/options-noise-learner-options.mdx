@@ -1,0 +1,250 @@
+---
+title: "NoiseLearnerOptions"
+---
+
+# NoiseLearnerOptions
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/noise_learner_options.py#L28-L130"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options.</span><span className="sig-name descname">NoiseLearnerOptions</span>(<span className="sig-params"><span className="n">\_VERSION=2</span>,<br /><span className="n">max_execution_time=Unset</span>,<br /><span className="n">environment=\<factory></span>,<br /><span className="n">simulator=\<factory></span>,<br /><span className="n">max_layers_to_learn=Unset</span>,<br /><span className="n">shots_per_randomization=Unset</span>,<br /><span className="n">num_randomizations=Unset</span>,<br /><span className="n">layer_pair_depths=Unset</span>,<br /><span className="n">twirling_strategy=Unset</span>,<br /><span className="n">experimental=Unset</span></span>)</ApiSignature>
+
+Bases: `OptionsV2`
+
+Options for [`NoiseLearner`](/docs/api/qiskit-ibm-runtime/noise-learner-noise-learner#qiskit_ibm_runtime.noise_learner.NoiseLearner).
+
+<Admonition type="note" title="Note">
+
+The total number of unique circuits implemented to learn the noise of a single layer
+depends solely on [`layer_pair_depths`](#qiskit_ibm_runtime.options.NoiseLearnerOptions.layer_pair_depths) and [`num_randomizations`](#qiskit_ibm_runtime.options.NoiseLearnerOptions.num_randomizations). For example,
+if `layer_pair_depths` contains six depths and `num_randomizations` is set to `32`,
+the noise learning stage executes a total of `6 * 9` unique circuits per layer, each
+one with `32` randomizations (at [`shots_per_randomization`](#qiskit_ibm_runtime.options.NoiseLearnerOptions.shots_per_randomization) each).
+
+The number `9` above is the number of unique circuits that need to be implemented to
+learn the noise for all the two-qubit subsystem in the given layer by performing local
+measurements. Indeed, learning the noise for a single one of these subsystems requires
+measuring all the `16` two-qubit Paulis on that subsystem. Taking advantage of
+commutation relations to measure more than one of these Paulis (for example, `XI`,
+`IX`, and `XX`) with a single circuit, it is possible to measure all these `16`
+Paulis by implementing only `9` circuits. Parallelizing these measurement tasks in the
+optimal way allows then measuring the `16` Paulis for all of the layer’s two-qubit
+subsystems with only `9` circuits. More details in Ref. [1].
+
+</Admonition>
+
+<ApiSectionLabel>References</ApiSectionLabel>
+
+1. E. van den Berg, Z. Minev, A. Kandala, K. Temme, <em>Probabilistic error
+   cancellation with sparse Pauli–Lindblad models on noisy quantum processors</em>,
+   Nature Physics volume 19, pages 1116–1121 (2023).
+   [arXiv:2201.09866 [quant-ph]](https://arxiv.org/abs/2201.09866)
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **\_VERSION**: <em>int</em>
+* **max_execution_time**: <em>UnsetType</em> <em>|</em> <em>int</em>
+* **environment**: [<em>EnvironmentOptions</em>](/docs/api/qiskit-ibm-runtime/options-environment-options#qiskit_ibm_runtime.options.EnvironmentOptions) <em>|</em> <em>Dict</em>
+* **simulator**: [<em>SimulatorOptions</em>](/docs/api/qiskit-ibm-runtime/options-simulator-options#qiskit_ibm_runtime.options.SimulatorOptions) <em>|</em> <em>Dict</em>
+* **max_layers_to_learn**: <em>UnsetType</em> <em>|</em> <em>int</em> <em>|</em> <em>None</em>
+* **shots_per_randomization**: <em>UnsetType</em> <em>|</em> <em>int</em>
+* **num_randomizations**: <em>UnsetType</em> <em>|</em> <em>int</em>
+* **layer_pair_depths**: <em>UnsetType</em> <em>|</em> <em>list</em><em>[</em><em>int</em><em>]</em>
+* **twirling_strategy**: <em>UnsetType</em> <em>|</em> <em>Literal</em><em>[</em><em>'active'</em><em>,</em> <em>'active-accum'</em><em>,</em> <em>'active-circuit'</em><em>,</em> <em>'all'</em><em>]</em>
+* **experimental**: <em>UnsetType</em> <em>|</em> <em>dict</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### environment
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.environment">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">environment</span><span className="property"><span className="p">:</span> [EnvironmentOptions](/docs/api/qiskit-ibm-runtime/options-environment-options#qiskit_ibm_runtime.options.EnvironmentOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=EnvironmentOptions)</span></ApiSignature>
+
+</ApiObject>
+
+### experimental
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.experimental">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">experimental</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> dict</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+Experimental options.
+
+These options are subject to change without notification, and stability is not guaranteed.
+
+</ApiObject>
+
+### layer_pair_depths
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.layer_pair_depths">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">layer_pair_depths</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> list<span className="p">[</span>int<span className="p">]</span></span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The circuit depths (measured in number of pairs) to use in learning experiments.
+
+Pairs are used as the unit because we exploit the order-2 nature of our entangling gates in
+the noise learning implementation. For example, a value of `3` corresponds to 6 repetitions
+of the layer of interest. Default: (0, 1, 2, 4, 16, 32).
+
+</ApiObject>
+
+### max_execution_time
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.max_execution_time">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">max_execution_time</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> int</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+</ApiObject>
+
+### max_layers_to_learn
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.max_layers_to_learn">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">max_layers_to_learn</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> int <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The max number of unique layers to learn.
+
+A `None` value indicates that there is no limit.
+If there are more unique layers present, then some layers will not be learned or
+mitigated. The learned layers are prioritized based on the number of times they
+occur, and for equally occurring layers are further sorted by the number of two-qubit
+gates in the layer. Default: 4.
+
+</ApiObject>
+
+### num_randomizations
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.num_randomizations">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">num_randomizations</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> int</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The number of random circuits to use per learning circuit configuration.
+
+A configuration is a measurement basis and depth setting. For example, if your experiment
+has six depths, then setting this value to 32 will result in a total of `32 * 9 * 6`
+circuits that need to be executed (where `9` is the number of circuits that need to be
+implemented to measure all the required observables, see the note in the docstring for
+[`NoiseLearnerOptions`](#qiskit_ibm_runtime.options.NoiseLearnerOptions) for mode details), at [`shots_per_randomization`](#qiskit_ibm_runtime.options.NoiseLearnerOptions.shots_per_randomization)
+each.
+
+</ApiObject>
+
+### shots_per_randomization
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.shots_per_randomization">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">shots_per_randomization</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> int</span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The total number of shots to use per random learning circuit.
+
+A learning circuit is a random circuit at a specific learning depth with a specific
+measurement basis that is executed on hardware. Default: 128.
+
+</ApiObject>
+
+### simulator
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.simulator">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">simulator</span><span className="property"><span className="p">:</span> [SimulatorOptions](/docs/api/qiskit-ibm-runtime/options-simulator-options#qiskit_ibm_runtime.options.SimulatorOptions) <span className="p">|</span> Dict</span> <span className="property"><span className="p">=</span> FieldInfo(annotation=NoneType, required=False, default_factory=SimulatorOptions)</span></ApiSignature>
+
+</ApiObject>
+
+### twirling_strategy
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.twirling_strategy">
+
+<ApiSignature><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">twirling_strategy</span><span className="property"><span className="p">:</span> UnsetType <span className="p">|</span> Literal<span className="p">[</span><span className="s">'active'</span><span className="p">,</span> <span className="s">'active-accum'</span><span className="p">,</span> <span className="s">'active-circuit'</span><span className="p">,</span> <span className="s">'all'</span><span className="p">]</span></span> <span className="property"><span className="p">=</span> Unset</span></ApiSignature>
+
+The twirling strategy in the identified layers of two-qubit twirled gates.
+
+The allowed values are:
+
+> * `"active"`: in each individual twirled layer, only the instruction qubits are twirled.
+> * <dl>
+> 
+>   <dt>`"active-circuit"`: in each individual twirled layer, the union of all instruction</dt>
+> 
+>   <dd>
+> 
+>   qubits in the circuit are twirled.
+> 
+>   </dd>
+> 
+>   </dl>
+> * <dl>
+> 
+>   <dt>`"active-accum"`: in each individual twirled layer, the union of instructions qubits</dt>
+> 
+>   <dd>
+> 
+>   in the circuit up to the current twirled layer are twirled.
+> 
+>   </dd>
+> 
+>   </dl>
+> * `"all"`: in each individual twirled layer, all qubits in the input circuit are twirled.
+
+<Admonition type="note" title="Note">
+
+Barriers and delay instructions are ignored when determining whether a qubit is active.
+
+</Admonition>
+
+Default: “active-accum”.
+
+</ApiObject>
+
+## Methods
+
+### update
+
+<ApiObject id="qiskit_ibm_runtime.options.NoiseLearnerOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options/options.py#L147-L156"><span className="sig-prename descclassname">NoiseLearnerOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

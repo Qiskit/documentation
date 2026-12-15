@@ -1,0 +1,188 @@
+---
+title: "SliceMetadata"
+---
+
+# SliceMetadata
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-addon-obp/tree/main/qiskit_addon_obp/utils/metadata.py#L25-L90"><span className="property">class</span> <span className="sig-prename descclassname">qiskit_addon_obp.utils.metadata.</span><span className="sig-name descname">SliceMetadata</span>(<span className="sig-params"><span className="n">slice_errors</span>,<br /><span className="n">raw_num_paulis</span>,<br /><span className="n">num_unique_paulis</span>,<br /><span className="n">num_duplicate_paulis</span>,<br /><span className="n">num_trimmed_paulis</span>,<br /><span className="n">sum_trimmed_coeffs</span>,<br /><span className="n">num_truncated_paulis</span>,<br /><span className="n">num_paulis</span>,<br /><span className="n">sum_paulis</span>,<br /><span className="n">num_qwc_groups</span></span>)</ApiSignature>
+
+Bases: `object`
+
+A container for metadata generated during the backpropagation of a single slice.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **slice_errors**: <em>list</em><em>[</em><em>float</em><em>]</em>
+* **raw_num_paulis**: <em>list</em><em>[</em><em>int</em><em>]</em>
+* **num_unique_paulis**: <em>list</em><em>[</em><em>int</em><em>]</em> <em>|</em> <em>None</em>
+* **num_duplicate_paulis**: <em>list</em><em>[</em><em>int</em><em>]</em> <em>|</em> <em>None</em>
+* **num_trimmed_paulis**: <em>list</em><em>[</em><em>int</em><em>]</em> <em>|</em> <em>None</em>
+* **sum_trimmed_coeffs**: <em>list</em><em>[</em><em>float</em><em>]</em> <em>|</em> <em>None</em>
+* **num_truncated_paulis**: <em>list</em><em>[</em><em>int</em><em>]</em>
+* **num_paulis**: <em>list</em><em>[</em><em>int</em><em>]</em>
+* **sum_paulis**: <em>int</em> <em>|</em> <em>None</em>
+* **num_qwc_groups**: <em>int</em> <em>|</em> <em>None</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### slice_errors
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.slice_errors">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">slice_errors</span><span className="property"><span className="p">:</span> list<span className="p">[</span>float<span className="p">]</span></span></ApiSignature>
+
+The truncation error incurred for each observable that is being backpropagated.
+
+</ApiObject>
+
+### raw_num_paulis
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.raw_num_paulis">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">raw_num_paulis</span><span className="property"><span className="p">:</span> list<span className="p">[</span>int<span className="p">]</span></span></ApiSignature>
+
+The “raw” number of Pauli terms for each observable that is being backpropagated. This
+indicates the number of Pauli terms before any simplification or truncation operations.
+
+</ApiObject>
+
+### num_unique_paulis
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.num_unique_paulis">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">num_unique_paulis</span><span className="property"><span className="p">:</span> list<span className="p">[</span>int<span className="p">]</span> <span className="p">|</span> None</span></ApiSignature>
+
+The number of unique Pauli terms for each observable. This attribute only tracks those Pauli
+terms whose coefficients were not already below the trimming threshold at the beginning of the
+operator simplification procedure.
+
+<Admonition type="note" title="Note">
+
+This value will be `None` if `simplify=False` during the backpropagation.
+
+</Admonition>
+
+</ApiObject>
+
+### num_duplicate_paulis
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.num_duplicate_paulis">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">num_duplicate_paulis</span><span className="property"><span className="p">:</span> list<span className="p">[</span>int<span className="p">]</span> <span className="p">|</span> None</span></ApiSignature>
+
+The number of duplicate Pauli terms for each observable whose coefficients have been summed
+up to trim excess memory usage during the operator simplification.
+
+<Admonition type="note" title="Note">
+
+This value will be `None` if `simplify=False` during the backpropagation.
+
+</Admonition>
+
+</ApiObject>
+
+### num_trimmed_paulis
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.num_trimmed_paulis">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">num_trimmed_paulis</span><span className="property"><span className="p">:</span> list<span className="p">[</span>int<span className="p">]</span> <span className="p">|</span> None</span></ApiSignature>
+
+The number of Pauli terms for each observable that were trimmed during operator
+simplification because their total coefficient was below the trimming threshold.
+
+<Admonition type="note" title="Note">
+
+This value will be `None` if `simplify=False` during the backpropagation.
+
+</Admonition>
+
+</ApiObject>
+
+### sum_trimmed_coeffs
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.sum_trimmed_coeffs">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">sum_trimmed_coeffs</span><span className="property"><span className="p">:</span> list<span className="p">[</span>float<span className="p">]</span> <span className="p">|</span> None</span></ApiSignature>
+
+The sum of the coefficients for each observable that were trimmed during operator
+simplification because each individual coefficient was below the trimming threshold.
+
+<Admonition type="caution" title="Warning">
+
+This sum is <em>not</em> affected by the value of [`p_norm`](/docs/api/qiskit-addon-obp/utils-truncating#qiskit_addon_obp.utils.truncating.TruncationErrorBudget.p_norm)!
+
+</Admonition>
+
+<Admonition type="note" title="Note">
+
+This value will be `None` if `simplify=False` during the backpropagation.
+
+</Admonition>
+
+</ApiObject>
+
+### num_truncated_paulis
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.num_truncated_paulis">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">num_truncated_paulis</span><span className="property"><span className="p">:</span> list<span className="p">[</span>int<span className="p">]</span></span></ApiSignature>
+
+The number of Pauli terms which were truncated from each observable that is being
+backpropagated.
+
+</ApiObject>
+
+### num_paulis
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.num_paulis">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">num_paulis</span><span className="property"><span className="p">:</span> list<span className="p">[</span>int<span className="p">]</span></span></ApiSignature>
+
+The number of Pauli terms for each observable that is being backpropagated.
+
+</ApiObject>
+
+### sum_paulis
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.sum_paulis">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">sum_paulis</span><span className="property"><span className="p">:</span> int <span className="p">|</span> None</span></ApiSignature>
+
+The number of Pauli terms across all observables. This value is `None` if it is not bounded
+during the backpropagation.
+
+<Admonition type="note" title="Note">
+
+This value can differ from `sum(num_paulis)` because identical Pauli terms will not be
+counted multiple times.
+
+</Admonition>
+
+</ApiObject>
+
+### num_qwc_groups
+
+<ApiObject id="qiskit_addon_obp.utils.metadata.SliceMetadata.num_qwc_groups">
+
+<ApiSignature><span className="sig-prename descclassname">SliceMetadata.</span><span className="sig-name descname">num_qwc_groups</span><span className="property"><span className="p">:</span> int <span className="p">|</span> None</span></ApiSignature>
+
+The number of qubit-wise commuting groups of Pauli terms across all observables. This value
+is `None` if it is not bounded during the backpropagation.
+
+</ApiObject>
+
+</ApiObject>

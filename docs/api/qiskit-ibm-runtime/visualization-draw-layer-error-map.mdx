@@ -1,0 +1,95 @@
+---
+title: "qiskit_ibm_runtime.visualization.draw_layer_error_map"
+---
+
+# qiskit_ibm_runtime.visualization.draw_layer_error_map
+
+<ApiObject id="qiskit_ibm_runtime.visualization.draw_layer_error_map">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/visualization/draw_layer_error.py#L33-L266"><span className="sig-prename descclassname">qiskit_ibm_runtime.visualization.</span><span className="sig-name descname">draw_layer_error_map</span>(<span className="sig-params"><span className="n">layer_error</span>,<br /><span className="n">embedding</span>,<br /><span className="n">colorscale</span><span className="o">=</span><span className="default_value">'Bluered'</span>,<br /><span className="n">color_no_data</span><span className="o">=</span><span className="default_value">'lightgray'</span>,<br /><span className="n">color_out_of_scale</span><span className="o">=</span><span className="default_value">'lightgreen'</span>,<br /><span className="n">num_edge_segments</span><span className="o">=</span><span className="default_value">16</span>,<br /><span className="n">edge_width</span><span className="o">=</span><span className="default_value">4</span>,<br /><span className="n">height</span><span className="o">=</span><span className="default_value">500</span>,<br /><span className="n">highest_rate</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">background_color</span><span className="o">=</span><span className="default_value">'white'</span>,<br /><span className="n">radius</span><span className="o">=</span><span className="default_value">0.25</span>,<br /><span className="n">width</span><span className="o">=</span><span className="default_value">800</span></span>)</ApiSignature>
+
+Draw a map view of a [`LayerError`](/docs/api/qiskit-ibm-runtime/results-layer-error#qiskit_ibm_runtime.results.LayerError).
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **layer_error**: [<em>LayerError</em>](/docs/api/qiskit-ibm-runtime/results-layer-error#qiskit_ibm_runtime.results.LayerError)
+
+  The [`LayerError`](/docs/api/qiskit-ibm-runtime/results-layer-error#qiskit_ibm_runtime.results.LayerError) to draw.
+* **embedding**: <em>Embedding</em> <em>|</em> <em>BackendV2</em>
+
+  An `Embedding` object containing the coordinates and coupling map
+  to draw the layer error on, or a backend to generate an `Embedding` for.
+* **colorscale**: <em>str</em>
+
+  The colorscale used to show the rates of `layer_error`.
+* **color_no_data**: <em>str</em>
+
+  The color used for qubits and edges for which no data is available.
+* **color_out_of_scale**: <em>str</em>
+
+  The color used for rates with value greater than `highest_rate`.
+* **num_edge_segments**: <em>int</em>
+
+  The number of equal-sized segments that edges are made of.
+* **edge_width**: <em>float</em>
+
+  The line width of the edges in pixels.
+* **height**: <em>int</em>
+
+  The height of the returned figure.
+* **highest_rate**: <em>float</em> <em>|</em> <em>None</em>
+
+  The highest rate, used to normalize all other rates before choosing their
+  colors. If `None`, it defaults to the highest value found in the `layer_error`.
+* **background_color**: <em>str</em>
+
+  The background color.
+* **radius**: <em>float</em>
+
+  The radius of the pie charts representing the qubits.
+* **width**: <em>int</em>
+
+  The width of the returned figure.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **ValueError**
+
+  If the given coordinates are incompatible with the specified backend.
+* **ValueError**
+
+  If `backend` has no coupling map.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* PlotlyFigure
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>

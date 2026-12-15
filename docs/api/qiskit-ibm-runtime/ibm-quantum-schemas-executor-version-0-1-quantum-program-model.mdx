@@ -1,0 +1,77 @@
+---
+title: "ibm_quantum_schemas.executor.version_0_1.QuantumProgramModel"
+---
+
+# ibm_quantum_schemas.executor.version_0_1.QuantumProgramModel
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_1.QuantumProgramModel">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/executor/version_0_1/models.py#L149-L168"><span className="property">pydantic model</span> <span className="sig-prename descclassname">ibm_quantum_schemas.executor.version_0_1.</span><span className="sig-name descname">QuantumProgramModel</span></ApiSignature>
+
+Bases: `BaseModel`
+
+Model to store a quantum program.
+
+## items
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_1.QuantumProgramModel.items">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">QuantumProgramModel.</span><span className="sig-name descname">items</span><span className="property"><span className="p">:</span> list<span className="p">[</span>Annotated<span className="p">[</span>[CircuitItemModel](/docs/api/qiskit-ibm-runtime/ibm-quantum-schemas-executor-version-0-1-circuit-item-model#ibm_quantum_schemas.executor.version_0_1.CircuitItemModel) <span className="p">|</span> [SamplexItemModel](/docs/api/qiskit-ibm-runtime/ibm-quantum-schemas-executor-version-0-1-samplex-item-model#ibm_quantum_schemas.executor.version_0_1.SamplexItemModel)<span className="p">,</span> FieldInfo<span className="p">(</span><span className="n">annotation</span><span className="o">=</span>NoneType<span className="p">,</span> <span className="n">required</span><span className="o">=</span><span className="k">True</span><span className="p">,</span> <span className="n">discriminator</span><span className="o">=</span><span className="s">'item_type'</span><span className="p">)</span><span className="p">]</span><span className="p">]</span></span> <span className="property">[Required]</span></ApiSignature>
+
+Items of the program.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `check_chunk_sizes_are_consistent`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## shots
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_1.QuantumProgramModel.shots">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">QuantumProgramModel.</span><span className="sig-name descname">shots</span><span className="property"><span className="p">:</span> int</span> <span className="property">[Required]</span></ApiSignature>
+
+The number of shots for each individually bound circuit.
+
+<ApiFields>
+
+<dt>Constraints</dt>
+
+<dd>
+
+- **ge** = 1
+
+</dd>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `check_chunk_sizes_are_consistent`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## check_chunk_sizes_are_consistent
+
+<ApiObject id="ibm_quantum_schemas.executor.version_0_1.QuantumProgramModel.check_chunk_sizes_are_consistent">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/executor/version_0_1/models.py#L158-L168"><span className="property">validator</span> <span className="sig-prename descclassname">QuantumProgramModel.</span><span className="sig-name descname">check_chunk_sizes_are_consistent</span>  <span className="property">»</span>  <em>all fields</em></ApiSignature>
+
+Check that all program items set chunk sizes consistently.
+
+</ApiObject>
+
+</ApiObject>

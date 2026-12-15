@@ -1,0 +1,150 @@
+---
+title: "qiskit_ibm_runtime.options_models.SamplerOptions"
+---
+
+# qiskit_ibm_runtime.options_models.SamplerOptions
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/sampler.py#L25-L55"><span className="property">pydantic model</span> <span className="sig-prename descclassname">qiskit_ibm_runtime.options_models.</span><span className="sig-name descname">SamplerOptions</span></ApiSignature>
+
+Bases: `BaseOptionsModel`
+
+Options for the client-side Sampler.
+
+<ApiFields>
+
+<dt>Config</dt>
+
+<dd>
+
+- **validate_assignment**: <em>bool = True</em>
+- **extra**: <em>str = forbid</em>
+
+</dd>
+
+</ApiFields>
+
+## default_shots
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions.default_shots">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplerOptions.</span><span className="sig-name descname">default_shots</span><span className="property"><span className="p">:</span> int <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> 4096</span></ApiSignature>
+
+The default number of shots to use if none are specified in the PUBs or in the run method.
+
+</ApiObject>
+
+## dynamical_decoupling
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions.dynamical_decoupling">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplerOptions.</span><span className="sig-name descname">dynamical_decoupling</span><span className="property"><span className="p">:</span> [DynamicalDecouplingOptions](/docs/api/qiskit-ibm-runtime/options-models-dynamical-decoupling-options#qiskit_ibm_runtime.options_models.DynamicalDecouplingOptions)</span> <span className="property"><span className="p">=</span> DynamicalDecouplingOptions(enable=False, sequence_type='XX', extra_slack_distribution='middle', scheduling_method='alap', skip_reset_qubits=False)</span></ApiSignature>
+
+Suboptions for dynamical decoupling.
+
+</ApiObject>
+
+## environment
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions.environment">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplerOptions.</span><span className="sig-name descname">environment</span><span className="property"><span className="p">:</span> [EnvironmentOptions](/docs/api/qiskit-ibm-runtime/options-models-environment-options#qiskit_ibm_runtime.options_models.EnvironmentOptions)</span> <span className="property"><span className="p">=</span> EnvironmentOptions(log_level='WARNING', job_tags=[], private=False, max_execution_time=None, image=None)</span></ApiSignature>
+
+Options related to the execution environment.
+
+</ApiObject>
+
+## execution
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions.execution">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplerOptions.</span><span className="sig-name descname">execution</span><span className="property"><span className="p">:</span> [SamplerExecutionOptions](/docs/api/qiskit-ibm-runtime/options-models-sampler-execution-options#qiskit_ibm_runtime.options_models.SamplerExecutionOptions)</span> <span className="property"><span className="p">=</span> SamplerExecutionOptions(init_qubits=True, rep_delay=None, scheduler_timing=False, stretch_values=False, meas_type='classified')</span></ApiSignature>
+
+Execution options.
+
+</ApiObject>
+
+## experimental
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions.experimental">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplerOptions.</span><span className="sig-name descname">experimental</span><span className="property"><span className="p">:</span> dict</span> <span className="property"><span className="p">=</span> \{}</span></ApiSignature>
+
+Experimental options.
+
+</ApiObject>
+
+## max_execution_time
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions.max_execution_time">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplerOptions.</span><span className="sig-name descname">max_execution_time</span><span className="property"><span className="p">:</span> int <span className="p">|</span> None</span> <span className="property"><span className="p">=</span> None</span></ApiSignature>
+
+Maximum execution time in seconds.
+
+This value bounds system execution time (not wall clock time). System execution time is the
+amount of time that the system is dedicated to processing your job. If a job exceeds this time
+limit, it is forcibly cancelled.
+
+</ApiObject>
+
+## simulator
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions.simulator">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplerOptions.</span><span className="sig-name descname">simulator</span><span className="property"><span className="p">:</span> [SimulatorOptions](/docs/api/qiskit-ibm-runtime/options-models-simulator-options#qiskit_ibm_runtime.options_models.SimulatorOptions)</span> <span className="property"><span className="p">=</span> SimulatorOptions(angle_decimals=5, layer_noise_model=None, seed_simulator=None, warn_absent=True)</span></ApiSignature>
+
+Options related to local mode simulations.
+
+</ApiObject>
+
+## twirling
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions.twirling">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">SamplerOptions.</span><span className="sig-name descname">twirling</span><span className="property"><span className="p">:</span> [TwirlingOptions](/docs/api/qiskit-ibm-runtime/options-models-twirling-options#qiskit_ibm_runtime.options_models.TwirlingOptions)</span> <span className="property"><span className="p">=</span> TwirlingOptions(enable_gates=None, enable_measure=None, group='pauli', num_randomizations='auto', shots_per_randomization='auto', strategy='active-accum')</span></ApiSignature>
+
+Pauli twirling options.
+
+</ApiObject>
+
+## update
+
+<ApiObject id="qiskit_ibm_runtime.options_models.SamplerOptions.update">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/options_models/base.py#L43-L51"><span className="sig-prename descclassname">SamplerOptions.</span><span className="sig-name descname">update</span>(<span className="o">\*\*</span><span className="n">kwargs</span>)</ApiSignature>
+
+Update the options.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **kwargs**: <em>Any</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

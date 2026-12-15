@@ -1,0 +1,468 @@
+---
+title: "Session"
+---
+
+# Session
+
+<ApiObject id="qiskit_ibm_runtime.Session">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/session.py#L50-L455"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.</span><span className="sig-name descname">Session</span>(<span className="sig-params"><span className="n">backend</span>,<br /><span className="n">max_time</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="keyword-only-separator o"><DefinitionTooltip definition="Keyword-only parameters separator (PEP 3102)">\*</DefinitionTooltip></span>,<br /><span className="n">create_new</span><span className="o">=</span><span className="default_value">True</span></span>)</ApiSignature>
+
+Bases: `object`
+
+Class for creating a IBM Quantum Compute (formerly Qiskit Runtime) session.
+
+A IBM Quantum Compute `session` allows you to group a collection of
+iterative calls to the quantum computer. A session is started when the first job within the
+session is started. Subsequent jobs within the session are prioritized by the scheduler.
+
+You can open a IBM Quantum Compute session using this `Session` class and submit jobs
+to one or more primitives.
+
+For example:
+
+```python
+from qiskit.circuit import QuantumCircuit, QuantumRegister, ClassicalRegister
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+from qiskit_ibm_runtime import QiskitRuntimeService, Session, SamplerV2 as Sampler
+
+service = QiskitRuntimeService()
+backend = service.least_busy(operational=True, simulator=False)
+
+# Bell Circuit
+qr = QuantumRegister(2, name="qr")
+cr = ClassicalRegister(2, name="cr")
+qc = QuantumCircuit(qr, cr, name="bell")
+qc.h(qr[0])
+qc.cx(qr[0], qr[1])
+qc.measure(qr, cr)
+
+pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
+isa_circuit = pm.run(qc)
+
+with Session(backend=backend) as session:
+    sampler = Sampler(mode=session)
+    job = sampler.run([isa_circuit])
+    pub_result = job.result()[0]
+    print(f"Sampler job ID: {job.job_id()}")
+    print(f"Counts: {pub_result.data.cr.get_counts()}")
+```
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **backend**: <em>BackendV2</em>
+
+  Instance of `Backend` class.
+* **max_time**: <em>int</em> <em>|</em> <em>str</em> <em>|</em> <em>None</em>
+
+  Maximum amount of time, a IBM Quantum Compute session can be open before being
+  forcibly closed. Can be specified as seconds (int) or a string like “2h 30m 40s”.
+  This value must be less than the
+  [system imposed maximum](https://quantum.cloud.ibm.com/docs/guides/max-execution-time).
+* **create_new**: <em>bool</em> <em>|</em> <em>None</em>
+
+  If True, the POST session API endpoint will be called to create a new
+  session. Prevents creating a new session when `from_id()` is called.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **ValueError**
+
+  If an input value is invalid.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### service
+
+<ApiObject id="qiskit_ibm_runtime.Session.service">
+
+<ApiSignature><span className="sig-prename descclassname">Session.</span><span className="sig-name descname">service</span></ApiSignature>
+
+Return service associated with this session.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+[`qiskit_ibm_runtime.QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) associated with this session.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### session_id
+
+<ApiObject id="qiskit_ibm_runtime.Session.session_id">
+
+<ApiSignature><span className="sig-prename descclassname">Session.</span><span className="sig-name descname">session_id</span></ApiSignature>
+
+Return the session ID.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Session ID. None if the backend is a simulator.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## Methods
+
+### backend
+
+<ApiObject id="qiskit_ibm_runtime.Session.backend">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/session.py#L227-L235"><span className="sig-prename descclassname">Session.</span><span className="sig-name descname">backend</span>()</ApiSignature>
+
+Return backend for this session.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Backend for this session. None if unknown.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* str | None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### cancel
+
+<ApiObject id="qiskit_ibm_runtime.Session.cancel">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/session.py#L210-L214"><span className="sig-prename descclassname">Session.</span><span className="sig-name descname">cancel</span>()</ApiSignature>
+
+Cancel all pending jobs in a session.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### close
+
+<ApiObject id="qiskit_ibm_runtime.Session.close">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/session.py#L216-L225"><span className="sig-prename descclassname">Session.</span><span className="sig-name descname">close</span>()</ApiSignature>
+
+Close the session so new jobs will no longer be accepted.
+
+Close the session so new jobs will no longer be accepted, but existing
+queued or running jobs will run to completion. The session will be terminated once there
+are no more pending jobs.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### details
+
+<ApiObject id="qiskit_ibm_runtime.Session.details">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/session.py#L286-L339"><span className="sig-prename descclassname">Session.</span><span className="sig-name descname">details</span>()</ApiSignature>
+
+Return session details.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+A dictionary with the sessions details.
+
+* `id`: id of the session.
+* `backend_name`: backend used for the session.
+* `interactive_timeout`: The maximum idle time (in seconds) between jobs that is
+  allowed to occur before the session is deactivated.
+* `max_time`: Maximum allowed time (in seconds) for the session, subject to plan
+  limits.
+* `active_timeout`: The maximum time (in seconds) a session can stay active.
+* `state`: State of the session - open, active, inactive, or closed.
+* `accepting_jobs`: Whether or not the session is accepting jobs.
+* `last_job_started`: Timestamp of when the last job in the session started.
+* `last_job_completed`: Timestamp of when the last job in the session completed.
+* `started_at`: Timestamp of when the session was started.
+* `closed_at`: Timestamp of when the session was closed.
+* `activated_at`: Timestamp of when the session state was changed to active.
+* `mode`: Execution mode of the session.
+* `usage_time`: The usage time, in seconds, of this Session or Batch.
+  Usage is defined as the time a quantum system is committed to complete a job.
+* `timestamps`: List of the state transitions of the session. Each entry is a
+  dictionary with the `status` (open, active, inactive, or closed) and the
+  `timestamp` of when the session transitioned into that status. The list is empty
+  if the API response does not include timestamps.
+* `usage`: The usage for the session split into billable metrics if there are
+  multiple.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* dict[str, <em>Any</em>] | None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### from_id
+
+<ApiObject id="qiskit_ibm_runtime.Session.from_id">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/session.py#L359-L442"><span className="property"><span className="k">classmethod</span></span> <span className="sig-prename descclassname">Session.</span><span className="sig-name descname">from_id</span>(<span className="sig-params"><span className="n">session_id</span>,<br /><span className="n">service</span>,<br /><span className="n">use_fractional_gates</span><span className="o">=</span><span className="default_value">False</span>,<br /><span className="n">calibration_id</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Construct a Session object with a given `session_id`.
+
+For example:
+
+```python
+from qiskit_ibm_runtime import QiskitRuntimeService, Session
+service = QiskitRuntimeService()
+job = service.job(<job_id>)
+existing_session_id = job.session_id
+
+new_session = Session.from_id(existing_session_id, service)
+```
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **session_id**: <em>str</em>
+
+  The id of the session to be created. This must be an already
+  existing session id.
+* **service**: [<em>QiskitRuntimeService</em>](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService)
+
+  Instance of the `QiskitRuntimeService` class. If using multiple instances,
+  note that the active cloud instance in the `service` will be replaced with the
+  one that has access to that `session_id`. Please check the
+  [`QiskitRuntimeService`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService) documentation on using multiple instances and the
+  [`active_instance()`](/docs/api/qiskit-ibm-runtime/qiskit-runtime-service#qiskit_ibm_runtime.QiskitRuntimeService.active_instance) method for checking which is the
+  active instance.
+* **use_fractional_gates**: <em>bool</em>
+
+  Whether or not to allow fractional gates for the backend
+  that is used to create the session.
+* **calibration_id**: <em>str</em> <em>|</em> <em>None</em>
+
+  The calibration id for the backend that is used to create the
+  session.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Raises</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **IBMInputValueError**
+
+  If given session_id does not exist.
+* **IBMRuntimeError**
+
+  If the backend of the session is unknown.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A new Session with the given `session_id`
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>Session</em>](#qiskit_ibm_runtime.Session)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### status
+
+<ApiObject id="qiskit_ibm_runtime.Session.status">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/session.py#L237-L262"><span className="sig-prename descclassname">Session.</span><span className="sig-name descname">status</span>()</ApiSignature>
+
+Return current session status.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Session status as a string.
+
+* `Pending`: Session is created but not active.
+  It will become active when the next job of this session is dequeued.
+* `In progress, accepting new jobs`: session is active and accepting new jobs.
+* `In progress, not accepting new jobs`: session is active and not accepting new jobs.
+* `Closed`: max_time expired or session was explicitly closed.
+* `None`: status details are not available.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* str | None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### usage
+
+<ApiObject id="qiskit_ibm_runtime.Session.usage">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/session.py#L264-L284"><span className="sig-prename descclassname">Session.</span><span className="sig-name descname">usage</span>(<span className="n">resource_units</span><span className="o">=</span><span className="default_value">False</span>)</ApiSignature>
+
+Return session usage in resource units or seconds.
+
+Session usage is the time from when the first job starts until the session goes inactive,
+is closed, or when its last job completes, whichever happens last.
+
+Batch usage is the amount of time all jobs spend on the QPU.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **resource_units**: <em>bool</em>
+
+  If `True`, return usage in resource units instead of seconds.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* float | None
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

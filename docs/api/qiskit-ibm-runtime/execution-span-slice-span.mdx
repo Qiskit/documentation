@@ -1,0 +1,222 @@
+---
+title: "SliceSpan"
+---
+
+# SliceSpan
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.SliceSpan">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/slice_span.py#L33-L87"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.execution_span.</span><span className="sig-name descname">SliceSpan</span>(<span className="sig-params"><span className="n">start</span>,<br /><span className="n">stop</span>,<br /><span className="n">data_slices</span></span>)</ApiSignature>
+
+Bases: [`ExecutionSpan`](/docs/api/qiskit-ibm-runtime/execution-span-execution-span#qiskit_ibm_runtime.execution_span.ExecutionSpan)
+
+An [`ExecutionSpan`](/docs/api/qiskit-ibm-runtime/execution-span-execution-span#qiskit_ibm_runtime.execution_span.ExecutionSpan) for data stored in a sliceable format.
+
+This type of execution span references pub result data by assuming that it is a sliceable
+portion of the (row major) flattened data. Therefore, for each pub dependent on this span, the
+constructor accepts a single `slice` object, along with the corresponding shape of the
+data to be sliced.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **start**: <em>datetime</em>
+
+  The start time of the span, in UTC.
+* **stop**: <em>datetime</em>
+
+  The stop time of the span, in UTC.
+* **data_slices**: <em>dict</em><em>[</em><em>int</em><em>,</em> <em>tuple</em><em>[</em><em>ShapeType</em><em>,</em> <em>slice</em><em>]</em><em>]</em>
+
+  A map from pub indices to pairs `(shape_tuple, slice)`.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### duration
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.SliceSpan.duration">
+
+<ApiSignature><span className="sig-prename descclassname">SliceSpan.</span><span className="sig-name descname">duration</span></ApiSignature>
+
+The duration of this span, in seconds.
+
+</ApiObject>
+
+### pub_idxs
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.SliceSpan.pub_idxs">
+
+<ApiSignature><span className="sig-prename descclassname">SliceSpan.</span><span className="sig-name descname">pub_idxs</span></ApiSignature>
+
+Which pubs, by index, have dependence on one or more execution spans present.
+
+</ApiObject>
+
+### size
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.SliceSpan.size">
+
+<ApiSignature><span className="sig-prename descclassname">SliceSpan.</span><span className="sig-name descname">size</span></ApiSignature>
+
+The total number of results with dependence on this execution span, across all pubs.
+
+</ApiObject>
+
+### start
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.SliceSpan.start">
+
+<ApiSignature><span className="sig-prename descclassname">SliceSpan.</span><span className="sig-name descname">start</span></ApiSignature>
+
+The start time of the span, in UTC.
+
+</ApiObject>
+
+### stop
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.SliceSpan.stop">
+
+<ApiSignature><span className="sig-prename descclassname">SliceSpan.</span><span className="sig-name descname">stop</span></ApiSignature>
+
+The stop time of the span, in UTC.
+
+</ApiObject>
+
+## Methods
+
+### contains_pub
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.SliceSpan.contains_pub">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_span.py#L117-L127"><span className="sig-prename descclassname">SliceSpan.</span><span className="sig-name descname">contains_pub</span>(<span className="n">pub_idx</span>)</ApiSignature>
+
+Return whether the pub with the given index has data with dependence on this span.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **pub_idx**: <em>int</em> <em>|</em> <em>Iterable</em><em>[</em><em>int</em><em>]</em>
+
+  One or more pub indices from the original primitive call.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+Whether there is dependence on this span.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* bool
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### filter_by_pub
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.SliceSpan.filter_by_pub">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/slice_span.py#L83-L87"><span className="sig-prename descclassname">SliceSpan.</span><span className="sig-name descname">filter_by_pub</span>(<span className="n">pub_idx</span>)</ApiSignature>
+
+Return a new set of spans where each one has been filtered to the specified pubs.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **pub_idx**: <em>int</em> <em>|</em> <em>Iterable</em><em>[</em><em>int</em><em>]</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [SliceSpan](#qiskit_ibm_runtime.execution_span.SliceSpan)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### mask
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.SliceSpan.mask">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/slice_span.py#L73-L81"><span className="sig-prename descclassname">SliceSpan.</span><span className="sig-name descname">mask</span>(<span className="n">pub_idx</span>)</ApiSignature>
+
+Return array-valued mask specifying which parts of a pub result depend on this span.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **pub_idx**: <em>int</em>
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* npt.NDArray[np.bool_]
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

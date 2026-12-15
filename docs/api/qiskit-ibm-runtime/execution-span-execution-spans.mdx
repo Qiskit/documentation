@@ -1,0 +1,274 @@
+---
+title: "ExecutionSpans"
+---
+
+# ExecutionSpans
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_spans.py#L28-L145"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.execution_span.</span><span className="sig-name descname">ExecutionSpans</span>(<span className="n">spans</span>)</ApiSignature>
+
+Bases: `object`
+
+A collection of timings for pub results.
+
+This class is a list-like containing [`ExecutionSpan`](/docs/api/qiskit-ibm-runtime/execution-span-execution-span#qiskit_ibm_runtime.execution_span.ExecutionSpan)\\s, where each execution span
+represents a time window of data collection, and contains a reference to exactly which of the
+data were collected during the window.
+
+It is possible for distinct time windows to overlap. This is not because a QPU was performing
+multiple executions at once, but is instead an artifact of certain classical processing
+that may happen concurrently with quantum execution. The guarantee being made is that the
+referenced data definitely occurred in the reported execution span, but not necessarily that
+the limits of the time window are as tight as possible.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **spans**: <em>Iterable</em><em>[</em>[<em>ExecutionSpan</em>](/docs/api/qiskit-ibm-runtime/execution-span-execution-span#qiskit_ibm_runtime.execution_span.ExecutionSpan)<em>]</em>
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### duration
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans.duration">
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">duration</span></ApiSignature>
+
+The total duration of this collection, in seconds.
+
+</ApiObject>
+
+### pub_idxs
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans.pub_idxs">
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">pub_idxs</span></ApiSignature>
+
+Which pubs, by index, have dependence on one or more execution spans present.
+
+</ApiObject>
+
+### start
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans.start">
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">start</span></ApiSignature>
+
+The start time of the entire collection, in UTC.
+
+</ApiObject>
+
+### stop
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans.stop">
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">stop</span></ApiSignature>
+
+The stop time of the entire collection, in UTC.
+
+</ApiObject>
+
+## Methods
+
+### \_\_getitem_\_
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans.__getitem__">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_spans.py#L61-L66"><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">\_\_getitem_\_</span>(<span className="n">idxs</span><span className="p">:</span> <span className="n">int</span>) → [ExecutionSpan](/docs/api/qiskit-ibm-runtime/execution-span-execution-span#qiskit_ibm_runtime.execution_span.ExecutionSpan)</ApiSignature>
+
+<ApiSignature><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">\_\_getitem_\_</span>(<span className="n">idxs</span><span className="p">:</span> <span className="n">slice <span className="p">|</span> list<span className="p">[</span>int<span className="p">]</span></span>) → [ExecutionSpans](#qiskit_ibm_runtime.execution_span.ExecutionSpans)</ApiSignature>
+
+</ApiObject>
+
+### \_\_len_\_
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans.__len__">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_spans.py#L52-L53"><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">\_\_len_\_</span>()</ApiSignature>
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* int
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### draw
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans.draw">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_spans.py#L122-L145"><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">draw</span>(<span className="n">name</span><span className="o">=</span><span className="default_value">None</span>, <span className="n">normalize_y</span><span className="o">=</span><span className="default_value">False</span>, <span className="n">line_width</span><span className="o">=</span><span className="default_value">4</span>)</ApiSignature>
+
+Draw these execution spans.
+
+<Admonition type="note" title="Note">
+
+To draw multiple sets of execution spans at once, for example coming from multiple
+jobs, consider calling [`draw_execution_spans()`](/docs/api/qiskit-ibm-runtime/visualization-draw-execution-spans#qiskit_ibm_runtime.visualization.draw_execution_spans)
+directly.
+
+</Admonition>
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **name**: <em>str</em> <em>|</em> <em>None</em>
+
+  The name of this set of spans.
+* **normalize_y**: <em>bool</em>
+
+  Whether to display the y-axis units as a percentage of work
+  complete, rather than cumulative shots completed.
+* **line_width**: <em>int</em>
+
+  The thickness of line segments.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A plotly figure.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* PlotlyFigure
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### filter_by_pub
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans.filter_by_pub">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_spans.py#L97-L105"><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">filter_by_pub</span>(<span className="n">pub_idx</span>)</ApiSignature>
+
+Return a new set of spans where each one has been filtered to the specified pubs.
+
+See also :meth:~.ExecutionSpan.filter_by_pub\`.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **pub_idx**: <em>int</em> <em>|</em> <em>Iterable</em><em>[</em><em>int</em><em>]</em>
+
+  One or more pub indices to filter.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [ExecutionSpans](#qiskit_ibm_runtime.execution_span.ExecutionSpans)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### sort
+
+<ApiObject id="qiskit_ibm_runtime.execution_span.ExecutionSpans.sort">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/execution_span/execution_spans.py#L107-L120"><span className="sig-prename descclassname">ExecutionSpans.</span><span className="sig-name descname">sort</span>(<span className="n">inplace</span><span className="o">=</span><span className="default_value">True</span>)</ApiSignature>
+
+Return the same execution spans, sorted.
+
+Sorting is done by the [`start`](/docs/api/qiskit-ibm-runtime/execution-span-execution-span#qiskit_ibm_runtime.execution_span.ExecutionSpan.start) timestamp of each execution span.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **inplace**: <em>bool</em>
+
+  Whether to sort this instance in place, or return a copy.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+This instance if `inplace`, a new instance otherwise, sorted.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>ExecutionSpans</em>](#qiskit_ibm_runtime.execution_span.ExecutionSpans)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

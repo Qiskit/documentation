@@ -1,0 +1,123 @@
+---
+title: "QuantumProgramResult"
+---
+
+# QuantumProgramResult
+
+<ApiObject id="qiskit_ibm_runtime.results.QuantumProgramResult">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/quantum_program.py#L136-L215"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.results.</span><span className="sig-name descname">QuantumProgramResult</span>(<span className="sig-params"><span className="n">data</span>,<br /><span className="n">metadata</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">passthrough_data</span><span className="o">=</span><span className="default_value">None</span></span>)</ApiSignature>
+
+Bases: `QuantumProgramResult`
+
+A container to store results from executing a [`QuantumProgram`](/docs/api/qiskit-ibm-runtime/quantum-program-quantum-program#qiskit_ibm_runtime.quantum_program.QuantumProgram).
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **data**: <em>Sequence</em><em>[</em><em>dict</em><em>[</em><em>str</em><em>,</em> <em>np.ndarray</em><em>]</em> <em>|</em> [<em>QuantumProgramItemResult</em>](/docs/api/qiskit-ibm-runtime/results-quantum-program-item-result#qiskit_ibm_runtime.results.QuantumProgramItemResult)<em>]</em>
+
+  A list of dictionaries with array-valued data.
+* **metadata**: [<em>Metadata</em>](/docs/api/qiskit-ibm-runtime/results-metadata#qiskit_ibm_runtime.results.Metadata) <em>|</em> <em>None</em>
+
+  A dictionary of metadata.
+* **passthrough_data**: <em>DataTree</em> <em>|</em> <em>None</em>
+
+  Arbitrary nested data passed through execution without modification.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### timing
+
+<ApiObject id="qiskit_ibm_runtime.results.QuantumProgramResult.timing">
+
+<ApiSignature><span className="sig-prename descclassname">QuantumProgramResult.</span><span className="sig-name descname">timing</span></ApiSignature>
+
+Execution timing information of these results.
+
+A single executor job may be broken up into chunks of work that are executed serially.
+This property stores information about their timing. Most notably, for each chunk of
+execution, a start and stop timestamp are provided that bound the window in which the data
+was collected.
+
+To draw the timings for a single result:
+
+```python
+job.result().timing.draw()
+```
+
+To draw the timings for several results on one plot:
+
+```python
+from samplomatic.visualization.draw_chunk_timings import draw_chunk_timings
+
+draw_chunk_timings(
+    job1.result().timing,
+    job2.result().timing,
+    names=["job 1", "job 2"],
+    common_start=True,
+)
+```
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+A [`ChunkTiming`](/docs/api/qiskit-ibm-runtime/results-chunk-timing#qiskit_ibm_runtime.results.ChunkTiming) collection.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## Methods
+
+### \_\_getitem_\_
+
+<ApiObject id="qiskit_ibm_runtime.results.QuantumProgramResult.__getitem__">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/quantum_program.py#L206-L212"><span className="sig-prename descclassname">QuantumProgramResult.</span><span className="sig-name descname">\_\_getitem_\_</span>(<span className="n">idx</span><span className="p">:</span> <span className="n">int</span>) → [QuantumProgramItemResult](/docs/api/qiskit-ibm-runtime/results-quantum-program-item-result#qiskit_ibm_runtime.results.QuantumProgramItemResult)</ApiSignature>
+
+<ApiSignature><span className="sig-prename descclassname">QuantumProgramResult.</span><span className="sig-name descname">\_\_getitem_\_</span>(<span className="sig-params"><span className="n">idx</span><span className="p">:</span> <span className="n">slice</span></span>) → list<span className="p">[</span>[QuantumProgramItemResult](/docs/api/qiskit-ibm-runtime/results-quantum-program-item-result#qiskit_ibm_runtime.results.QuantumProgramItemResult)<span className="p">]</span></ApiSignature>
+
+</ApiObject>
+
+### \_\_len_\_
+
+<ApiObject id="qiskit_ibm_runtime.results.QuantumProgramResult.__len__">
+
+<ApiSignature><span className="sig-prename descclassname">QuantumProgramResult.</span><span className="sig-name descname">\_\_len_\_</span>()</ApiSignature>
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* int
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

@@ -1,0 +1,221 @@
+---
+title: "EstimatorPubResult"
+---
+
+# EstimatorPubResult
+
+<ApiObject id="qiskit_ibm_runtime.results.EstimatorPubResult">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/estimator_pub.py#L27-L129"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.results.</span><span className="sig-name descname">EstimatorPubResult</span>(<span className="n">data</span>, <span className="n">metadata</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Bases: [`PubResult`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.primitives.PubResult)
+
+Result of Estimator Pub.
+
+Initialize a pub result.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **data**: <em>DataBin</em>
+
+  Result data.
+* **metadata**: <em>dict</em><em>[</em><em>str</em><em>,</em> <em>Any</em><em>]</em> <em>|</em> <em>None</em>
+
+  Metadata specific to this pub. Keys are expected to be strings.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### data
+
+<ApiObject id="qiskit_ibm_runtime.results.EstimatorPubResult.data">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorPubResult.</span><span className="sig-name descname">data</span></ApiSignature>
+
+Result data for the pub.
+
+</ApiObject>
+
+### metadata
+
+<ApiObject id="qiskit_ibm_runtime.results.EstimatorPubResult.metadata">
+
+<ApiSignature><span className="sig-prename descclassname">EstimatorPubResult.</span><span className="sig-name descname">metadata</span></ApiSignature>
+
+Metadata for the pub.
+
+</ApiObject>
+
+## Methods
+
+### draw_zne_evs
+
+<ApiObject id="qiskit_ibm_runtime.results.EstimatorPubResult.draw_zne_evs">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/estimator_pub.py#L30-L80"><span className="sig-prename descclassname">EstimatorPubResult.</span><span className="sig-name descname">draw_zne_evs</span>(<span className="sig-params"><span className="n">indices</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">names</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">num_stds</span><span className="o">=</span><span className="default_value">1</span>,<br /><span className="n">max_mag</span><span className="o">=</span><span className="default_value">10</span>,<br /><span className="n">max_std</span><span className="o">=</span><span className="default_value">0.2</span>,<br /><span className="n">height</span><span className="o">=</span><span className="default_value">500</span>,<br /><span className="n">width</span><span className="o">=</span><span className="default_value">1000</span>,<br /><span className="n">num_cols</span><span className="o">=</span><span className="default_value">4</span>,<br /><span className="n">colorscale</span><span className="o">=</span><span className="default_value">'Aggrnyl'</span></span>)</ApiSignature>
+
+Plot the zero noise extrapolation data contained in this estimator pub result.
+
+This method generates a subfigure for each expectation value.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **indices**: <em>Sequence</em><em>[</em><em>tuple</em><em>[</em><em>int</em><em>,</em> <em>...</em><em>]</em><em>]</em> <em>|</em> <em>None</em>
+
+  The indices of the expectation values to include in the plot. If `None`,
+  includes all values. See [`ZneOptions`](/docs/api/qiskit-ibm-runtime/options-zne-options#qiskit_ibm_runtime.options.ZneOptions) for
+  information on the indexing scheme.
+* **names**: <em>Sequence</em><em>[</em><em>str</em><em>]</em> <em>|</em> <em>None</em>
+
+  The names to assign to the expectation values. If `None`, the names correspond
+  to the indices.
+* **num_stds**: <em>int</em>
+
+  The number of standard deviations to include around each fit.
+* **max_mag**: <em>float</em>
+
+  The maximum magnitude of expectation values to include. If `evs_extrapolated`
+  has a greater magnitude than this value, the expectation value is omitted from the
+  plot.
+* **max_std**: <em>float</em>
+
+  The maximum standard deviation to include. If `stds_extrapolated` is greater
+  than this value for an expectation value and extrapolator, the fit is omitted from
+  the plot.
+* **height**: <em>int</em>
+
+  The height of the plot in pixels.
+* **width**: <em>int</em>
+
+  The width of the plot in pixels.
+* **num_cols**: <em>int</em>
+
+  The maximum number of columns in the figure.
+* **colorscale**: <em>str</em>
+
+  The colorscale to use.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A plotly figure.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* PlotlyFigure
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### draw_zne_extrapolators
+
+<ApiObject id="qiskit_ibm_runtime.results.EstimatorPubResult.draw_zne_extrapolators">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/results/estimator_pub.py#L82-L129"><span className="sig-prename descclassname">EstimatorPubResult.</span><span className="sig-name descname">draw_zne_extrapolators</span>(<span className="sig-params"><span className="n">indices</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">names</span><span className="o">=</span><span className="default_value">None</span>,<br /><span className="n">num_stds</span><span className="o">=</span><span className="default_value">1</span>,<br /><span className="n">max_mag</span><span className="o">=</span><span className="default_value">10</span>,<br /><span className="n">max_std</span><span className="o">=</span><span className="default_value">0.2</span>,<br /><span className="n">height</span><span className="o">=</span><span className="default_value">500</span>,<br /><span className="n">width</span><span className="o">=</span><span className="default_value">1000</span>,<br /><span className="n">colorscale</span><span className="o">=</span><span className="default_value">'Aggrnyl'</span></span>)</ApiSignature>
+
+Plot the zero noise extrapolation data contained in this estimator pub result.
+
+This method generates a subfigure for each extrapolator.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **indices**: <em>Sequence</em><em>[</em><em>tuple</em><em>[</em><em>int</em><em>,</em> <em>...</em><em>]</em><em>]</em> <em>|</em> <em>None</em>
+
+  The indices of the expectation values to include in the plot. If `None`,
+  includes all values. See [`ZneOptions`](/docs/api/qiskit-ibm-runtime/options-zne-options#qiskit_ibm_runtime.options.ZneOptions) for
+  information on the indexing scheme.
+* **names**: <em>Sequence</em><em>[</em><em>str</em><em>]</em> <em>|</em> <em>None</em>
+
+  The names to assign to the expectation values. If `None`, the names correspond
+  to the indices.
+* **num_stds**: <em>int</em>
+
+  The number of standard deviations to include around each fit.
+* **max_mag**: <em>float</em>
+
+  The maximum magnitude of expectation values to include. If `evs_extrapolated`
+  has a greater magnitude than this value, the expectation value is omitted from the
+  plot.
+* **max_std**: <em>float</em>
+
+  The maximum standard deviation to include. If `stds_extrapolated` is greater
+  than this value for an expectation value and extrapolator, the fit is omitted from
+  the plot.
+* **height**: <em>int</em>
+
+  The height of the plot in pixels.
+* **width**: <em>int</em>
+
+  The width of the plot in pixels.
+* **colorscale**: <em>str</em>
+
+  The colorscale to use.
+
+</ApiFieldItems>
+
+</dd>
+
+<dt>Returns</dt>
+
+<dd>
+
+A plotly figure.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* PlotlyFigure
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

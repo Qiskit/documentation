@@ -1,0 +1,161 @@
+---
+title: "Calibrator"
+---
+
+# Calibrator
+
+<ApiObject id="qiskit_ibm_runtime.Calibrator">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/calibrator/calibrator.py#L37-L158"><span className="property"><span className="k">class</span></span> <span className="sig-prename descclassname">qiskit_ibm_runtime.</span><span className="sig-name descname">Calibrator</span>(<span className="n">mode</span><span className="o">=</span><span className="default_value">None</span>, <span className="n">options</span><span className="o">=</span><span className="default_value">None</span>)</ApiSignature>
+
+Bases: `object`
+
+Class for calibrating a backend.
+
+A calibrator can be initialized only inside a session.
+The [`run()`](#qiskit_ibm_runtime.Calibrator.run) method can be used to submit a calibration request for a backend.
+
+```python
+from qiskit_ibm_runtime import QiskitRuntimeService, Session, Calibrator
+
+service = QiskitRuntimeService()
+backend = service.backend("ibm_boston")
+
+with Session(backend=backend) as session:
+    calibrator = Calibrator(session)
+    calibrator.run()
+```
+
+<Admonition type="note" title="Note">
+
+This feature is experimental and subject to change without notice.
+
+</Admonition>
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **mode**: <em>BackendV2</em> <em>|</em> [<em>Session</em>](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session) <em>|</em> [<em>Batch</em>](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch) <em>|</em> <em>None</em>
+
+  The execution mode used to make the primitive query. It can be:
+  * A `Backend` if you are using job mode.
+  * A [`Session`](/docs/api/qiskit-ibm-runtime/session#qiskit_ibm_runtime.Session) if you are using session execution mode.
+  * A [`Batch`](/docs/api/qiskit-ibm-runtime/batch#qiskit_ibm_runtime.Batch) if you are using batch execution mode.
+
+  Refer to the
+  [IBM Quantum Compute documentation](https://quantum.cloud.ibm.com/docs/guides/execution-modes)
+  for more information about the `Execution modes`.
+* **options**: [<em>CalibratorOptions</em>](/docs/api/qiskit-ibm-runtime/options-models-calibrator-options#qiskit_ibm_runtime.options_models.CalibratorOptions)
+
+  Calibrator options, see
+  [`CalibratorOptions`](/docs/api/qiskit-ibm-runtime/options-models-calibrator-options#qiskit_ibm_runtime.options_models.CalibratorOptions)
+  for detailed description.
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+## Attributes
+
+### mode
+
+<ApiObject id="qiskit_ibm_runtime.Calibrator.mode">
+
+<ApiSignature><span className="sig-prename descclassname">Calibrator.</span><span className="sig-name descname">mode</span></ApiSignature>
+
+Return the execution mode used by this primitive.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+Mode used by this primitive, or `None` if an execution mode is not used.
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### options
+
+<ApiObject id="qiskit_ibm_runtime.Calibrator.options">
+
+<ApiSignature><span className="sig-prename descclassname">Calibrator.</span><span className="sig-name descname">options</span><span className="property"><span className="p">:</span> [CalibratorOptions](/docs/api/qiskit-ibm-runtime/options-models-calibrator-options#qiskit_ibm_runtime.options_models.CalibratorOptions)</span></ApiSignature>
+
+The options of this calibrator.
+
+</ApiObject>
+
+## Methods
+
+### backend
+
+<ApiObject id="qiskit_ibm_runtime.Calibrator.backend">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/calibrator/calibrator.py#L107-L109"><span className="sig-prename descclassname">Calibrator.</span><span className="sig-name descname">backend</span>()</ApiSignature>
+
+Return the backend to calibrate.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* BackendV2
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+### run
+
+<ApiObject id="qiskit_ibm_runtime.Calibrator.run">
+
+<ApiSignature source="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/calibrator/calibrator.py#L120-L158"><span className="sig-prename descclassname">Calibrator.</span><span className="sig-name descname">run</span>()</ApiSignature>
+
+Calibrate the backend.
+
+<ApiFields>
+
+<dt>Returns</dt>
+
+<dd>
+
+A calibration job.
+
+</dd>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [RuntimeJobV2](/docs/api/qiskit-ibm-runtime/runtime-job-v2#qiskit_ibm_runtime.RuntimeJobV2)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>

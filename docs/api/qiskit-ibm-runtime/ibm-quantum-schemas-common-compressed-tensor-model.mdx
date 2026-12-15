@@ -1,0 +1,146 @@
+---
+title: "ibm_quantum_schemas.common.CompressedTensorModel"
+---
+
+# ibm_quantum_schemas.common.CompressedTensorModel
+
+<ApiObject id="ibm_quantum_schemas.common.CompressedTensorModel">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/common/tensor.py#L134-L203"><span className="property">pydantic model</span> <span className="sig-prename descclassname">ibm_quantum_schemas.common.</span><span className="sig-name descname">CompressedTensorModel</span></ApiSignature>
+
+Bases: [`TensorModel`](/docs/api/qiskit-ibm-runtime/ibm-quantum-schemas-common-tensor-model#ibm_quantum_schemas.common.TensorModel)
+
+Model of compressed tensor data.
+
+## data
+
+<ApiObject id="ibm_quantum_schemas.common.CompressedTensorModel.data">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">CompressedTensorModel.</span><span className="sig-name descname">data</span><span className="property"><span className="p">:</span> str</span> <span className="property">[Required]</span></ApiSignature>
+
+Base-64-encoded data in litte endian format.
+
+Bool arrays are bitpacked, other types are IEEE753. Everything is little-endian.
+Tensors are C-ordering.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `check_sizes`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## dtype
+
+<ApiObject id="ibm_quantum_schemas.common.CompressedTensorModel.dtype">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">CompressedTensorModel.</span><span className="sig-name descname">dtype</span><span className="property"><span className="p">:</span> Literal<span className="p">[</span><span className="s">'f16'</span><span className="p">,</span> <span className="s">'f32'</span><span className="p">,</span> <span className="s">'f64'</span><span className="p">,</span> <span className="s">'bool'</span><span className="p">,</span> <span className="s">'i8'</span><span className="p">,</span> <span className="s">'i16'</span><span className="p">,</span> <span className="s">'i32'</span><span className="p">,</span> <span className="s">'i64'</span><span className="p">,</span> <span className="s">'u8'</span><span className="p">,</span> <span className="s">'u16'</span><span className="p">,</span> <span className="s">'u32'</span><span className="p">,</span> <span className="s">'u64'</span><span className="p">,</span> <span className="s">'c64'</span><span className="p">,</span> <span className="s">'c128'</span><span className="p">]</span></span> <span className="property">[Required]</span></ApiSignature>
+
+The data type of the tensor.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `check_sizes`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## shape
+
+<ApiObject id="ibm_quantum_schemas.common.CompressedTensorModel.shape">
+
+<ApiSignature><span className="property">field</span> <span className="sig-prename descclassname">CompressedTensorModel.</span><span className="sig-name descname">shape</span><span className="property"><span className="p">:</span> list<span className="p">[</span>int<span className="p">]</span></span> <span className="property">[Required]</span></ApiSignature>
+
+The shape of the tensor.
+
+<ApiFields>
+
+<dt>Validated by</dt>
+
+<dd>
+
+- `check_sizes`
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## from_numpy
+
+<ApiObject id="ibm_quantum_schemas.common.CompressedTensorModel.from_numpy">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/common/tensor.py#L158-L173"><span className="property"><span className="k">classmethod</span></span> <span className="sig-prename descclassname">CompressedTensorModel.</span><span className="sig-name descname">from_numpy</span>(<span className="n">array</span>)</ApiSignature>
+
+Instantiate from a NumPy array.
+
+<ApiFields>
+
+<dt>Parameters</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* **array**: [<em>ndarray</em>](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+## check_sizes
+
+<ApiObject id="ibm_quantum_schemas.common.CompressedTensorModel.check_sizes">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/common/tensor.py#L191-L203"><span className="property">validator</span> <span className="sig-prename descclassname">CompressedTensorModel.</span><span className="sig-name descname">check_sizes</span>  <span className="property">»</span>  <em>all fields</em></ApiSignature>
+
+Cross-validate that all sizes are consistent.
+
+</ApiObject>
+
+## to_numpy
+
+<ApiObject id="ibm_quantum_schemas.common.CompressedTensorModel.to_numpy">
+
+<ApiSignature source="https://github.com/Qiskit/ibm-quantum-schemas/tree/0.13.20261016/ibm_quantum_schemas/common/tensor.py#L175-L189"><span className="sig-prename descclassname">CompressedTensorModel.</span><span className="sig-name descname">to_numpy</span>()</ApiSignature>
+
+Convert to a NumPy Array.
+
+<ApiFields>
+
+<dt>Return type</dt>
+
+<dd>
+
+<ApiFieldItems>
+
+* [<em>ndarray</em>](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)
+
+</ApiFieldItems>
+
+</dd>
+
+</ApiFields>
+
+</ApiObject>
+
+</ApiObject>
