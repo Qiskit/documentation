@@ -1,0 +1,201 @@
+---
+title: tensor (latest version)
+description: API reference for qiskit_aqc.tensor in the latest version of qiskit-addon-aqc-tensor
+in_page_toc_min_heading_level: 2
+python_api_type: module
+python_api_name: qiskit_aqc.tensor
+---
+
+<span id="module-qiskit_aqc.tensor" />
+
+<span id="tensor-network-simulation-qiskit-aqc-tensor" />
+
+# Tensor network simulation
+
+`qiskit_aqc.tensor`
+
+This module provides an interface to tensor-network simulation that is agnostic to which backend is used.
+
+Currently, there is a single implementation, which uses the Qiskit Aer matrix-product state (MPS) simulator as its backend.
+
+## Available backends
+
+*   [`qiskit_aqc.tensor.aer`](tensor-aer#module-qiskit_aqc.tensor.aer "qiskit_aqc.tensor.aer")
+*   [`qiskit_aqc.tensor.quimb`](tensor-quimb#module-qiskit_aqc.tensor.quimb "qiskit_aqc.tensor.quimb")
+
+## Functions
+
+The following functions provide a common interface that can be used with any supported backend. Regardless of which backend you use, you will invoke these functions as a common interface.
+
+In each function below, the documentation shows every distinct implementation available for that function. The package chooses which implementation to use based on the types of the arguments that you provide. (This paradigm is called “multiple dispatch”.)
+
+### tensornetwork\_from\_circuit
+
+<Function id="qiskit_aqc.tensor.tensornetwork_from_circuit" github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.4/qiskit_aqc/tensor/abstract.py" signature="tensornetwork_from_circuit(qc, settings, /)">
+  Create a tensor-network state by simulating a quantum circuit.
+
+  The type of tensor-network state will correspond to the type of the `settings` object. For instance, a [`QiskitAerSimulationSettings`](/docs/api/qiskit-addon-aqc-tensor/qiskit-aqc-tensor-aer-qiskit-aer-simulation-settings#qiskit_aqc.tensor.aer.QiskitAerSimulationSettings "qiskit_aqc.tensor.aer.QiskitAerSimulationSettings") will result in this function returning a [`QiskitAerMPS`](/docs/api/qiskit-addon-aqc-tensor/qiskit-aqc-tensor-aer-qiskit-aer-mps#qiskit_aqc.tensor.aer.QiskitAerMPS "qiskit_aqc.tensor.aer.QiskitAerMPS").
+
+  <Function github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.4/qiskit_aqc/tensor/abstract.py" signature="tensornetwork_from_circuit(qc: qiskit.circuit.quantumcircuit.QuantumCircuit, settings: qiskit_aqc.tensor.aer.simulation.QiskitAerSimulationSettings | qiskit_aqc.tensor.aer.simulation.ModuleType[qiskit_aer.AerSimulator], /, *, out_state: numpy.ndarray | None = None) → qiskit_aqc.tensor.aer.state.QiskitAerMPS">
+    **Parameters**
+
+    *   **qc** (*QuantumCircuit*)
+    *   **settings** ([*TensorNetworkSimulationSettings*](#qiskit_aqc.tensor.TensorNetworkSimulationSettings "qiskit_aqc.tensor.TensorNetworkSimulationSettings"))
+
+    **Return type**
+
+    [TensorNetworkState](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState")
+  </Function>
+
+  <Function github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.4/qiskit_aqc/tensor/abstract.py" signature="tensornetwork_from_circuit(qc: qiskit.circuit.quantumcircuit.QuantumCircuit, settings: qiskit_aqc.tensor.quimb.QuimbSimulator, /, *, out_state: numpy.ndarray | None = None) → qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.CircuitBase] | qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.Circuit]">
+    **Parameters**
+
+    *   **qc** (*QuantumCircuit*)
+    *   **settings** ([*TensorNetworkSimulationSettings*](#qiskit_aqc.tensor.TensorNetworkSimulationSettings "qiskit_aqc.tensor.TensorNetworkSimulationSettings"))
+
+    **Return type**
+
+    [TensorNetworkState](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState")
+  </Function>
+
+  **Return type**
+
+  [`TensorNetworkState`](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.abstract.TensorNetworkState")
+
+  **Parameters**
+
+  *   **qc** (*QuantumCircuit*)
+  *   **settings** ([*TensorNetworkSimulationSettings*](#qiskit_aqc.tensor.TensorNetworkSimulationSettings "qiskit_aqc.tensor.TensorNetworkSimulationSettings"))
+</Function>
+
+### apply\_circuit\_to\_state
+
+<Function id="qiskit_aqc.tensor.apply_circuit_to_state" github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.4/qiskit_aqc/tensor/abstract.py" signature="apply_circuit_to_state(qc, psi, settings, /, *, out_state=None)">
+  Apply a quantum circuit to a tensor network state.
+
+  The input state (`psi`) is not modified.
+
+  **Return type**
+
+  [`TensorNetworkState`](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.abstract.TensorNetworkState")
+
+  **Returns**
+
+  The new state.
+
+  **Parameters**
+
+  *   **qc** (*QuantumCircuit*)
+  *   **psi** ([*TensorNetworkState*](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState"))
+  *   **settings** ([*TensorNetworkSimulationSettings*](#qiskit_aqc.tensor.TensorNetworkSimulationSettings "qiskit_aqc.tensor.TensorNetworkSimulationSettings"))
+  *   **out\_state** (*np.ndarray | None*)
+
+  <Function github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.4/qiskit_aqc/tensor/abstract.py" signature="apply_circuit_to_state(qc: qiskit.circuit.quantumcircuit.QuantumCircuit, psi: qiskit_aqc.tensor.aer.state.QiskitAerMPS, settings: qiskit_aqc.tensor.aer.simulation.QiskitAerSimulationSettings | qiskit_aqc.tensor.aer.simulation.ModuleType[qiskit_aer.AerSimulator], /, *, out_state: numpy.ndarray | None = None) → qiskit_aqc.tensor.aer.state.QiskitAerMPS">
+    **Parameters**
+
+    *   **qc** (*QuantumCircuit*)
+    *   **psi** ([*TensorNetworkState*](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState"))
+    *   **settings** ([*TensorNetworkSimulationSettings*](#qiskit_aqc.tensor.TensorNetworkSimulationSettings "qiskit_aqc.tensor.TensorNetworkSimulationSettings"))
+    *   **out\_state** (*np.ndarray | None*)
+
+    **Return type**
+
+    [TensorNetworkState](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState")
+  </Function>
+
+  <Function github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.4/qiskit_aqc/tensor/abstract.py" signature="apply_circuit_to_state(qc: qiskit.circuit.quantumcircuit.QuantumCircuit, circ0: qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.CircuitBase] | qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.Circuit], settings: qiskit_aqc.tensor.quimb.QuimbSimulator, /, *, out_state: numpy.ndarray | None = None) → qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.CircuitBase] | qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.Circuit]">
+    **Parameters**
+
+    *   **qc** (*QuantumCircuit*)
+    *   **psi** ([*TensorNetworkState*](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState"))
+    *   **settings** ([*TensorNetworkSimulationSettings*](#qiskit_aqc.tensor.TensorNetworkSimulationSettings "qiskit_aqc.tensor.TensorNetworkSimulationSettings"))
+    *   **out\_state** (*np.ndarray | None*)
+
+    **Return type**
+
+    [TensorNetworkState](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState")
+  </Function>
+
+  Apply a quantum circuit to a tensor network state.
+
+  The input state (`psi`) is not modified.
+
+  **Returns**
+
+  The new state.
+
+  **Parameters**
+
+  *   **qc** (*QuantumCircuit*)
+  *   **psi** ([*TensorNetworkState*](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState"))
+  *   **settings** ([*TensorNetworkSimulationSettings*](#qiskit_aqc.tensor.TensorNetworkSimulationSettings "qiskit_aqc.tensor.TensorNetworkSimulationSettings"))
+  *   **out\_state** (*np.ndarray | None*)
+
+  **Return type**
+
+  [TensorNetworkState](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState")
+</Function>
+
+### compute\_overlap
+
+<Function id="qiskit_aqc.tensor.compute_overlap" github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.4/qiskit_aqc/tensor/abstract.py" signature="compute_overlap(psi_1, psi_2, /)">
+  Compute overlap of two quantum states: $\langle \psi_1 | \psi_2 \rangle$.
+
+  NOTE: Unlike `numpy.dot`, implementations of this method will perform complex conjugation on the first argument.
+
+  **Parameters**
+
+  *   **psi\_1** ([`TensorNetworkState`](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.abstract.TensorNetworkState")) – first quantum state.
+  *   **psi\_2** ([`TensorNetworkState`](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.abstract.TensorNetworkState")) – second quantum state.
+
+  **Return type**
+
+  [`complex`](https://docs.python.org/3/builtins/functions.html#complex)
+
+  **Returns**
+
+  complex dot product value.
+
+  <Function github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.4/qiskit_aqc/tensor/abstract.py" signature="compute_overlap(mps1: qiskit_aqc.tensor.aer.state.QiskitAerMPS, mps2: qiskit_aqc.tensor.aer.state.QiskitAerMPS, /) → complex">
+    **Parameters**
+
+    *   **psi\_1** ([*TensorNetworkState*](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState"))
+    *   **psi\_2** ([*TensorNetworkState*](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState"))
+
+    **Return type**
+
+    [complex](https://docs.python.org/3/builtins/functions.html#complex)
+  </Function>
+
+  <Function github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.4/qiskit_aqc/tensor/abstract.py" signature="compute_overlap(circ1: qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.CircuitBase] | qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.Circuit], circ2: qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.CircuitBase] | qiskit_aqc.tensor.quimb.ModuleType[quimb.tensor.Circuit], /) → complex">
+    **Parameters**
+
+    *   **psi\_1** ([*TensorNetworkState*](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState"))
+    *   **psi\_2** ([*TensorNetworkState*](#qiskit_aqc.tensor.TensorNetworkState "qiskit_aqc.tensor.TensorNetworkState"))
+
+    **Return type**
+
+    [complex](https://docs.python.org/3/builtins/functions.html#complex)
+  </Function>
+</Function>
+
+## Abstract classes
+
+These are abstract classes, implemented by each backend.
+
+### TensorNetworkState
+
+<Class id="qiskit_aqc.tensor.TensorNetworkState" github="https://github.com/Qiskit/qiskit-aqc/tree/stable/0.4/qiskit_aqc/tensor/abstract.py#L28-L29" signature="TensorNetworkState" modifiers="class">
+  Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+  Abstract tensor network state.
+</Class>
+
+### TensorNetworkSimulationSettings
+
+<Class id="qiskit_aqc.tensor.TensorNetworkSimulationSettings" github="https://github.com/Qiskit/qiskit-aqc/tree/stable/0.4/qiskit_aqc/tensor/abstract.py#L32-L33" signature="TensorNetworkSimulationSettings" modifiers="class">
+  Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+  Abstract truncation settings.
+</Class>
+
