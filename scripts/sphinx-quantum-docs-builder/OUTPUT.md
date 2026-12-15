@@ -204,11 +204,13 @@ An abbreviation with an explanation:
 
 ### `NotebookOutput`
 
-For pages built from notebooks with [nbsphinx](https://nbsphinx.readthedocs.io). The builder wraps a notebook's output cells:
+For pages built from notebooks with [nbsphinx](https://nbsphinx.readthedocs.io). The builder writes:
 
-- Input cells become fenced code blocks.
-- Output cells become fenced blocks with no language, wrapped together in `<NotebookOutput>`.
-- An output with no text form is not written. The builder emits the `quantum-docs.unmapped` warning.
+- Each input cell as a fenced code block with the notebook's language.
+- Each cell's outputs together in one `<NotebookOutput>`. A cell with no outputs has none.
+- Text outputs, such as printed text, results and tracebacks, as fenced code blocks with no language.
+- Image outputs as images, with the files in `_images/`.
+- A warning, `quantum-docs.unmapped`, for HTML output and for any output with no text form. The builder does not write that output.
 
 ## HTML tags
 
