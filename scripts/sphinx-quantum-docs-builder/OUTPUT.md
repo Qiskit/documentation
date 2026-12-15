@@ -1,6 +1,6 @@
 # Output reference
 
-This page describes what the `quantum-docs` builder writes: the files, the page layout, the links, and the MDX components that a consuming site must support.
+This page describes what the `quantum-docs` builder writes: the files, the page layout, the links, and the MDX components that the pages use.
 
 The builder reads Sphinx's document tree. It does not parse text or HTML, so every output below comes from a specific kind of Sphinx node.
 
@@ -44,7 +44,7 @@ The body starts with the document's title as a level 1 heading.
 | An external URL                              | The URL, unchanged                                 |
 | An image                                     | `asset://_images/<image name>`                     |
 
-The `page://` and `asset://` prefixes are not real URL schemes. The consuming site must replace them with its own page URLs and asset URLs. The anchors are Sphinx's ids, such as `demo.Counter` or a heading's slug.
+The `page://` and `asset://` prefixes are not real URL schemes. They mark a link to a page and a link to an image. The anchors are Sphinx's ids, such as `demo.Counter` or a heading's slug.
 
 A Sphinx label, such as `.. _guide-label:`, becomes an `<a id="guide-label"></a>` line before the content it labels. A `:ref:` to that label links to `page://<docname>#guide-label`.
 
@@ -73,8 +73,6 @@ The builder escapes `<` and `{` in text with a backslash, because MDX would read
 Code block languages `default`, `python3`, `py3`, `pycon`, `ipython` and `ipython3` become `python`. The language `none` becomes `text`.
 
 ## MDX components
-
-The consuming site must define these components.
 
 ### `Admonition`
 
@@ -220,7 +218,7 @@ The builder also writes plain HTML tags: `<em>`, `<dl>`, `<dt>`, `<dd>`, `<span 
 
 A `toctree` directive writes a list in the page body: a heading with the caption, then a nested bullet list of links to each page and its headings or objects. All links use `page://`.
 
-The same information is in `manifest.json`, which the site can use to build navigation.
+The same information is in `manifest.json`.
 
 ## manifest.json
 
