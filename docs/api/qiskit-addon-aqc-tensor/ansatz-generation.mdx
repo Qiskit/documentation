@@ -16,30 +16,30 @@ python_api_name: qiskit_addon_aqc_tensor.ansatz_generation
 
 Tools for generating ansatz circuits.
 
-|                                                                                                                                                                     |                                                        |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| [`AnsatzBlock`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-ansatz-block "qiskit_addon_aqc_tensor.ansatz_generation.AnsatzBlock")                           | Ansatz block.                                          |
-| [`OneQubitAnsatzBlock`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-one-qubit-ansatz-block "qiskit_addon_aqc_tensor.ansatz_generation.OneQubitAnsatzBlock") | One-qubit ansatz block.                                |
-| [`TwoQubitAnsatzBlock`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-two-qubit-ansatz-block "qiskit_addon_aqc_tensor.ansatz_generation.TwoQubitAnsatzBlock") | Two-qubit ansatz block.                                |
-| [`ZXZ`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-zxz "qiskit_addon_aqc_tensor.ansatz_generation.ZXZ")                                                    | One-qubit ansatz block based on the ZXZ decomposition. |
-| [`KAK`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-kak "qiskit_addon_aqc_tensor.ansatz_generation.KAK")                                                    | Two-qubit ansatz block based on the KAK decomposition. |
+|                                                                                                                                                                                                                                   |                                                        |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| [`AnsatzBlock`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-ansatz-block#qiskit_addon_aqc_tensor.ansatz_generation.AnsatzBlock "qiskit_addon_aqc_tensor.ansatz_generation.AnsatzBlock")                                   | Ansatz block.                                          |
+| [`OneQubitAnsatzBlock`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-one-qubit-ansatz-block#qiskit_addon_aqc_tensor.ansatz_generation.OneQubitAnsatzBlock "qiskit_addon_aqc_tensor.ansatz_generation.OneQubitAnsatzBlock") | One-qubit ansatz block.                                |
+| [`TwoQubitAnsatzBlock`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-two-qubit-ansatz-block#qiskit_addon_aqc_tensor.ansatz_generation.TwoQubitAnsatzBlock "qiskit_addon_aqc_tensor.ansatz_generation.TwoQubitAnsatzBlock") | Two-qubit ansatz block.                                |
+| [`ZXZ`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-zxz#qiskit_addon_aqc_tensor.ansatz_generation.ZXZ "qiskit_addon_aqc_tensor.ansatz_generation.ZXZ")                                                                    | One-qubit ansatz block based on the ZXZ decomposition. |
+| [`KAK`](/docs/api/qiskit-addon-aqc-tensor/ansatz-generation-kak#qiskit_addon_aqc_tensor.ansatz_generation.KAK "qiskit_addon_aqc_tensor.ansatz_generation.KAK")                                                                    | Two-qubit ansatz block based on the KAK decomposition. |
 
 ### generate\_ansatz\_from\_circuit
 
 <Function id="qiskit_addon_aqc_tensor.ansatz_generation.generate_ansatz_from_circuit" github="https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/stable/0.3/qiskit_addon_aqc_tensor/ansatz_generation/from_connectivity.py#L164-L422" signature="generate_ansatz_from_circuit(qc, /, *, qubits_initially_zero=False, parameter_name='theta')">
   Generate an ansatz from the two-qubit connectivity structure of a circuit.
 
-  See the [explanatatory material](https://qiskit.github.io/qiskit-addon-aqc-tensor/explanation/index.html#ansatz-generation-motivation) for motivation.
+  See the [explanatatory material](/docs/tools/qiskit-addon-aqc-tensor/explanation/index#ansatz-generation-motivation) for motivation.
 
   **Parameters**
 
   *   **qc** ([`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – A circuit, which is assumed to be unitary. Barriers are ignored.
-  *   **qubits\_initially\_zero** ([`bool`](https://docs.python.org/3/library/functions.html#bool)) – If `True`, the first Z rotation on each qubit is fixed to zero because such a rotation has no effect on the state $|0\rangle$.
-  *   **parameter\_name** ([`str`](https://docs.python.org/3/library/stdtypes.html#str)) – Name for the [`ParameterVector`](/docs/api/qiskit/qiskit.circuit.ParameterVector) representing the free parameters in the returned ansatz circuit.
+  *   **qubits\_initially\_zero** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – If `True`, the first Z rotation on each qubit is fixed to zero because such a rotation has no effect on the state $|0\rangle$.
+  *   **parameter\_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name for the [`ParameterVector`](/docs/api/qiskit/qiskit.circuit.ParameterVector) representing the free parameters in the returned ansatz circuit.
 
   **Return type**
 
-  [`tuple`](https://docs.python.org/3/library/stdtypes.html#tuple)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit), [`list`](https://docs.python.org/3/library/stdtypes.html#list)\[[`float`](https://docs.python.org/3/library/functions.html#float)]]
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`float`](https://docs.python.org/3/builtins/functions.html#float)]]
 
   **Returns**
 
@@ -136,11 +136,11 @@ Tools for generating ansatz circuits.
   **Parameters**
 
   *   **qc** ([`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – The quantum circuit to parametrize.
-  *   **parameter\_name** ([`str`](https://docs.python.org/3/library/stdtypes.html#str)) – Name for the [`ParameterVector`](/docs/api/qiskit/qiskit.circuit.ParameterVector) representing the free parameters in the returned ansatz circuit.
+  *   **parameter\_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name for the [`ParameterVector`](/docs/api/qiskit/qiskit.circuit.ParameterVector) representing the free parameters in the returned ansatz circuit.
 
   **Return type**
 
-  [`tuple`](https://docs.python.org/3/library/stdtypes.html#tuple)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit), [`list`](https://docs.python.org/3/library/stdtypes.html#list)\[[`float`](https://docs.python.org/3/library/functions.html#float) | [`None`](https://docs.python.org/3/library/constants.html#None)]]
+  [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit), [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)\[[`float`](https://docs.python.org/3/builtins/functions.html#float) | [`None`](https://docs.python.org/3/builtins/constants.html#None)]]
 
   **Returns**
 
