@@ -50,7 +50,7 @@ sphinx-build -b quantum-docs <docs dir> <output dir>
 - `manifest.json`: every page's title and toctrees, used by the site's tables of contents.
 - `_images/`: the images the pages use.
 
-For the page layout, links, and the MDX components that the output uses, see [OUTPUT.md](OUTPUT.md).
+For the page layout, links, and Markdown output, see [OUTPUT.md](OUTPUT.md).
 
 ## Warnings
 
