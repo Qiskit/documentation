@@ -10,89 +10,190 @@ in_page_toc_max_heading_level: 2
 
 # Sample-based quantum diagonalization (SQD) release notes
 
-<span id="release-notes-0-15-0" />
+<span id="release-notes-upcoming-release" />
 
-<span id="id2" />
+## Upcoming release
 
-## 0.15.0
-
-<span id="release-notes-0-15-0-prelude" />
+<span id="release-notes-upcoming-release-prelude" />
 
 ### Prelude
 
-This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive further updates.
+Qiskit SQD 1.0 is the first release under the new name, `qiskit-sqd`. The final release as `qiskit-addon-sqd` is 0.15.0. This release adds a compiled engine for `recover_configurations` and removes previously deprecated functionality. With 1.0, the public API is stable and will not break before 2.0. The exception is the deprecated [`qiskit_sqd.qubit`](/docs/api/qiskit-addon-sqd/qiskit-sqd-qubit#module-qiskit_sqd.qubit "qiskit_sqd.qubit") module, which is expected to be removed in a future 1.x release.
 
-<span id="release-notes-0-15-0-deprecation-notes" />
+<span id="release-notes-upcoming-release-new-features" />
 
-### Deprecation Notes
+### New Features
 
-*   The `qiskit-addon-sqd` package has been deprecated, and no further releases are expected. It has been renamed to `qiskit-sqd`. Imports change from `qiskit_addon_sqd` to `qiskit_sqd`; submodule paths are otherwise unchanged.
+*   [`recover_configurations()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-configuration-recovery#qiskit_sqd.configuration_recovery.recover_configurations "qiskit_sqd.configuration_recovery.recover_configurations") has an optional compiled implementation, based on the C++ code in [qiskit-sqd-hpc](https://github.com/Qiskit/qiskit-sqd-hpc). It is off by default. To use it, set the environment variable `QISKIT_SQD_ENGINE=sqd-hpc`, or run the following before the first call to `recover_configurations`:
 
-<span id="release-notes-0-15-0-other-notes" />
+    ```python
+    import coheriq
+    coheriq.enable_engine("qiskit_sqd", "sqd-hpc")
+    ```
 
-### Other Notes
+    The compiled implementation uses a different random number generator, so a given `rand_seed` produces different output than it does by default.
 
-*   Documented the width of the CI strings that [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") passes to its `sci_solver`, and the fact that the number of spatial orbitals a workflow supports is set by the solver rather than by this package. `bitstring_matrix_to_integers()` switches to Python integers from 64 bits on, which keeps the conversion exact at any width.
+*   Binary wheels are now published for Linux (x86\_64 and aarch64), macOS (arm64, and x86\_64 on Python 3.13 and earlier) and Windows (x86\_64). They include the compiled implementation of [`recover_configurations()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-configuration-recovery#qiskit_sqd.configuration_recovery.recover_configurations "qiskit_sqd.configuration_recovery.recover_configurations"). On other platforms, `pip` installs a pure-Python wheel without it, and enabling it raises `CoheriqEngineNotFoundError`. To check whether your installation includes it, look for `sqd-hpc` in the output of:
 
-<span id="release-notes-0-14-2" />
+    ```python
+    python -c "import coheriq, qiskit_sqd; print(coheriq.available_engines(qiskit_sqd))"
+    ```
 
-<span id="id3" />
+*   Added [`run_on_control_process()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-processes#qiskit_sqd.processes.run_on_control_process "qiskit_sqd.processes.run_on_control_process"), which runs a computation on the control process and gives every process its return value, or raises the exception it raised on every process. Every process must call it. A return value or exception that `pickle` cannot round-trip is replaced by a [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#RuntimeError), raised on every process.
 
-## 0.14.2
+*   Windows is now a supported platform. The optional `sbd` and `fulqrum` extras remain supported only on Linux and macOS.
 
-<span id="release-notes-0-14-2-bug-fixes" />
-
-### Bug Fixes
-
-*   Fixed an issue in [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") where `max_dim` truncation ranked single-spin CI strings by the number of distinct bitstrings containing them rather than their sample frequency or marginal probability. Because a CI string has no weight of its own and appears in one configuration for each partner string it pairs with, single-spin strings must be ranked by marginal weight (summed probability across configurations) consistently with carryover selection. Previously, this could cause a lower-weight string to be retained over a dominant configuration (such as the Hartree-Fock state) when `max_dim` truncated the subspace; any run with a binding `max_dim` may produce different energies after this change.
-
-*   Added an optional `probabilities` argument to [`batch_to_ci_strings()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.batch_to_ci_strings "qiskit_addon_sqd.fermion.batch_to_ci_strings") to weight single-spin CI strings by their sampled pool probabilities when ranking.
-
-*   Added an optional `return_probabilities` argument to [`subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.subsample "qiskit_addon_sqd.subsampling.subsample") and [`partition_subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.partition_subsample "qiskit_addon_sqd.subsampling.partition_subsample") to return the probabilities corresponding to the sampled bitstrings for each batch.
-
-<span id="release-notes-0-14-1" />
-
-<span id="id4" />
-
-## 0.14.1
-
-<span id="release-notes-0-14-1-upgrade-notes" />
+<span id="release-notes-upcoming-release-upgrade-notes" />
 
 ### Upgrade Notes
 
-*   This release adds a dependency on pyscf on all platforms, given the recent availability of binary wheel distributions for Windows. Previously, pyscf was not installable on Windows, so it was not possible to import [`qiskit_addon_sqd.fermion`](/docs/api/qiskit-addon-sqd/fermion#module-qiskit_addon_sqd.fermion "qiskit_addon_sqd.fermion") there.
+*   Installing `qiskit-sqd` from source now compiles a C++ extension, so it needs a C++ compiler. To install from source without one, pass `-C wheel.cmake=false` to `pip install`. The resulting package lacks the compiled implementation of [`recover_configurations()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-configuration-recovery#qiskit_sqd.configuration_recovery.recover_configurations "qiskit_sqd.configuration_recovery.recover_configurations") but is otherwise complete.
 
-<span id="release-notes-0-14-1-bug-fixes" />
+*   [`TrimPolicy`](/docs/api/qiskit-addon-sqd/qiskit-sqd-trim#qiskit_sqd.trim.TrimPolicy "qiskit_sqd.trim.TrimPolicy") now raises a `ValueError` when an iteration has fewer bitstrings to divide than `num_batches`, even where `include_configurations` would previously have filled the batches left without any, and the run completed. Each such batch was a diagonalization with no samples of its own to screen, so the run did less screening than `num_batches` asked for. To upgrade, lower `num_batches` to at most the number of bitstrings named in the error, or use [`StandardPolicy`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.StandardPolicy "qiskit_sqd.fermion.StandardPolicy"), which draws each batch independently.
 
-<span id="id5" />
+*   [`qiskit_sqd.configuration_recovery.recover_configurations()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-configuration-recovery#qiskit_sqd.configuration_recovery.recover_configurations "qiskit_sqd.configuration_recovery.recover_configurations") now validates its inputs and raises [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError) on any that it cannot handle correctly. Previously, such inputs gave a wrong result, NaN, or an exception of another type. In particular, `probabilities` must now be finite, non-negative, and not all zero. Negative probabilities were previously replaced by their absolute values. `num_elec_a` and `num_elec_b` must now be integers; other types raise [`TypeError`](https://docs.python.org/3/builtins/exceptions.html#TypeError).
+
+*   [`qiskit_sqd.configuration_recovery.recover_configurations()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-configuration-recovery#qiskit_sqd.configuration_recovery.recover_configurations "qiskit_sqd.configuration_recovery.recover_configurations") now raises [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError) when `avg_occupancies` could not correct every possible bitstring. That is the case for a spin with fewer orbitals of positive occupancy than electrons, or more orbitals of occupancy at least 1 than electrons. Occupancies in \[0, 1] that sum to the number of electrons, such as those of an SCI state, never raise this. Previously, a bitstring that could not be corrected kept the wrong Hamming weight.
+
+*   [`qiskit_sqd.configuration_recovery.recover_configurations()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-configuration-recovery#qiskit_sqd.configuration_recovery.recover_configurations "qiskit_sqd.configuration_recovery.recover_configurations") now returns a `bool` matrix of shape `(0, 2 * N)` for an empty `bitstring_matrix` with `2 * N` columns. Previously it returned a `float` array of shape `(0,)`.
+
+*   Removed `qiskit_sqd.configuration_recovery.post_select_by_hamming_weight`, which was deprecated in version 0.12.0. Instead, use [`qiskit_sqd.subsampling.postselect_by_hamming_right_and_left()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-subsampling#qiskit_sqd.subsampling.postselect_by_hamming_right_and_left "qiskit_sqd.subsampling.postselect_by_hamming_right_and_left"), which returns the postselected bitstring matrix and renormalized probabilities rather than a mask.
+
+    To upgrade, change this code
+
+    ```python
+    # DEPRECATED CODE
+    from qiskit_sqd.configuration_recovery import post_select_by_hamming_weight
+
+    mask = post_select_by_hamming_weight(
+        bitstring_matrix, hamming_right=num_elec_a, hamming_left=num_elec_b
+    )
+    bitstrings_postsel = bitstring_matrix[mask]
+    probs_postsel = probabilities[mask]
+    probs_postsel = probs_postsel / np.sum(probs_postsel)
+
+    ### SHOULD BECOME ###
+
+    # NEW CODE
+    from qiskit_sqd.subsampling import postselect_by_hamming_right_and_left
+
+    bitstrings_postsel, probs_postsel = postselect_by_hamming_right_and_left(
+        bitstring_matrix, probabilities, hamming_right=num_elec_a, hamming_left=num_elec_b
+    )
+    ```
+
+*   Removed `qiskit_sqd.subsampling.postselect_and_subsample`, which was deprecated in version 0.12.0. Instead, compose [`qiskit_sqd.subsampling.postselect_by_hamming_right_and_left()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-subsampling#qiskit_sqd.subsampling.postselect_by_hamming_right_and_left "qiskit_sqd.subsampling.postselect_by_hamming_right_and_left") with [`qiskit_sqd.subsampling.subsample()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-subsampling#qiskit_sqd.subsampling.subsample "qiskit_sqd.subsampling.subsample").
+
+    To upgrade, change this code
+
+    ```python
+    # DEPRECATED CODE
+    from qiskit_sqd.subsampling import postselect_and_subsample
+
+    batches = postselect_and_subsample(
+        bitstring_matrix,
+        probabilities,
+        hamming_right=num_elec_a,
+        hamming_left=num_elec_b,
+        samples_per_batch=samples_per_batch,
+        num_batches=num_batches,
+        rand_seed=rand_seed,
+    )
+
+    ### SHOULD BECOME ###
+
+    # NEW CODE
+    from qiskit_sqd.subsampling import (
+        postselect_by_hamming_right_and_left,
+        subsample,
+    )
+
+    bitstrings_postsel, probs_postsel = postselect_by_hamming_right_and_left(
+        bitstring_matrix,
+        probabilities,
+        hamming_right=num_elec_a,
+        hamming_left=num_elec_b,
+    )
+    batches = subsample(
+        bitstrings_postsel,
+        probs_postsel,
+        samples_per_batch,
+        num_batches,
+        rand_seed=rand_seed,
+    )
+    ```
+
+*   Passing the `avg_occupancies` argument of [`qiskit_sqd.configuration_recovery.recover_configurations()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-configuration-recovery#qiskit_sqd.configuration_recovery.recover_configurations "qiskit_sqd.configuration_recovery.recover_configurations") as a 1D array is no longer supported; this usage was deprecated in version 0.10.0. Pass a length-2 tuple holding the spin-up and spin-down occupancies, respectively, formatted as `(array([occ_a_0, ..., occ_a_{N-1}]), array([occ_b_0, ..., occ_b_{N-1}]))`. This is the format in which [`qiskit_sqd.fermion.solve_fermion()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.solve_fermion "qiskit_sqd.fermion.solve_fermion") returns the occupancies.
+
+*   Removed `qiskit_sqd.fermion.optimize_orbitals` and `qiskit_sqd.fermion.rotate_integrals`, which were deprecated in version 0.13.0. Use the [ffsim](https://github.com/qiskit-community/ffsim) package to optimize the Hamiltonian basis instead, as shown in the [Improve an SQD estimate with orbital optimization](/docs/tools/qiskit-addon-sqd/guides/optimize-orbitals) guide.
+
+*   This package has been renamed from `qiskit-addon-sqd` to `qiskit-sqd`. Imports change from `qiskit_addon_sqd` to `qiskit_sqd`; submodule paths are otherwise unchanged.
+
+*   Support for Python 3.10 has been dropped. Python 3.11 or later is now required.
+
+*   The `sbd` extra now requires `sbd-eigensolver` 1.7.3 or later, the first release that supports `qiskit_sqd`.
+
+*   The minimum supported version of pyscf is now 2.15, the first release to publish Windows wheels. pyscf is now installed on Windows too, where it previously was not, so [`qiskit_sqd.fermion`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#module-qiskit_sqd.fermion "qiskit_sqd.fermion") can now be imported there.
+
+<span id="release-notes-upcoming-release-deprecation-notes" />
+
+### Deprecation Notes
+
+*   The [`qiskit_sqd.qubit`](/docs/api/qiskit-addon-sqd/qiskit-sqd-qubit#module-qiskit_sqd.qubit "qiskit_sqd.qubit") module is deprecated and will be removed no earlier than 1.1.0. This covers [`solve_qubit()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-qubit#qiskit_sqd.qubit.solve_qubit "qiskit_sqd.qubit.solve_qubit"), [`project_operator_to_subspace()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-qubit#qiskit_sqd.qubit.project_operator_to_subspace "qiskit_sqd.qubit.project_operator_to_subspace"), [`sort_and_remove_duplicates()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-qubit#qiskit_sqd.qubit.sort_and_remove_duplicates "qiskit_sqd.qubit.sort_and_remove_duplicates") and [`matrix_elements_from_pauli()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-qubit#qiskit_sqd.qubit.matrix_elements_from_pauli "qiskit_sqd.qubit.matrix_elements_from_pauli"). Use [qiskit-fulqrum](https://github.com/Qiskit/qiskit-fulqrum) instead, which supports generic qubit operators.
+
+<span id="release-notes-upcoming-release-bug-fixes" />
 
 ### Bug Fixes
 
-*   Fixed an issue in [`rotate_integrals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.rotate_integrals "qiskit_addon_sqd.fermion.rotate_integrals") where orbital rotations for four or more orbitals (`norb >= 4`) generated a generator matrix that was not anti-symmetric due to an indexing mismatch between upper and lower triangles, causing the transformation not to be orthogonal and altering the Hamiltonian spectrum.
+*   Fixed an issue in [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian") where `max_dim` truncation ranked single-spin CI strings by the number of distinct bitstrings containing them rather than their sample frequency or marginal probability. Because a CI string has no weight of its own and appears in one configuration for each partner string it pairs with, single-spin strings must be ranked by marginal weight (summed probability across configurations) consistently with carryover selection. Previously, this could cause a lower-weight string to be retained over a dominant configuration (such as the Hartree-Fock state) when `max_dim` truncated the subspace; any run with a binding `max_dim` may produce different energies after this change.
 
-*   Fixed an issue in [`optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") where orbital rotation parameters `k_flat` were not updated during optimization because subtraction of the JAX gradient array rebound the variable in the gradient descent step rather than updating the array in place.
+*   Added an optional `probabilities` argument to [`batch_to_ci_strings()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.batch_to_ci_strings "qiskit_sqd.fermion.batch_to_ci_strings") to weight single-spin CI strings by their sampled pool probabilities when ranking.
 
-<span id="release-notes-0-14-1-other-notes" />
+*   Added an optional `return_probabilities` argument to [`subsample()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-subsampling#qiskit_sqd.subsampling.subsample "qiskit_sqd.subsampling.subsample") and [`partition_subsample()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-subsampling#qiskit_sqd.subsampling.partition_subsample "qiskit_sqd.subsampling.partition_subsample") to return the probabilities corresponding to the sampled bitstrings for each batch.
 
-<span id="id6" />
+*   Fixed an issue in `rotate_integrals()` where orbital rotations for four or more orbitals (`norb >= 4`) generated a generator matrix that was not anti-symmetric due to an indexing mismatch between upper and lower triangles, causing the transformation not to be orthogonal and altering the Hamiltonian spectrum.
+
+*   Fixed an issue in `optimize_orbitals()` where orbital rotation parameters `k_flat` were not updated during optimization because subtraction of the JAX gradient array rebound the variable in the gradient descent step rather than updating the array in place.
+
+*   Fixed an issue where [`TrimPolicy`](/docs/api/qiskit-addon-sqd/qiskit-sqd-trim#qiskit_sqd.trim.TrimPolicy "qiskit_sqd.trim.TrimPolicy") failed with an opaque PySCF error (`cannot reshape array of size 0`) when there were fewer bitstrings to draw from than `num_batches`, as happens when the sampled distribution is concentrated. [`partition_subsample()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-subsampling#qiskit_sqd.subsampling.partition_subsample "qiskit_sqd.subsampling.partition_subsample") deals its pool round-robin, so the extra batches were empty, and on the first iteration, before there are carryover strings, their subspaces reached the `sci_solver` with no strings at all. [`TrimPolicy`](/docs/api/qiskit-addon-sqd/qiskit-sqd-trim#qiskit_sqd.trim.TrimPolicy "qiskit_sqd.trim.TrimPolicy") now raises a `ValueError` before any diagonalization, naming the number of bitstrings and `num_batches`.
+
+*   [`solve_sci()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.solve_sci "qiskit_sqd.fermion.solve_sci") and [`solve_sci_batch()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.solve_sci_batch "qiskit_sqd.fermion.solve_sci_batch") now raise a `ValueError` when given a subspace with no spin-alpha or no spin-beta CI strings, rather than failing inside PySCF.
+
+*   Fixed an issue where [`TrimPolicy`](/docs/api/qiskit-addon-sqd/qiskit-sqd-trim#qiskit_sqd.trim.TrimPolicy "qiskit_sqd.trim.TrimPolicy") merged the survivors of its screening batches batch by batch. When the merged subspace exceeded the `max_dim` argument of [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian"), the truncation kept every survivor of the earliest batches and dropped the later batches entirely, including their highest-weight CI strings. The survivors are now interleaved across batches, so the truncation drops the lowest-weight survivors of every batch. Runs in which `max_dim` binds on the merged subspace may give different energies.
+
+*   Under MPI, an exception raised by the `callback` of [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian") is now raised on every process. The callback runs on the control process alone, and an exception from it was raised there only, leaving the other processes waiting in a broadcast that never came, so the calculation hung.
+
+*   Under MPI, an exception raised by a step of [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian") that only the control process performs is now raised on every process. Previously it was raised on the control process alone, leaving the others waiting in a broadcast that never came. A program with no later collective operation hung; one with a later collective had its stranded processes consume that operation’s broadcast instead, so a call that should have raised returned a result computed from different inputs.
+
+    An exception that `pickle` cannot round-trip, and so cannot be sent to the other processes, is raised on every process as a [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#RuntimeError) that names its type and carries its message.
+
+*   [`recover_configurations()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-configuration-recovery#qiskit_sqd.configuration_recovery.recover_configurations "qiskit_sqd.configuration_recovery.recover_configurations") now raises a `ValueError` when the length of `probabilities` differs from the number of rows in `bitstring_matrix`. Previously, the extra elements of the longer input were silently dropped, and the renormalized output probabilities concealed the loss.
+
+*   [`qiskit_sqd.configuration_recovery.recover_configurations()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-configuration-recovery#qiskit_sqd.configuration_recovery.recover_configurations "qiskit_sqd.configuration_recovery.recover_configurations") now gives the correct result for a `bitstring_matrix` of `0`/`1` integers, by converting it to `bool`. Previously, the integers were used as indices rather than as a mask.
+
+<span id="release-notes-upcoming-release-other-notes" />
 
 ### Other Notes
 
-*   Documented that the CI strings passed to the `sci_solver` argument of [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") are sorted in ascending order. A solver may rely on that ordering when mapping amplitudes back to determinants. This was already the behavior and the Fulqrum guide relied on it; it is now part of the documented interface.
+*   Documented the width of the CI strings that [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian") passes to its `sci_solver`, and the fact that the number of spatial orbitals a workflow supports is set by the solver rather than by this package. `bitstring_matrix_to_integers()` switches to Python integers from 64 bits on, which keeps the conversion exact at any width.
 
-*   [`qiskit_addon_sqd.fermion.SCIState.amplitudes`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIState.amplitudes "qiskit_addon_sqd.fermion.SCIState.amplitudes") now documents the sign convention its amplitudes must follow, which [`rdm()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIState.rdm "qiskit_addon_sqd.fermion.SCIState.rdm") and [`spin_square()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIState.spin_square "qiskit_addon_sqd.fermion.SCIState.spin_square") rely on.
+*   Documented that the CI strings passed to the `sci_solver` argument of [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian") are sorted in ascending order. A solver may rely on that ordering when mapping amplitudes back to determinants. This was already the behavior and the Fulqrum guide relied on it; it is now part of the documented interface.
+
+*   [`qiskit_sqd.fermion.SCIState.amplitudes`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.SCIState.amplitudes "qiskit_sqd.fermion.SCIState.amplitudes") now documents the sign convention its amplitudes must follow, which [`rdm()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.SCIState.rdm "qiskit_sqd.fermion.SCIState.rdm") and [`spin_square()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.SCIState.spin_square "qiskit_sqd.fermion.SCIState.spin_square") rely on.
 
 <span id="release-notes-0-14-0" />
 
-<span id="id7" />
+<span id="id2" />
 
 ## 0.14.0
 
 <span id="release-notes-0-14-0-new-features" />
 
+<span id="id3" />
+
 ### New Features
 
-*   [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") now accepts sampled bitstrings as a two-dimensional NumPy boolean array in addition to a Qiskit [`BitArray`](/docs/api/qiskit/qiskit.primitives.BitArray).
+*   `qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()` now accepts sampled bitstrings as a two-dimensional NumPy boolean array in addition to a Qiskit [`BitArray`](/docs/api/qiskit/qiskit.primitives.BitArray).
 
 *   Adds a [guide](/docs/tools/qiskit-addon-sqd/guides/integrate-fulqrum) showing how to use [fulqrum](https://github.com/Qiskit/fulqrum) as a subspace solver for fermionic systems. To install the optional dependency, use the `fulqrum` extra:
 
@@ -106,31 +207,31 @@ This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive
     pip install 'qiskit-addon-sqd[sbd]'
     ```
 
-*   Adds the [`qiskit_addon_sqd.trim`](/docs/api/qiskit-addon-sqd/trim#module-qiskit_addon_sqd.trim "qiskit_addon_sqd.trim") module, containing [`TrimPolicy`](/docs/api/qiskit-addon-sqd/trim#qiskit_addon_sqd.trim.TrimPolicy "qiskit_addon_sqd.trim.TrimPolicy"). This implements *trim SQD*, a schedule that treats the subsampled batches as candidates to be screened rather than as independent estimates: each batch is diagonalized and trimmed down to the CI strings carrying the largest weight, and the survivors of all the batches are merged and diagonalized together. The merged diagonalization is what the iteration reports, and its own trimmed strings seed the next one.
+*   Adds the `qiskit_addon_sqd.trim` module, containing `TrimPolicy`. This implements *trim SQD*, a schedule that treats the subsampled batches as candidates to be screened rather than as independent estimates: each batch is diagonalized and trimmed down to the CI strings carrying the largest weight, and the survivors of all the batches are merged and diagonalized together. The merged diagonalization is what the iteration reports, and its own trimmed strings seed the next one.
 
-    An iteration therefore costs `num_batches + 1` diagonalizations rather than `num_batches`. Screening only selects among batches that differ, so [`TrimPolicy`](/docs/api/qiskit-addon-sqd/trim#qiskit_addon_sqd.trim.TrimPolicy "qiskit_addon_sqd.trim.TrimPolicy") draws them as a single pool of `samples_per_batch * num_batches` bitstrings divided among the batches, leaving no bitstring in more than one. That follows from what the schedule does and is not separately configurable.
+    An iteration therefore costs `num_batches + 1` diagonalizations rather than `num_batches`. Screening only selects among batches that differ, so `TrimPolicy` draws them as a single pool of `samples_per_batch * num_batches` bitstrings divided among the batches, leaving no bitstring in more than one. That follows from what the schedule does and is not separately configurable.
 
 *   Adds a [guide](/docs/tools/qiskit-addon-sqd/guides/trim-sqd) covering trim SQD, including how to bound the subspace that trimming produces and how to check whether the screening step is helping on a given system.
 
-*   [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") has a new `policy` argument, which selects the schedule each iteration follows: how the sampled configurations become subspaces, whether one round of diagonalizations leads to another, which result the iteration reports, and which CI strings seed the next one. Trim SQD is chosen by passing a [`TrimPolicy`](/docs/api/qiskit-addon-sqd/trim#qiskit_addon_sqd.trim.TrimPolicy "qiskit_addon_sqd.trim.TrimPolicy"). The argument defaults to [`StandardPolicy`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.StandardPolicy "qiskit_addon_sqd.fermion.StandardPolicy"), the behavior this function has always had, so omitting it changes nothing.
+*   `diagonalize_fermionic_hamiltonian()` has a new `policy` argument, which selects the schedule each iteration follows: how the sampled configurations become subspaces, whether one round of diagonalizations leads to another, which result the iteration reports, and which CI strings seed the next one. Trim SQD is chosen by passing a `TrimPolicy`. The argument defaults to `StandardPolicy`, the behavior this function has always had, so omitting it changes nothing.
 
-    A policy is described by the [`SubspacePolicy`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SubspacePolicy "qiskit_addon_sqd.fermion.SubspacePolicy") protocol and receives its inputs as a [`SubspaceRequest`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SubspaceRequest "qiskit_addon_sqd.fermion.SubspaceRequest"). It returns the subspaces and the loop calls `sci_solver` with them, so a schedule and an eigensolver are chosen independently and any combination works.
+    A policy is described by the `SubspacePolicy` protocol and receives its inputs as a `SubspaceRequest`. It returns the subspaces and the loop calls `sci_solver` with them, so a schedule and an eigensolver are chosen independently and any combination works.
 
     A policy chooses *which strings* a subspace holds. The constraints on the *shape* of a subspace remain the caller’s: the configurations requested through `include_configurations` go into every subspace, spin symmetrization is enforced where it was asked for, and each spin sector is truncated to `max_dim`.
 
 *   An `sci_solver` may now report the configurations it wants carried into the next iteration, and may skip returning the eigenvector altogether. This is what lets trim SQD scale: an eigensolver that ranks and trims its own subspace already knows which configurations survive, and the eigenvector it would otherwise have to hand back is of size `len(strings_a) * len(strings_b)` – the one quantity a large distributed calculation cannot afford to move between processes.
 
-    Two additions to [`SCIResult`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIResult "qiskit_addon_sqd.fermion.SCIResult") provide this. The new optional field [`carryover`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIResult.carryover "qiskit_addon_sqd.fermion.SCIResult.carryover") holds a pair `(strings_a, strings_b)` of CI strings; when a solver sets it, those strings are used in place of the ones that would otherwise be selected from the eigenvector amplitudes using `carryover_threshold`. And [`sci_state`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIResult.sci_state "qiskit_addon_sqd.fermion.SCIResult.sci_state") may now be `None`, so that a solver which never materializes the eigenvector does not have to fabricate one. Such a solver must set [`carryover`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIResult.carryover "qiskit_addon_sqd.fermion.SCIResult.carryover"), since there would otherwise be nothing to build the next subspace from; a result with neither now raises `ValueError`.
+    Two additions to `SCIResult` provide this. The new optional field `carryover` holds a pair `(strings_a, strings_b)` of CI strings; when a solver sets it, those strings are used in place of the ones that would otherwise be selected from the eigenvector amplitudes using `carryover_threshold`. And `sci_state` may now be `None`, so that a solver which never materializes the eigenvector does not have to fabricate one. Such a solver must set `carryover`, since there would otherwise be nothing to build the next subspace from; a result with neither now raises `ValueError`.
 
     The solvers built into this package always return an eigenvector, so nothing changes for callers using them.
 
-*   Adds [`partition_subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.partition_subsample "qiskit_addon_sqd.subsampling.partition_subsample"), which draws a pool of bitstrings and divides it among the batches so that they are disjoint. This is what [`TrimPolicy`](/docs/api/qiskit-addon-sqd/trim#qiskit_addon_sqd.trim.TrimPolicy "qiskit_addon_sqd.trim.TrimPolicy") uses, exposed for callers writing a policy of their own.
+*   Adds `partition_subsample()`, which draws a pool of bitstrings and divides it among the batches so that they are disjoint. This is what `TrimPolicy` uses, exposed for callers writing a policy of their own.
 
-*   Adds [`batch_to_ci_strings()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.batch_to_ci_strings "qiskit_addon_sqd.fermion.batch_to_ci_strings"), which converts a batch of bitstrings into a pair of per-spin CI string arrays ranked by the number of times each string was sampled. This is the step that turns subsampled bitstrings into a subspace, exposed so that a policy does not have to reimplement it.
+*   Adds `batch_to_ci_strings()`, which converts a batch of bitstrings into a pair of per-spin CI string arrays ranked by the number of times each string was sampled. This is the step that turns subsampled bitstrings into a subspace, exposed so that a policy does not have to reimplement it.
 
 <span id="release-notes-0-14-0-upgrade-notes" />
 
-<span id="id8" />
+<span id="id4" />
 
 ### Upgrade Notes
 
@@ -138,51 +239,51 @@ This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive
 
 *   The minimum version of Qiskit is now 2.0.
 
-*   Code that reads [`sci_state`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIResult.sci_state "qiskit_addon_sqd.fermion.SCIResult.sci_state") from a result produced by a custom `sci_solver` should be prepared for `None`, as the field is now optional. Results from the solvers built into this package always populate it, so callers using the default solver are unaffected.
+*   Code that reads `sci_state` from a result produced by a custom `sci_solver` should be prepared for `None`, as the field is now optional. Results from the solvers built into this package always populate it, so callers using the default solver are unaffected.
 
-*   `carryover_threshold` is now a setting of the default policy, which is what chooses the carryover by thresholding amplitudes. It remains an argument of [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") with the same meaning and the same default, but passing it together with an explicit `policy` raises `ValueError` rather than being silently ignored, since another policy chooses the carryover in its own way. Pass the threshold to [`StandardPolicy`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.StandardPolicy "qiskit_addon_sqd.fermion.StandardPolicy") when constructing one explicitly.
+*   `carryover_threshold` is now a setting of the default policy, which is what chooses the carryover by thresholding amplitudes. It remains an argument of `diagonalize_fermionic_hamiltonian()` with the same meaning and the same default, but passing it together with an explicit `policy` raises `ValueError` rather than being silently ignored, since another policy chooses the carryover in its own way. Pass the threshold to `StandardPolicy` when constructing one explicitly.
 
 <span id="release-notes-0-14-0-bug-fixes" />
 
-<span id="id9" />
+<span id="id5" />
 
 ### Bug Fixes
 
-*   Fixed the ranking of sampled CI strings when `symmetrize_spin=True` in [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian"). If the same string was sampled in both spin sectors, its alpha and beta counts were previously ranked separately rather than being added together. This could cause a lower-weight string to be retained when `max_dim` truncated the subspace.
+*   Fixed the ranking of sampled CI strings when `symmetrize_spin=True` in `qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`. If the same string was sampled in both spin sectors, its alpha and beta counts were previously ranked separately rather than being added together. This could cause a lower-weight string to be retained when `max_dim` truncated the subspace.
 
 <span id="release-notes-0-13-0" />
 
-<span id="id10" />
+<span id="id6" />
 
 ## 0.13.0
 
 <span id="release-notes-0-13-0-new-features" />
 
-<span id="id11" />
+<span id="id7" />
 
 ### New Features
 
 *   Added support for Python 3.13 and Python 3.14. No code changes were necessary, so older releases are expected to work on Python 3.13 and 3.14 too.
 
-*   [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") can now be called collectively from all processes of a multi-process (SPMD) execution, for example under MPI. When invoked this way, the `sci_solver` step runs on every process, so a custom, distributed `sci_solver` can spread each diagonalization across the available processes; the rest of the configuration-recovery loop runs on the control process alone, and the return value is the same on every process. Single-process behavior is unchanged. See [this guide](/docs/addons/qiskit-addon-sqd/guides/hpc-acceleration) for details on the package’s support for multi-process and multi-threaded acceleration.
+*   `qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()` can now be called collectively from all processes of a multi-process (SPMD) execution, for example under MPI. When invoked this way, the `sci_solver` step runs on every process, so a custom, distributed `sci_solver` can spread each diagonalization across the available processes; the rest of the configuration-recovery loop runs on the control process alone, and the return value is the same on every process. Single-process behavior is unchanged. See [this guide](/docs/addons/qiskit-addon-sqd/guides/hpc-acceleration) for details on the package’s support for multi-process and multi-threaded acceleration.
 
 <span id="release-notes-0-13-0-deprecation-notes" />
 
-<span id="id12" />
+<span id="id8" />
 
 ### Deprecation Notes
 
-*   The [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") and [`qiskit_addon_sqd.fermion.rotate_integrals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.rotate_integrals "qiskit_addon_sqd.fermion.rotate_integrals") functions are now deprecated. Refer to the [orbital optimization guide](/docs/addons/qiskit-addon-sqd/guides/optimize-orbitals) for how to optimize the Hamiltonian basis with the ffsim package instead.
+*   The `qiskit_addon_sqd.fermion.optimize_orbitals()` and `qiskit_addon_sqd.fermion.rotate_integrals()` functions are now deprecated. Refer to the [orbital optimization guide](/docs/addons/qiskit-addon-sqd/guides/optimize-orbitals) for how to optimize the Hamiltonian basis with the ffsim package instead.
 
 <span id="release-notes-0-12-1" />
 
-<span id="id13" />
+<span id="id9" />
 
 ## 0.12.1
 
 <span id="release-notes-0-12-1-upgrade-notes" />
 
-<span id="id14" />
+<span id="id10" />
 
 ### Upgrade Notes
 
@@ -190,77 +291,75 @@ This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive
 
 <span id="release-notes-0-12-0" />
 
-<span id="id15" />
+<span id="id11" />
 
 ## 0.12.0
 
 <span id="release-notes-0-12-0-new-features" />
 
-<span id="id16" />
+<span id="id12" />
 
 ### New Features
 
-*   Added the `max_dim` argument to the [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") function. This argument is used to limit the dimension of the SCI subspace.
+*   Added the `max_dim` argument to the `qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()` function. This argument is used to limit the dimension of the SCI subspace.
 
-*   Introduced the [`qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left "qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left") function.
+*   Introduced the `qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left()` function.
 
 <span id="release-notes-0-12-0-upgrade-notes" />
 
-<span id="id17" />
+<span id="id13" />
 
 ### Upgrade Notes
 
-*   [`qiskit_addon_sqd.fermion.SCIState`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIState "qiskit_addon_sqd.fermion.SCIState") now takes two additional required arguments, `norb` and `nelec`. This is a breaking change.
+*   `qiskit_addon_sqd.fermion.SCIState` now takes two additional required arguments, `norb` and `nelec`. This is a breaking change.
 
 <span id="release-notes-0-12-0-deprecation-notes" />
 
-<span id="id18" />
+<span id="id14" />
 
 ### Deprecation Notes
 
-*   [`qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight()`](/docs/api/qiskit-addon-sqd/configuration-recovery#qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight "qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight") is now deprecated. Instead, use [`qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left "qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left").
+*   `qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight()` is now deprecated. Instead, use `qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left()`.
 
-*   [`qiskit_addon_sqd.subsampling.postselect_and_subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.postselect_and_subsample "qiskit_addon_sqd.subsampling.postselect_and_subsample") is now deprecated. Instead, use [`qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left "qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left") and [`qiskit_addon_sqd.subsampling.subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.subsample "qiskit_addon_sqd.subsampling.subsample").
+*   `qiskit_addon_sqd.subsampling.postselect_and_subsample()` is now deprecated. Instead, use `qiskit_addon_sqd.subsampling.postselect_by_hamming_right_and_left()` and `qiskit_addon_sqd.subsampling.subsample()`.
 
 <span id="release-notes-0-12-0-bug-fixes" />
 
-<span id="id19" />
+<span id="id15" />
 
 ### Bug Fixes
 
-*   Fixed a bug in [`qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs "qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs") in which the conversion of bitstrings to CI strings could be incorrect when the number of orbitals is greater than 53.
+*   Fixed a bug in `qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs()` in which the conversion of bitstrings to CI strings could be incorrect when the number of orbitals is greater than 53.
 
-*   Fixed a bug in which saving and loading [`qiskit_addon_sqd.fermion.SCIState`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIState "qiskit_addon_sqd.fermion.SCIState") objects resulted in an error.
-
-*   Added a release note to version 0.11 for a breaking change involving [`qiskit_addon_sqd.fermion.SCIState`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIState "qiskit_addon_sqd.fermion.SCIState").
+*   Fixed a bug in which saving and loading `qiskit_addon_sqd.fermion.SCIState` objects resulted in an error.
 
 <span id="release-notes-0-11-0" />
 
-<span id="id20" />
+<span id="id16" />
 
 ## 0.11.0
 
 <span id="release-notes-0-11-0-new-features" />
 
-<span id="id21" />
+<span id="id17" />
 
 ### New Features
 
-*   Added a new function [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") to serve as the main entrypoint to the SQD algorithm.
+*   Added a new function `qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()` to serve as the main entrypoint to the SQD algorithm.
 
-*   [`qiskit_addon_sqd.fermion.solve_fermion()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.solve_fermion "qiskit_addon_sqd.fermion.solve_fermion") now accepts a `shift` argument used to shift states which have the wrong spin, $(H + shift * S^2)|ψ> = E|ψ>$.
+*   `qiskit_addon_sqd.fermion.solve_fermion()` now accepts a `shift` argument used to shift states which have the wrong spin, $(H + shift * S^2)|ψ> = E|ψ>$.
 
 <span id="release-notes-0-11-0-upgrade-notes" />
 
-<span id="id22" />
+<span id="id18" />
 
 ### Upgrade Notes
 
-*   [`qiskit_addon_sqd.fermion.solve_fermion()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.solve_fermion "qiskit_addon_sqd.fermion.solve_fermion") and [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") now accept trailing `kwargs`, which will be passed directly to [pyscf.fci.selected\_ci.kernel\_fixed\_space](https://pyscf.org/pyscf_api_docs/pyscf.fci.html#pyscf.fci.selected_ci.kernel_fixed_space) under the hood to calculate the target state. The `max_davidson` argument should now be passed as `max_cycle` in both functions.
+*   `qiskit_addon_sqd.fermion.solve_fermion()` and `qiskit_addon_sqd.fermion.optimize_orbitals()` now accept trailing `kwargs`, which will be passed directly to [pyscf.fci.selected\_ci.kernel\_fixed\_space](https://pyscf.org/pyscf_api_docs/pyscf.fci.html#pyscf.fci.selected_ci.kernel_fixed_space) under the hood to calculate the target state. The `max_davidson` argument should now be passed as `max_cycle` in both functions.
 
 <span id="release-notes-0-11-0-bug-fixes" />
 
-<span id="id23" />
+<span id="id19" />
 
 ### Bug Fixes
 
@@ -268,25 +367,25 @@ This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive
 
 <span id="release-notes-0-10-0" />
 
-<span id="id24" />
+<span id="id20" />
 
 ## 0.10.0
 
 <span id="release-notes-0-10-0-upgrade-notes" />
 
-<span id="id25" />
+<span id="id21" />
 
 ### Upgrade Notes
 
-*   Removed `qiskit_addon_sqd.fermion.flip_orbital_occupancies`. Users no longer need to flip the orbital occupancies output from [`qiskit_addon_sqd.fermion.solve_fermion()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.solve_fermion "qiskit_addon_sqd.fermion.solve_fermion") and [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals"); they will be output in the order expected by [`qiskit_addon_sqd.configuration_recovery.recover_configurations()`](/docs/api/qiskit-addon-sqd/configuration-recovery#qiskit_addon_sqd.configuration_recovery.recover_configurations "qiskit_addon_sqd.configuration_recovery.recover_configurations"): `tuple(array([occ_a_0, ..., occ_a_N]), array([occ_b_0, ..., occ_b_N]))`.
+*   Removed `qiskit_addon_sqd.fermion.flip_orbital_occupancies`. Users no longer need to flip the orbital occupancies output from `qiskit_addon_sqd.fermion.solve_fermion()` and `qiskit_addon_sqd.fermion.optimize_orbitals()`; they will be output in the order expected by `qiskit_addon_sqd.configuration_recovery.recover_configurations()`: `tuple(array([occ_a_0, ..., occ_a_N]), array([occ_b_0, ..., occ_b_N]))`.
 
 <span id="release-notes-0-10-0-deprecation-notes" />
 
-<span id="id26" />
+<span id="id22" />
 
 ### Deprecation Notes
 
-*   The `avg_occupancies` argument to [`qiskit_addon_sqd.configuration_recovery.recover_configurations()`](/docs/api/qiskit-addon-sqd/configuration-recovery#qiskit_addon_sqd.configuration_recovery.recover_configurations "qiskit_addon_sqd.configuration_recovery.recover_configurations") should now be a length-2 tuple containing the spin-up and spin-down occupancies, respectively.
+*   The `avg_occupancies` argument to `qiskit_addon_sqd.configuration_recovery.recover_configurations()` should now be a length-2 tuple containing the spin-up and spin-down occupancies, respectively.
 
     Old format: `array([occ_b_N, ..., occ_b_0, occ_a_N, ..., occ_a_0])`
 
@@ -294,45 +393,45 @@ This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive
 
 <span id="release-notes-0-10-0-bug-fixes" />
 
-<span id="id27" />
+<span id="id23" />
 
 ### Bug Fixes
 
-*   Fixed a bug which would cause the energy output from [`qiskit_addon_sqd.fermion.solve_fermion()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.solve_fermion "qiskit_addon_sqd.fermion.solve_fermion") to be incorrect when the input `spin_sq` deviates from the spin^2 of the output wavefunction.
+*   Fixed a bug which would cause the energy output from `qiskit_addon_sqd.fermion.solve_fermion()` to be incorrect when the input `spin_sq` deviates from the spin^2 of the output wavefunction.
 
 <span id="release-notes-0-9-0" />
 
-<span id="id28" />
+<span id="id24" />
 
 ## 0.9.0
 
 <span id="release-notes-0-9-0-upgrade-notes" />
 
-<span id="id29" />
+<span id="id25" />
 
 ### Upgrade Notes
 
-*   [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") and [`qiskit_addon_sqd.fermion.rotate_integrals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.rotate_integrals "qiskit_addon_sqd.fermion.rotate_integrals") now require `k_flat` to specify the upper triangle (not including diagonal) of the rotation matrix, rather than the entire matrix.
+*   `qiskit_addon_sqd.fermion.optimize_orbitals()` and `qiskit_addon_sqd.fermion.rotate_integrals()` now require `k_flat` to specify the upper triangle (not including diagonal) of the rotation matrix, rather than the entire matrix.
 
 <span id="release-notes-0-9-0-bug-fixes" />
 
-<span id="id30" />
+<span id="id26" />
 
 ### Bug Fixes
 
-*   Fixed an indexing error in [`qiskit_addon_sqd.configuration_recovery()`](/docs/api/qiskit-addon-sqd/configuration-recovery#module-qiskit_addon_sqd.configuration_recovery "qiskit_addon_sqd.configuration_recovery") which caused bits in the right half of the bitstring to be flipped with respect to the occupancies of the oritals associated with the left half of the bitstring.
+*   Fixed an indexing error in `qiskit_addon_sqd.configuration_recovery()` which caused bits in the right half of the bitstring to be flipped with respect to the occupancies of the oritals associated with the left half of the bitstring.
 
 *   pyscf is no longer considered a dependency on Windows, where it fails to install. However, Windows remains an unsupported platform.
 
 <span id="release-notes-0-8-0" />
 
-<span id="id31" />
+<span id="id27" />
 
 ## 0.8.0
 
 <span id="release-notes-0-8-0-new-features" />
 
-<span id="id32" />
+<span id="id28" />
 
 ### New Features
 
@@ -342,41 +441,41 @@ This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive
 
 <span id="release-notes-0-8-0-upgrade-notes" />
 
-<span id="id33" />
+<span id="id29" />
 
 ### Upgrade Notes
 
-*   The ground state returned by [`qiskit_addon_sqd.fermion.solve_fermion()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.solve_fermion "qiskit_addon_sqd.fermion.solve_fermion") will now be an instance of [`qiskit_addon_sqd.fermion.SCIState`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.SCIState "qiskit_addon_sqd.fermion.SCIState"), rather than a PySCF `SCIVector` instance.
+*   The ground state returned by `qiskit_addon_sqd.fermion.solve_fermion()` will now be an instance of `qiskit_addon_sqd.fermion.SCIState`, rather than a PySCF `SCIVector` instance.
 
 <span id="release-notes-0-7-0" />
 
-<span id="id34" />
+<span id="id30" />
 
 ## 0.7.0
 
 <span id="release-notes-0-7-0-bug-fixes" />
 
-<span id="id35" />
+<span id="id31" />
 
 ### Bug Fixes
 
-*   Fixed a bug in [`qiskit_addon_sqd.fermion.solve_fermion()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.solve_fermion "qiskit_addon_sqd.fermion.solve_fermion") and [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") which causes the determinants for spin-up and spin-down to be incorrectly flipped before solving.
+*   Fixed a bug in `qiskit_addon_sqd.fermion.solve_fermion()` and `qiskit_addon_sqd.fermion.optimize_orbitals()` which causes the determinants for spin-up and spin-down to be incorrectly flipped before solving.
 
-*   Fixed a bug in open-shell workflows which would cause [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") to crash with a `malloc` error.
+*   Fixed a bug in open-shell workflows which would cause `qiskit_addon_sqd.fermion.optimize_orbitals()` to crash with a `malloc` error.
 
 <span id="release-notes-0-6-0" />
 
-<span id="id36" />
+<span id="id32" />
 
 ## 0.6.0
 
 <span id="release-notes-0-6-0-upgrade-notes" />
 
-<span id="id37" />
+<span id="id33" />
 
 ### Upgrade Notes
 
-*   Specifying `addresses` as a keyword argument to [`qiskit_addon_sqd.fermion.solve_fermion()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.solve_fermion "qiskit_addon_sqd.fermion.solve_fermion") and [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") is no longer supported. Users may still pass `addresses` as the first positional argument; however, this usage is deprecated. Users are encouraged to pass the bitstring matrix defining the subspace as the first positional arguments to these functions, as shown below.
+*   Specifying `addresses` as a keyword argument to `qiskit_addon_sqd.fermion.solve_fermion()` and `qiskit_addon_sqd.fermion.optimize_orbitals()` is no longer supported. Users may still pass `addresses` as the first positional argument; however, this usage is deprecated. Users are encouraged to pass the bitstring matrix defining the subspace as the first positional arguments to these functions, as shown below.
 
     To upgrade, change this code
 
@@ -423,11 +522,11 @@ This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive
 
 <span id="release-notes-0-6-0-deprecation-notes" />
 
-<span id="id38" />
+<span id="id34" />
 
 ### Deprecation Notes
 
-*   The `qiskit_addon_sqd.fermion.bitstring_matrix_to_sorted_addresses` function has been deprecated in favor of [`qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs "qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs"). These two functions behave the same with one key exception – `qiskit_addon_sqd.fermion.bitstring_matrix_to_sorted_addresses` returns the configurations as `tuple(spin_dn, spin_up)`; whereas, [`qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs "qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs") returns the configurations as `tuple(spin_up, spin_dn)`.
+*   The `qiskit_addon_sqd.fermion.bitstring_matrix_to_sorted_addresses` function has been deprecated in favor of `qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs()`. These two functions behave the same with one key exception – `qiskit_addon_sqd.fermion.bitstring_matrix_to_sorted_addresses` returns the configurations as `tuple(spin_dn, spin_up)`; whereas, `qiskit_addon_sqd.fermion.bitstring_matrix_to_ci_strs()` returns the configurations as `tuple(spin_up, spin_dn)`.
 
     To migrate
 
@@ -448,31 +547,31 @@ This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive
     ci_strs_up, ci_strs_dn = bitstring_matrix_to_ci_strs(bs_matrix, open_shell=True)
     ```
 
-*   The `addresses` argument to [`qiskit_addon_sqd.fermion.solve_fermion()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.solve_fermion "qiskit_addon_sqd.fermion.solve_fermion") and [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") has been deprecated in favor of `bitstring_matrix`. Users are no longer required to convert their configurations to integers; instead, they should now pass in the bitstring matrix specifying the subspace onto which to project and diagonalize the Hamiltonian. The conversion to the integer representation of determinants will be done internally.
+*   The `addresses` argument to `qiskit_addon_sqd.fermion.solve_fermion()` and `qiskit_addon_sqd.fermion.optimize_orbitals()` has been deprecated in favor of `bitstring_matrix`. Users are no longer required to convert their configurations to integers; instead, they should now pass in the bitstring matrix specifying the subspace onto which to project and diagonalize the Hamiltonian. The conversion to the integer representation of determinants will be done internally.
 
 <span id="release-notes-0-6-0-bug-fixes" />
 
-<span id="id39" />
+<span id="id35" />
 
 ### Bug Fixes
 
-*   Fixed a bug in [`qiskit_addon_sqd.configuration_recovery.recover_configurations()`](/docs/api/qiskit-addon-sqd/configuration-recovery#qiskit_addon_sqd.configuration_recovery.recover_configurations "qiskit_addon_sqd.configuration_recovery.recover_configurations") which would sometimes cause a divide-by-zero error when calculating individual bit-flip probability.
+*   Fixed a bug in `qiskit_addon_sqd.configuration_recovery.recover_configurations()` which would sometimes cause a divide-by-zero error when calculating individual bit-flip probability.
 
 *   Fixes a bug that caused configuration recovery to fail on bitstrings of length greater than 72.
 
 <span id="release-notes-0-5-0" />
 
-<span id="id40" />
+<span id="id36" />
 
 ## 0.5.0
 
 <span id="release-notes-0-5-0-upgrade-notes" />
 
-<span id="id41" />
+<span id="id37" />
 
 ### Upgrade Notes
 
-*   The [`qiskit_addon_sqd.counts.generate_counts_bipartite_hamming()`](/docs/api/qiskit-addon-sqd/counts#qiskit_addon_sqd.counts.generate_counts_bipartite_hamming "qiskit_addon_sqd.counts.generate_counts_bipartite_hamming"), [`qiskit_addon_sqd.subsampling.postselect_and_subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.postselect_and_subsample "qiskit_addon_sqd.subsampling.postselect_and_subsample"), and [`qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight()`](/docs/api/qiskit-addon-sqd/configuration-recovery#qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight "qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight") now require the `hamming_right` and `hamming_left` arguments to be specified as keyword arguments. Additionally, the `samples_per_batch` and `n_batches` arguments to [`qiskit_addon_sqd.subsampling.postselect_and_subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.postselect_and_subsample "qiskit_addon_sqd.subsampling.postselect_and_subsample") should now be passed as keyword arguments.
+*   The `qiskit_addon_sqd.counts.generate_counts_bipartite_hamming()`, `qiskit_addon_sqd.subsampling.postselect_and_subsample()`, and `qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight()` now require the `hamming_right` and `hamming_left` arguments to be specified as keyword arguments. Additionally, the `samples_per_batch` and `n_batches` arguments to `qiskit_addon_sqd.subsampling.postselect_and_subsample()` should now be passed as keyword arguments.
 
     To upgrade
 
@@ -526,13 +625,13 @@ This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive
 
 <span id="release-notes-0-4-0" />
 
-<span id="id42" />
+<span id="id38" />
 
 ## 0.4.0
 
 <span id="release-notes-0-4-0-prelude" />
 
-<span id="id43" />
+<span id="id39" />
 
 ### Prelude
 
@@ -540,11 +639,11 @@ This is a minor release which introduces a couple of small, but important, break
 
 <span id="release-notes-0-4-0-upgrade-notes" />
 
-<span id="id44" />
+<span id="id40" />
 
 ### Upgrade Notes
 
-*   The [`qiskit_addon_sqd.counts.generate_counts_bipartite_hamming()`](/docs/api/qiskit-addon-sqd/counts#qiskit_addon_sqd.counts.generate_counts_bipartite_hamming "qiskit_addon_sqd.counts.generate_counts_bipartite_hamming"), [`qiskit_addon_sqd.subsampling.postselect_and_subsample()`](/docs/api/qiskit-addon-sqd/subsampling#qiskit_addon_sqd.subsampling.postselect_and_subsample "qiskit_addon_sqd.subsampling.postselect_and_subsample"), and [`qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight()`](/docs/api/qiskit-addon-sqd/configuration-recovery#qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight "qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight") now take the `hamming_right` positional argument before the `hamming_left` argument to better match the rest of the workflow.
+*   The `qiskit_addon_sqd.counts.generate_counts_bipartite_hamming()`, `qiskit_addon_sqd.subsampling.postselect_and_subsample()`, and `qiskit_addon_sqd.configuration_recovery.post_select_by_hamming_weight()` now take the `hamming_right` positional argument before the `hamming_left` argument to better match the rest of the workflow.
 
     To upgrade
 
