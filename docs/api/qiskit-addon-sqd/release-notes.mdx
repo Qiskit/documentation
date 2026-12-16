@@ -10,9 +10,33 @@ in_page_toc_max_heading_level: 2
 
 # Sample-based quantum diagonalization (SQD) release notes
 
-<span id="release-notes-0-14-2" />
+<span id="release-notes-0-15-0" />
 
 <span id="id2" />
+
+## 0.15.0
+
+<span id="release-notes-0-15-0-prelude" />
+
+### Prelude
+
+This is the final release of `qiskit-addon-sqd`. Install `qiskit-sqd` to receive further updates.
+
+<span id="release-notes-0-15-0-deprecation-notes" />
+
+### Deprecation Notes
+
+*   The `qiskit-addon-sqd` package has been deprecated, and no further releases are expected. It has been renamed to `qiskit-sqd`. Imports change from `qiskit_addon_sqd` to `qiskit_sqd`; submodule paths are otherwise unchanged.
+
+<span id="release-notes-0-15-0-other-notes" />
+
+### Other Notes
+
+*   Documented the width of the CI strings that [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") passes to its `sci_solver`, and the fact that the number of spatial orbitals a workflow supports is set by the solver rather than by this package. `bitstring_matrix_to_integers()` switches to Python integers from 64 bits on, which keeps the conversion exact at any width.
+
+<span id="release-notes-0-14-2" />
+
+<span id="id3" />
 
 ## 0.14.2
 
@@ -28,7 +52,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-14-1" />
 
-<span id="id3" />
+<span id="id4" />
 
 ## 0.14.1
 
@@ -40,7 +64,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-14-1-bug-fixes" />
 
-<span id="id4" />
+<span id="id5" />
 
 ### Bug Fixes
 
@@ -50,6 +74,8 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-14-1-other-notes" />
 
+<span id="id6" />
+
 ### Other Notes
 
 *   Documented that the CI strings passed to the `sci_solver` argument of [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") are sorted in ascending order. A solver may rely on that ordering when mapping amplitudes back to determinants. This was already the behavior and the Fulqrum guide relied on it; it is now part of the documented interface.
@@ -58,7 +84,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-14-0" />
 
-<span id="id5" />
+<span id="id7" />
 
 ## 0.14.0
 
@@ -104,7 +130,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-14-0-upgrade-notes" />
 
-<span id="id6" />
+<span id="id8" />
 
 ### Upgrade Notes
 
@@ -118,7 +144,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-14-0-bug-fixes" />
 
-<span id="id7" />
+<span id="id9" />
 
 ### Bug Fixes
 
@@ -126,35 +152,37 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-13-0" />
 
-<span id="id8" />
+<span id="id10" />
 
 ## 0.13.0
 
 <span id="release-notes-0-13-0-new-features" />
 
-<span id="id9" />
+<span id="id11" />
 
 ### New Features
 
 *   Added support for Python 3.13 and Python 3.14. No code changes were necessary, so older releases are expected to work on Python 3.13 and 3.14 too.
 
-*   [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") can now be called collectively from all processes of a multi-process (SPMD) execution, for example under MPI. When invoked this way, the `sci_solver` step runs on every process, so a custom, distributed `sci_solver` can spread each diagonalization across the available processes; the rest of the configuration-recovery loop runs on the control process alone, and the return value is the same on every process. Single-process behavior is unchanged. See [this guide](/docs/tools/qiskit-addon-sqd/guides/hpc-acceleration) for details on the package’s support for multi-process and multi-threaded acceleration.
+*   [`qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") can now be called collectively from all processes of a multi-process (SPMD) execution, for example under MPI. When invoked this way, the `sci_solver` step runs on every process, so a custom, distributed `sci_solver` can spread each diagonalization across the available processes; the rest of the configuration-recovery loop runs on the control process alone, and the return value is the same on every process. Single-process behavior is unchanged. See [this guide](/docs/addons/qiskit-addon-sqd/guides/hpc-acceleration) for details on the package’s support for multi-process and multi-threaded acceleration.
 
 <span id="release-notes-0-13-0-deprecation-notes" />
 
+<span id="id12" />
+
 ### Deprecation Notes
 
-*   The [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") and [`qiskit_addon_sqd.fermion.rotate_integrals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.rotate_integrals "qiskit_addon_sqd.fermion.rotate_integrals") functions are now deprecated. Refer to the [orbital optimization guide](/docs/tools/qiskit-addon-sqd/guides/optimize-orbitals) for how to optimize the Hamiltonian basis with the ffsim package instead.
+*   The [`qiskit_addon_sqd.fermion.optimize_orbitals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.optimize_orbitals "qiskit_addon_sqd.fermion.optimize_orbitals") and [`qiskit_addon_sqd.fermion.rotate_integrals()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.rotate_integrals "qiskit_addon_sqd.fermion.rotate_integrals") functions are now deprecated. Refer to the [orbital optimization guide](/docs/addons/qiskit-addon-sqd/guides/optimize-orbitals) for how to optimize the Hamiltonian basis with the ffsim package instead.
 
 <span id="release-notes-0-12-1" />
 
-<span id="id10" />
+<span id="id13" />
 
 ## 0.12.1
 
 <span id="release-notes-0-12-1-upgrade-notes" />
 
-<span id="id11" />
+<span id="id14" />
 
 ### Upgrade Notes
 
@@ -162,13 +190,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-12-0" />
 
-<span id="id12" />
+<span id="id15" />
 
 ## 0.12.0
 
 <span id="release-notes-0-12-0-new-features" />
 
-<span id="id13" />
+<span id="id16" />
 
 ### New Features
 
@@ -178,7 +206,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-12-0-upgrade-notes" />
 
-<span id="id14" />
+<span id="id17" />
 
 ### Upgrade Notes
 
@@ -186,7 +214,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-12-0-deprecation-notes" />
 
-<span id="id15" />
+<span id="id18" />
 
 ### Deprecation Notes
 
@@ -196,7 +224,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-12-0-bug-fixes" />
 
-<span id="id16" />
+<span id="id19" />
 
 ### Bug Fixes
 
@@ -208,13 +236,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-11-0" />
 
-<span id="id17" />
+<span id="id20" />
 
 ## 0.11.0
 
 <span id="release-notes-0-11-0-new-features" />
 
-<span id="id18" />
+<span id="id21" />
 
 ### New Features
 
@@ -224,7 +252,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-11-0-upgrade-notes" />
 
-<span id="id19" />
+<span id="id22" />
 
 ### Upgrade Notes
 
@@ -232,7 +260,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-11-0-bug-fixes" />
 
-<span id="id20" />
+<span id="id23" />
 
 ### Bug Fixes
 
@@ -240,13 +268,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-10-0" />
 
-<span id="id21" />
+<span id="id24" />
 
 ## 0.10.0
 
 <span id="release-notes-0-10-0-upgrade-notes" />
 
-<span id="id22" />
+<span id="id25" />
 
 ### Upgrade Notes
 
@@ -254,7 +282,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-10-0-deprecation-notes" />
 
-<span id="id23" />
+<span id="id26" />
 
 ### Deprecation Notes
 
@@ -266,7 +294,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-10-0-bug-fixes" />
 
-<span id="id24" />
+<span id="id27" />
 
 ### Bug Fixes
 
@@ -274,13 +302,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-9-0" />
 
-<span id="id25" />
+<span id="id28" />
 
 ## 0.9.0
 
 <span id="release-notes-0-9-0-upgrade-notes" />
 
-<span id="id26" />
+<span id="id29" />
 
 ### Upgrade Notes
 
@@ -288,7 +316,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-9-0-bug-fixes" />
 
-<span id="id27" />
+<span id="id30" />
 
 ### Bug Fixes
 
@@ -298,13 +326,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-8-0" />
 
-<span id="id28" />
+<span id="id31" />
 
 ## 0.8.0
 
 <span id="release-notes-0-8-0-new-features" />
 
-<span id="id29" />
+<span id="id32" />
 
 ### New Features
 
@@ -314,7 +342,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-8-0-upgrade-notes" />
 
-<span id="id30" />
+<span id="id33" />
 
 ### Upgrade Notes
 
@@ -322,13 +350,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-7-0" />
 
-<span id="id31" />
+<span id="id34" />
 
 ## 0.7.0
 
 <span id="release-notes-0-7-0-bug-fixes" />
 
-<span id="id32" />
+<span id="id35" />
 
 ### Bug Fixes
 
@@ -338,13 +366,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-6-0" />
 
-<span id="id33" />
+<span id="id36" />
 
 ## 0.6.0
 
 <span id="release-notes-0-6-0-upgrade-notes" />
 
-<span id="id34" />
+<span id="id37" />
 
 ### Upgrade Notes
 
@@ -395,7 +423,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-6-0-deprecation-notes" />
 
-<span id="id35" />
+<span id="id38" />
 
 ### Deprecation Notes
 
@@ -424,7 +452,7 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-6-0-bug-fixes" />
 
-<span id="id36" />
+<span id="id39" />
 
 ### Bug Fixes
 
@@ -434,13 +462,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-5-0" />
 
-<span id="id37" />
+<span id="id40" />
 
 ## 0.5.0
 
 <span id="release-notes-0-5-0-upgrade-notes" />
 
-<span id="id38" />
+<span id="id41" />
 
 ### Upgrade Notes
 
@@ -498,11 +526,13 @@ in_page_toc_max_heading_level: 2
 
 <span id="release-notes-0-4-0" />
 
-<span id="id39" />
+<span id="id42" />
 
 ## 0.4.0
 
 <span id="release-notes-0-4-0-prelude" />
+
+<span id="id43" />
 
 ### Prelude
 
@@ -510,7 +540,7 @@ This is a minor release which introduces a couple of small, but important, break
 
 <span id="release-notes-0-4-0-upgrade-notes" />
 
-<span id="id40" />
+<span id="id44" />
 
 ### Upgrade Notes
 
