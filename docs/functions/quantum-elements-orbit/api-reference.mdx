@@ -1,6 +1,18 @@
 ---
-title: "Quantum Elements Orbit API reference"
-description: "API reference for Quantum Elements Orbit, including inputs, outputs, configuration options, and result metadata"
+# Core Metadata (REQUIRED)
+title: Quantum Elements Orbit API reference
+description: API reference for Quantum Elements Orbit, including inputs, outputs, configuration options, and result metadata
+keywords: ["aer", "error mitigation", "estimator", "ibm quantum", "noise", "primitives", "qiskit", "qpu", "quantum hardware", "sampler"]
+category: ["Guides", "Quantum computing research tools"]
+creation_date: "2026-07-22"
+
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+
+# Reading Time
+reading_time: "24 min"
 ---
 
 # Quantum Elements Orbit API reference
@@ -887,3 +899,14 @@ Orbit raises structured `qiskit_serverless.ServerlessError` errors for fatal fai
 Non-fatal conditions are reported as warnings instead of failing the job when Orbit can safely preserve the result. Run-level warnings appear in `metadata["quantum_elements_orbit"]["warnings"]`; PUB-level warnings appear in each PUB report. Recoverable warning events use code `1300` when the quantum functions environment accepts warning events. Examples include `preview=True` taking precedence over `simulator=True`, `qiskit-ibm-runtime` DD being enabled alongside Orbit DD, Sampler ignoring `runtime_options.resilience_level`, or backend calibration export failing while the primitive result is otherwise available.
 
 Measurement error mitigation failures are also non-fatal. If M3 mitigation cannot be applied, Orbit preserves the raw Sampler result and records `measurementErrorMitigation.status="failed"` with an error message in Orbit metadata.
+
+{/*
+related_docs:
+  - "/docs/api/qiskit/qiskit.primitives.PrimitiveResult"
+  - "/docs/qiskit/primitive-input-output"
+  - "/docs/functions/quantum-elements-orbit/get-started"
+  - "/docs/ibm-quantum-compute/runtime-options-overview"
+  - "/docs/ibm-quantum-compute/run-jobs-batch"
+  - "/docs/ibm-quantum-compute/run-jobs-session"
+  - "/docs/errors"
+*/}

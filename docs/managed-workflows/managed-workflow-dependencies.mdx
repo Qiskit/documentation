@@ -1,6 +1,18 @@
 ---
-title: "Declare dependencies"
-description: "Declare the Python packages that your managed workflow needs."
+# Core Metadata (REQUIRED)
+title: Declare dependencies
+description: Declare the Python packages that your managed workflow needs.
+keywords: ["aer", "qiskit"]
+category: ["Guides", "IBM Quantum Platform"]
+creation_date: "2026-11-06"
+
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+
+# Reading Time
+reading_time: "7 min"
 ---
 
 {/* cspell:ignore manylinux mypkg pendulum dateutil tzdata cupy CUDA libxc cutensor cublas nvrtc cufft curand cusolver cusparse nvjitlink */}
@@ -173,3 +185,10 @@ The report checks only the supported packages, so it shows `qiskit`, `qiskit-ibm
 | `install_uploaded_wheels()` fails with `ResolutionImpossible`. | The `wheels` folder has two versions of the same package. Remove the old wheel with [`remove_wheels()`](#replace-or-remove-wheels). |
 | A CUDA package, such as `cupy`, fails on a GPU compute profile after you upload wheels. | A wheel replaced one of the [CUDA packages](#packages-on-gpu-compute-profiles) that the environment provides. Remove that wheel with [`remove_wheels()`](#replace-or-remove-wheels). |
 | An installed package, such as `numpy`, fails after you upload wheels. | A wheel installed a second copy of a package that the environment provides. Remove that wheel with [`remove_wheels()`](#replace-or-remove-wheels). |
+
+{/*
+related_docs:
+  - "/docs/managed-workflows/managed-workflow-compute-profiles"
+  - "https://github.com/Qiskit/qiskit-serverless/issues/new?template=pip_dependency_request.yaml"
+  - "/docs/managed-workflows/manage-files-across-managed-workflows"
+*/}
