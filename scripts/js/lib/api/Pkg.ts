@@ -58,7 +58,7 @@ export class Pkg {
   readonly artifactPackageName: string;
   readonly hasRootNamespaceFile: boolean;
   /**
-   * Whether this addon has a dedicated docs page at /docs/addons/{name}.
+   * Whether this addon has a dedicated docs page at /docs/tools/{name}.
    * C API packages share the docs page of their Python sibling.
    */
   readonly hasAddonDocs: boolean;

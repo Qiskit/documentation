@@ -1,7 +1,20 @@
 ---
+# Core Metadata (REQUIRED)
 title: Specially calibrated instructions
 description: Use gates and readout instructions on IBM QPUs that are calibrated differently from the default set, such as slow gates and shorter measurements
+keywords: ["error mitigation", "ibm quantum", "noise", "primitives", "qiskit", "qpu", "quantum hardware", "sampler"]
+category: ["Guides", "IBM Quantum Platform"]
+creation_date: "2026-10-09"
+
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+
+# Reading Time
+reading_time: "7 min"
 ---
+{/* cspell:ignore midcircuitmeasure, xslowgate, quantumprogram */}
 
 # Specially calibrated instructions
 
@@ -25,7 +38,7 @@ These instructions are calibrated with the standard instruction set, so you don'
 | `reset_2` | Shorter conditional reset pulse that uses `measure_2` | Mid-circuit qubit reset | [`MidCircuitReset`](/docs/api/qiskit-ibm-runtime/circuit-library-mid-circuit-reset) (v0.49.0 or later) | Heron |
 | `measure_reset` | Measurement like `measure` that also resets the qubit* | Measure and reset a qubit | [`MeasureReset`](/docs/api/qiskit-ibm-runtime/circuit-library-measure-reset) (v0.50.0 or later) | Heron, Nighthawk r2 |
 | `measure_reset_2` | Shorter measurement like `measure_2` that also resets the qubit* | Measure and reset a qubit mid-circuit | Initialize [`MeasureReset`](/docs/api/qiskit-ibm-runtime/circuit-library-measure-reset) with `name="measure_reset_2"` (v0.50.0 or later) | Heron, Nighthawk r2 |
-| `xslow` | Bit-flip (X) gate with an extended duration | [Postselection](/docs/addons/qiskit-mitigation/guides/postselection-with-non-markovian-error-checks) and error mitigation. It is the default value of the `x_pulse_type` option in [postselection passes](/docs/api/qiskit-mitigation/postselection-passes) | [`XSlowGate`](/docs/api/qiskit-ibm-runtime/circuit-library-x-slow-gate#xslowgate) (v0.50.0 or later) | All |
+| `xslow` | Bit-flip (X) gate with an extended duration | [Postselection](/docs/tools/qiskit-mitigation/guides/postselection-with-non-markovian-error-checks) and error mitigation. It is the default value of the `x_pulse_type` option in [postselection passes](/docs/api/qiskit-mitigation/postselection-passes) | [`XSlowGate`](/docs/api/qiskit-ibm-runtime/circuit-library-x-slow-gate#xslowgate) (v0.50.0 or later) | All |
 
 \* On Heron processors, the reset is conditional on the measurement result. On Nighthawk r2 processors, the reset is unconditional.
 
@@ -214,6 +227,22 @@ syndrome_0 = result[0]["syndrome_0"]
 
 <Admonition type="tip" title="Recommendations">
 - Learn how to [execute dynamic circuits](/docs/ibm-quantum-compute/execute-dynamic-circuits) with mid-circuit measurements.
-- Use [postselection](/docs/addons/qiskit-mitigation/guides/postselection-with-non-markovian-error-checks) to filter out results affected by correlated noise.
+- Use [postselection](/docs/tools/qiskit-mitigation/guides/postselection-with-non-markovian-error-checks) to filter out results affected by correlated noise.
 - Read about how IBM quantum computers are [monitored, calibrated, and benchmarked](/docs/ibm-quantum-compute/calibration-jobs).
 </Admonition>
+
+{/*
+related_docs:
+  - "/docs/api/qiskit-ibm-runtime/circuit-library-mid-circuit-measure"
+  - "/docs/api/qiskit-ibm-runtime/circuit-library-mid-circuit-reset"
+  - "/docs/api/qiskit-ibm-runtime/circuit-library-measure-reset"
+  - "/docs/api/qiskit-mitigation/postselection-passes"
+  - "/docs/api/qiskit-ibm-runtime/circuit-library-x-slow-gate"
+  - "https://arxiv.org/pdf/2607.25998"
+  - "/learning/courses/integrating-quantum-and-high-performance-computing/sqd-skqd"
+  - "/docs/tutorials/spacetime-codes"
+  - "/docs/ibm-quantum-compute/run-jobs-session"
+  - "/docs/ibm-quantum-compute/get-started-with-executor"
+  - "/docs/guides/migrate-to-client-side-primitives"
+  - "/docs/api/qiskit-ibm-runtime/quantum-program-quantum-program"
+*/}

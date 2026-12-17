@@ -51,7 +51,7 @@ const GLOBS = [
   "{docs,learning}/**/*.{ipynb,mdx}",
   "!docs/api/**/*",
   "docs/api/functions/**",
-  "!docs/addons/**/*",
+  "!docs/tools/**/*",
 ];
 
 async function main() {

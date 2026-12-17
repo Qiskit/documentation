@@ -26,7 +26,7 @@ python_api_name: qiskit_fermions.mappers.TernaryTree
 
   [`TernaryTree.chain()`](#qiskit_fermions.mappers.TernaryTree.chain "qiskit_fermions.mappers.TernaryTree.chain") and [`TernaryTree.breadth_first()`](#qiskit_fermions.mappers.TernaryTree.breadth_first "qiskit_fermions.mappers.TernaryTree.breadth_first") cover the *uniform* families only, which is why the constructor also takes an arbitrary tree: a parent-and-label specification, one entry per node, giving that node’s parent and the label of the link descending to it (`None` for the root). The trees that motivate the framework need it – the Bonsai algorithm   <span id="id2" />[\[2\]](#id4) grows a spanning tree of a device’s coupling graph, so its branching follows that connectivity and is neither a chain nor uniform.
 
-  Not every encoding in the family has a convenience constructor: Bravyi-Kitaev, for instance, is a tree that is not uniform, so it is built by computing its specification. The [mappers guide](/docs/addons/qiskit-fermions/guides/mappers#bravyi-kitaev-by-hand) works that case through as an example.
+  Not every encoding in the family has a convenience constructor: Bravyi-Kitaev, for instance, is a tree that is not uniform, so it is built by computing its specification. The [mappers guide](/docs/tools/qiskit-fermions/guides/mappers#bravyi-kitaev-by-hand) works that case through as an example.
 
   ## Usage
 
@@ -77,13 +77,13 @@ python_api_name: qiskit_fermions.mappers.TernaryTree
 
   <span id="id3" />
 
-  \[[1](#id1)]
+  \[1]
 
   Z. Jiang, A. Kalev, W. Mruczkiewicz and H. Neven, Optimal fermion-to-qubit mapping via ternary trees with applications to reduced quantum states learning, Quantum 4, 276 (2020), [arXiv:1910.10746](https://arxiv.org/abs/1910.10746).
 
   <span id="id4" />
 
-  \[[2](#id2)]
+  \[2]
 
   A. Miller, Z. Zimborás, S. Knecht, S. Maniscalco and G. García-Pérez, Bonsai algorithm: grow your own fermion-to-qubit mappings, PRX Quantum 4, 030314 (2023), [arXiv:2212.09731](https://arxiv.org/abs/2212.09731).
 
@@ -127,7 +127,7 @@ python_api_name: qiskit_fermions.mappers.TernaryTree
     `branching=3` gives the balanced tree, whose Pauli weight $\lceil \log_3(2n+1) \rceil$ is optimal over all fermion-to-qubit mappings.
 
     <Admonition title="Note" type="note">
-      `branching=2` gives a binary-branching tree of weight $\lfloor \log_2 n \rfloor + 1$. That matches the Bravyi-Kitaev weight but is *not* that encoding, for any `order`: Bravyi-Kitaev’s tree is the irregular partial-sum shape. See the [mappers guide](/docs/addons/qiskit-fermions/guides/mappers#bravyi-kitaev-by-hand) for how to build it.
+      `branching=2` gives a binary-branching tree of weight $\lfloor \log_2 n \rfloor + 1$. That matches the Bravyi-Kitaev weight but is *not* that encoding, for any `order`: Bravyi-Kitaev’s tree is the irregular partial-sum shape. See the [mappers guide](/docs/tools/qiskit-fermions/guides/mappers#bravyi-kitaev-by-hand) for how to build it.
     </Admonition>
 
     **Parameters**

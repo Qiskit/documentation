@@ -1,0 +1,64 @@
+---
+title: QiskitAerSimulationSettings (latest version)
+description: API reference for qiskit_aqc.tensor.aer.QiskitAerSimulationSettings in the latest version of qiskit-addon-aqc-tensor
+in_page_toc_min_heading_level: 1
+python_api_type: class
+python_api_name: qiskit_aqc.tensor.aer.QiskitAerSimulationSettings
+---
+
+# QiskitAerSimulationSettings
+
+<Class id="qiskit_aqc.tensor.aer.QiskitAerSimulationSettings" isDedicatedPage={true} github="https://github.com/Qiskit/qiskit-aqc/tree/stable/0.4/qiskit_aqc/tensor/aer/simulation.py#L60-L93" signature="QiskitAerSimulationSettings(simulator, callback=None)" modifiers="class">
+  Bases: [`TensorNetworkSimulationSettings`](/docs/api/qiskit-addon-aqc-tensor/tensor#qiskit_aqc.tensor.TensorNetworkSimulationSettings "qiskit_aqc.tensor.abstract.TensorNetworkSimulationSettings")
+
+  Qiskit Aer simulator settings.
+
+  Example usage:
+
+  ```python
+  from qiskit_aer import AerSimulator
+  from qiskit_aqc.tensor.aer import QiskitAerSimulationSettings
+
+  simulator = AerSimulator(
+      method="matrix_product_state",
+      matrix_product_state_max_bond_dimension=200,
+      matrix_product_state_truncation_threshold=1e-6,
+      mps_log_data=True,
+  )
+
+  def my_simulation_callback(circuit, result):
+      print(f"Simulated circuit of depth {circuit.depth()}")
+      metadata = result.results[0].metadata
+      print(metadata["MPS_log_data"])
+
+  settings = QiskitAerSimulationSettings(simulator, my_simulation_callback)
+  ```
+
+  See additional options for when using the `matrix_product_state` simulation method in the documentation for [`AerSimulator`](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html#qiskit_aer.AerSimulator "(in Qiskit Aer v0.18)").
+
+  ## Attributes
+
+  **Parameters**
+
+  *   **simulator** (*ModuleType\[*[*qiskit\_aer.AerSimulator*](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html#qiskit_aer.AerSimulator "(in Qiskit Aer v0.18)")*]*)
+  *   **callback** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[*[*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)*,* [*Result*](/docs/api/qiskit/qiskit.result.Result)*], None] | None*)
+
+  ### callback
+
+  <Attribute id="qiskit_aqc.tensor.aer.QiskitAerSimulationSettings.callback">
+    Type: [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)\[\[[`QuantumCircuit`](/docs/api/qiskit/qiskit.circuit.QuantumCircuit), [`Result`](/docs/api/qiskit/qiskit.result.Result)], [`None`](https://docs.python.org/3/builtins/constants.html#None)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+    Default value: `None`
+
+    This callable, if provided, is called with `(circuit, result)` as arguments immediately after each MPS simulation.
+  </Attribute>
+
+  ### simulator
+
+  <Attribute id="qiskit_aqc.tensor.aer.QiskitAerSimulationSettings.simulator">
+    Type: [`AerSimulator`](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html#qiskit_aer.AerSimulator "(in Qiskit Aer v0.18)")
+
+    Aer simulator, must be configured with method=’matrix\_product\_state’. Stores configuration like `max_bond_dimension`, `truncation_threshold`, etc.
+  </Attribute>
+</Class>
+

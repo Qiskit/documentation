@@ -47,49 +47,49 @@ function resolve(url: string, pkg = makePkg()): string | undefined {
 test.describe("resolveRelativeNotebookLink", () => {
   test("sibling notebook", () => {
     expect(resolve("quickstart.ipynb")).toBe(
-      "/docs/addons/my-addon/guides/quickstart",
+      "/docs/tools/my-addon/guides/quickstart",
     );
   });
 
   test("sibling page linked by its .html, .rst, or .md name", () => {
     for (const ext of [".html", ".rst", ".md"]) {
       expect(resolve(`quickstart${ext}`)).toBe(
-        "/docs/addons/my-addon/guides/quickstart",
+        "/docs/tools/my-addon/guides/quickstart",
       );
     }
   });
 
   test("../-relative link into another folder", () => {
     expect(resolve("../how_tos/foo.html")).toBe(
-      "/docs/addons/my-addon/how_tos/foo",
+      "/docs/tools/my-addon/how_tos/foo",
     );
-    expect(resolve("../install.rst")).toBe("/docs/addons/my-addon/install");
+    expect(resolve("../install.rst")).toBe("/docs/tools/my-addon/install");
   });
 
   test("index pages map to their directory", () => {
-    expect(resolve("../index.rst")).toBe("/docs/addons/my-addon");
-    expect(resolve("index.html")).toBe("/docs/addons/my-addon/guides");
+    expect(resolve("../index.rst")).toBe("/docs/tools/my-addon");
+    expect(resolve("index.html")).toBe("/docs/tools/my-addon/guides");
   });
 
   test("target name is kebab-cased", () => {
     expect(resolve("speed_limit_tightening.ipynb")).toBe(
-      "/docs/addons/my-addon/guides/speed-limit-tightening",
+      "/docs/tools/my-addon/guides/speed-limit-tightening",
     );
   });
 
   test("target name is kept when the package doesn't kebab-case URLs", () => {
     const pkg = makePkg("my-addon", false);
     expect(resolve("speed_limit_tightening.ipynb", pkg)).toBe(
-      "/docs/addons/my-addon/guides/speed_limit_tightening",
+      "/docs/tools/my-addon/guides/speed_limit_tightening",
     );
   });
 
   test("nbsphinx anchors are converted to IQP heading anchors", () => {
     expect(resolve("quickstart.ipynb#1.-Prepare-the-inputs-for-SLC")).toBe(
-      "/docs/addons/my-addon/guides/quickstart#1-prepare-the-inputs-for-slc",
+      "/docs/tools/my-addon/guides/quickstart#1-prepare-the-inputs-for-slc",
     );
     expect(resolve("../how_tos/foo.html#getting-started")).toBe(
-      "/docs/addons/my-addon/how_tos/foo#getting-started",
+      "/docs/tools/my-addon/how_tos/foo#getting-started",
     );
   });
 
@@ -128,7 +128,7 @@ test.describe("resolveRelativeNotebookLink", () => {
     expect(
       resolve("https://quantum.cloud.ibm.com/docs/guides/foo.html"),
     ).toBeUndefined();
-    expect(resolve("/docs/addons/my-addon/guides/quickstart")).toBeUndefined();
+    expect(resolve("/docs/tools/my-addon/guides/quickstart")).toBeUndefined();
   });
 
   test("pure fragments are converted to IQP heading anchors", () => {

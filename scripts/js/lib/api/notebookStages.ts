@@ -283,7 +283,7 @@ export function resolveArtifactPageUrl(
   // for notebooks; normalizeResultUrls and specialCaseResults do the same for
   // HTML pages). An index page is served at its directory's URL.
   const pageUrl = normalizeNotebookUrl(
-    `${pkg.outputDir(`${DOCS_BASE_PATH}/addons`)}/${page}`,
+    `${pkg.outputDir(`${DOCS_BASE_PATH}/tools`)}/${page}`,
     pkg,
   ).replace(/\/index$/, "");
   return anchor ? `${pageUrl}#${formatAnchor(anchor)}` : pageUrl;

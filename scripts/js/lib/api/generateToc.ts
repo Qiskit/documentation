@@ -74,7 +74,7 @@ export function generateToc(pkg: Pkg, results: HtmlToMdResultWithUrl[]): Toc {
     collapsed: true,
     untranslatable: true,
     ...(pkg.hasAddonDocs && {
-      parentUrl: `/docs/addons/${pkg.pythonSiblingName()}`,
+      parentUrl: `/docs/tools/${pkg.pythonSiblingName()}`,
       parentLabel: pkg.title,
     }),
   };

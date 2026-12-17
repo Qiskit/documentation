@@ -18,7 +18,7 @@ Functions and classes for post-selection via circuit non-Markovian error checks.
 
 ### PostSelectionSummary
 
-<Class id="qiskit_mitigation.postselection.PostSelectionSummary" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/postselection/post_selection_summary.py#L32-L196" signature="PostSelectionSummary(primary_cregs, measure_map, edges, *, measure_map_ps=None, measure_map_pre=None, post_check_suffix='_ps', pre_check_suffix='_pre', spectator_cregs=None)" modifiers="class">
+<Class id="qiskit_mitigation.postselection.PostSelectionSummary" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/postselection/post_selection_summary.py#L32-L196" signature="PostSelectionSummary(primary_cregs, measure_map, edges, *, measure_map_ps=None, measure_map_pre=None, post_check_suffix='_ps', pre_check_suffix='_pre', spectator_cregs=None)" modifiers="class">
   Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
   A helper class to store the properties of a quantum circuit required to postselect based on non-Markovian error checks.
@@ -46,7 +46,7 @@ Functions and classes for post-selection via circuit non-Markovian error checks.
 
   #### from\_circuit
 
-  <Function id="qiskit_mitigation.postselection.PostSelectionSummary.from_circuit" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/postselection/post_selection_summary.py#L116-L183" signature="from_circuit(circuit, coupling_map, *, post_check_suffix='_ps', pre_check_suffix='_pre', spectator_cregs=None)" modifiers="classmethod">
+  <Function id="qiskit_mitigation.postselection.PostSelectionSummary.from_circuit" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/postselection/post_selection_summary.py#L116-L183" signature="from_circuit(circuit, coupling_map, *, post_check_suffix='_ps', pre_check_suffix='_pre', spectator_cregs=None)" modifiers="classmethod">
     Initialize from quantum circuits.
 
     **Parameters**
@@ -123,7 +123,7 @@ Functions and classes for post-selection via circuit non-Markovian error checks.
 
 ### PostSelector
 
-<Class id="qiskit_mitigation.postselection.PostSelector" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/postselection/post_selector.py#L40-L148" signature="PostSelector(summary)" modifiers="class">
+<Class id="qiskit_mitigation.postselection.PostSelector" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/postselection/post_selector.py#L40-L148" signature="PostSelector(summary)" modifiers="class">
   Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
   A class to process the results of non-Markovian error checks.
@@ -136,7 +136,7 @@ Functions and classes for post-selection via circuit non-Markovian error checks.
 
   #### compute\_mask
 
-  <Function id="qiskit_mitigation.postselection.PostSelector.compute_mask" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/postselection/post_selector.py#L92-L148" signature="compute_mask(result, strategy=PostSelectionStrategy.NODE, *, mode='post')">
+  <Function id="qiskit_mitigation.postselection.PostSelector.compute_mask" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/postselection/post_selector.py#L92-L148" signature="compute_mask(result, strategy=PostSelectionStrategy.NODE, *, mode='post')">
     Compute boolean masks indicating what shots should be kept or discarded.
 
     By construction, the returned mask has the same shape as the arrays in the result, but with one fewer dimension (the last axis of every array, over clbits, is not present in the mask).
@@ -162,7 +162,7 @@ Functions and classes for post-selection via circuit non-Markovian error checks.
 
   #### from\_circuit
 
-  <Function id="qiskit_mitigation.postselection.PostSelector.from_circuit" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/postselection/post_selector.py#L56-L90" signature="from_circuit(circuit, coupling_map, *, post_check_suffix='_ps', pre_check_suffix='_pre', spectator_cregs=None)" modifiers="classmethod">
+  <Function id="qiskit_mitigation.postselection.PostSelector.from_circuit" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/postselection/post_selector.py#L56-L90" signature="from_circuit(circuit, coupling_map, *, post_check_suffix='_ps', pre_check_suffix='_pre', spectator_cregs=None)" modifiers="classmethod">
     Initialize from a quantum circuit.
 
     **Parameters**
@@ -189,8 +189,8 @@ Functions and classes for post-selection via circuit non-Markovian error checks.
 
 ### PostSelectionStrategy
 
-<Class id="qiskit_mitigation.postselection.PostSelectionStrategy" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/postselection/post_selector.py#L30-L37" signature="PostSelectionStrategy(value)" modifiers="class">
-  Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Enum`](https://docs.python.org/3/library/enum.html#enum.Enum)
+<Class id="qiskit_mitigation.postselection.PostSelectionStrategy" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/postselection/post_selector.py#L30-L37" signature="PostSelectionStrategy(value)" modifiers="class">
+  Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
   The supported postselection strategies.
 
@@ -613,7 +613,7 @@ Functions and classes for post-selection via circuit non-Markovian error checks.
 
 ### XSlowGate
 
-<Class id="qiskit_mitigation.postselection.XSlowGate" github="https://github.com/Qiskit/qiskit-mitigation/tree/main/qiskit_mitigation/postselection/xslow_gate.py#L19-L28" signature="XSlowGate(label='xslow', xslow_gate_name='xslow')" modifiers="class">
+<Class id="qiskit_mitigation.postselection.XSlowGate" github="https://github.com/Qiskit/qiskit-mitigation/tree/stable/0.3/qiskit_mitigation/postselection/xslow_gate.py#L19-L28" signature="XSlowGate(label='xslow', xslow_gate_name='xslow')" modifiers="class">
   Bases: [`Gate`](/docs/api/qiskit/qiskit.circuit.Gate)
 
   The x-slow gate.
