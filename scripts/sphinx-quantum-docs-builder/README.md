@@ -78,6 +78,8 @@ Extensions that only change the HTML site, such as themes, copy buttons, redirec
 - `manifest.json`: every page's title and toctrees, used by the site's tables of contents.
 - `_images/`: the images the pages use.
 
+For the page layout, links, and Markdown output, see [OUTPUT.md](OUTPUT.md).
+
 ## Warnings
 
 Warnings use the type `quantum-docs` with a subtype, so they can be listed in `suppress_warnings`.
