@@ -152,7 +152,7 @@ content_features:
 <Accordion>
     <AccordionItem title="I">
 
-    - <b>IBM Quantum Compute Service</b>: Formerly called Qiskit Runtime Service. A runtime for running cloud-based quantum computing and classical computing in the same environment. Quantum Compute Service dramatically accelerates the development and execution of quantum-enabled workflows by providing a serverless experience for creating and deploying scalable quantum programs, applications, and services. Quantum Compute Service provides independent software vendors with a simple, cloud-native interface using the pay-as-you-go service. For more information, see [Run on quantum hardware with IBM Quantum Compute Service](/docs/ibm-quantum-compute).
+    - <b>IBM Quantum Compute Service</b>: Formerly called Qiskit Runtime Service. For more information, see [Run on quantum hardware with IBM Quantum Compute Service](/docs/ibm-quantum-compute).
     - <b>IBM Quantum hardware</b>: The physical superconducting quantum processors and modular infrastructure built by IBM.
     - <b>IBM Quantum primitives</b>: Formerly called Qiskit Runtime primitives. Core cloud-based functions in the IBM Quantum Compute Service. The primitives handle common tasks, such as calculating expectation values and sampling quantum states, to simplify quantum programming. For more information, see [Introduction to IBM Quantum primitives](/docs/ibm-quantum-compute/qiskit-runtime-primitives).
     - <b>Input circuit</b>:
@@ -181,14 +181,12 @@ content_features:
 <Accordion>
     <AccordionItem title="M">
 
-    - <b>M3 (Matrix-free Measurement Mitigation)</b>: A Qiskit addon is used to reduce measurement error by finding corrected measurement probabilities. This is primarily useful for problems that benefit from workloads that estimate the expectation value of observables and also works in the context of dynamic circuits.
     - <b>Managed workflow</b>: Formerly called Serverless. An architecture that allows a developer to focus on coding only, with no need for infrastructure management consideration. Every element is a cloud service. The service requires no capacity or life cycle management considerations and scales seamlessly. And users pay only for consumption, never for idle time. IBM Quantum is working to realize frictionless quantum computing by establishing a managed workflow programming model using IBM Cloud Code Engine with Quantum Compute Service. For more information, see [Introduction to managed workflows](/docs/managed-workflows).
     - <b>Matrix product state (MPS)</b>: An algorithm that represents many-body quantum states.
     - <b>Measurement probabilities</b>: The likelihood of observing a specific classical outcome when measuring a qubit.
     - <b>Middleware</b>: Software that allows users to run workloads across classical and quantum cloud-based resources. It orchestrates quantum hardware more efficiently, and supports easier, faster, more complex executions.
     - <b>Mitigated expectation value</b>:
     - <b>Modularity</b>:
-    - <b>Multi-Product Formulas</b>: A Qiskit addon primarily used to post-process workloads seeking to simulate the time evolution of a quantum system. The MPF tool will ingest data such as the number of Trotter steps to prepare and solve an associated system of linear equations, which can then be used to refine the expectation-value measurements of a time-evolved state.
     - <b>Multi-qubit gates</b>: Operations that act on two or more qubits at once.
 
     </AccordionItem>
@@ -214,10 +212,8 @@ content_features:
     - <b>Open Quantum Assembly Language (OpenQASM)</b>: A machine-independent programming interface that provides a text-based representation of quantum operations and measurements. For more information, see [Introduction to OpenQASM](/docs/qiskit/introduction-to-qasm).
     - <b>Open-source package</b>: Packages that can be viewed, used, edited, and shared by the public.
     - <b>Open-source projects</b>: Projects that can be viewed, used, edited, and shared by the public.
-    - <b>Operator Backpropagation</b>: A Qiskit addon that utilizes a technique to reduce circuit depth by trimming operations from its end at the cost of more operator measurements. However, this increased cost can be trimmed down by dropping operators with small coefficients which don’t contribute much to the final estimation. For more information, see [Operator backpropagation](/docs/addons/qiskit-addon-obp).
     - <b>Operators</b>: A mathematical object, represented as a matrix or sum of Pauli terms, that changes a quantum state.
     - <b>Optimization</b>: A use case for quantum computers. Optimization problems involve finding the best solution from a large set of possible solutions, subject to constraints. These problems appear across science, engineering, and industry, and often become computationally intractable as the problem size grows.
-    - <b>Optimization Mapper</b>: A Qiskit addon for mapping optimization problems to circuits and operators.
     - <b>Orchestrating quantum-classical workloads</b>:
 
     </AccordionItem>
@@ -240,7 +236,6 @@ content_features:
     - <b>Primitive</b>: A fundamental computational pattern for quantum computing that provides a simplified, standardized interface for running quantum computations. IBM Quantum provides two main primitives: Sampler (for measuring quantum states) and Estimator (for computing expectation values). For more information, see [Introduction to primitives](/docs/qiskit/primitives).
     - <b>Probabilistic error amplification (PEA)</b>: An error amplification technique that performs preliminary experiments to reconstruct the noise and then uses this information to perform an accurate amplification. PEA provides more accurate noise amplification than simple gate folding methods. For more information, see [ZNE with probabilistic error amplification (PEA)](/docs/guides/error-mitigation-and-suppression-techniques#zne-with-probabilistic-error-amplification-pea).
     - <b>Probabilistic error cancellation (PEC)</b>: An error mitigation technique in which ideal target circuits are represented as linear combinations of noisy circuits. For more information, see [Probabilistic error cancellation (PEC)](/docs/guides/error-mitigation-and-suppression-techniques#probabilistic-error-cancellation-pec).
-    - <b>Propagated noise absorption (PNA)</b>: An error mitigation technique that reduces noise effects by incorporating learned noise channel information into observable measurements through Pauli propagation. For more information, see [Propagated noise absorption (PNA)](/docs/addons/qiskit-addon-pna).
 
     </AccordionItem>
 </Accordion>
@@ -271,20 +266,20 @@ content_features:
     - <b>Quantum device</b>: A sub-100-qubit computing device that leverages quantum mechanical phenomena (superposition, entanglement, and interference) to perform computations.
     - <b>Quantum gate</b>: A basic quantum operation that manipulates one or more qubits. Quantum gates are the building blocks of quantum circuits, analogous to logic gates in classical computing. Examples include Hadamard gates, CNOT gates, and rotation gates.
     - <b>Quantum hardware</b>: The physical components and systems that implement quantum computing, including qubits, control electronics, cryogenic systems, and measurement apparatus. Quantum hardware provides the actual quantum processing capabilities.
-    - <b>Quantum hardware providers</b>:
-    - <b>Quantum info library</b>:
-    - <b>Quantum information science</b>:
-    - <b>Quantum job</b>:
-    - <b>Quantum operation</b>:
-    - <b>Quantum operator</b>:
+    - <b>Quantum hardware providers</b>: Organizations or vendors that design, build, operate, and maintain physical quantum computing systems (QPUs) and provide access to them for developers, researchers, and enterprise users - typically through cloud platforms and API services.
+    - <b>Quantum info library</b>: The Quantum info library (qiskit.quantum_info) is a core module in the Qiskit SDK that provides tools, mathematical representations, and algorithms for performing exact (analytic, noise-free) quantum information calculations on quantum states, operators, and quantum channels.
+    - <b>Quantum information science</b>: An interdisciplinary field that studies how the fundamental principles of quantum mechanics, such as superposition, entanglement, and interference, can be used to acquire, process, store, transmit, and protect information. It unites concepts from quantum physics, computer science, mathematics, and information theory to develop computational and communication capabilities that surpass the physical limits of classical information systems.
+    - <b>Quantum job</b>:  An asynchronous unit of computational work submitted by a user or program (for example, through the Qiskit SDK) to a quantum compute service for execution on a physical QPU or a quantum simulator.
+    - <b>Quantum operation</b>: Any physical or mathematical process that transforms the state of a quantum system.
+    - <b>Quantum operator</b>: A mathematical object that acts on quantum states within a complex vector space (Hilbert space). In quantum mechanics and quantum computing, operators represent physical observables (measurable quantities), transformations (state evolutions and gates), and projective operations.
     - <b>Quantum optimization</b>: The use case in which quantum algorithms are used to solve optimization problems categorized as NP-hard in complexity theory. For more information, see [Quantum optimization](/docs/guides/optimization).
     - <b>Quantum processing unit (QPU)</b>: Quantum processing hardware that uses qubits and quantum gates to perform quantum computations. The QPU is the quantum equivalent of a classical CPU, executing quantum circuits on physical qubits.
     - <b>Quantum programs</b>: A set of instructions written in Qiskit used to build quantum circuits, run via IBM Quantum Platform.
     - <b>Quantum-safe</b>: The quality of being protected against the irresponsible development and deployment of quantum through quantum-resistant security solutions, such as quantum encryption.
-    - <b>Quantum simulators</b>:
+    - <b>Quantum simulators</b>: A classical software program that models and calculates the behavior of quantum circuits, algorithms, and states by calculating the mathematical equations of quantum mechanics on classical hardware. They use ideal, noise-free statevectors, expectation values, and unitary matrices to calculate fidelities and evaluate error-mitigation techniques.
     - <b>Quantum state</b>: The mathematical description of all information about a physical quantum system, represented by a column vector.
     - <b>Quantum technology</b>: Rapidly emerging technology that harnesses the laws of quantum mechanics to solve problems too complex for classical computers.
-    - <b>Quasi-probability distribution</b>:
+    - <b>Quasi-probability distribution</b>: A generalized probability distribution over possible measurement outcomes (such as computational basis states or bitstrings) where the values sum to 1, but individual entries are permitted to be negative or greater than 1.
     - <b>Qubit</b>: A quantum bit; the basic unit of quantum information. Unlike classical bits that can only be 0 or 1, a qubit can exist in a superposition of both states simultaneously. Qubits are the fundamental building blocks of quantum computers.
     - <b>Qubit state</b>: The quantum state of a qubit, which can be represented as a point on the Bloch sphere or as a superposition of basis states |0⟩ and |1⟩. The qubit state contains both amplitude and phase information.
     - <b>Qubit wire</b>: A visual representation line in a quantum circuit diagram that shows the time evolution of a single qubit. Operations on the qubit are depicted as symbols placed on the qubit wire.
@@ -296,13 +291,13 @@ content_features:
 <Accordion>
     <AccordionItem title="R">
 
-    - <b>Realistic device noise models</b>:
+    - <b>Realistic device noise models</b>: Mathematical and computational representations that simulate the actual physical noise processes, control imperfections, and error rates present in real QPUs. Unlike ideal, noise-free simulators or overly simplistic uniform error models, realistic noise models are parameterized by live calibration data and characterization benchmarks from specific quantum hardware.
     - <b>Register</b>: In quantum, a collection of physical or logical qubits used to store quantum data.
     - <b>Resource units (RUs)</b>: A flexible unit for measuring and managing resource consumption across the services of IBM Quantum Platform. IBM Quantum uses RUs to measure and bill the usage of all workloads. For standard QPU workloads, 1 RU equals 1 minute of QPU compute time. Different services might consume RUs at different rates depending on the resources used. For example, RUs can account for classical compute consumption when using applicable functions or managed workflows. For more information, see [Resource units](/docs/ibm-quantum-platform/plans-overview#resource-units).
     - <b>Responsible Quantum Computing</b>: Developing quantum computing with an awareness of its power and potential impacts. For more information, see [Responsible quantum computing](/docs/responsible-quantum-computing).
     - <b>Responsible quantum principles</b>: The five principles upheld by IBM Quantum for developing quantum responsibly, including 1) Making a positive societal impact, 2) Exploring use cases with foresight, 3) Promoting our products accurately, 4) Making consistent and transparent principled decisions, and 5) Building a diverse and inclusive quantum community.
     - <b>Routing</b>: Tweaking a quantum circuit so that the connectivity between virtual qubits in the circuit matches the connectivity of the physical qubits on the processor.
-    - <b>Runtime environment</b>:
+    - <b>Runtime environment</b>: The runtime execution environment co-located with quantum hardware to process and execute quantum programs.
 
     </AccordionItem>
 </Accordion>
@@ -311,14 +306,11 @@ content_features:
     <AccordionItem title="S">
 
     - <b>Sample-based algorithms</b>: A tool for fine tuning error mitigation in specific circuit regions.
-    - <b>Sample-based quantum diagonalization</b>: An operation that combines classical linear algebra and the power of quantum computing to diagonalize a Hamiltonian (matrix) and compute its eigenvalues and eigenvectors. For more information, see [Sample-based quantum diagonalization (SQD)](/docs/addons/qiskit-addon-sqd).
     - <b>Sampler</b>: A quantum primitive that executes quantum circuits and returns measurement outcomes (bitstrings). The Sampler is used for applications that need to sample from the probability distribution defined by a quantum circuit. For more information, see [Sampler quickstart](/docs/ibm-quantum-compute/get-started-with-sampler).
-    - <b>Samplomatic</b>: A library that helps you sample randomizations of your quantum circuits in exactly the way that you specify. It utilizes the Qiskit SDK’s `Box` annotations to specify regions of a circuit that should have similar noise profiles and can group collections of gates to twirl or use the same noise model from the Noise Learner. For more information, see [Samplomatic Documentation](/docs/addons/samplomatic).
-    - <b>Sampling noise</b>:
-    - <b>Scheduled quantum circuits</b>:
+    - <b>Sampling noise</b>:  The statistical uncertainty or variance that arises when estimating quantum measurement outcomes, probability distributions, or expectation values from a finite number of measurements (shots). It is also commonly referred to as shot noise.
+    - <b>Scheduled quantum circuits</b>: A transpiled quantum circuit in which every gate, measurement, and reset operation is assigned an explicit start time and duration (in hardware time units, such as system cycles dt or nanoseconds), and all qubit idle periods are explicitly represented with Delay instructions.
     - <b>Serverless</b>: Renamed to **Managed workflow**.
     - <b>Service</b>: A cloud-based capability or resource provided through IBM Quantum Platform. Services include quantum compute resources, transpilation services, and primitive execution environments.
-    - <b>Shaded lightcones</b>: A Qiskit addon that uses pauli propagation to reduce the number of error terms accounted for in a noise model according to the specifics of the target observable. This addon is most useful for reducing the sampling overhead for running PEC-based workloads. For more information, see [Shaded lightcones (SLC)](/docs/addons/qiskit-addon-slc).
     - <b>Simulated devices</b>:
     - <b>Simulation</b>: The process of using classical computers to model the behavior of quantum circuits. Quantum simulation allows testing and debugging of quantum algorithms without requiring access to quantum hardware, though it becomes computationally expensive for large numbers of qubits.
     - <b>Single-qubit gate</b>: A quantum gate that operates on a single qubit. Examples include rotation gates (RX, RY, RZ), the Hadamard gate, and Pauli gates (X, Y, Z).
@@ -383,172 +375,3 @@ content_features:
 
     </AccordionItem>
 </Accordion>
-
-## Product and service names
-
-<Accordion>
-    <AccordionItem title="A">
-
-    - <b>Algorithmiq Tensor-Network Error Mitigation Function</b>: A hybrid quantum-classical algorithm designed for automating and performing noise mitigation. It accomplishes this by constructing a tensor network representing an approximate inverse of the noise affecting a circuit to obtain unbiased estimates of an observable. TEM is a novel error mitigation method based on post-processing with tensor networks, and it provides unbiased error mitigation with the lowest possible shot overhead on the quantum hardware, minimizing the runtime and hence the costs of experiments. It requires exponentially fewer shots than probabilistic error cancellation (PEC) and significantly fewer shots than zero noise extrapolation (ZNE). For more information, see [Tensor-network error mitigation (TEM) by Algorithmiq](/docs/functions/algorithmiq-tem).
-    - <b>AQC-Tensor</b>: A Qiskit addon which uses tensor network methods to compile the initial portion of a circuit into a nearly equivalent approximation, with much fewer layers.
-
-    </AccordionItem>
-</Accordion>
-
-<Accordion>
-    <AccordionItem title="B">
-
-    - <b>Benchpress</b>: An open-source package containing benchmarking tests that can be used to perform analyses of quantum SDK performance. Benchpress was developed by leading universities, national labs, and researchers at IBM.
-
-    </AccordionItem>
-</Accordion>
-
-<Accordion>
-    <AccordionItem title="F">
-
-    - <b>Flex Plan</b>: An IBM Quantum Platform service providing a certain number of minutes (at least 400) for running quantum jobs, to be used within one year of purchase. For more information, see [Plans overview](/docs/ibm-quantum-platform/plans-overview#flex-plan).
-
-    </AccordionItem>
-</Accordion>
-
-<Accordion>
-    <AccordionItem title="I">
-
-    - <b>IBM Quantum</b>: An industry-first initiative to build universal quantum computers for business and science. Our engineers deliver ever more powerful superconducting quantum processors at regular intervals, building toward the quantum computing speed and capacity necessary to change the world. Our developers build the most performant quantum software development kit, Qiskit.
-    - <b>IBM Quantum Accelerator</b>: A program that helps organizations push themselves further along their quantum journey. Participants will have premium access to  world-class IBM quantum computing systems, while also having the unique opportunity to work with IBM Quantum experts to explore how this technology can benefit specific domains, while readying teams with the skills and capabilities necessary for a quantum-ready workforce.
-    - <b>IBM Quantum Blue Jay</b>: A quantum system to be debuted in 2033, capable of running circuits with a billion gates on 2,000 logical qubits.
-    - <b>IBM Quantum Composer</b>: A graphical quantum programming tool that lets you drag and drop operations to build quantum circuits and run them on quantum hardware. For more information, see [IBM Quantum Composer](/docs/guides/composer).
-    - <b>IBM Quantum Flamingo</b>: IBM Quantum's first multi-chip processor, realized by combining Heron-like processors with interconnects called l-couplers. Flamingo will be capable of running larger circuits so users can look for quantum advantages in their respective domains. Through classical and quantum modularity, we plan to achieve an IBM Quantum Flamingo system capable of running 15,000 gates with the help of error mitigation by 2028.
-    - <b>IBM Quantum Heron</b>: IBM Quantum's 133-qubit chip, which uses tunable couplers to achieve our lowest error rates yet. Heron serves as the basis for modular scaling of quantum processors. For more information, see [Processor types](/docs/ibm-quantum-compute/processor-types#heron).
-    - <b>IBM Quantum Network</b>: A community of Fortune 500 companies, academic institutions, national labs, and startups. These organizations gain access to our stack, empowering them to tackle the hardest problems across fields like finance, materials, logistics, and chemistry in new and better ways.
-    - <b>IBM Quantum Platform</b>: A cloud-based service that provides access to IBM quantum processors, simulators, and software tools. For more information, see [Set up and manage access with IBM Quantum Platform](/docs/ibm-quantum-platform).
-    - <b>IBM Quantum Roadmap</b>: The roadmap charting our commitments to advance quantum computing.
-    - <b>IBM Quantum Starling</b>: An error-corrected system capable of running circuits with 100 million gates on 200 logical qubits, by 2029.
-    - <b>IBM Quantum System One</b>: The world's first integrated quantum computer system. The vision behind IBM Quantum System One was to satisfy the needs of selected clients that wish to own their own exclusive on-premises system. Today we have IBM Quantum System One installations in place across the globe, including in North America, Germany, and Japan, with many more coming soon.
-    - <b>IBM Quantum System Two</b>: The realized architecture of a full quantum system which includes the QPU, the runtime environment infrastructure and the cryogenic infrastructure. For dedicated service deployments, the dedicated system is a physical IBM Quantum System One or IBM Quantum System Two that contains a dedicated quantum computer. For our IBM Quantum data center deployments, our quantum computers are composed of individual QPUs and shared classical compute which hosts the runtime environment, allowing better processing and distribution of workloads.
-
-    </AccordionItem>
-</Accordion>
-
-<Accordion>
-    <AccordionItem title="K">
-
-    - <b>Kipu Quantum Iskay Quantum Optimizer</b>: A quantum function by Kipu Quantum that solves unconstrained binary optimization problems with QUBO (Quadratic Unconstrained Binary Optimization) formulation and higher-order (HUBO) optimization problems. For more information, see [Iskay Quantum Optimizer by Kipu Quantum](/docs/functions/kipu-optimization).
-
-    </AccordionItem>
-</Accordion>
-
-<Accordion>
-    <AccordionItem title="N">
-
-    - <b>Noisy Estimator Analyzer Tool</b>: A debugging and validation tool that gauges the expected performance of quantum workloads. It uses Qiskit Aer to simulate the estimation task classically efficiently, either exactly or in the presence of noise, and can also convert your PUBs into cliffordized circuits.
-
-    </AccordionItem>
-</Accordion>
-
-<Accordion>
-    <AccordionItem title="O">
-
-    - <b>On-Prem Plan</b>: An IBM Quantum Platform service providing access to an entirely dedicated on-premises quantum system that is serviced and maintained by IBM Quantum. For more information, see [Plans overview](/docs/ibm-quantum-platform/plans-overview#on-prem-plan).
-    - <b>Optimization Mapper</b>: A Qiskit addon that contains functionality to model optimization problems. For example, it contains functions for creating models of binary optimization problems to solve with Qiskit.
-
-    </AccordionItem>
-</Accordion>
-
-<Accordion>
-    <AccordionItem title="P">
-
-    - <b>Paulice</b>: A Qiskit package for embedding hardware-efficient Pauli checks into arbitrary Clifford circuits on arbitrary qubit connectivities using spacetime stabilizer codes. These checks can be used to detect logical errors during circuit execution. Postselecting only samples with no detected errors can improve the fidelity of states sampled with a quantum processor, at the cost of some ancilla qubits and increased sampling overhead. This method is particularly suited to near-term hardware since it has a much milder overhead in qubits and gates compared to fault-tolerant quantum computing, while having a better sampling overhead than error mitigation methods such as ZNE or PEC. For more information, see [Qiskit Paulice](/docs/addons/qiskit-addon-paulice).
-    - <b>Pay-As-You-Go Plan</b>: An IBM Quantum Platform plan allowing you to run quantum circuits on the world's best QPUs and pay only for the QPU consumption you use. For more information, see [Plans overview](/docs/ibm-quantum-platform/plans-overview#pay-as-you-go-plan).
-    - <b>Premium Plan</b>: An IBM Quantum Platform enterprise subscription, allowing users to run quantum circuits on the world's best QPUs. For more information, see [Plans overview](/docs/ibm-quantum-platform/plans-overview#premium-plan).
-
-    </AccordionItem>
-</Accordion>
-
-<Accordion>
-    <AccordionItem title="Q">
-
-    - <b>Q-CTRL Optimization Solver</b>: A quantum function designed to solve utility-scale optimization problems. It takes in a high-level problem definition and executes an entire workflow to optimize the problem, without manual configuration. For more information, see [Optimization Solver by Q-CTRL Fire Opal](/docs/functions/q-ctrl-optimization-solver).
-    - <b>Q-CTRL Fire Opal Performance Management</b>: A quantum function that automatically applies AI-driven error suppression techniques on running circuits, enabling the scaling of larger problems with more gates and qubits. This approach reduces the number of shots required to reach the correct answer, with no added overhead — resulting in significant savings in both compute time and cost. For more information, see [Performance Management by Q-CTRL Fire Opal](/docs/functions/q-ctrl-performance-management).
-    - <b>QEDMA QESEM</b>: QESEM quantum function by QEDMA uses a suite of proprietary error mitigation techniques to improve the results of your workload. These techniques include gate optimization, noise-aware transpilation, error suppression, and unbiased error mitigation. For more information, see [QESEM by Qedma](/docs/functions/qedma-qesem).
-    - <b>Qiskit</b>: The most powerful and performant software for quantum computing. Qiskit is an umbrella term that includes Qiskit's stable release, the open-source Qiskit software development kit, and Quantum Compute Service. Qiskit users represent a diverse, global community of researchers, developers, educators, hobbyists, and entrepreneurs excited to push this field forward. For more information, see [Introduction to Qiskit](/docs/qiskit).
-    - <b>Qiskit Aer (qiskit-aer)</b>: An open-source package for quantum computing simulators with realistic noise models. It provides interfaces to run quantum circuits with or without noise using multiple different simulation methods. For more information, see [Exact and noisy simulation with Qiskit Aer primitives](/docs/qiskit/simulate-with-qiskit-aer).
-    - <b>Qiskit Circuit Library</b>: The Qiskit SDK’s standard library of gates and circuit instructions. For more information, see [Circuit library](/docs/qiskit/circuit-library).
-    - <b>Qiskit ecosystem</b>: A collection of open-source tools created by researchers and developers to provide additional functionality to supplement the core Qiskit workflow.
-    - <b>Qiskit Functions</b>: Renamed to **Quantum functions**.
-    - <b>Qiskit Functions Catalog</b>: A platform on IBM Quantum Platform that hosts managed, abstracted quantum computing services.
-    - <b>Qiskit Runtime</b>: Renamed to **IBM Quantum Compute Service**. 
-    - <b>Qiskit Runtime primitives</b>: Renamed to **IBM Quantum primitives**.
-    - <b>Qiskit SDK</b>: An open-source SDK for working with quantum computers at the level of extended (static, dynamic, and scheduled) quantum circuits, operators, and primitives. This library is the core component of Qiskit; it is the largest package under the Qiskit name with the broadest suite of tools for quantum computation, and many other components interface with it.
-    - <b>Qiskit SDK transpiler</b>: Transpilation tooling and workflows available to all Qiskit users. Transpilation takes a circuit containing your instructions, then transforms it such that only instructions available on a chosen backend are used, optimizing those instructions to minimize the effects of noise. For more information, see [Introduction to transpilation](/docs/qiskit/transpile).
-    - <b>Quantum functions</b>: Formerly called Qiskit Functions. Quantum functions are pre-built services that simplify and accelerate utility-scale algorithm discovery and application development by abstracting away parts of the quantum software development workflow. Quantum functions free up time normally spent hand-writing code and fine-tuning experiments. For more information, see [Introduction to functions](/docs/guides/functions).
-    - <b>Quantum Optimization Best Practices</b>: A community repository full of guidelines, best practices, and reference implementations for running quantum optimization algorithms. While they are not feature-complete, they are a helpful way to get started in building quantum workloads to solve optimization problems.
-    - <b>Quantum Portfolio Optimizer</b>: a quantum function that tackles the dynamic portfolio optimization problem, a standard problem in finance that aims to rebalance periodic investments across a set of assets to maximize returns and minimize risks. By deploying cutting-edge quantum optimization techniques, this function simplifies the process so that users, with no expertise in quantum computing, can benefit from its advantages in finding optimal investment trajectories. For more information, see [Quantum Portfolio Optimizer by Global Data Quantum](/docs/functions/global-data-quantum-optimizer).
-    - <b>QUICK-PDE</b>: A quantum function based on the algorithm described in [ColibriTD's H-DES description paper](https://arxiv.org/abs/2410.01130). This algorithm can solve complex multi-physics problems, starting with Computational Fluid Dynamics (CFD) and Materials Deformation (MD).
-    - <b>Qunova Computing HI-VQE Chemistry</b>: The Handover Iterative Variational Quantum Eigensolver (HI-VQE) is an innovative hybrid quantum-classical method for accurately estimating the ground state of molecular systems. It integrates quantum hardware with classical computing, using quantum processors to efficiently explore candidate electron configurations and calculating the resulting wave function on classical computers. By generating compact yet chemically accurate wave functions, HI-VQE enhances research and discovery in quantum chemistry and materials science. For more information, see [HI-VQE Chemistry by Qunova Computing](/docs/functions/qunova-chemistry).
-
-    </AccordionItem>
-</Accordion>
-
-<Accordion>
-    <AccordionItem title="S">
-
-    - <b>Singularity Machine Learning - Classification</b>: A quantum function used to solve real-world machine learning problems on quantum hardware without requiring quantum expertise. This Application function, based on ensemble methods, is a hybrid classifier. It leverages classical methods like boosting, bagging, and stacking for initial ensemble training. Subsequently, quantum algorithms such as variational quantum eigensolver (VQE) and quantum approximate optimization algorithm (QAOA) are employed to enhance the trained ensemble's diversity, generalization capabilities, and overall complexity. For more information, see [Singularity Machine Learning - Classification by Multiverse Computing](/docs/functions/multiverse-computing-singularity).
-
-    </AccordionItem>
-</Accordion>
-
-{/*
-related_docs:
-  - "/docs/qiskit/circuit-library"
-  - "/docs/qiskit/classical-feedforward-and-control-flow"
-  - "/docs/guides/migrate-to-client-side-primitives"
-  - "/docs/ibm-quantum-platform/context-based-restrictions"
-  - "/docs/ibm-quantum-compute/directed-execution-model"
-  - "/docs/ibm-quantum-compute/dry-run-jobs"
-  - "/docs/ibm-quantum-compute/execute-dynamic-circuits"
-  - "/docs/guides/error-mitigation-and-suppression-techniques"
-  - "/docs/ibm-quantum-compute/get-started-with-estimator"
-  - "/docs/ibm-quantum-compute/execution-modes"
-  - "/docs/ibm-quantum-compute/get-started-with-executor"
-  - "/docs/ibm-quantum-platform/fair-share-scheduler"
-  - "/docs/ibm-quantum-compute/fractional-gates"
-  - "/docs/functions/qunova-chemistry"
-  - "/docs/ibm-quantum-compute"
-  - "/docs/ibm-quantum-compute/qiskit-runtime-primitives"
-  - "/docs/managed-workflows"
-  - "/docs/ibm-quantum-compute/noise-learning"
-  - "/docs/qiskit/build-noise-models"
-  - "/docs/qiskit/introduction-to-qasm"
-  - "/docs/addons/qiskit-addon-obp"
-  - "/docs/qiskit/primitives"
-  - "/docs/addons/qiskit-addon-pna"
-  - "/docs/qiskit/simulate-with-qiskit-aer"
-  - "/docs/guides/ai-skills"
-  - "/docs/guides/intro-to-patterns"
-  - "/docs/guides/optimization"
-  - "/docs/ibm-quantum-platform/plans-overview"
-  - "/docs/responsible-quantum-computing"
-  - "/docs/addons/qiskit-addon-sqd"
-  - "/docs/ibm-quantum-compute/get-started-with-sampler"
-  - "/docs/addons/samplomatic"
-  - "/docs/addons/qiskit-addon-slc"
-  - "/docs/ibm-quantum-platform/manage-cost"
-  - "/docs/qiskit/transpile"
-  - "/docs/qiskit/transpiler-plugins"
-  - "/docs/qiskit/install-qiskit"
-  - "/docs/functions/algorithmiq-tem"
-  - "/docs/guides/composer"
-  - "/docs/ibm-quantum-compute/processor-types"
-  - "/docs/ibm-quantum-platform"
-  - "/docs/functions/kipu-optimization"
-  - "/docs/addons/qiskit-addon-paulice"
-  - "/docs/functions/q-ctrl-optimization-solver"
-  - "/docs/functions/q-ctrl-performance-management"
-  - "/docs/functions/qedma-qesem"
-  - "/docs/qiskit"
-  - "/docs/guides/functions"
-  - "/docs/functions/global-data-quantum-optimizer"
-  - "https://arxiv.org/abs/2410.01130"
-  - "/docs/functions/multiverse-computing-singularity"
-*/}
