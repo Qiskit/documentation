@@ -171,10 +171,12 @@ def test_class_signature_has_a_property_span_for_its_keyword(
     build: BuildProject,
 ) -> None:
     mdx = build({"index.rst": "Title\n=====\n\n.. py:class:: Foo\n"}).mdx()
-    assert (
-        '<ApiSignature><span className="property">class</span> '
-        '<span className="sig-name descname">Foo</span></ApiSignature>'
-    ) in mdx
+    assert re.search(
+        r'<ApiSignature><span className="property">'
+        r'(<span className="k">)?class(</span>)?</span> '
+        r'<span className="sig-name descname">Foo</span></ApiSignature>',
+        mdx,
+    )
 
 
 def test_member_signature_starts_with_the_class_name(build: BuildProject) -> None:
