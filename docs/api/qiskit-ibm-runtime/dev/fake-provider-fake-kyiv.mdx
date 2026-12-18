@@ -226,12 +226,12 @@ python_api_name: qiskit_ibm_runtime.fake_provider.FakeKyiv
 
   ### check\_faulty
 
-  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.check_faulty" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L177-L209" signature="check_faulty(circuit)">
+  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.check_faulty" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L178-L210" signature="check_faulty(circuit)">
     Check if the input circuit uses faulty qubits or edges.
 
     **Parameters**
 
-    **circuit** (*QuantumCircuit*) – Circuit to check.
+    **circuit** ([*QuantumCircuit*](/docs/api/qiskit/qiskit.circuit.QuantumCircuit)) – Circuit to check.
 
     **Raises**
 
@@ -244,7 +244,7 @@ python_api_name: qiskit_ibm_runtime.fake_provider.FakeKyiv
 
   ### configuration
 
-  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.configuration" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L173-L175" signature="configuration()">
+  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.configuration" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L174-L176" signature="configuration()">
     Return the backend configuration.
 
     **Return type**
@@ -254,7 +254,7 @@ python_api_name: qiskit_ibm_runtime.fake_provider.FakeKyiv
 
   ### properties
 
-  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.properties" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L160-L171" signature="properties(refresh=False)">
+  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.properties" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L161-L172" signature="properties(refresh=False)">
     Return the backend properties.
 
     **Parameters**
@@ -296,7 +296,7 @@ python_api_name: qiskit_ibm_runtime.fake_provider.FakeKyiv
 
   ### refresh
 
-  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.refresh" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L400-L505" signature="refresh(service, use_fractional_gates=False, persist=True)">
+  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.refresh" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L413-L518" signature="refresh(service, use_fractional_gates=False, persist=True)">
     Update the data files from its real counterpart.
 
     This method pulls the latest backend data files from their real counterpart and, by default (`persist=True`), overwrites the corresponding files in the local installation:
@@ -326,7 +326,7 @@ python_api_name: qiskit_ibm_runtime.fake_provider.FakeKyiv
 
   ### run
 
-  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.run" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L289-L318" signature="run(run_input, **options)">
+  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.run" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L290-L331" signature="run(run_input, **options)">
     Run on the fake backend using a simulator.
 
     This method runs circuit jobs (an individual or a list of QuantumCircuit) using BasicSimulator or Aer simulator and returns a [`Job`](/docs/api/qiskit/qiskit.providers.Job) object.
@@ -334,6 +334,8 @@ python_api_name: qiskit_ibm_runtime.fake_provider.FakeKyiv
     If qiskit-aer is installed, jobs will be run using AerSimulator with noise model of the fake backend. Otherwise, jobs will be run using BasicSimulator without noise.
 
     Currently noisy simulation of a pulse job is not supported yet in FakeBackendV2.
+
+    Mid-circuit instructions, such as [`MidCircuitMeasure`](circuit-library-mid-circuit-measure "qiskit_ibm_runtime.circuit.library.MidCircuitMeasure") (`measure_2`) and [`MidCircuitReset`](circuit-library-mid-circuit-reset "qiskit_ibm_runtime.circuit.library.MidCircuitReset") (`reset_2`), are simulated as a standard [`Measure`](/docs/api/qiskit/circuit#qiskit.circuit.Measure) and [`Reset`](/docs/api/qiskit/circuit#qiskit.circuit.Reset), respectively. As a result, they use the error rates and durations of `measure` and `reset` from the backend’s noise model, rather than their own, so fake backends cannot be used to compare the noise of `measure` and `measure_2`. Readout errors are defined per qubit and apply to all measurements.
 
     **Parameters**
 
@@ -367,7 +369,7 @@ python_api_name: qiskit_ibm_runtime.fake_provider.FakeKyiv
 
   ### status
 
-  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.status" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L143-L158" signature="status()">
+  <Function id="qiskit_ibm_runtime.fake_provider.FakeKyiv.status" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/fake_provider/fake_backend.py#L144-L159" signature="status()">
     Return the backend status.
 
     **Returns**
