@@ -8,12 +8,20 @@ python_api_name: qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3
 
 # NoiseLearnerV3
 
-<Class id="qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3" isDedicatedPage={true} github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/stable/0.52/qiskit_ibm_runtime/executor_noise_learner/noise_learner_v3.py#L40-L147" signature="NoiseLearnerV3(mode=None, options=None)" modifiers="class">
+<Class id="qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3" isDedicatedPage={true} github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/executor_noise_learner/noise_learner_v3.py#L41-L175" signature="NoiseLearnerV3(mode=None, options=None)" modifiers="class">
   Bases: `object`
 
   Class for executing noise learning experiments.
 
   The noise learner allows characterizing the noise processes affecting target instructions, based on the Pauli-Lindblad noise model described in \[1]. The instructions provided to the [`run()`](#qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3.run "qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3.run") method must contain a twirled-annotated [`BoxOp`](/docs/api/qiskit/qiskit.circuit.BoxOp) containing ISA operations. The result of a noise learner job contains a list of [`NoiseLearnerV3Result`](results-noise-learner-v3-result "qiskit_ibm_runtime.results.NoiseLearnerV3Result") objects, one for each given instruction.
+
+  <Admonition title="Note" type="note">
+    This class is a client-side implementation of `NoiseLearnerV3`. It builds the noise-learning experiments locally and runs them through the `Executor` primitive. In contrast, the top-level `qiskit_ibm_runtime.NoiseLearnerV3` runs the learning protocol as a server-side program.
+
+    This class requires the `qiskit-noise-learning` package, which is an optional dependency of `qiskit-ibm-runtime`. Install it separately, for example with `pip install "qiskit-ibm-runtime[noise-learning]"`.
+
+    Because `qiskit-noise-learning` is still experimental, this class is also experimental, and its interface and behavior might change without the usual deprecation period.
+  </Admonition>
 
   **Parameters**
 
@@ -57,7 +65,7 @@ python_api_name: qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3
 
   ### backend
 
-  <Function id="qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3.backend" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/stable/0.52/qiskit_ibm_runtime/executor_noise_learner/noise_learner_v3.py#L97-L99" signature="backend()">
+  <Function id="qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3.backend" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/executor_noise_learner/noise_learner_v3.py#L112-L114" signature="backend()">
     Return the backend the primitive query will be run on.
 
     **Return type**
@@ -65,9 +73,29 @@ python_api_name: qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3
     BackendV2
   </Function>
 
+  ### prepare
+
+  <Function id="qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3.prepare" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/executor_noise_learner/noise_learner_v3.py#L125-L146" signature="prepare(instructions)">
+    The function used to map the inputs of NoiseLearnerV3 to the inputs of Executor.
+
+    **Parameters**
+
+    **instructions** (*Iterable\[CircuitInstruction]*) – The instructions to learn the noise of.
+
+    **Returns**
+
+    **A [`QuantumProgram`](quantum-program-quantum-program "qiskit_ibm_runtime.quantum_program.QuantumProgram") suitable for execution, along with the corresponding**
+
+    [`ExecutorOptions`](options-models-executor-options "qiskit_ibm_runtime.options_models.ExecutorOptions").
+
+    **Return type**
+
+    tuple\[[QuantumProgram](quantum-program-quantum-program "qiskit_ibm_runtime.quantum_program.QuantumProgram"), [ExecutorOptions](options-models-executor-options "qiskit_ibm_runtime.options_models.ExecutorOptions")]
+  </Function>
+
   ### run
 
-  <Function id="qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3.run" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/stable/0.52/qiskit_ibm_runtime/executor_noise_learner/noise_learner_v3.py#L110-L147" signature="run(instructions, dry_run=False)">
+  <Function id="qiskit_ibm_runtime.executor_noise_learner.NoiseLearnerV3.run" github="https://github.com/Qiskit/qiskit-ibm-runtime/tree/main/qiskit_ibm_runtime/executor_noise_learner/noise_learner_v3.py#L148-L175" signature="run(instructions, dry_run=False)">
     Submit a request to the noise learner program.
 
     **Parameters**
