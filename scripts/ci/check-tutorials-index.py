@@ -11,8 +11,9 @@
 # that they have been altered from the originals.
 
 """
-Check all notebooks are listed on the tutorials index page, and that their
-titles match the titles in the notebook.
+Check all notebooks are listed on the tutorials index page or a domain
+overview page (as a Markdown link or a Card), and that their titles match the
+titles in the notebook.
 """
 
 from pathlib import Path
@@ -23,6 +24,7 @@ from typing import Iterator
 
 TUTORIALS_ROOT = Path("docs/tutorials")
 INDEX_PAGE = Path("docs/tutorials/index.mdx")
+TOC_FILE = Path("docs/tutorials/_toc.json")
 
 @dataclass
 class Link:
@@ -35,6 +37,10 @@ class Link:
 def is_hidden(path: Path) -> bool:
     """Filter out .ipynb-checkpoint files"""
     return any(part.startswith(".") for part in path.parts)
+
+def is_asset(path: Path) -> bool:
+    """Filter out notebooks that back an MDX tutorial, such as assets/sqdrift/sqdrift.ipynb"""
+    return (TUTORIALS_ROOT / "assets") in path.parents
 
 def get_notebook_title(path: Path) -> str:
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -52,6 +58,9 @@ def get_notebook_title(path: Path) -> str:
         raise Exception(f"{path}: Make sure your notebook has a 'title' in the metadata! {info_message}")
 
     title_text = title_line.split("title:", 1)[1].strip()
+    # YAML titles that contain a colon must be quoted; the quotes are not part of the title.
+    if len(title_text) >= 2 and title_text[0] == title_text[-1] and title_text[0] in "\"'":
+        title_text = title_text[1:-1]
     if not title_text:
         raise Exception(f"{path}: Make sure your notebook's 'title' is not empty! {info_message}")
 
@@ -65,17 +74,39 @@ def get_expected_links() -> Iterator[Link]:
             link_text=get_notebook_title(path)
         )
         for path in notebook_paths
-        if not is_hidden(path)
+        if not is_hidden(path) and not is_asset(path)
     )
+
+def get_overview_pages() -> list[Path]:
+    """The tutorials index plus every domain overview page, which are the
+    entries titled "Overview" in the tutorials left nav and in the left nav
+    of any tutorials subsite (a folder in docs/tutorials with its own _toc.json)."""
+    pages = [INDEX_PAGE]
+
+    def walk(node: dict) -> None:
+        for child in node.get("children", []):
+            url = child.get("url", "")
+            if child.get("title") == "Overview" and url.startswith("/docs/tutorials/"):
+                page = Path(url.lstrip("/") + ".mdx")
+                if not page.exists():
+                    page = Path(url.lstrip("/")) / "index.mdx"
+                if page not in pages:
+                    pages.append(page)
+            walk(child)
+
+    for toc_file in [TOC_FILE, *sorted(TUTORIALS_ROOT.glob("*/_toc.json"))]:
+        walk(json.loads(toc_file.read_text(encoding="utf-8")))
+    return pages
 
 def extract_markdown_links(md: str) -> list[Link]:
     link_regex = r"\[([^\]]*)\]\(([^\)]+)\)"
+    card_regex = r"<Card\s[^>]*?title=\"([^\"]*)\"[^>]*?href=\"([^\"]*)\""
     return [
         Link(
             link_text=match[0].strip(),
             href=match[1].strip(),
         )
-        for match in re.findall(link_regex, md)
+        for match in re.findall(link_regex, md) + re.findall(card_regex, md, re.S)
     ]
 
 def check_link(expected_link: Link, found_links: list[Link]) -> tuple[bool, str]:
@@ -97,8 +128,12 @@ def check_link(expected_link: Link, found_links: list[Link]) -> tuple[bool, str]
 
 
 def main() -> None:
-    markdown = INDEX_PAGE.read_text()
-    found_links = extract_markdown_links(markdown)
+    overview_pages = get_overview_pages()
+    found_links = [
+        link
+        for page in overview_pages
+        for link in extract_markdown_links(page.read_text(encoding="utf-8"))
+    ]
 
     results = [
         check_link(expected_link, found_links)
@@ -115,7 +150,7 @@ def main() -> None:
         return
 
     print(
-        f"\n\n❌ Found the following problems in {INDEX_PAGE}:\n\n"
+        f"\n\n❌ Found the following problems in the tutorials overview pages ({', '.join(map(str, overview_pages))}):\n\n"
         + '\n\n'.join(map(str, problems))
         +"\n\n"
     )

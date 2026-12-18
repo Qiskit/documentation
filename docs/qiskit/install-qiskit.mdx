@@ -1,0 +1,269 @@
+---
+# Core Metadata (REQUIRED)
+title: Install Qiskit
+description: Install the Qiskit SDK on various operating systems
+keywords: ["ibm quantum", "qiskit"]
+category: ["Guides", "Quantum computing research tools"]
+creation_date: "2023-10-04"
+
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+
+# Reading Time
+reading_time: "7 min"
+---
+
+{/* cspell:ignore manylinux miniconda */}
+
+<span id="qiskit-install"></span>
+# Install Qiskit
+
+Whether you will work locally or in a cloud environment, the first step for all users is to install Qiskit.
+
+<span id="local"></span>
+## Install the Qiskit SDK
+
+
+1. Install Python. Check the "Programming Language" section on the [Qiskit PyPI project page](https://pypi.org/project/qiskit/) to determine which Python versions are supported by the most recent release. For download instructions, see the [Python Beginners Guide](https://wiki.python.org/moin/BeginnersGuide/Download).
+
+    It is recommended that you use [Python virtual environments](https://docs.python.org/3.10/tutorial/venv.html) to separate Qiskit from other applications.
+
+    <Admonition type="note">
+    These instructions use the standard Python distribution from [pypi.org](https://pypi.org/). However, you can use other Python distributions, such as [Anaconda](https://docs.anaconda.com/anaconda/) or [miniconda](https://docs.anaconda.com/miniconda/), along with other dependency management workflows like [Poetry](https://python-poetry.org/docs/).
+    </Admonition>
+
+    <Accordion>
+    <AccordionItem title="If you're new to virtual environments, click to expand for more information.">
+    A virtual Python environment is an isolated space to work with Python for a specific purpose &mdash; so you can install whatever packages you wish, and set up libraries, dependencies, and so on, without affecting the "base" Python environment on your machine.
+
+    One important advantage of a virtual environment is that if your Python environment becomes corrupted somewhere along the way, you can easily delete the virtual environment and start over!
+
+    Choose a preferred location in which to store information about your virtual environments. Typically they're stored in a directory named `.venv` within each project directory you're working in.
+    </AccordionItem>
+    </Accordion>
+
+    First, navigate to your project directory and create a minimal environment with only Python installed in it.
+
+        <OperatingSystemTabs>
+          <TabItem value="mac" label="macOS">
+            ```shell
+            python3 -m venv .venv
+            ```
+          </TabItem>
+
+          <TabItem value="linux" label="Linux">
+            ```shell
+            python3 -m venv .venv
+            ```
+          </TabItem>
+
+          <TabItem value="win" label="Windows">
+            ```text
+            python -m venv .venv
+            ```
+          </TabItem>
+         </OperatingSystemTabs>
+
+    Next, activate your new environment.
+
+         <OperatingSystemTabs>
+           <TabItem value="mac" label="macOS">
+             ```shell
+             source .venv/bin/activate
+             ```
+           </TabItem>
+
+           <TabItem value="linux" label="Linux">
+             ```shell
+             source .venv/bin/activate
+             ```
+           </TabItem>
+
+           <TabItem value="win" label="Windows">
+              If using PowerShell:
+
+             ```text
+             .venv\Scripts\Activate.ps1
+             ```
+             If using Git Bash:
+
+             ```text
+             source .venv/scripts/activate
+             ```
+              If using command prompt:
+
+             ```text
+             .venv\Scripts\activate
+             ```
+           </TabItem>
+         </OperatingSystemTabs>
+
+1. [Install pip](https://pip.pypa.io/en/stable/installation/) if it's not already installed in your environment. Pip is a Python package manager that you use to install Qiskit and other Python packages. Use `pip list` to see what is in your virtual environment. In most Python environments, pip is already installed.
+
+1. Install the Qiskit SDK.
+
+      ```shell
+      pip install qiskit
+      ```
+
+      <Admonition type="tip" title="Add visualization support">
+      If you intend to use visualization functionality or Jupyter notebooks, also install the `qiskit.visualization` module. See the [Visualizations API reference](/docs/api/qiskit/visualization) for more information.
+      </Admonition>
+
+<span id="local-jupyter"></span>
+1. If you want to run a Jupyter notebook with the Qiskit packages you just installed, you need to install Jupyter in your environment.
+
+      ```shell
+      pip install jupyter
+      ```
+    Then open your notebook as follows:
+
+      ```shell
+      jupyter notebook <path/to/notebook.ipynb>
+      ```
+
+
+If you are planning to work locally and use simulators built into Qiskit, then your installation is done. If you want to run jobs on IBM&reg; QPUs, continue on to [set up your IBM Cloud&reg; account](/docs/ibm-quantum-platform/cloud-setup).
+
+
+<Admonition type="note" title="Stay current with the latest versions">
+    Periodically check the [Qiskit release notes](/docs/api/qiskit/release-notes) to see new releases. We recommend frequently updating your requirements for `qiskit` by running `pip install -U qiskit`.
+</Admonition>
+
+## Troubleshooting
+
+<Accordion>
+<AccordionItem title="`No Module 'qiskit'` error with Jupyter Notebook">
+  If you used ``pip install qiskit`` and set up your virtual environment in
+  Anaconda, then you might get the ``No Module 'qiskit'`` error when you run a tutorial
+  in Jupyter Notebook. If you have not installed Qiskit or set up your
+  virtual environment, you can follow the [installation](#qiskit-install) steps.
+
+  The error is caused when trying to import the Qiskit package in an
+  environment where Qiskit is not installed. If you launched Jupyter Notebook
+  from the Anaconda-Navigator, it is possible that Jupyter Notebook is running
+  in the base (root) environment, instead of in your virtual
+  environment. Choose a virtual environment in the Anaconda-Navigator from the
+  **Applications on** dropdown menu. In this menu, you can see
+  all of the virtual environments within Anaconda, and you can
+  select the environment where you have Qiskit installed to launch Jupyter
+  Notebook.
+</AccordionItem>
+
+
+<AccordionItem title="Compilation errors during installation">
+  Qiskit depends on a number of other open-source Python packages, which
+  are automatically installed when doing ``pip install qiskit``. Depending on
+  your system's platform and Python version, it is possible that a particular
+  package does not provide pre-built binaries for your system. You can refer
+  to [Operating system support](#operating-system-support) for a list of platforms supported by Qiskit, some
+  of which might need an extra compiler. In cases where there are
+  no precompiled binaries available, ``pip`` will attempt to compile the package
+  from source, which in turn might require some extra dependencies that need to
+  be installed manually.
+
+  If the output of ``pip install qiskit`` contains similar lines to:
+
+  ```
+  Failed building wheel for SOME_PACKAGE
+  ...
+  build/temp.linux-x86_64-3.5/_openssl.c:498:30: fatal error
+  compilation terminated.
+  error: command 'x86_64-linux-gnu-gcc' failed with exit status 1
+  ```
+
+  please check the documentation of the package that failed to install (in the
+  example code, ``SOME_PACKAGE``) for information on how to install the libraries
+  needed for compiling from source.
+</AccordionItem>
+</Accordion>
+
+<span id="os-support"></span>
+## Operating system support
+
+Qiskit strives to support as many operating systems as possible, but due to limitations in available testing resources and operating system availability, not all operating systems can be supported. Operating system support for Qiskit is broken into three tiers with different levels of support for each tier. For platforms outside these, such as FreeBSD or WebAssembly (WASI), Qiskit might still be installable, but it is not tested and you will have to build Qiskit (and likely Qiskit’s dependencies) from source.
+
+Additionally, Qiskit only supports the CPython implementation of the Python language. Running with other Python interpreters such as PyPy is not supported.
+
+The sections below list operating-system support for Qiskit at the various tiers.
+The required operating-system versions or compatibility levels could change over the course of a major version of Qiskit, if the vendor or critical infrastructure withdraws support for an older version.
+
+### Qiskit v2.x
+
+In the Qiskit v2.x release series, the supported platforms are:
+
+<Accordion>
+<AccordionItem title="Tier 1">
+  Tier-1 operating systems are fully tested on each code change to Qiskit.
+  Pre-compiled binary wheels are built, tested and published to PyPI as part of the release process.
+  All critical functionality of Qiskit will only use dependencies that also provide pre-compiled binary wheels on PyPI for supported Python versions for these platforms.
+  Optional functionality might have dependencies that do not have complete support on tier-1 platforms.
+
+  The pre-compiled binary wheels will typically have been compiled with profile-guided optimizations, though this is not guaranteed.
+
+  Tier-1 operating systems:
+
+  - Linux x86_64 (see compatibility notes below)
+  - Linux AArch64 (see compatibility notes below)
+  - macOS ARM64 (11.0 or newer)
+  - Windows 64-bit (Windows 10 or newer)
+</AccordionItem>
+<AccordionItem title="Tier 2">
+  Tier-2 operating systems receive pre-built and tested binary wheels on PyPI as part of the release process, but most code changes do not test compatibility.
+  This can cause delays in releasing packages for these systems.
+  All critical functionality of Qiskit will only use dependencies that also provide pre-compiled binary wheels on PyPI for supported Python versions for these platforms.
+  Optional functionality might have dependencies that do not have complete support on tier-2 platforms.
+
+  Tier-2 operating systems:
+
+  - macOS x86_64 (10.13 or later)
+</AccordionItem>
+<AccordionItem title="Tier 3">
+  Tier-3 operating systems receive pre-compiled binary wheels on PyPI as part of the release process, but these are *entirely untested*.
+  You might need to manually compile dependencies of Qiskit from source in order to use these platforms.
+  This can include configuring compilers and build environments for a variety of programming languages in complex projects.
+  Support for these platforms is best-effort only.
+
+  Tier-3 operating systems:
+
+  - Linux ppc64le (see compatibility notes below)
+  - Linux s390x (see compatibility notes below)
+</AccordionItem>
+</Accordion>
+
+All Linux-based targets follow the same platform-compatibility requirements:
+
+* Since Qiskit v2.4, a distribution compatible with the [`manylinux_2_28` platform](https://peps.python.org/pep-0600/).
+* Prior to Qiskit v2.4, a distribution compatible with the [`manylinux2014` platform](https://peps.python.org/pep-0599/).
+
+Starting in Qiskit v2.0.0, only 64-bit platforms are supported and 32-bit platforms are not supported. You will not be able to build from source
+on 32-bit platforms either, as internally the Qiskit Rust code assumes a 64-bit pointer width.
+
+## Next steps
+
+<Admonition type="tip" title="Recommendations">
+
+  -  [Configure Qiskit locally](configure-qiskit-local).
+  -  Follow the steps in the [Run your first circuit on hardware](/docs/ibm-quantum-compute/hello-world) guide to write and run a quantum program.
+  -  Try an IBM Quantum&reg; Learning [tutorial](/docs/tutorials).
+  -  Understand the [version support](/docs/api/qiskit/providers) policy.
+</Admonition>
+
+{/*
+related_docs:
+  - "https://pypi.org/project/qiskit/"
+  - "https://wiki.python.org/moin/BeginnersGuide/Download"
+  - "https://docs.python.org/3.10/tutorial/venv.html"
+  - "https://pypi.org/"
+  - "https://docs.anaconda.com/anaconda/"
+  - "https://docs.anaconda.com/miniconda/"
+  - "https://python-poetry.org/docs/"
+  - "https://pip.pypa.io/en/stable/installation/"
+  - "/docs/api/qiskit/visualization"
+  - "/docs/ibm-quantum-platform/cloud-setup"
+  - "/docs/api/qiskit/release-notes"
+  - "https://peps.python.org/pep-0600/"
+  - "https://peps.python.org/pep-0599/"
+*/}

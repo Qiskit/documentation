@@ -1,0 +1,61 @@
+---
+# Core Metadata (REQUIRED)
+title: Qunova Nebula | HI-VQE Chemistry changelog
+description: Updates to Qunova Nebula | HI-VQE Chemistry, the quantum chemistry software by Qunova Computing, including new features and supported backends.
+keywords: ["qiskit"]
+category: ["Guides", "Application research tools"]
+creation_date: "2026-11-10"
+
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+---
+
+{/* cspell:ignore hivqe */}
+
+# Qunova Nebula | HI-VQE Chemistry changelog
+
+## Product name
+
+- HI-VQE Chemistry is now called Qunova Nebula | HI-VQE Chemistry. The function name `qunova/hivqe-chemistry`, its inputs and outputs, and the documentation links are unchanged.
+
+## 5.2.13 (HI-VQE 2.0)
+
+Changes to defaults:
+
+- The `"epa"` ansatz defaults to `"pairwise"` entanglement instead of `"circular"`, and its two-qubit block is an fSim gate with two parameters per qubit pair instead of one. Set `"ansatz_entanglement": "circular"` to restore the previous entanglement, or upload the previous circuit with `circuit_file_name`.
+- Circuits are transpiled once per run and then frozen. Set `"freeze_circuit": False` to transpile for every evaluation, as before.
+- The `"lucj"` ansatz is placed by the function rather than the transpiler. Set `"lucj_layout": "sabre"` to restore transpiler placement.
+
+New features:
+
+- Two subspace caps: `max_states_sampling` caps the sampled configurations handed to the solver in each iteration, and `max_states_total` caps the subspace it diagonalizes and sets the function size. `max_states` is still accepted, as one cap on both. See [Control the subspace size](/docs/functions/qunova-chemistry/performance-tuning#control-the-subspace-size).
+- Qunova Sparse Solver: set `"eigensolver": "sparse-det"` in `hivqe_options` to diagonalize on determinants with a distributed solver that expands the subspace by heat-bath configuration interaction, with a default threshold of $10^{-7}$ Ha that you can change with `"hci_expand_eps_var_rounds"`. On a 44-qubit FeP-NO model, it reaches 0.17 mHa from CASCI-DMRG with a subspace ten times smaller than the tensor-product eigensolver. See [Choose an eigensolver](/docs/functions/qunova-chemistry/performance-tuning#choose-an-eigensolver).
+- ENPT2 correction and energy variance: `"enpt2": True` and `"sigma2": True` add the Epstein-Nesbet PT2 correction, with its error bar, and the energy variance of the final state. See [Correct the energy with ENPT2](/docs/functions/qunova-chemistry/performance-tuning#correct-the-energy-with-enpt2).
+- Bring your own circuit: upload a parameterized circuit as a QPY file and pass it as `circuit_file_name`. Every run returns its final circuit as `"used_circuit_file_name"`, from which a later run can resume, and `initial_parameters` sets the starting parameter values. See [Bring your own circuit](/docs/functions/qunova-chemistry/get-started#example-bring-your-own-circuit).
+- Hardware-aware LUCJ: on heavy-hex devices the `"lucj"` ansatz is laid out as a zigzag on the lowest-error qubits, and on square-lattice devices its alpha-beta interactions are spaced so that it needs no routing up to 72 qubits. See [Place the circuit on the device](/docs/functions/qunova-chemistry/performance-tuning#place-the-circuit-on-the-device).
+- `fcidump_file_sha256` and `circuit_file_sha256` make a job refuse an uploaded file that was replaced after submission. FCIDUMP files that would be misread are refused, with the line at fault named.
+- `shots` can be up to 100,000, and `max_states_total` up to 10,000,000,000.
+- The result includes `"final_parameters"`, `"circuit_mapping"`, `"frozen_circuit_file_name"`, and `"uploaded_files"`. See [Outputs](/docs/functions/qunova-chemistry/api-reference#outputs).
+- Excited states with HI-VQD (pre-release): `target="excited_states"` computes up to 10 of the lowest eigenstates in one job. See [Compute excited states](/docs/functions/qunova-chemistry/performance-tuning#compute-excited-states-pre-release).
+
+## 5.1.0
+
+- Function sizes: each run uses the `function_size` you choose (`S`, `M` or `L`), set by the problem's qubits and `max_states`. A size too small for the problem is rejected before any QPU time is spent. See [Function sizes](/docs/functions/qunova-chemistry/get-started#function-sizes).
+- Licensing is handled by IBM on your IBM Cloud account; no license token is needed. A token passed through `hivqe-qiskit-function-utils` is ignored and the job log says so, so you can stop using that wrapper. Trial access is limited to function size `S`. See [Ways to use HI-VQE](/docs/functions/qunova-chemistry/get-started#ways-to-use-hi-vqe).
+- Arguments are checked when you call `run()`, and a malformed call is refused before a job is created. Check them in advance with `validate_arguments()`. See [Check the arguments](/docs/functions/qunova-chemistry/get-started#check-the-arguments).
+- A size calculator gives the function size a problem needs, on your own machine. See [Calculate the size before submitting](/docs/functions/qunova-chemistry/get-started#calculate-the-size-before-submitting).
+- Problems can be given as an uploaded FCIDUMP file in place of a geometry. See [Run from an FCIDUMP file](/docs/functions/qunova-chemistry/get-started#example-run-from-an-fcidump-file).
+- Every error carries an error code and a message saying what went wrong, which `job.error_message()` returns. See [Fetch error messages](/docs/functions/qunova-chemistry/get-started#fetch-error-messages).
+- The job log has one record per line, with each iteration's time and the QPU time used. The result includes `"function_version"` and the time spent in each stage. See [Read the job log](/docs/functions/qunova-chemistry/get-started#read-the-job-log).
+- A stopped job returns what the run had computed so far. See [Results of a stopped job](/docs/functions/qunova-chemistry/get-started#results-of-a-stopped-job).
+
+## 4.0.0
+
+- The result no longer includes `"states"` or `"eigenvector"`. They are now saved in an HDF5 results file, together with `"final_energy"`, `"final_energy_variance"`, and `"energy_history"`.
+- Added `"results_file_name"` to the result. It gives the name of the results file, which you can download with `catalog.file_download()`. Reading the file requires the `h5py` package. See the [Example](/docs/functions/qunova-chemistry/get-started#example-nh3-from-a-geometry) section for how to download and read it.
+
+## Earlier
+
+- 2025-03-10: HI-VQE Chemistry was added to the IBM Quantum&reg; Functions Catalog.

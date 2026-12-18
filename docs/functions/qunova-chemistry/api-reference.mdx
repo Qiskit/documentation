@@ -1,0 +1,462 @@
+---
+# Core Metadata (REQUIRED)
+title: Qunova Nebula | HI-VQE Chemistry API reference
+description: API reference for Qunova Nebula | HI-VQE Chemistry by Qunova Computing
+keywords: ["ibm quantum", "qiskit", "qiskit runtime", "quantum circuits"]
+category: ["Guides", "Application research tools"]
+creation_date: "2026-03-27"
+
+# Content Features
+content_features:
+  interactive: false
+  requires_qpu: false
+
+# Reading Time
+reading_time: "10 min"
+---
+
+{/* cspell:ignore pvdz, AVAS, nucmod, pseudopotential, pseudopotentials, magmom */}
+
+# Qunova Nebula | HI-VQE Chemistry API reference
+
+## Inputs
+
+Arguments are checked when you call `run()`, before a job is created: one with
+the wrong name, type or range raises an exception describing what failed.
+`function.validate_arguments({...})` runs the same check without running
+anything, and `function.arguments_schema` lists every argument with its
+type, range and default.
+
+### `geometry`
+<Attribute attributeTypeHint="`Union[List[List[Union[str, Tuple[float, float, float]]]], str]`">
+This can be either a string or structured lists containing atom and coordinate pairs. If this is given as a string, it must be a molecule geometry in Cartesian Coordinate Format. If this is given as a list, it should be given as a list of lists that each contain an atom string and coordinate tuple.
+- Required: Yes, unless `fcidump_file_name` is given
+- Example: `[['O', (0, 0, 0)], ['H', (0, 1, 0)], ['H', (0, 0, 1)]]` or `"O 0 0 0; H 0 1 0; H 0 0 1"`
+</Attribute>
+
+### `fcidump_file_name`
+<Attribute attributeTypeHint="`str`">
+The name of an FCIDUMP file you [uploaded](/docs/managed-workflows/manage-files-across-managed-workflows) to the function with `file_upload`, without a directory part, to use in place of `geometry`. The integrals of the file are used as they are, with no mean-field calculation, so the file can hold any orbitals, active space, or embedding Hamiltonian written by PySCF, Molpro, ORCA, or your own code. If you pass `geometry` and `molecule_options` as well, they are ignored, and the job log names them. The file can be plain text or gzip-compressed, and must have `MS2=0` and an even `NELEC`. The function refuses a file that it would misread, for example, a file with orbital-energy lines, UHF blocks, blank lines, or NaN values. The error message names the line that caused the problem. See [Run from an FCIDUMP file](/docs/functions/qunova-chemistry/get-started#example-run-from-an-fcidump-file).
+- Required: Yes, unless `geometry` is given
+- Example: `"nh3.FCIDUMP"`
+</Attribute>
+
+### `fcidump_file_sha256`
+<Attribute attributeTypeHint="`str`">
+The SHA-256 digest, as 64 hexadecimal digits, of the file named by `fcidump_file_name`. If you give a digest, the job refuses a file that has a different digest, for example, a file that was replaced by using `file_upload` with the same name after you submitted the job. The digest of every file a run reads is reported in the result as `"uploaded_files"`.
+- Required: No. Use only with `fcidump_file_name`
+- Example: `hashlib.sha256(open("nh3.FCIDUMP", "rb").read()).hexdigest()`
+</Attribute>
+
+### `circuit_file_name`
+<Attribute attributeTypeHint="`str`">
+The name of a QPY file you uploaded to the function with `file_upload`, holding a parameterized circuit to use in place of the built-in ansatz. The circuit must act on twice as many qubits as there are active orbitals (alpha orbitals first, then beta orbitals), prepare its own reference state, contain no measurements, and define every angle to optimize as a `Parameter`. Before it uses any QPU time, the function checks that the circuit, with all parameters set to zero, prepares the correct numbers of alpha and beta electrons for the problem. The function ignores the `ansatz`, `ansatz_entanglement`, `ansatz_reps`, `lucj_layout`, and `lucj_alpha_beta_step` options of `hivqe_options`. To resume an earlier run from where it stopped, pass its `"used_circuit_file_name"` here. See [Bring your own circuit](/docs/functions/qunova-chemistry/get-started#example-bring-your-own-circuit).
+- Required: No
+- Example: `"my_ansatz.qpy"`
+</Attribute>
+
+### `circuit_file_sha256`
+<Attribute attributeTypeHint="`str`">
+The SHA-256 digest, as 64 hexadecimal digits, of the file named by `circuit_file_name`. If it is given, the job refuses a file whose digest differs.
+- Required: No. Use only with `circuit_file_name`
+</Attribute>
+
+### `backend_name`
+<Attribute attributeTypeHint="`str`">
+Name of the IBM Quantum backend the function runs its quantum jobs on.
+- Required: Yes
+- Example: `"ibm_fez"`
+</Attribute>
+
+### `max_states_sampling`
+<Attribute attributeTypeHint="`int`" attributeValue="`max_states_total`">
+The maximum number of sampled configurations that are passed to the classical solver in each iteration. These are the configurations sampled from the device after recovery and screening, before the subspace is expanded.
+- Required: No. Use only with `max_states_total`
+- Valid range: At least 1, and at most `max_states_total`
+- Example: `10_000`
+</Attribute>
+
+### `max_states_total`
+<Attribute attributeTypeHint="`int`">
+The maximum dimension of the subspace that the classical solver diagonalizes. The subspace includes the sampled configurations, the configurations carried over from earlier iterations, and the configurations added by classical expansion. Together with the number of qubits, this value also determines the [function size](#function_size) that the run needs.
+- Required: Yes, unless `max_states` is given
+- Valid range: Between 1 and 10,000,000,000
+- Example: `100_000`
+</Attribute>
+
+### `max_states`
+<Attribute attributeTypeHint="`int`">
+The earlier form of the subspace cap, which replaces `max_states_sampling` and `max_states_total` with one cap on both the sample passed to the solver and the subspace that it diagonalizes. The function still accepts `max_states`, but you cannot use it together with `max_states_total`.
+- Required: Yes, unless `max_states_total` is given
+- Valid range: Between 1 and 10,000,000,000
+- Example: `100_000`
+</Attribute>
+
+### `max_expansion_states`
+<Attribute attributeTypeHint="`int`">
+The maximum number of classically generated configurations (single and double excitations of the leading configuration) that the `"standard"` [eigensolver](#eigensolver) adds in each iteration. The `"sparse-det"` eigensolver ignores this argument and uses a heat-bath configuration interaction (HCI) threshold instead. It adds every configuration whose coupling to the current state exceeds a threshold $\epsilon$, so the expansion follows the state rather than a fixed count. The default threshold is $10^{-7}$ Ha. To change it, set [`hci_expand_eps_var_rounds`](#hci_expand_eps_var_rounds) in `hivqe_options`. This argument is still required when you use `"sparse-det"`.
+- Required: Yes
+- Valid range: At least 1, and at most `max_states_total`
+- Example: `10`
+</Attribute>
+
+### `molecule_options`
+<Attribute attributeTypeHint="`dict`">
+Options related to the molecule used as input to HI-VQE.
+The following list details all keys and values that can be set in the `molecule_options` dictionary, as well as their data types and default values. All keys are optional.
+
+#### `charge`
+<Attribute attributeTypeHint="`int`" attributeValue="`0`">
+An integer specifying the total net charge of the molecular system. The default value is 0; however, it can be any integer.
+- Valid range: Any integer
+</Attribute>
+
+#### `basis`
+<Attribute attributeTypeHint="`Union[str, dict]`" attributeValue="`'sto-3g'`">
+A string specifying the basis type; these are passed to PySCF. For example: `"sto-3g"`, `"3-21g"`, `"6-31g"`, `"cc-pvdz"`. A dictionary gives a basis for each element, as in PySCF, for example `{"O": "cc-pvdz", "H": "sto-3g"}`.
+- Valid range: Various
+</Attribute>
+
+#### `active_orbitals`
+<Attribute attributeTypeHint="`List[int]`" attributeValue="Every orbital index">
+A list of active orbital indices in the interval [0, n) where n is the number of orbitals in the basis. If this is specified, then the frozen_orbitals argument must also be specified.
+- Valid range: The spatial orbital indices valid for the problem, each at most once
+</Attribute>
+
+#### `frozen_orbitals`
+<Attribute attributeTypeHint="`List[int]`" attributeValue="`No indices`">
+A list of frozen orbital indices in the same range as active_orbitals. If specified, then active_orbitals must also be specified. Note that only occupied orbitals should be frozen as the number of active electrons is reduced by 2 for every occupied orbital that is frozen.
+- Valid range: The spatial orbital indices valid for the problem, excluding active orbitals, each at most once
+</Attribute>
+
+#### `orbital_coeffs`
+<Attribute attributeTypeHint="`Union[List[List[float]], numpy.ndarray]`" attributeValue="`Hartree-Fock molecular orbitals`">
+The coefficients for the spatial orbitals used in the calculation of the electronic repulsion integrals for the system. Some valid examples are Hartree-Fock molecular orbitals, natural orbitals, and AVAS orbitals. Give a matrix as a list of equal-length rows or as a 2-D NumPy array, such as PySCF's `mo_coeff`.
+- Valid range: Various
+</Attribute>
+
+#### `symmetry`
+<Attribute attributeTypeHint="`Union[str, bool]`" attributeValue="`False`">
+Used to invoke point group symmetry for the initial molecular calculations to construct the symmetry adapted orbital basis. These symmetry-adapted orbitals are used as basis functions for the following SCF calculations. The default value is False; if set to True, then it will be invoked and arbitrary point groups will automatically be detected and used. If a particular symmetry is assigned, for example, `"Dooh"`, then an error will be raised if the molecular geometry is not subject to this required symmetry.
+- Valid range: `True`, `False`, or a point group name such as `"Dooh"`
+</Attribute>
+
+#### `symmetry_subgroup`
+<Attribute attributeTypeHint="`Optional[str]`" attributeValue="`None`">
+Can be used to generate a subgroup of the detected symmetry. This has no effect when symmetry is specified using the symmetry keyword argument.
+- Valid range: See [PySCF documentation](https://pyscf.org/pyscf_api_docs/pyscf.gto.html#pyscf.gto.mole.MoleBase.build)
+</Attribute>
+
+#### `unit`
+<Attribute attributeTypeHint="`str`" attributeValue="`angstrom`">
+Specifies the measurement unit to use for atomic coordinates and distances. The default is to use angstrom units.
+- Valid range: See [PySCF documentation](https://pyscf.org/pyscf_api_docs/pyscf.gto.html#pyscf.gto.mole.MoleBase.build)
+</Attribute>
+
+#### `nucmod`
+<Attribute attributeTypeHint="`Optional[Union[dict, str]]`" attributeValue="`None`">
+Specifies the nuclear model to be used. By default it uses the point nuclear model, and other values enable Gaussian nuclear model.
+- Valid range: See [PySCF documentation](https://pyscf.org/pyscf_api_docs/pyscf.gto.html#pyscf.gto.mole.MoleBase.build)
+</Attribute>
+
+#### `pseudo`
+<Attribute attributeTypeHint="`Optional[Union[dict, str]]`" attributeValue="`None`">
+Specifies the pseudopotential for the atoms in the molecule. This is None by default, indicating that no pseudopotentials are applied and all electrons are explicitly included in the calculations.
+- Valid range: See [PySCF documentation](https://pyscf.org/pyscf_api_docs/pyscf.gto.html#pyscf.gto.mole.MoleBase.build)
+</Attribute>
+
+#### `cart`
+<Attribute attributeTypeHint="`bool`" attributeValue="`False`">
+Specifies whether to use cartesian GTOs as the angular momentum basis functions in the calculation. The default value of False will use spherical GTOs.
+- Valid range: See [PySCF documentation](https://pyscf.org/pyscf_api_docs/pyscf.gto.html#pyscf.gto.mole.MoleBase.build)
+</Attribute>
+
+#### `magmom`
+<Attribute attributeTypeHint="`Optional[List[Union[int, float]]]`" attributeValue="`None`">
+Sets the colinear spin magnetic moment of each atom. By default, this is None and each atom is initialized with a spin of zero.
+- Valid range: See [PySCF documentation](https://pyscf.org/pyscf_api_docs/pyscf.gto.html#pyscf.gto.mole.MoleBase.build)
+</Attribute>
+
+#### `avas_aolabels`
+<Attribute attributeTypeHint="`Optional[List[str]]`" attributeValue="`None`">
+This defines Atomic Orbital to be included in AVAS scheme. See [AVAS documentation](https://arxiv.org/abs/1701.07862).
+- Valid range: Atomic orbital labels, e.g., ["H 1s", "O 2p"] for H$_2$O, each label at most once
+</Attribute>
+
+#### `avas_threshold`
+<Attribute attributeTypeHint="`float`" attributeValue="`0.2`">
+This specifies the cutoff value used to determine which Atomic Orbitals (AOs) are retained in the active space.
+</Attribute>
+
+#### `noons_level`
+<Attribute attributeTypeHint="`Optional[str]`" attributeValue="`None`">
+This defines the theoretical approach for preparing natural orbitals and selecting active orbitals based on the Natural Orbital Occupation Numbers (NOONs) scheme. See [NOONs documentation](https://doi.org/10.1063/5.0042147). Both the active and frozen orbital indices must be provided to control the number of orbitals (and the number of qubits).
+- Valid range: `"mp2"` or `"ccsd"`
+</Attribute>
+
+- Required: No
+- Example: `{"basis": "sto3g", "unit": "angstrom" }`
+</Attribute>
+
+### `hivqe_options`
+<Attribute attributeTypeHint="`dict`">
+Options controlling the behavior of the HI-VQE algorithm.
+The following list details all keys and values that can be set in the `hivqe_options` dictionary, as well as their data types and default values. All keys are optional.
+
+#### `shots`
+<Attribute attributeTypeHint="`int`" attributeValue="`1_000`">
+Number of shots to use on the quantum device per iteration.
+- Valid range: Between 1 and 100,000
+</Attribute>
+
+#### `max_iter`
+<Attribute attributeTypeHint="`int`" attributeValue="`25`">
+The maximum number of iterations to run to optimize the ansatz. The algorithm may use fewer iterations if convergence is achieved early.
+- Valid range: Between 1 and 50
+</Attribute>
+
+#### `initial_basis_states`
+<Attribute attributeTypeHint="`List[str]`" attributeValue="The Hartree-Fock state">
+Can be used to restart the algorithm with classical states from a previous result. The `"sparse-det"` eigensolver does not use this option. With `target="excited_states"`, it can instead hold one entry per eigenstate: a list of bitstrings, or `None`.
+- Valid range: Binary strings with the number of bits matching the required number of qubits for the problem. 
+</Attribute>
+
+#### `ansatz`
+<Attribute attributeTypeHint="`str`" attributeValue="`epa`">
+This specifies the quantum ansatz to optimize to generate new states. `"epa"` selects the excitation-preserving ansatz, whose two-qubit block is an fSim gate with two parameters per qubit pair. `"hea"` selects the hardware-efficient ansatz. `"lucj"` selects the local unitary cluster Jastrow ansatz. This option is ignored when you give `circuit_file_name`.
+- Valid range: `"epa"`, `"hea"`, or `"lucj"`
+</Attribute>
+
+#### `eigensolver`
+<Attribute attributeTypeHint="`str`" attributeValue="`standard`">
+The classical eigensolver that diagonalizes the subspace Hamiltonian. `"standard"` uses a matrix-free method to diagonalize the tensor product of the sampled alpha and beta strings. `"sparse-det"` runs the Qunova Sparse Solver, a distributed eigensolver that keeps only the sampled, carried, and connected determinants, expands the subspace by heat-bath configuration interaction, and can compute the [`enpt2`](#enpt2) correction and the [`sigma2`](#sigma2) energy variance. Both return the lowest state with equal numbers of alpha and beta electrons ($M_s = 0$), which can be a triplet as well as a singlet. See [Choose an eigensolver](/docs/functions/qunova-chemistry/performance-tuning#choose-an-eigensolver).
+- Valid range: `"standard"` or `"sparse-det"`
+</Attribute>
+
+#### `enpt2`
+<Attribute attributeTypeHint="`bool`" attributeValue="`False`">
+If `True`, the final evaluation also computes the Epstein-Nesbet second-order perturbation (ENPT2) correction from the determinants just outside the subspace, returned as `"enpt2"` with its error bar `"enpt2_error"`. The sum of `"energy"` and `"enpt2"` estimates the energy of the full active space. The correction is estimated from a fixed-size sketch, which keeps its memory use bounded. If `sigma2` is also `True`, the correction is computed exactly. This option requires `"eigensolver": "sparse-det"`.
+- Valid range: `True` or `False`
+</Attribute>
+
+#### `sigma2`
+<Attribute attributeTypeHint="`bool`" attributeValue="`False`">
+If `True`, the final evaluation also computes the energy variance $\langle H^2 \rangle - \langle H \rangle^2$ of the final state, returned as `"energy_variance"`, and makes the `enpt2` correction exact. To do this, the function searches the whole space that is connected to the subspace, so it can take much longer than `enpt2` alone. This option requires `"eigensolver": "sparse-det"`. The `"standard"` eigensolver always returns the variance.
+- Valid range: `True` or `False`
+</Attribute>
+
+#### `hci_expand_eps_var_rounds`
+<Attribute attributeTypeHint="`float`" attributeValue="`1e-7`">
+The heat-bath configuration interaction (HCI) threshold $\epsilon$ of the `"sparse-det"` eigensolver, in Hartree. In each evaluation, the classical expansion adds every configuration whose coupling to the current state exceeds $\epsilon$. A smaller threshold adds more configurations, which gives a larger subspace and a longer diagonalization. A larger threshold adds fewer configurations. In both cases, the subspace stays within `max_states_total`. The expansion runs one time per evaluation, so give one value. The `"standard"` eigensolver ignores this option and expands by [`max_expansion_states`](#max_expansion_states) instead.
+- Valid range: A positive number
+- Example: `1e-6`
+</Attribute>
+
+#### `freeze_circuit`
+<Attribute attributeTypeHint="`bool`" attributeValue="`True`">
+If `True`, the circuit is transpiled once per run and afterwards only its parameter values change, so every evaluation runs the same gates on the same qubits. The frozen circuit is kept and can be reused by later jobs on the same backend and ansatz. See `circuit_cache_policy`. If `False`, the circuit is transpiled again for every evaluation, as in earlier versions.
+- Valid range: `True` or `False`
+</Attribute>
+
+#### `circuit_cache_policy`
+<Attribute attributeTypeHint="`str`" attributeValue="`reuse`">
+Whether a frozen circuit kept from an earlier job on the same backend and ansatz is reused (`"reuse"`), rebuilt when the backend has been recalibrated since (`"calibration"`), or always rebuilt (`"refresh"`).
+- Valid range: `"reuse"`, `"calibration"`, or `"refresh"`
+</Attribute>
+
+#### `initial_parameters`
+<Attribute attributeTypeHint="`Optional[List[float]]`" attributeValue="`None`">
+The parameter values the optimization starts from, one per circuit parameter, in the order of `circuit.parameters`. By default, the optimization starts from small random values.
+- Valid range: One value per circuit parameter
+</Attribute>
+
+#### `lucj_layout`
+<Attribute attributeTypeHint="`Optional[str]`" attributeValue="`zigzag`">
+How the `"lucj"` ansatz is placed on a heavy-hex device. `"zigzag"` lays the alpha and beta orbital chains across neighboring rows of qubits, with the alpha-beta interactions on the connector qubits between them, and picks the placement whose qubits and couplers have the lowest reported errors. `"zigzag-first"` uses the first such placement found. `"sabre"` leaves the placement to the transpiler, as in earlier versions. `None` selects the default.
+- Valid range: `"zigzag"`, `"zigzag-first"`, `"sabre"`, or `None`
+</Attribute>
+
+#### `lucj_alpha_beta_step`
+<Attribute attributeTypeHint="`Optional[int]`">
+The interval, in orbitals, between the alpha-beta interactions of the `"lucj"` ansatz. By default, the function chooses the interval from the device. On heavy-hex devices, it is `4`. On other lattices, such as a square lattice, it is the smallest of `1`, `2`, and `4` that needs no routing gates. `None` selects the default.
+- Valid range: `1`, `2`, `4`, or `None`
+</Attribute>
+
+#### `convergence_count`
+<Attribute attributeTypeHint="`int`" attributeValue="`3`">
+The number of iterations without significant change of the computed energy that should elapse before the algorithm is deemed to have converged.
+- Valid range: At least 2
+</Attribute>
+
+#### `convergence_abstol`
+<Attribute attributeTypeHint="`float`" attributeValue="`1e-4`">
+The magnitude of change in computed energy that is considered significant for the purposes of convergence checks.
+- Valid range: More than 0 and at most 1
+</Attribute>
+
+#### `reset_convergence_count`
+<Attribute attributeTypeHint="`bool`" attributeValue="`True`">
+If `True`, the `convergence_count` iterations must occur without an interrupting significant change to qualify as converging. If `False`, then the algorithm will stop after `convergence_count` if insignificant changes have occurred at any iterations during the optimization process.
+- Valid range: `True` or `False`
+</Attribute>
+
+#### `configuration_recovery`
+<Attribute attributeTypeHint="`bool`" attributeValue="`True`">
+Whether or not to use configuration [`recovery`](/docs/api/qiskit-addon-sqd/configuration-recovery) from the `qiskit-addon-sqd` package. If True, invalid states sampled from the quantum device are corrected classically. If False, they are discarded.
+- Valid range: `True` or `False`
+</Attribute>
+
+#### `ansatz_entanglement`
+<Attribute attributeTypeHint="`str`" attributeValue="`pairwise`">
+This specifies the entanglement scheme that should be used within the quantum circuit, following common Qiskit and [ffsim conventions for the LUCJ ansatz](https://qiskit-community.github.io/ffsim/how-to-guides/qiskit-lucj.html). The default is `"pairwise"` for `"epa"` and `"circular"` for `"hea"`. The `"pairwise"` scheme couples only neighboring qubits along one line and needs no routing. Earlier versions used `"circular"` for `"epa"`. `None` selects the default. The `"lucj"` ansatz has a fixed interaction pattern and takes only `"lucj_default"` or `None`.
+- Valid range: Any one of `"linear"`, `"reverse_linear"`, `"pairwise"`, `"circular"`, `"full"`, or `"sca"` for `"epa"` and `"hea"`, or `"lucj_default"` for `"lucj"`.
+</Attribute>
+
+#### `ansatz_reps`
+<Attribute attributeTypeHint="`int`" attributeValue="`2`">
+The number of repetitions of each layer in the quantum circuit.
+- Valid range: Greater than 0
+</Attribute>
+
+#### `amplitude_screening_tolerance`
+<Attribute attributeTypeHint="`Union[float,int]`" attributeValue="`0`">
+The tolerance for deciding which states should be screened out of the subspace after diagonalization. It specifies the inclusion threshold for the subspace states based on their computed amplitudes.
+- Valid range: At least 0, and less than 1
+</Attribute>
+
+#### `overlap_screening_tolerance`
+<Attribute attributeTypeHint="`float`" attributeValue="`1e-2`">
+The tolerance for predicting which states should be screened out of the subspace prior to diagonalization. It controls the accuracy of the predicted amplitudes for each state, with a smaller value resulting in more accurate predictions.
+- Valid range: Between `1e-4` and `1e-1`, inclusive
+</Attribute>
+
+- Required: No
+- Example: `{"shots": 10_000, "max_iter": 10, "eigensolver": "sparse-det", "enpt2": True}`
+</Attribute>
+
+### `target`
+<Attribute attributeTypeHint="`str`" attributeValue="`ground_state`">
+What the run computes. `"excited_states"` computes the lowest eigenstates with HI-VQD (Handover-Iterative Variational Quantum Deflation), set by `excited_state_options`.
+
+<Admonition type="caution">
+  HI-VQD is a pre-release feature. Its options and outputs might change before general availability. For new systems, check its results against a reference.
+</Admonition>
+
+- Required: No
+- Valid range: `"ground_state"` or `"excited_states"`
+- Example: `"excited_states"`
+</Attribute>
+
+### `excited_state_options`
+<Attribute attributeTypeHint="`dict`">
+Options for `target="excited_states"` (pre-release). After each state converges, a penalty of the deflation weight $\beta$ times its overlap with the trial state is added to the energy, so that the next optimization finds the next state. $\beta$ must exceed the energy range of the states being computed.
+
+#### `num_eigenstates_to_calculate`
+<Attribute attributeTypeHint="`int`" attributeValue="`1`">
+The number of lowest eigenstates to compute.
+- Valid range: Between 1 and 10
+</Attribute>
+
+#### `deflation_hyperparameter`
+<Attribute attributeTypeHint="`Union[float, List[float]]`" attributeValue="`25.0`">
+The deflation weight $\beta$, in Hartree: one for every state, or one per state computed. It must exceed the energy range of the states being computed.
+- Valid range: More than 0
+</Attribute>
+
+#### `previous_results_file_name`
+<Attribute attributeTypeHint="`str`">
+The results file of an earlier HI-VQE or HI-VQD job, without a directory part. Its states are deflated from the start, and come first in this job's result.
+</Attribute>
+
+#### `warm_start_tolerance`
+<Attribute attributeTypeHint="`float`" attributeValue="`1e-6`">
+The amplitude below which the determinants of a computed state are left out of the starting point of the next state.
+- Valid range: More than 0, and less than 1
+</Attribute>
+
+#### `num_expansion_references`
+<Attribute attributeTypeHint="`int`" attributeValue="`1000`">
+The number of determinants the classical expansion starts from.
+- Valid range: At least 1
+</Attribute>
+
+#### `use_gpu_based_eigensolver`
+<Attribute attributeTypeHint="`bool`" attributeValue="`False`">
+If `True`, the subspace is diagonalized on a GPU when the compute node has one.
+- Valid range: `True` or `False`
+</Attribute>
+
+- Required: No
+- Example: `{"num_eigenstates_to_calculate": 4}`
+</Attribute>
+
+### `use_session`
+<Attribute attributeTypeHint="`bool`" attributeValue="`False`">
+Runs the function's quantum jobs in one [Qiskit Runtime
+session](/docs/ibm-quantum-compute/run-jobs-session), instead of as separate jobs.
+- Required: No
+- Example: `True`
+</Attribute>
+
+### `function_size`
+<Attribute attributeTypeHint="`str`" attributeValue="`M`">
+The compute profile the job runs on. It is passed to `run()` like the
+arguments above, though it belongs to the platform rather than to this
+function.
+
+| `function_size` | Qubits | `max_states_total` | Compute profile |
+|-----|-----|-----|-----|
+| `"S"` | Up to 20 | Up to 1,000 | `8x32` |
+| `"M"` | Up to 48 | Up to 10,000,000 | `16x128` |
+| `"L"` | More than 48 | More than 10,000,000 | `48x768` |
+
+A problem needs the smallest size that fits both its qubits and its
+`max_states_total` (or `max_states`). A size smaller than the problem needs is rejected before any QPU
+time is spent, with error code 4600 naming the size to use. A size larger than
+it needs runs on the larger compute profile, and records a 4601 advisory
+event. Runs with trial access are limited to `"S"`, and are rejected with
+error code 4500 above it. To calculate the size before submitting, see
+[Function sizes](/docs/functions/qunova-chemistry/get-started#function-sizes).
+- Required: No
+- Example: `"L"`
+</Attribute>
+
+## Outputs
+
+The function returns a dictionary with the following keys and values:
+
+| Key   | Value Type| Explanation   |
+|-----|---------------|---------------------------------------------------------------------------------------------------------------------------|
+| `"energy"`  | `float`   | The approximate ground state energy of the molecule: the variational energy of the final subspace, an upper bound to the active-space energy. |
+| `"results_file_name"` | `string` | The name of the hdf5 results file that can be downloaded using Qiskit Serverless. The file contains `"states"`, `"eigenvector"`, `"energy_history"`, `"final_energy"`, `"final_energy_variance"`, and the final parameters. |
+| `"energy_variance"` | `float` | The energy variance of the ground state of the subspace composed of the `"states"` saved in the results file, giving an indication of the quality of the solution. This value is non-negative and a lower value means that the ground state of the subspace more closely approximates an eigenstate of the system's Hamiltonian. With `"eigensolver": "sparse-det"`, it is `None` unless `"sigma2"` is `True`. |
+| `"enpt2"` | `float` | The ENPT2 correction, in Hartree, if `"enpt2"` is `True`. Add it to `"energy"` to estimate the energy of the full active space. |
+| `"enpt2_error"` | `float` | The error bar of `"enpt2"`, if `"enpt2"` is `True`. |
+| `"energy_history"` | `List[float]` | The energies computed each iteration during the hybrid optimization process, in the same order that they were computed. Two energies are computed per iteration as part of the SPSA optimization process. |
+| `"final_parameters"` | `List[float]` | The final values of the circuit parameters. |
+| `"used_circuit_file_name"` | `string` | The name of a QPY file holding the circuit the run optimized, with parameter placeholders and the final parameter values in its metadata. Upload it and pass it as `circuit_file_name` to resume from where the run stopped. |
+| `"frozen_circuit_file_name"` | `string` | The name of the transpiled circuit kept for later jobs on the same backend and ansatz, if `"freeze_circuit"` is `True`. |
+| `"circuit_mapping"` | `dict` | How the circuit was placed on the device: the device qubits used (`"used"`), of which ansatz qubits (`"ansatz"`), connector qubits (`"connectors"`), and qubits added by routing (`"spill"`); the two-qubit gate count (`"cz"`) and depth (`"depth"`) of the transpiled circuit; and the name of a drawing of the placement (`"file_name"`, PNG) that you can download. |
+| `"uploaded_files"` | `dict` | For every uploaded file the run read, keyed by the argument that named it, such as `"fcidump_file_name"`: its `"file_name"` and `"sha256"`. |
+| `"function_version"` | `string` | The version of the function that ran the job. Quote it in a support request. |
+| `"metadata"` | `dict` | Contains `"resource_usage"`, giving the time spent in each stage of the job, including QPU time. |
+
+With `target="excited_states"` (pre-release), `"energy"` and `"total_spin"` hold
+one entry per state, lowest first.
+
+A job stopped with `job.cancel()` returns what the run had computed by then
+instead, with `"status": "canceled"`, and writes no results file. See
+[Results of a stopped job](/docs/functions/qunova-chemistry/get-started#results-of-a-stopped-job).
+
+{/*
+related_docs:
+  - "/docs/managed-workflows/manage-files-across-managed-workflows"
+  - "/docs/functions/qunova-chemistry/get-started"
+  - "https://pyscf.org/pyscf_api_docs/pyscf.gto.html"
+  - "https://arxiv.org/abs/1701.07862"
+  - "https://doi.org/10.1063/5.0042147"
+  - "/docs/functions/qunova-chemistry/performance-tuning"
+  - "/docs/api/qiskit-addon-sqd/configuration-recovery"
+  - "https://qiskit-community.github.io/ffsim/how-to-guides/qiskit-lucj.html"
+  - "/docs/ibm-quantum-compute/run-jobs-session"
+*/}

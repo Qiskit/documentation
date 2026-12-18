@@ -9,7 +9,7 @@ python_api_name: qiskit_fermions.operators.TransferVertexOperator
 # TransferVertexOperator
 
 <Class id="qiskit_fermions.operators.TransferVertexOperator" isDedicatedPage={true} signature="TransferVertexOperator(coeffs, left_indices, right_indices, boundaries)" modifiers="class">
-  Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+  Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
   A transfer-vertex operator.
 
@@ -130,7 +130,7 @@ $$
 
   ### Formatting
 
-  In the examples above, the constructed operators have been printed using the output from [`format()`](https://docs.python.org/3/library/functions.html#format), which results in a human-readable form of the operator.
+  In the examples above, the constructed operators have been printed using the output from [`format()`](https://docs.python.org/3/builtins/functions.html#format), which results in a human-readable form of the operator.
 
   ```pycon
   >>> print(format(op))
@@ -145,7 +145,7 @@ $$
     The printing order of `format(op)` gets explicitly sorted before printing. As such, it does not reflect the order of the terms inside the operator.
   </Admonition>
 
-  An alternative form can be obtained from the [`repr()`](https://docs.python.org/3/library/functions.html#repr) function, which results in a Python-interpretable representation. In other words, this output can readily be copied and pasted into a Python shell:
+  An alternative form can be obtained from the [`repr()`](https://docs.python.org/3/builtins/functions.html#repr) function, which results in a Python-interpretable representation. In other words, this output can readily be copied and pasted into a Python shell:
 
   ```pycon
   >>> print(repr(op))
@@ -283,13 +283,15 @@ $$
 
   Finally, various methods exist to check certain properties of an operator:
 
-  |                                                                                                                                                           |                                             |
-  | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-  | [`is_hermitian`](#qiskit_fermions.operators.TransferVertexOperator.is_hermitian "qiskit_fermions.operators.TransferVertexOperator.is_hermitian")(\[atol]) | Returns whether this operator is Hermitian. |
+  |                                                                                                                                                           |                                                                   |
+  | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+  | [`is_hermitian`](#qiskit_fermions.operators.TransferVertexOperator.is_hermitian "qiskit_fermions.operators.TransferVertexOperator.is_hermitian")(\[atol]) | Returns whether this operator is Hermitian.                       |
+  | [`get_support`](#qiskit_fermions.operators.TransferVertexOperator.get_support "qiskit_fermions.operators.TransferVertexOperator.get_support")()           | Returns the set of mode indices which this operator acts upon.    |
+  | [`min_num_modes`](#qiskit_fermions.operators.TransferVertexOperator.min_num_modes "qiskit_fermions.operators.TransferVertexOperator.min_num_modes")()     | Returns the smallest number of modes that can host this operator. |
 
   <span id="id2" />
 
-  \[[1](#id1)]
+  \[1]
 
   Gandon et al., [arXiv:2512.11418](https://arxiv.org/abs/2512.11418v2).
 
@@ -300,7 +302,7 @@ $$
   <Attribute id="qiskit_fermions.operators.TransferVertexOperator.groups">
     An optional vector of group indices for each term.
 
-    For more information refer to the `grouping` module.
+    For more information refer to the [Group operator terms: use the operator structure](/docs/tools/qiskit-fermions/guides/grouping#grouping-explanation) guide.
   </Attribute>
 
   ## Methods
@@ -556,39 +558,6 @@ $$
     The set of mode indices which this operator acts upon.
   </Function>
 
-  ##### group\_weights
-
-  <Function id="qiskit_fermions.operators.TransferVertexOperator.group_weights" signature="group_weights()">
-    Returns the mean absolute coefficient magnitude of each group.
-
-    The `i`-th entry is the sum of `abs(coeff)` over the terms in group `i`, divided by the number of terms in that group. If [`groups`](#qiskit_fermions.operators.TransferVertexOperator.groups "qiskit_fermions.operators.TransferVertexOperator.groups") is `None`, this function also returns `None`.
-
-    This is the sampling weight of a randomized product formula (e.g. qDRIFT) that draws whole groups rather than individual terms. Computing it natively is considerably cheaper than reducing [`get_coeffs()`](#qiskit_fermions.operators.TransferVertexOperator.get_coeffs "qiskit_fermions.operators.TransferVertexOperator.get_coeffs") and [`groups`](#qiskit_fermions.operators.TransferVertexOperator.groups "qiskit_fermions.operators.TransferVertexOperator.groups") in NumPy, because those two accessors each copy one value per *ungrouped* term out of the operator only for it to be aggregated back down to one value per group, whereas this returns just the [`num_groups()`](#qiskit_fermions.operators.TransferVertexOperator.num_groups "qiskit_fermions.operators.TransferVertexOperator.num_groups") reduced values.
-
-    <Admonition title="Note" type="note">
-      A group index that no term carries weighs `0.0`, which keeps it out of the sample.
-    </Admonition>
-
-    ```pycon
-    >>> from qiskit_fermions.operators import TransferVertexOperator
-    >>> op = TransferVertexOperator(
-    ...     [1.0, 2.0, -1.0],
-    ...     [0, 1, 2, 3],
-    ...     [1, 0, 3, 2],
-    ...     [0, 1, 3, 4],
-    ... )
-    >>> print(op.group_weights())
-    None
-    >>> op.groups = [0, 1, 0]
-    >>> op.group_weights()
-    [1.0, 2.0]
-    ```
-
-    **Returns**
-
-    The mean absolute coefficient magnitude of each group index.
-  </Function>
-
   ##### has\_groups
 
   <Function id="qiskit_fermions.operators.TransferVertexOperator.has_groups" signature="has_groups()">
@@ -711,6 +680,32 @@ $$
     ```
   </Function>
 
+  ##### min\_num\_modes
+
+  <Function id="qiskit_fermions.operators.TransferVertexOperator.min_num_modes" signature="min_num_modes()">
+    Returns the smallest number of modes that can host this operator.
+
+    This is one more than the largest mode index which the operator acts upon, which is what determines, for example, the number of qubits a mapping requires. Note that this is not the number of distinct modes: see [`get_support()`](#qiskit_fermions.operators.TransferVertexOperator.get_support "qiskit_fermions.operators.TransferVertexOperator.get_support") for that.
+
+    ```pycon
+    >>> from qiskit_fermions.operators import TransferVertexOperator
+    >>> op = TransferVertexOperator.from_dict(
+    ...     {
+    ...         ((0, 1), (3, 4)): 1,
+    ...         ((7, 7),): 1,
+    ...     }
+    ... )
+    >>> op.min_num_modes()
+    8
+    >>> TransferVertexOperator.zero().min_num_modes()
+    0
+    ```
+
+    **Returns**
+
+    The smallest number of modes, or `0` if the operator acts on no mode.
+  </Function>
+
   ##### normal\_ordered
 
   <Function id="qiskit_fermions.operators.TransferVertexOperator.normal_ordered" signature="normal_ordered(reduce=True)">
@@ -723,7 +718,7 @@ $$
     </Admonition>
 
     <Admonition title="Note" type="note">
-      Fewer contractions are available here than for [`EdgeVertexOperator`](operators-edge-vertex-operator "qiskit_fermions.operators.EdgeVertexOperator"). Two edge operators sharing a single mode *fuse* into one, but the analogous transfer product does not: writing $T_{jk} = \frac{i}{2} \gamma_{2j} \gamma_{2k-1}$, cancelling the shared Majorana always leaves an (even, odd) pair drawn from two different modes, which is not a single generator. Only `V(j) V(j)`, `T(j,k) T(j,k)` and `T(j,k) T(k,j)` contract.
+      Fewer contractions are available here than for [`EdgeVertexOperator`](operators-edge-vertex-operator "qiskit_fermions.operators.EdgeVertexOperator"). Two edge operators sharing a single mode *fuse* into one, but the analogous transfer product does not: writing $T_{jk} = \frac{i}{2} \gamma_{2j} \gamma_{2k-1}$, canceling the shared Majorana always leaves an (even, odd) pair drawn from two different modes, which is not a single generator. Only `V(j) V(j)`, `T(j,k) T(j,k)` and `T(j,k) T(k,j)` contract.
     </Admonition>
 
     ```pycon
@@ -813,7 +808,7 @@ $$
 
     **Raises**
 
-    [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – if `permutation` contains duplicate entries, or is too short to relabel some mode the operator acts upon.
+    [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if `permutation` contains duplicate entries, or is too short to relabel some mode the operator acts upon.
   </Function>
 
   ##### simplify
@@ -899,7 +894,7 @@ $$
     ```
   </Function>
 
-  **Protocol Methods**
+  ## Protocol Methods
 
   ##### \_anti\_commutator\_
 

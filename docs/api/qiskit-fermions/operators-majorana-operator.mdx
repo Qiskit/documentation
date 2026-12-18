@@ -9,7 +9,7 @@ python_api_name: qiskit_fermions.operators.MajoranaOperator
 # MajoranaOperator
 
 <Class id="qiskit_fermions.operators.MajoranaOperator" isDedicatedPage={true} signature="MajoranaOperator(coeffs, modes, boundaries)" modifiers="class">
-  Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+  Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
   A Majorana fermion operator.
 
@@ -110,7 +110,7 @@ $$
 
   ### Formatting
 
-  In the examples above, the constructed operators have been printed using the output from [`format()`](https://docs.python.org/3/library/functions.html#format), which results in a human-readable form of the operator.
+  In the examples above, the constructed operators have been printed using the output from [`format()`](https://docs.python.org/3/builtins/functions.html#format), which results in a human-readable form of the operator.
 
   ```pycon
   >>> print(format(op))
@@ -124,7 +124,7 @@ $$
     The printing order of `format(op)` gets explicitly sorted before printing. As such, it does not reflect the order of the terms inside the operator.
   </Admonition>
 
-  An alternative form can be obtained from the [`repr()`](https://docs.python.org/3/library/functions.html#repr) function, which results in a Python-interpretable representation. In other words, this output can readily be copied and pasted into a Python shell:
+  An alternative form can be obtained from the [`repr()`](https://docs.python.org/3/builtins/functions.html#repr) function, which results in a Python-interpretable representation. In other words, this output can readily be copied and pasted into a Python shell:
 
   ```pycon
   >>> print(repr(op))
@@ -262,15 +262,17 @@ $$
 
   Finally, various methods exist to check certain properties of an operator:
 
-  |                                                                                                                                               |                                                         |
-  | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-  | [`is_hermitian`](#qiskit_fermions.operators.MajoranaOperator.is_hermitian "qiskit_fermions.operators.MajoranaOperator.is_hermitian")(\[atol]) | Returns whether this operator is Hermitian.             |
-  | [`max_rank`](#qiskit_fermions.operators.MajoranaOperator.max_rank "qiskit_fermions.operators.MajoranaOperator.max_rank")()                    | Returns the maximum rank of the terms in this operator. |
-  | [`is_even`](#qiskit_fermions.operators.MajoranaOperator.is_even "qiskit_fermions.operators.MajoranaOperator.is_even")()                       | Returns whether this operator is even.                  |
+  |                                                                                                                                               |                                                                             |
+  | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+  | [`is_hermitian`](#qiskit_fermions.operators.MajoranaOperator.is_hermitian "qiskit_fermions.operators.MajoranaOperator.is_hermitian")(\[atol]) | Returns whether this operator is Hermitian.                                 |
+  | [`get_support`](#qiskit_fermions.operators.MajoranaOperator.get_support "qiskit_fermions.operators.MajoranaOperator.get_support")()           | Returns the set of mode indices which this operator acts upon.              |
+  | [`max_rank`](#qiskit_fermions.operators.MajoranaOperator.max_rank "qiskit_fermions.operators.MajoranaOperator.max_rank")()                    | Returns the maximum rank of the terms in this operator.                     |
+  | [`min_num_modes`](#qiskit_fermions.operators.MajoranaOperator.min_num_modes "qiskit_fermions.operators.MajoranaOperator.min_num_modes")()     | Returns the smallest number of fermionic modes that can host this operator. |
+  | [`is_even`](#qiskit_fermions.operators.MajoranaOperator.is_even "qiskit_fermions.operators.MajoranaOperator.is_even")()                       | Returns whether this operator is even.                                      |
 
   <span id="id2" />
 
-  \[[1](#id1)]
+  \[1]
 
   [https://en.wikipedia.org/wiki/Majorana\_fermion](https://en.wikipedia.org/wiki/Majorana_fermion)
 
@@ -281,7 +283,7 @@ $$
   <Attribute id="qiskit_fermions.operators.MajoranaOperator.groups">
     An optional vector of group indices for each term.
 
-    For more information refer to the `grouping` module.
+    For more information refer to the [Group operator terms: use the operator structure](/docs/tools/qiskit-fermions/guides/grouping#grouping-explanation) guide.
   </Attribute>
 
   ## Methods
@@ -505,38 +507,6 @@ $$
     The set of mode indices which this operator acts upon.
   </Function>
 
-  ##### group\_weights
-
-  <Function id="qiskit_fermions.operators.MajoranaOperator.group_weights" signature="group_weights()">
-    Returns the mean absolute coefficient magnitude of each group.
-
-    The `i`-th entry is the sum of `abs(coeff)` over the terms in group `i`, divided by the number of terms in that group. If [`groups`](#qiskit_fermions.operators.MajoranaOperator.groups "qiskit_fermions.operators.MajoranaOperator.groups") is `None`, this function also returns `None`.
-
-    This is the sampling weight of a randomized product formula (e.g. qDRIFT) that draws whole groups rather than individual terms. Computing it natively is considerably cheaper than reducing [`get_coeffs()`](#qiskit_fermions.operators.MajoranaOperator.get_coeffs "qiskit_fermions.operators.MajoranaOperator.get_coeffs") and [`groups`](#qiskit_fermions.operators.MajoranaOperator.groups "qiskit_fermions.operators.MajoranaOperator.groups") in NumPy, because those two accessors each copy one value per *ungrouped* term out of the operator only for it to be aggregated back down to one value per group, whereas this returns just the [`num_groups()`](#qiskit_fermions.operators.MajoranaOperator.num_groups "qiskit_fermions.operators.MajoranaOperator.num_groups") reduced values.
-
-    <Admonition title="Note" type="note">
-      A group index that no term carries weighs `0.0`, which keeps it out of the sample.
-    </Admonition>
-
-    ```pycon
-    >>> from qiskit_fermions.operators import MajoranaOperator
-    >>> op = MajoranaOperator(
-    ...     [1.0, 2.0, -1.0, -2.0],
-    ...     [0, 1, 2, 3, 1, 0, 3, 2],
-    ...     [0, 2, 4, 6, 8],
-    ... )
-    >>> print(op.group_weights())
-    None
-    >>> op.groups = [0, 1, 0, 1]
-    >>> op.group_weights()
-    [1.0, 2.0]
-    ```
-
-    **Returns**
-
-    The mean absolute coefficient magnitude of each group index.
-  </Function>
-
   ##### has\_groups
 
   <Function id="qiskit_fermions.operators.MajoranaOperator.has_groups" signature="has_groups()">
@@ -709,6 +679,32 @@ $$
     The maximum rank of this operator.
   </Function>
 
+  ##### min\_num\_modes
+
+  <Function id="qiskit_fermions.operators.MajoranaOperator.min_num_modes" signature="min_num_modes()">
+    Returns the smallest number of fermionic modes that can host this operator.
+
+    Majorana index `m` belongs to fermionic mode `m // 2`, so this is `max_index // 2 + 1` and counts fermionic modes (which is what determines, for example, the number of qubits a mapping requires), not Majorana indices. Unlike [`get_support()`](#qiskit_fermions.operators.MajoranaOperator.get_support "qiskit_fermions.operators.MajoranaOperator.get_support"), it is therefore not expressed in the Majorana indices themselves.
+
+    ```pycon
+    >>> from qiskit_fermions.operators import MajoranaOperator
+    >>> op = MajoranaOperator.from_dict(
+    ...     {
+    ...         (0, 4): 1,
+    ...         (1, 3, 4, 7): 1,
+    ...     }
+    ... )
+    >>> op.min_num_modes()
+    4
+    >>> MajoranaOperator.zero().min_num_modes()
+    0
+    ```
+
+    **Returns**
+
+    The smallest number of fermionic modes, or `0` if the operator acts on no mode.
+  </Function>
+
   ##### normal\_ordered
 
   <Function id="qiskit_fermions.operators.MajoranaOperator.normal_ordered" signature="normal_ordered(ascending=False, reduce=True)">
@@ -803,7 +799,7 @@ $$
 
     **Raises**
 
-    [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – if `permutation` contains duplicate entries, or is too short to relabel some mode the operator acts upon.
+    [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if `permutation` contains duplicate entries, or is too short to relabel some mode the operator acts upon.
   </Function>
 
   ##### simplify
@@ -888,7 +884,7 @@ $$
     ```
   </Function>
 
-  **Protocol Methods**
+  ## Protocol Methods
 
   ##### \_anti\_commutator\_
 

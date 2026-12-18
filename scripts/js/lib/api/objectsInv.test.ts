@@ -184,4 +184,28 @@ test.describe("objects.inv", () => {
       expect(ObjectsInv.transformCApiUri(uri, name)).toEqual(expectedUri);
     }
   });
+
+  test("resolveStubUrl handles packages that publish their API under api/", () => {
+    // samplomatic's GitHub Pages site uses `api/auto/...`, while the std:doc
+    // entries in its inventory use the `apidocs/` prefix of the Sphinx artifact.
+    const samplomaticInv = new ObjectsInv("", [
+      {
+        name: "apidocs/auto/samplomatic.quantum_program.QuantumProgram",
+        domainAndRole: "std:doc",
+        priority: "-1",
+        uri: "auto/quantum-program-quantum-program",
+        dispname: "-",
+      },
+    ]);
+    const allInvs = new Map([["samplomatic", samplomaticInv]]);
+    const otherInv = new ObjectsInv("", []);
+    expect(
+      otherInv.resolveStubUrl(
+        "https://qiskit.github.io/samplomatic/api/auto/samplomatic.quantum_program.QuantumProgram.html#samplomatic.quantum_program.QuantumProgram",
+        allInvs,
+      ),
+    ).toEqual(
+      "/docs/api/samplomatic/auto/quantum-program-quantum-program#samplomatic.quantum_program.QuantumProgram",
+    );
+  });
 });

@@ -1,0 +1,70 @@
+---
+title: QuimbSimulator (latest version)
+description: API reference for qiskit_aqc.tensor.quimb.QuimbSimulator in the latest version of qiskit-addon-aqc-tensor
+in_page_toc_min_heading_level: 1
+python_api_type: class
+python_api_name: qiskit_aqc.tensor.quimb.QuimbSimulator
+---
+
+# QuimbSimulator
+
+<Class id="qiskit_aqc.tensor.quimb.QuimbSimulator" isDedicatedPage={true} github="https://github.com/Qiskit/qiskit-aqc/tree/stable/0.4/qiskit_aqc/tensor/quimb/__init__.py#L80-L133" signature="QuimbSimulator(quimb_circuit_factory, autodiff_backend=None, progbar=False)" modifiers="class">
+  Bases: [`TensorNetworkSimulationSettings`](/docs/api/qiskit-addon-aqc-tensor/tensor#qiskit_aqc.tensor.TensorNetworkSimulationSettings "qiskit_aqc.tensor.abstract.TensorNetworkSimulationSettings")
+
+  Settings for Quimb simulator.
+
+  This is compatible with both [Quimb’s MPS simulator](https://quimb.readthedocs.io/en/latest/tensor/tensor-circuit-mps.html), which eagerly contracts gates by default, as well as [Quimb’s standard method for circuit simulation](https://quimb.readthedocs.io/en/latest/tensor/tensor-circuit.html).
+
+  Example usage:
+
+  ```python
+  from functools import partial
+  import quimb.tensor
+  from qiskit_aqc.tensor.quimb import QuimbSimulator
+
+  simulator_settings = QuimbSimulator(
+      partial(
+          quimb.tensor.CircuitMPS,
+          cutoff=1e-8,
+      ),
+      autodiff_backend="jax",
+  )
+  ```
+
+  For additional options, see the API documentation for [quimb.tensor.Circuit](https://quimb.readthedocs.io/en/main/autoapi/quimb/tensor/circuit/index.html#quimb.tensor.circuit.Circuit) and [quimb.tensor.CircuitMPS](https://quimb.readthedocs.io/en/main/autoapi/quimb/tensor/circuit/index.html#quimb.tensor.circuit.CircuitMPS).
+
+  ## Attributes
+
+  **Parameters**
+
+  *   **quimb\_circuit\_factory** ([*QuimbCircuitFactory*](qiskit-aqc-tensor-quimb-quimb-circuit-factory "qiskit_aqc.tensor.quimb.QuimbCircuitFactory"))
+  *   **autodiff\_backend** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *| None*)
+  *   **progbar** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool))
+
+  ### autodiff\_backend
+
+  <Attribute id="qiskit_aqc.tensor.quimb.QuimbSimulator.autodiff_backend">
+    Type: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+    Default value: `None`
+  </Attribute>
+
+  ### progbar
+
+  <Attribute id="qiskit_aqc.tensor.quimb.QuimbSimulator.progbar">
+    Type: [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
+
+    Default value: `False`
+
+    Whether to display a progress bar while applying gates.
+  </Attribute>
+
+  ### quimb\_circuit\_factory
+
+  <Attribute id="qiskit_aqc.tensor.quimb.QuimbSimulator.quimb_circuit_factory">
+    Type: [`QuimbCircuitFactory`](qiskit-aqc-tensor-quimb-quimb-circuit-factory "qiskit_aqc.tensor.quimb.QuimbCircuitFactory")
+
+    Callable for constructing the Quimb circuit, e.g., `Circuit()` or `CircuitMPS()`.
+  </Attribute>
+</Class>
+

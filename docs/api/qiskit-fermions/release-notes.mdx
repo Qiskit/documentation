@@ -10,15 +10,149 @@ in_page_toc_max_heading_level: 2
 
 # Qiskit Fermions release notes
 
-<span id="release-notes-0-1-0" />
+<span id="release-notes-0-4-2" />
 
 <span id="id2" />
 
-## 0.1.0
+## 0.4.2
 
-<span id="release-notes-0-1-0-prelude" />
+<span id="release-notes-0-4-2-python-api-features" />
+
+### Python API Features
+
+*   [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") has a new [`equiv()`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution.equiv "qiskit_fermions.circuit.library.Evolution.equiv") method, which compares two evolutions up to an absolute tolerance on both the operator and the time.
+
+<span id="release-notes-0-4-2-bug-fixes" />
+
+### Bug Fixes
+
+*   [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution"), [`InitializeModes`](/docs/api/qiskit-fermions/circuit-library-initialize-modes#qiskit_fermions.circuit.library.InitializeModes "qiskit_fermions.circuit.library.InitializeModes") and [`PrepareSlaterDeterminant`](/docs/api/qiskit-fermions/circuit-library-prepare-slater-determinant#qiskit_fermions.circuit.library.PrepareSlaterDeterminant "qiskit_fermions.circuit.library.PrepareSlaterDeterminant") now compare equal only when they define the same gate, and they are hashable. Previously, `==` ignored the evolved operator and the mode occupation, so for example `InitializeModes([True, False])` compared equal to `InitializeModes([False, True])`. The synthesis method and the [`atomic`](/docs/api/qiskit-fermions/circuit-fermionic-gate#qiskit_fermions.circuit.FermionicGate.atomic "qiskit_fermions.circuit.FermionicGate.atomic") flag are not part of the comparison.
+
+*   [`generate_preset_jw_pass_manager()`](/docs/api/qiskit-fermions/transpiler-presets-generate-preset-jw-pass-manager#qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager "qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager") now lowers an [`OrbitalRotation`](/docs/api/qiskit-fermions/circuit-library-orbital-rotation#qiskit_fermions.circuit.library.OrbitalRotation "qiskit_fermions.circuit.library.OrbitalRotation") or a [`PrepareSlaterDeterminant`](/docs/api/qiskit-fermions/circuit-library-prepare-slater-determinant#qiskit_fermions.circuit.library.PrepareSlaterDeterminant "qiskit_fermions.circuit.library.PrepareSlaterDeterminant") exactly when its modes are not contiguous or not in ascending order on the register. Previously, the result was slightly wrong for a rotation with complex entries: under Jordan-Wigner, a Givens factor between modes that are not adjacent on the register is a hop with a Z-string, which `HopEvolutionSynthesis` declined and left to a product formula. The plugin now synthesizes the evolution under any hop with a Z-string exactly. The deprecated `GivensDecompositionOrbitalRotationSynthesis` and `GivensDecompositionSlaterDeterminantSynthesis` are fixed in the same way.
+
+*   [`MergeOrbitalRotations`](/docs/api/qiskit-fermions/transpiler-passes-merge-orbital-rotations#qiskit_fermions.transpiler.passes.MergeOrbitalRotations "qiskit_fermions.transpiler.passes.MergeOrbitalRotations") now merges only consecutive [`OrbitalRotation`](/docs/api/qiskit-fermions/circuit-library-orbital-rotation#qiskit_fermions.circuit.library.OrbitalRotation "qiskit_fermions.circuit.library.OrbitalRotation") gates that act on the same modes in the same order. Previously, consecutive rotations on different mode sets, for example on modes `(1, 2)`, then `(0, 1, 2)`, then `(1, 2)`, made the pass fail with a `ValueError`, and rotations on the same modes in a different order, for example `(0, 1)` followed by `(1, 0)`, were merged into a single rotation that prepares a different state.
+
+*   [`MergeSlaterDeterminantPreparation`](/docs/api/qiskit-fermions/transpiler-passes-merge-slater-determinant-preparation#qiskit_fermions.transpiler.passes.MergeSlaterDeterminantPreparation "qiskit_fermions.transpiler.passes.MergeSlaterDeterminantPreparation") now places the fused [`PrepareSlaterDeterminant`](/docs/api/qiskit-fermions/circuit-library-prepare-slater-determinant#qiskit_fermions.circuit.library.PrepareSlaterDeterminant "qiskit_fermions.circuit.library.PrepareSlaterDeterminant") on the correct modes when it runs after [`RelabelModes`](/docs/api/qiskit-fermions/transpiler-passes-relabel-modes#qiskit_fermions.transpiler.passes.RelabelModes "qiskit_fermions.transpiler.passes.RelabelModes"). Previously, the relabeling was applied a second time to the fused gate, so the circuit prepared a different state. This also affected a circuit relabeled with [`RelabelModes`](/docs/api/qiskit-fermions/transpiler-passes-relabel-modes#qiskit_fermions.transpiler.passes.RelabelModes "qiskit_fermions.transpiler.passes.RelabelModes") and then transpiled with [`generate_preset_jw_pass_manager()`](/docs/api/qiskit-fermions/transpiler-presets-generate-preset-jw-pass-manager#qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager "qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager"), whose optimization stage runs the merge.
+
+*   The [`OperatorTrait`](/docs/api/qiskit-fermions/operators-operator-trait#qiskit_fermions.operators.OperatorTrait "qiskit_fermions.operators.OperatorTrait") protocol now declares `__truediv__` and `__itruediv__` instead of `__div__` and `__idiv__`, matching what every operator class implements. Type checkers now accept `op / x` and `op /= x` on values annotated as [`OperatorTrait`](/docs/api/qiskit-fermions/operators-operator-trait#qiskit_fermions.operators.OperatorTrait "qiskit_fermions.operators.OperatorTrait"), and the concrete operator classes now conform to the protocol.
+
+*   [`QDriftTrotterization`](/docs/api/qiskit-fermions/transpiler-passes-q-drift-trotterization#qiskit_fermions.transpiler.passes.QDriftTrotterization "qiskit_fermions.transpiler.passes.QDriftTrotterization") now places the gates it samples on the modes of the [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") gate they replace, in that gate’s order. Previously they were placed on all modes of the circuit, so a gate that did not act on every mode of the circuit in order was replaced by gates acting on the wrong modes.
+
+*   [`QDriftTrotterization`](/docs/api/qiskit-fermions/transpiler-passes-q-drift-trotterization#qiskit_fermions.transpiler.passes.QDriftTrotterization "qiskit_fermions.transpiler.passes.QDriftTrotterization") now compares a sampled term with the occupations of the circuit modes that the term acts on. Previously it compared the term’s indices within its [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") gate with the occupations of the circuit modes of the same indices. For a gate that does not act on the leading modes of the circuit in order, the pass could therefore keep the wrong terms, or raise a `RuntimeError` after rejecting every term.
+
+*   [`MergeSlaterDeterminantPreparation`](/docs/api/qiskit-fermions/transpiler-passes-merge-slater-determinant-preparation#qiskit_fermions.transpiler.passes.MergeSlaterDeterminantPreparation "qiskit_fermions.transpiler.passes.MergeSlaterDeterminantPreparation") now accounts for the order of the wires an [`InitializeModes`](/docs/api/qiskit-fermions/circuit-library-initialize-modes#qiskit_fermions.circuit.library.InitializeModes "qiskit_fermions.circuit.library.InitializeModes") or [`OrbitalRotation`](/docs/api/qiskit-fermions/circuit-library-orbital-rotation#qiskit_fermions.circuit.library.OrbitalRotation "qiskit_fermions.circuit.library.OrbitalRotation") is placed on. Previously, a gate placed on permuted modes, for example an [`OrbitalRotation`](/docs/api/qiskit-fermions/circuit-library-orbital-rotation#qiskit_fermions.circuit.library.OrbitalRotation "qiskit_fermions.circuit.library.OrbitalRotation") on modes `(1, 0)`, was fused with its occupation or unitary as written, so the resulting [`PrepareSlaterDeterminant`](/docs/api/qiskit-fermions/circuit-library-prepare-slater-determinant#qiskit_fermions.circuit.library.PrepareSlaterDeterminant "qiskit_fermions.circuit.library.PrepareSlaterDeterminant") prepared a different state.
+
+<span id="release-notes-0-4-1" />
+
+<span id="id3" />
+
+## 0.4.1
+
+<span id="release-notes-0-4-1-other-notes" />
+
+### Other Notes
+
+*   The optional downstream dependency `ffsim>=0.0.86` now fully supports Windows and we have adjusted our documentation and guidance accordingly.
+
+<span id="release-notes-0-4-0" />
+
+<span id="id4" />
+
+## 0.4.0
+
+<span id="release-notes-0-4-0-prelude" />
 
 ### Prelude
 
-This is the first release of Qiskit Fermions, an extension of Qiskit with tools for fermionic systems. It provides operator data structures, a framework and library for converting those operators to qubit form (mappers), and a framework and library for synthesizing the corresponding quantum circuits. Following Qiskit’s design philosophy, the core of this package is written in Rust and exposed through first-party bindings for both Python and C.
+This release moves the synthesis of fermionic gates into fermionic space. The new [`F2FSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-f-synthesis#qiskit_fermions.transpiler.passes.F2FSynthesis "qiskit_fermions.transpiler.passes.F2FSynthesis") pass is the fermion-to-fermion counterpart of [`F2QSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-q-synthesis#qiskit_fermions.transpiler.passes.F2QSynthesis "qiskit_fermions.transpiler.passes.F2QSynthesis"): it breaks a gate down into smaller fermionic gates with the plugin that you name for it, before any encoding is chosen. The product formulas, the qDRIFT protocol and the Givens decompositions of an [`OrbitalRotation`](/docs/api/qiskit-fermions/circuit-library-orbital-rotation#qiskit_fermions.circuit.library.OrbitalRotation "qiskit_fermions.circuit.library.OrbitalRotation") and a [`PrepareSlaterDeterminant`](/docs/api/qiskit-fermions/circuit-library-prepare-slater-determinant#qiskit_fermions.circuit.library.PrepareSlaterDeterminant "qiskit_fermions.circuit.library.PrepareSlaterDeterminant") are all available as such plugins, so these gates are no longer tied to the Jordan-Wigner mapping.
+
+The Jordan-Wigner preset pass manager builds on this and now produces shorter, and in the case of hops exact, circuits. A new [`MergeEvolutions`](/docs/api/qiskit-fermions/transpiler-passes-merge-evolutions#qiskit_fermions.transpiler.passes.MergeEvolutions "qiskit_fermions.transpiler.passes.MergeEvolutions") pass further reduces the number of gates by fusing consecutive evolutions.
+
+Several existing passes and plugins are deprecated in favor of [`F2FSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-f-synthesis#qiskit_fermions.transpiler.passes.F2FSynthesis "qiskit_fermions.transpiler.passes.F2FSynthesis"); please see the deprecation notes below for how to migrate. This release also includes bug fixes (see below) and adds support for Qiskit 2.6.
+
+<span id="release-notes-0-4-0-python-api-features" />
+
+<span id="id5" />
+
+### Python API Features
+
+*   Added `HopEvolutionSynthesis`, a plugin for Qiskit’s [`HighLevelSynthesis`](/docs/api/qiskit/qiskit.transpiler.passes.HighLevelSynthesis) that synthesizes the [`PauliEvolutionGate`](/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) of a hop between two qubits (the image of a fermionic hop between adjacent modes under the Jordan-Wigner mapping) as a single [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate). The gate is the exact evolution, native to common basis-gate sets, and cheaper in two-qubit gates than the generic synthesis. Any other gate is left to the next synthesis method.
+
+*   Added the [`F2FSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-f-synthesis#qiskit_fermions.transpiler.passes.F2FSynthesis "qiskit_fermions.transpiler.passes.F2FSynthesis") transpiler pass, the fermion-to-fermion counterpart of [`F2QSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-q-synthesis#qiskit_fermions.transpiler.passes.F2QSynthesis "qiskit_fermions.transpiler.passes.F2QSynthesis"). It breaks gates down into circuits of smaller fermionic gates, with the plugin that its `config` names for each type of gate:
+
+    ```python
+    pm.optimization = FermionicPassManager(
+        [F2FSynthesis({"Evolution": ("SuzukiTrotter", (), {"order": 2, "reps": 4})})]
+    )
+    ```
+
+    The plugins follow the same scheme as those of the fermion-to-qubit stage. They implement the [`F2FSynthesisPlugin`](/docs/api/qiskit-fermions/circuit-library-synthesis-f-2-f-synthesis-plugin#qiskit_fermions.circuit.library.synthesis.F2FSynthesisPlugin "qiskit_fermions.circuit.library.synthesis.F2FSynthesisPlugin") protocol, are managed by the [`F2FSynthesisPluginManager`](/docs/api/qiskit-fermions/circuit-library-synthesis-f-2-f-synthesis-plugin-manager#qiskit_fermions.circuit.library.synthesis.F2FSynthesisPluginManager "qiskit_fermions.circuit.library.synthesis.F2FSynthesisPluginManager"), and are registered under the `qiskit_fermions.circuit.synthesis` entry-point group as `<gate>.<method>`. The builtin ones are `Evolution.LieTrotter` and `Evolution.SuzukiTrotter`. A plugin instance can be given to the pass directly instead, in which case no entry point is needed.
+
+*   Added a `min_num_modes()` method to [`FermionOperator`](/docs/api/qiskit-fermions/operators-fermion-operator#qiskit_fermions.operators.FermionOperator "qiskit_fermions.operators.FermionOperator"), [`MajoranaOperator`](/docs/api/qiskit-fermions/operators-majorana-operator#qiskit_fermions.operators.MajoranaOperator "qiskit_fermions.operators.MajoranaOperator"), [`EdgeVertexOperator`](/docs/api/qiskit-fermions/operators-edge-vertex-operator#qiskit_fermions.operators.EdgeVertexOperator "qiskit_fermions.operators.EdgeVertexOperator") and [`TransferVertexOperator`](/docs/api/qiskit-fermions/operators-transfer-vertex-operator#qiskit_fermions.operators.TransferVertexOperator "qiskit_fermions.operators.TransferVertexOperator"), returning the smallest number of modes that can host the operator (`0` if it acts on none). For a Majorana operator this counts fermionic modes.
+
+*   Added the [`MergeEvolutions`](/docs/api/qiskit-fermions/transpiler-passes-merge-evolutions#qiskit_fermions.transpiler.passes.MergeEvolutions "qiskit_fermions.transpiler.passes.MergeEvolutions") transpiler pass. It fuses consecutive [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") gates of equivalent operators on the same modes into a single gate with the summed evolution time, which is exact. This removes the repeated factor where, for example, two repetitions of a product formula meet.
+
+*   [`FermionicSuzukiTrotter`](/docs/api/qiskit-fermions/circuit-library-synthesis-fermionic-suzuki-trotter#qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter "qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter") gained a `merge_adjacent` argument, which is enabled by default. It fuses neighboring gates of the same factor, as found at the seams between repetitions and between the sub-sweeps of the higher orders. The product formula is unchanged, but the synthesized circuit has fewer gates. Pass `merge_adjacent=False` to obtain the previous gate sequence.
+
+*   An [`OrbitalRotation`](/docs/api/qiskit-fermions/circuit-library-orbital-rotation#qiskit_fermions.circuit.library.OrbitalRotation "qiskit_fermions.circuit.library.OrbitalRotation") is now decomposed in fermionic space, before any encoding is chosen. The new [`FermionicGivensDecomposition`](/docs/api/qiskit-fermions/circuit-library-synthesis-fermionic-givens-decomposition#qiskit_fermions.circuit.library.synthesis.FermionicGivensDecomposition "qiskit_fermions.circuit.library.synthesis.FermionicGivensDecomposition"), registered as `OrbitalRotation.Givens`, factorizes the rotation into atomic [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") gates on one or two modes each.
+
+*   [`generate_preset_jw_pass_manager()`](/docs/api/qiskit-fermions/transpiler-presets-generate-preset-jw-pass-manager#qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager "qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager") runs [`F2FSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-f-synthesis#qiskit_fermions.transpiler.passes.F2FSynthesis "qiskit_fermions.transpiler.passes.F2FSynthesis") with `{"OrbitalRotation": "Givens"}` last in its `optimization` stage, after the passes that consume orbital rotations as such.
+
+*   The qDRIFT protocol is now a fermion-to-fermion synthesis method on an equal footing with the product formulas. [`FermionicQDrift`](/docs/api/qiskit-fermions/circuit-library-synthesis-fermionic-q-drift#qiskit_fermions.circuit.library.synthesis.FermionicQDrift "qiskit_fermions.circuit.library.synthesis.FermionicQDrift") is registered as `Evolution.QDrift`, so it is selected like any other method:
+
+    ```python
+    F2FSynthesis({"Evolution": ("QDrift", (num_terms,), {"rng": 42})})
+    ```
+
+    It takes the `num_terms`, `weights` and `rng` arguments that [`QDriftTrotterization`](/docs/api/qiskit-fermions/transpiler-passes-q-drift-trotterization#qiskit_fermions.transpiler.passes.QDriftTrotterization "qiskit_fermions.transpiler.passes.QDriftTrotterization") took.
+
+*   [`QDriftTrotterization`](/docs/api/qiskit-fermions/transpiler-passes-q-drift-trotterization#qiskit_fermions.transpiler.passes.QDriftTrotterization "qiskit_fermions.transpiler.passes.QDriftTrotterization") now draws an [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") gate with the [`FermionicQDrift`](/docs/api/qiskit-fermions/circuit-library-synthesis-fermionic-q-drift#qiskit_fermions.circuit.library.synthesis.FermionicQDrift "qiskit_fermions.circuit.library.synthesis.FermionicQDrift") that the gate carries as its `synthesis`, which lets every gate of a circuit hold the `weights` of its own operator. The method passed to the pass is now optional and applies to the gates that carry none; a gate with neither is left in place, with a `UserWarning`. A `synthesis` that is not a `FermionicQDrift` is ignored by the pass.
+
+*   A [`PrepareSlaterDeterminant`](/docs/api/qiskit-fermions/circuit-library-prepare-slater-determinant#qiskit_fermions.circuit.library.PrepareSlaterDeterminant "qiskit_fermions.circuit.library.PrepareSlaterDeterminant") is now decomposed in fermionic space, before any encoding is chosen. The new [`FermionicSlaterGivensDecomposition`](/docs/api/qiskit-fermions/circuit-library-synthesis-fermionic-slater-givens-decomposition#qiskit_fermions.circuit.library.synthesis.FermionicSlaterGivensDecomposition "qiskit_fermions.circuit.library.synthesis.FermionicSlaterGivensDecomposition"), registered as `PrepareSlaterDeterminant.Givens`, turns the gate into an [`InitializeModes`](/docs/api/qiskit-fermions/circuit-library-initialize-modes#qiskit_fermions.circuit.library.InitializeModes "qiskit_fermions.circuit.library.InitializeModes") of the reference followed by atomic [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") gates.
+
+<span id="release-notes-0-4-0-c-api-features" />
+
+### C API Features
+
+*   Added [`qf_ferm_op_min_num_modes()`](/docs/api/qiskit-fermions-c/qf-ferm-op#qf_ferm_op_min_num_modes "qf_ferm_op_min_num_modes"), [`qf_maj_op_min_num_modes()`](/docs/api/qiskit-fermions-c/qf-maj-op#qf_maj_op_min_num_modes "qf_maj_op_min_num_modes"), [`qf_edge_op_min_num_modes()`](/docs/api/qiskit-fermions-c/qf-edge-op#qf_edge_op_min_num_modes "qf_edge_op_min_num_modes") and [`qf_transfer_op_min_num_modes()`](/docs/api/qiskit-fermions-c/qf-transfer-op#qf_transfer_op_min_num_modes "qf_transfer_op_min_num_modes"), which return the smallest number of modes that can host an operator (`0` if it acts on none). For a Majorana operator this counts fermionic modes.
+
+<span id="release-notes-0-4-0-python-api-upgrade-notes" />
+
+### Python API Upgrade Notes
+
+*   [`generate_preset_jw_pass_manager()`](/docs/api/qiskit-fermions/transpiler-presets-generate-preset-jw-pass-manager#qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager "qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager") now registers the `HopEvolutionSynthesis` ahead of the methods that its `hls_config` lists for `PauliEvolution`, or ahead of the default method if none is given. This is unconditional, in the same way that the preset has always lowered an orbital rotation to [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)s: a method that the given configuration lists (including `"default"`) only applies to what is not a hop. The given configuration is extended and not modified. For a hop with a complex amplitude, the [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate) replaces a product-formula approximation, so the circuit is both shorter and exact where it was previously only accurate up to the Trotter error. To opt out, assemble a pipeline from the individual stages instead of using the preset.
+
+*   The `FermionicEvolutionSynthesis` base class was removed. A synthesis method for an [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") is any object with a `synthesize(gate)` method that returns a [`FermionicCircuit`](/docs/api/qiskit-fermions/circuit-fermionic-circuit#qiskit_fermions.circuit.FermionicCircuit "qiskit_fermions.circuit.FermionicCircuit"); it no longer needs to derive from a class. The type of the `synthesis` argument is now [`F2FSynthesisPlugin`](/docs/api/qiskit-fermions/circuit-library-synthesis-f-2-f-synthesis-plugin#qiskit_fermions.circuit.library.synthesis.F2FSynthesisPlugin "qiskit_fermions.circuit.library.synthesis.F2FSynthesisPlugin").
+
+*   [`FermionicSuzukiTrotter`](/docs/api/qiskit-fermions/circuit-library-synthesis-fermionic-suzuki-trotter#qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter "qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter") now fuses neighboring gates of the same factor by default, so for `reps > 1` or `order >= 4` it emits fewer, longer-evolving gates than before. The result is mathematically identical. Pass `merge_adjacent=False` to keep the previous gate sequence.
+
+*   A custom `weights` array of the qDRIFT sampling is no longer rejected up front for a circuit with more than one [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") gate, since the method that holds it is stateless and sees one gate at a time. Its length is still checked against every gate it is given, so a mismatch raises a `ValueError` as before.
+
+<span id="release-notes-0-4-0-python-api-deprecation-notes" />
+
+### Python API Deprecation Notes
+
+*   The `FermionicTrotterization` transpiler pass is deprecated in favor of [`F2FSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-f-synthesis#qiskit_fermions.transpiler.passes.F2FSynthesis "qiskit_fermions.transpiler.passes.F2FSynthesis"), which acts on any gate that can be broken down and not only on an [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution"). Where `FermionicTrotterization(method, apply=..., filter=...)` was used, write `F2FSynthesis({"Evolution": method}, apply=..., filter=...)`, or name a registered method such as `{"Evolution": "LieTrotter"}`.
+
+*   The `OrbitalRotation.GivensDecomposition` and `PrepareSlaterDeterminant.GivensDecompositionSlater` fermion-to-qubit synthesis plugins (the classes `GivensDecompositionOrbitalRotationSynthesis` and `GivensDecompositionSlaterDeterminantSynthesis`) are deprecated. They still work by running the fermionic decomposition of [`F2FSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-f-synthesis#qiskit_fermions.transpiler.passes.F2FSynthesis "qiskit_fermions.transpiler.passes.F2FSynthesis") directly and mapping the result under Jordan-Wigner, emitting the same gates as before. Instead, configure [`F2FSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-f-synthesis#qiskit_fermions.transpiler.passes.F2FSynthesis "qiskit_fermions.transpiler.passes.F2FSynthesis") with `{"OrbitalRotation": "Givens"}` or `{"PrepareSlaterDeterminant": "Givens"}` in the `optimization` stage, after which any encoding that can map an [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") handles the gate. A pipeline assembled by hand also needs the `HopEvolutionSynthesis` in its `qubit` stage to obtain [`XXPlusYYGate`](/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)s, as the Jordan-Wigner preset has. The `minimize_2q_gate_count` argument of the Slater plugin, the peeling of disjoint unit-orbitals, was removed: it has no effect any more and warns.
+
+*   The former signature of [`QDriftTrotterization`](/docs/api/qiskit-fermions/transpiler-passes-q-drift-trotterization#qiskit_fermions.transpiler.passes.QDriftTrotterization "qiskit_fermions.transpiler.passes.QDriftTrotterization"), `QDriftTrotterization(num_terms, *, filter_trivial=False, weights=None, rng=None)`, is deprecated. Passing an `int` first returns a pass that samples by itself. Instead, write `F2FSynthesis({"Evolution": FermionicQDrift(num_terms, weights=..., rng=...)})` where `filter_trivial` was `False`, and `QDriftTrotterization(FermionicQDrift(num_terms, weights=..., rng=...))` where it was `True`.
+
+<span id="release-notes-0-4-0-bug-fixes" />
+
+<span id="id6" />
+
+### Bug Fixes
+
+*   [`F2QSynthesis`](/docs/api/qiskit-fermions/transpiler-passes-f-2-q-synthesis#qiskit_fermions.transpiler.passes.F2QSynthesis "qiskit_fermions.transpiler.passes.F2QSynthesis"), [`RelabelModes`](/docs/api/qiskit-fermions/transpiler-passes-relabel-modes#qiskit_fermions.transpiler.passes.RelabelModes "qiskit_fermions.transpiler.passes.RelabelModes") and [`QDriftTrotterization`](/docs/api/qiskit-fermions/transpiler-passes-q-drift-trotterization#qiskit_fermions.transpiler.passes.QDriftTrotterization "qiskit_fermions.transpiler.passes.QDriftTrotterization") now visit a circuit’s instructions in circuit order rather than in the order in which the DAG stores them. The two differ after a pass has replaced a node by a sub-circuit, for example when [`FermionicTrotterization`](/docs/api/qiskit-fermions/transpiler-passes-fermionic-trotterization#qiskit_fermions.transpiler.passes.FermionicTrotterization "qiskit_fermions.transpiler.passes.FermionicTrotterization") expands several [`Evolution`](/docs/api/qiskit-fermions/circuit-library-evolution#qiskit_fermions.circuit.library.Evolution "qiskit_fermions.circuit.library.Evolution") gates. These passes rebuild their output node by node, so the factors of two successive replacements could be interleaved, producing a well-formed circuit that implements a different unitary.
+
+*   [`FermionicSuzukiTrotter`](/docs/api/qiskit-fermions/circuit-library-synthesis-fermionic-suzuki-trotter#qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter "qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter") now raises a `ValueError` on construction when `order` is `< 1`. Previously these values were accepted and synthesis then failed with a `RecursionError`, unless the evolved operator had a single factor.
+
+<span id="release-notes-0-4-0-other-notes" />
+
+<span id="id7" />
+
+### Other Notes
+
+*   `qiskit~=2.6.0` is now supported in addition to `qiskit~=2.5.0`. The Qiskit requirement is now `qiskit>=2.5.0,<2.7`.
 

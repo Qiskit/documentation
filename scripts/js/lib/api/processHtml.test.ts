@@ -456,7 +456,13 @@ test("convertRubricsToHeaders()", () => {
     <p class="rubric">Simple examples</p>
     <p class="rubric" id="example-code">Example code</p>
     <p class="rubric">Attributes</p>
-    <p class="rubric">Methods</p>`);
+    <p class="rubric">Methods</p>
+    <p class="rubric">Methods Defined Here</p>
+    <p class="rubric">Inherited Attributes</p>
+    <p class="rubric">Protocol Methods</p>
+    <p class="rubric">Inherited Methods</p>
+    <p class="rubric">Inherited Protocol Methods</p>
+    <p class="rubric">Class Methods</p>`);
   convertRubricsToHeaders(doc.$, doc.$main);
   doc.expectHtml(`<strong>Example</strong>
     <strong>Examples</strong>
@@ -465,7 +471,13 @@ test("convertRubricsToHeaders()", () => {
     <strong>Simple examples</strong>
     <span id="example-code" class="target"></span><strong>Example code</strong>
     <h2>Attributes</h2>
-    <h2>Methods</h2>`);
+    <h2>Methods</h2>
+    <h2>Methods Defined Here</h2>
+    <h2>Inherited Attributes</h2>
+    <h2>Protocol Methods</h2>
+    <h2>Inherited Methods</h2>
+    <h2>Inherited Protocol Methods</h2>
+    <strong>Class Methods</strong>`);
 });
 
 test("handleFootnotes()", () => {
@@ -480,6 +492,40 @@ test("handleFootnotes()", () => {
     <aside class="footnote-list brackets">
     <span id="f1" class="target"></span><aside class="footnote brackets" id="f1" role="doc-footnote">
     <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span></aside></aside>`);
+});
+
+test("handleFootnotes() preserves ids of named citations", () => {
+  // Docutils renders named citations (`.. [Label]`) with `citation`/`citation-reference`
+  // classes rather than the `footnote` classes, but both carry link-target ids.
+  const doc = CheerioDoc.load(`
+    <p>See <a class="citation-reference" href="#jw-maj" id="id6" role="doc-biblioref">[JW-maj]</a>.</p>
+    <div class="citation" id="jw-maj" role="doc-biblioentry">
+    <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">JW-maj</a><span class="fn-bracket">]</span></span>
+    <p>Jordan and Wigner.</p></div>`);
+  handleFootnotes(doc.$, doc.$main);
+  doc.expectHtml(`
+    <p>See <span id="id6" class="target"></span><a class="citation-reference" href="#jw-maj" id="id6" role="doc-biblioref">[JW-maj]</a>.</p>
+    <span id="jw-maj" class="target"></span><div class="citation" id="jw-maj" role="doc-biblioentry">
+    <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">JW-maj</a><span class="fn-bracket">]</span></span>
+    <p>Jordan and Wigner.</p></div>`);
+});
+
+test("handleFootnotes() preserves citation reference ids rendered as plain internal anchors", () => {
+  // Some docutils versions render a named citation's reference as a plain
+  // `<a class="reference internal" href="#jw-ferm" id="id3">` rather than
+  // `.citation-reference`. The definition's back-link targets that `id` (`#id3`),
+  // so the reference anchor's id must be preserved too.
+  const doc = CheerioDoc.load(`
+    <p>See <a class="reference internal" href="#jw-ferm" id="id3">[JW-ferm]</a>.</p>
+    <div class="citation" id="jw-ferm" role="doc-biblioentry">
+    <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">JW-ferm</a><span class="fn-bracket">]</span></span>
+    <p>Jordan and Wigner.</p></div>`);
+  handleFootnotes(doc.$, doc.$main);
+  doc.expectHtml(`
+    <p>See <span id="id3" class="target"></span><a class="reference internal" href="#jw-ferm" id="id3">[JW-ferm]</a>.</p>
+    <span id="jw-ferm" class="target"></span><div class="citation" id="jw-ferm" role="doc-biblioentry">
+    <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">JW-ferm</a><span class="fn-bracket">]</span></span>
+    <p>Jordan and Wigner.</p></div>`);
 });
 
 test.describe("maybeSetPythonModuleMetadata()", () => {
