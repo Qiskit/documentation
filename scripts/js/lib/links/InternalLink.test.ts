@@ -229,3 +229,39 @@ test.describe("Generate the possible paths of a given link", () => {
     expect(possiblePaths).toEqual(expectedPaths);
   });
 });
+
+test.describe("Absolute links to this site", () => {
+  test("are accepted by the constructor", () => {
+    let testLink = new InternalLink(
+      "https://quantum.cloud.ibm.com/docs/testpath#testanchor",
+      ["/testorigin.mdx"],
+    );
+    const attributes = [testLink.value, testLink.anchor, testLink.isAbsolute];
+    const correct_values = [
+      "https://quantum.cloud.ibm.com/docs/testpath",
+      "#testanchor",
+      true,
+    ];
+    expect(attributes).toEqual(correct_values);
+  });
+
+  test("are reported with a relative replacement", () => {
+    let testLink = new InternalLink(
+      "https://quantum.cloud.ibm.com/docs/testpath#testanchor",
+      ["/testorigin.mdx"],
+    );
+    let testFile = new File("docs/testpath.mdx", new Set(["#testanchor"]));
+    const results = testLink.check([testFile]);
+    expect(results).toEqual(
+      "❌ Link 'https://quantum.cloud.ibm.com/docs/testpath#testanchor' is absolute. " +
+        "Use the relative link '/docs/testpath#testanchor' instead. Appears in:\n" +
+        "    /testorigin.mdx",
+    );
+  });
+
+  test("links to other sites are still rejected", () => {
+    expect(
+      () => new InternalLink("https://example.com/docs", ["/testorigin.mdx"]),
+    ).toThrow();
+  });
+});
