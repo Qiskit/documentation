@@ -1,0 +1,142 @@
+---
+title: processes (latest version)
+description: API reference for qiskit_sqd.processes in the latest version of qiskit-addon-sqd
+in_page_toc_min_heading_level: 2
+python_api_type: module
+python_api_name: qiskit_sqd.processes
+---
+
+<span id="module-qiskit_sqd.processes" />
+
+<span id="processes-qiskit-sqd-processes" />
+
+# Processes
+
+`qiskit_sqd.processes`
+
+Support for collective multi-process execution.
+
+This module exists to support coordinated parallel execution across multiple isolated processes, with explicit global synchronization and communication (e.g., MPI-style SPMD collectives).
+
+The current implementation relies on MPI, but the public interface is designed to support other collective-execution backends in the future.
+
+### is\_mpi\_execution
+
+<Function id="qiskit_sqd.processes.is_mpi_execution" github="https://github.com/Qiskit/qiskit-sqd/tree/main/qiskit_sqd/processes.py#L77-L83" signature="is_mpi_execution()">
+  Check if running in MPI mode.
+
+  **Returns**
+
+  `True` if MPI is detected.
+
+  **Return type**
+
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
+</Function>
+
+### process\_index
+
+<Function id="qiskit_sqd.processes.process_index" github="https://github.com/Qiskit/qiskit-sqd/tree/main/qiskit_sqd/processes.py#L95-L101" signature="process_index()">
+  Get the index of the current process.
+
+  **Returns**
+
+  Process index (0 for the control process).
+
+  **Return type**
+
+  [int](https://docs.python.org/3/builtins/functions.html#int)
+</Function>
+
+### process\_count
+
+<Function id="qiskit_sqd.processes.process_count" github="https://github.com/Qiskit/qiskit-sqd/tree/main/qiskit_sqd/processes.py#L104-L110" signature="process_count()">
+  Get the total number of collective processes.
+
+  **Returns**
+
+  Number of collective processes (1 if not in distributed mode).
+
+  **Return type**
+
+  [int](https://docs.python.org/3/builtins/functions.html#int)
+</Function>
+
+### is\_control\_process
+
+<Function id="qiskit_sqd.processes.is_control_process" github="https://github.com/Qiskit/qiskit-sqd/tree/main/qiskit_sqd/processes.py#L113-L119" signature="is_control_process()">
+  Return `True` if the current process is the control process.
+
+  **Returns**
+
+  `True` if this is rank 0 or if not in distributed mode.
+
+  **Return type**
+
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
+</Function>
+
+### broadcast
+
+<Function id="qiskit_sqd.processes.broadcast" github="https://github.com/Qiskit/qiskit-sqd/tree/main/qiskit_sqd/processes.py#L122-L136" signature="broadcast(obj, root=0)">
+  Broadcast a picklable object to all processes.
+
+  **Parameters**
+
+  *   **obj** ([*Any*](https://docs.python.org/3/library/typing.html#typing.Any)) – Object to broadcast (only used on the root process).
+  *   **root** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Root process index (default: 0 = broadcast from the control process).
+
+  **Returns**
+
+  The broadcasted object on all ranks.
+
+  **Return type**
+
+  [*Any*](https://docs.python.org/3/library/typing.html#typing.Any)
+</Function>
+
+### run\_on\_control\_process
+
+<Function id="qiskit_sqd.processes.run_on_control_process" github="https://github.com/Qiskit/qiskit-sqd/tree/main/qiskit_sqd/processes.py#L143-L230" signature="run_on_control_process(func, /, *args, **kwargs)">
+  Run a computation on the control process and give every process its outcome.
+
+  Calls `func(*args, **kwargs)` on the control process only and broadcasts its return value to every process. If `func` raises, the exception is re-raised on every process rather than on the control process alone.
+
+  Use this for any step that has no distributed implementation. Calling `func` under [`is_control_process()`](#qiskit_sqd.processes.is_control_process "qiskit_sqd.processes.is_control_process") and broadcasting the result directly leaves the other processes waiting in a broadcast that a failing control process never reaches, and MPI matches broadcasts by program order rather than by call site, so whichever broadcast the control process issues next is the one they receive.
+
+  An exception or return value that `pickle` cannot round-trip is replaced by a [`RuntimeError`](https://docs.python.org/3/builtins/exceptions.html#RuntimeError), raised on every process. On the control process the original error is chained onto it.
+
+  Every process must call this, since it contains collective operations. It is the calling process’s rank, not any argument, that decides whether `func` runs here.
+
+  **Parameters**
+
+  *   **func** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)*\[\[\~\_P], \_T]*) – The computation. Run on the control process only, so it and its arguments may depend on values that only that process has.
+  *   **args** (*\~\_P*) – Positional arguments for `func`.
+  *   **kwargs** (*\~\_P*) – Keyword arguments for `func`.
+
+  **Returns**
+
+  Whatever `func` returned, on every process. Under MPI, every process receives a copy, the control process included, so the value shares no objects with anything `func` or its arguments still refer to. In serial execution, it is the object `func` returned. Code meant to run both ways must not rely on the returned value aliasing anything else.
+
+  **Raises**
+
+  *   [**BaseException**](https://docs.python.org/3/builtins/exceptions.html#BaseException) – Whatever `func` raised, on every process.
+  *   [**RuntimeError**](https://docs.python.org/3/builtins/exceptions.html#RuntimeError) – In place of an exception or return value from `func` that `pickle` cannot round-trip.
+
+  **Return type**
+
+  *\_T*
+</Function>
+
+### barrier
+
+<Function id="qiskit_sqd.processes.barrier" github="https://github.com/Qiskit/qiskit-sqd/tree/main/qiskit_sqd/processes.py#L290-L297" signature="barrier()">
+  Synchronize all processes.
+
+  This is a no-op if not in distributed mode.
+
+  **Return type**
+
+  None
+</Function>
+
