@@ -51,8 +51,8 @@ test.describe("Validate links", () => {
     let testFile = new File("docs/testpath.mdx", new Set());
     const results = testLink.check([testFile]);
     expect(results).toEqual(
-      "❌ Could not find link '/docs/test-alternative-path'. Appears in:\n" +
-        "    /testorigin.mdx    ❓ Did you mean '/docs/testpath'?",
+      "Could not find link '/docs/test-alternative-path'. Appears in:\n" +
+        "    /testorigin.mdx. Did you mean '/docs/testpath'?",
     );
   });
 
@@ -72,8 +72,8 @@ test.describe("Validate links", () => {
     let testFile = new File("docs/testpath.mdx", new Set());
     const results = testLink.check([testFile]);
     expect(results).toEqual(
-      "❌ Could not find link '../testpath'. Appears in:\n" +
-        "    docs/test1/test2/testorigin.mdx    ❓ Did you mean '/docs/testpath'?",
+      "Could not find link '../testpath'. Appears in:\n" +
+        "    docs/test1/test2/testorigin.mdx. Did you mean '/docs/testpath'?",
     );
   });
 
@@ -101,11 +101,11 @@ test.describe("Validate links", () => {
     let testFile2 = new File("docs/test2/test3/testpath.mdx", new Set());
     const results = testLink.check([testFile1, testFile2]);
     expect(results).toEqual(
-      "❌ Could not find link '/docs/testpath'. Appears in:\n" +
-        "    docs/test/test2/test4/testorigin.mdx    ❓ Did you mean '/docs/test/testpath'?\n" +
-        "    docs/test/test2/testorigin.mdx    ❓ Did you mean '/docs/test/testpath'?\n" +
-        "    docs/test/test3/testorigin.mdx    ❓ Did you mean '/docs/test/testpath'?\n" +
-        "    docs/test/testorigin.mdx    ❓ Did you mean '/docs/test/testpath'?",
+      "Could not find link '/docs/testpath'. Appears in:\n" +
+        "    docs/test/test2/test4/testorigin.mdx. Did you mean '/docs/test/testpath'?\n" +
+        "    docs/test/test2/testorigin.mdx. Did you mean '/docs/test/testpath'?\n" +
+        "    docs/test/test3/testorigin.mdx. Did you mean '/docs/test/testpath'?\n" +
+        "    docs/test/testorigin.mdx. Did you mean '/docs/test/testpath'?",
     );
   });
 
@@ -125,8 +125,8 @@ test.describe("Validate links", () => {
     let imgFile = new File("public/docs/images/another-img.png", new Set());
     const results = testLink.check([imgFile]);
     expect(results).toEqual(
-      "❌ Could not find link '/docs/images/my-img.png'. Appears in:\n" +
-        "    docs/test/testorigin.mdx    ❓ Did you mean '/docs/images/another-img.png'?",
+      "Could not find link '/docs/images/my-img.png'. Appears in:\n" +
+        "    docs/test/testorigin.mdx. Did you mean '/docs/images/another-img.png'?",
     );
   });
 
@@ -143,9 +143,9 @@ test.describe("Validate links", () => {
     let testFile2 = new File("docs/test/test2/testpath.mdx", new Set());
     const results = testLink.check([testFile1, testFile2]);
     expect(results).toEqual(
-      "❌ Could not find link '../testpath'. Appears in:\n" +
-        "    docs/test/test2/testorigin.mdx    ❓ Did you mean '/docs/testpath'?\n" +
-        "    docs/test/test3/testorigin.mdx    ❓ Did you mean '/docs/testpath'?",
+      "Could not find link '../testpath'. Appears in:\n" +
+        "    docs/test/test2/testorigin.mdx. Did you mean '/docs/testpath'?\n" +
+        "    docs/test/test3/testorigin.mdx. Did you mean '/docs/testpath'?",
     );
   });
 
@@ -168,7 +168,7 @@ test.describe("Validate links", () => {
     );
     const results = testLink.check([testFile]);
     expect(results).toEqual(
-      "❌ Could not find link '/docs/testpath#test_anchor'. Appears in:\n    /testorigin.mdx    ❓ Did you mean '/docs/testpath#test_diff_anchor'?",
+      "Could not find link '/docs/testpath#test_anchor'. Appears in:\n    /testorigin.mdx. Did you mean '/docs/testpath#test_diff_anchor'?",
     );
   });
 
@@ -191,7 +191,7 @@ test.describe("Validate links", () => {
     );
     const results = testLink.check([testFile]);
     expect(results).toEqual(
-      "❌ Could not find link '../testpath#test-anchor'. Appears in:\n    docs/test/testorigin.mdx    ❓ Did you mean '/docs/testpath#test_diff_anchor'?",
+      "Could not find link '../testpath#test-anchor'. Appears in:\n    docs/test/testorigin.mdx. Did you mean '/docs/testpath#test_diff_anchor'?",
     );
   });
 });
@@ -253,7 +253,7 @@ test.describe("Absolute links to this site", () => {
     let testFile = new File("docs/testpath.mdx", new Set(["#testanchor"]));
     const results = testLink.check([testFile]);
     expect(results).toEqual(
-      "❌ Link 'https://quantum.cloud.ibm.com/docs/testpath#testanchor' is absolute. " +
+      "Link 'https://quantum.cloud.ibm.com/docs/testpath#testanchor' is absolute. " +
         "Use the relative link '/docs/testpath#testanchor' instead. Appears in:\n" +
         "    /testorigin.mdx",
     );
