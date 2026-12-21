@@ -191,7 +191,7 @@ export class InternalLink {
     if (this.isAbsolute) {
       const relative = this.value.slice(SITE_URL.length) || "/";
       const files = [...this.originFiles].sort().map((file) => `    ${file}`);
-      return `❌ Link '${this.value}${this.anchor}' is absolute. Use the relative link '${relative}${this.anchor}' instead. Appears in:\n${files.join("\n")}`;
+      return `Link '${this.value}${this.anchor}' is absolute. Use the relative link '${relative}${this.anchor}' instead. Appears in:\n${files.join("\n")}`;
     }
 
     const failingFiles: string[] = [];
@@ -206,7 +206,7 @@ export class InternalLink {
 
     return failingFiles.length === 0
       ? undefined
-      : `❌ Could not find link '${this.value}${
+      : `Could not find link '${this.value}${
           this.anchor
         }'. Appears in:\n${failingFiles.sort().join("\n")}`;
   }
