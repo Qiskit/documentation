@@ -44,18 +44,17 @@ IBM Quantum&reg; terms and definitions
     - **Circuit depth**: A measure of the number of "layers" of quantum gates, executed in parallel, it takes to complete the computation defined by the circuit.
     - **Circuit execution**: The process of running a compiled quantum circuit on a quantum processing unit.
     - **Circuit knitting**: A set of techniques that break down a single quantum circuit into multiple quantum circuits, run them in parallel on quantum processors, and then a combination of quantum and classical computers knit the circuit results together for the final answer.
-    - **Circuit library**: Referring to the Qiskit SDK circuit library, which contains pre-defined circuits that can be used as building blocks in your own programs. Using pre-defined circuits saves time researching, writing code, and debugging. The library includes popular circuits in quantum computing, circuits that are difficult to simulate classically, and circuits useful for quantum hardware benchmarking. For more information, see [Circuit library](/docs/qiskit/circuit-library).
     - **Circuit-observable pair**: The combination of a specific quantum circuit and a target observable. It is the standard unit of work submitted to quantum primitives (like the Qiskit Estimator) to calculate an expectation value (the average measurement).
     - **Classical bit**: A binary digit, or bit, in classical computing.
     - **Classical computers**: Traditional computers that can only store and process classical information represented by bits.
     - **Classical expression**: The expression of runtime operations on classical values during circuit execution.
     - **Classical feedforward**: The process of measuring qubits in the middle of a quantum circuit execution and then performing classical logic operations within the circuit, based on the outcome of those mid-circuit measurements. For more information, see [Classical feedforward and control flow (dynamic circuits)](/docs/qiskit/classical-feedforward-and-control-flow).
     - **Classical input**: Standard binary data fed into a quantum system.
-    - **Classical logic operation**: 
-    - **Classical operation**:
-    - **Classical post-processing**:
-    - **Classical register**:
-    - **Classical simulation**:
+    - **Classical logic operation**: A computation on classical bits, such as AND, OR, XOR, or NOT, that a circuit performs during execution. In a dynamic circuit, these operations combine measurement results to decide which quantum operations run next. For more information, see [Classical feedforward and control flow (dynamic circuits)](/docs/qiskit/classical-feedforward-and-control-flow).
+    - **Classical operation**: An operation that acts on classical data, such as bits, registers, or measurement results, instead of on qubits. Examples include classical expressions, comparisons, and the conditions that control flow statements evaluate. For more information, see [Classical feedforward and control flow (dynamic circuits)](/docs/qiskit/classical-feedforward-and-control-flow).
+    - **Classical post-processing**: The classical computation that you perform on the outputs of a quantum circuit to obtain a final result. Examples include readout error mitigation, marginalizing distributions, and computing expectation values from measured bitstrings. It is the post-process step of a Qiskit pattern. For more information, see [Post-process results](/docs/guides/intro-to-patterns#post-process-results).
+    - **Classical register**: An ordered collection of classical bits in a quantum circuit that stores measurement results. A circuit can measure qubits into a classical register, and then use the register value in conditions for control flow. For more information, see [Classical feedforward and control flow (dynamic circuits)](/docs/qiskit/classical-feedforward-and-control-flow).
+    - **Classical simulation**: The use of a classical computer to calculate the behavior of a quantum circuit. Classical simulation is useful for testing and debugging, but its cost grows exponentially with the number of qubits for general circuits. Some circuit types, such as Clifford circuits, can be simulated efficiently. For more information, see [Migrate to local simulators](/docs/guides/local-simulators).
     - **Client-side primitives**: The implementations of the Sampler and Estimator primitives that run in `qiskit-ibm-runtime` on the user's computer, instead of on the server. Client-side primitives capture all design intents on the client side and use a single server-side primitive, Executor, to run the work exactly as directed. They keep the same interfaces and options as the server-side primitives, but make the implementation details visible so that you can inspect, debug, and customize them. For more information, see [Migrate from server-side to client-side Sampler and Estimator](/docs/guides/migrate-to-client-side-primitives).
     - **Clifford circuit**: A quantum circuit composed only of Clifford gates (Hadamard, S, CNOT) and measurements. Clifford circuits can be efficiently simulated classically and are important for quantum error correction and benchmarking.
     - **CLOPS (Circuit Operation Layers Per Second)**: A metric correlated with how fast a quantum processor can execute circuits. CLOPS measures the speed that a quantum processor can execute layers of a parameterized model circuit of the same sort used to measure Quantum Volume.
@@ -63,10 +62,10 @@ IBM Quantum&reg; terms and definitions
     - **Coherent noise**: Systematic, repeatable errors in quantum operations that accumulate in a predictable way. Unlike random noise, coherent noise can be partially mitigated through techniques like randomized compiling or twirling.
     - **Computational basis**: The standard set of basis states that is used to define and measure qubit states.
     - **Computational basis state**: One of the standard basis states used to represent qubit states, typically |0⟩ and |1⟩ for a single qubit, or tensor products like |00⟩, |01⟩, |10⟩, |11⟩ for multiple qubits. Measurements are typically performed in the computational basis.
-    - **Conditioning**:
+    - **Conditioning**: Making a quantum operation depend on the value of a classical bit or register, usually the result of an earlier measurement. In Qiskit, you can condition operations by using control flow statements such as `if` and `switch`. For more information, see [Classical feedforward and control flow (dynamic circuits)](/docs/qiskit/classical-feedforward-and-control-flow).
     - **Context-based restriction**: A check that ensures that an access request comes from an allowed context the user configures. For more information, see [Protecting IBM&reg; Quantum Compute Service resources with context-based restrictions](/docs/ibm-quantum-platform/context-based-restrictions).
-    - **Control electronics**: 
-    - **Control flow objects**:
+    - **Control electronics**: The classical hardware that generates the control signals and reads out the measurement signals for the qubits in a quantum processor. It loads the instructions for a job and carries out the operations in a circuit. Its limited memory restricts the size of some dynamic circuits. For more information, see [Execute dynamic circuits](/docs/ibm-quantum-compute/execute-dynamic-circuits).
+    - **Control flow objects**: Circuit instructions that run blocks of operations based on classical conditions or repetition. Qiskit provides four control flow constructs: `if`, `switch`, `for`, and `while`. For more information, see [Classical feedforward and control flow (dynamic circuits)](/docs/qiskit/classical-feedforward-and-control-flow).
     - **Counterdiabatic protocols**: Protocols for suppressing unwanted excitations occurring during short evolution times while remaining in the ground state. 
 
     </AccordionItem>
@@ -82,7 +81,7 @@ IBM Quantum&reg; terms and definitions
     - **Device noise**: Unwanted environmental and hardware disruptions that corrupt qubit states.
     - **Device topology**: The physical layout of qubits on a quantum processor.
     - **Dimensionality reduction**: A method for representing a given dataset using a lower number of features (that is, dimensions) while still capturing the original data’s meaningful properties.1 This amounts to removing irrelevant or redundant features, or simply noisy data, to create a model with a lower number of variables.
-    - **Directed execution model**: A more advanced and flexible way to run quantum experiments that gives researchers greater control over how quantum circuits are executed. Instead of generating all circuit variations on the user's computer, the directed execution model lets users specify their experimental intent while the server efficiently creates and manages the required circuit variants. This approach makes it easier to customize techniques such as error mitigation, Pauli twirling, noise model learning, noise injection, and basis changes, while maintaining performance. For more information, see [Directed execution model (beta)](/docs/ibm-quantum-compute/directed-execution-model).
+    - **Directed execution model**: A more advanced and flexible way to run quantum experiments that gives greater control over how quantum circuits are executed. Instead of generating all circuit variations on the user's computer, the user can specify their experimental intent while the server efficiently creates and manages the required circuit variants. This approach makes it easier to customize techniques such as error mitigation, Pauli twirling, noise model learning, noise injection, and basis changes, while maintaining performance. For more information, see [Directed execution model (beta)](/docs/ibm-quantum-compute/directed-execution-model).
     - **Dry-run job**: A job that runs your workload through IBM Quantum Compute Service without using any QPU time. A dry-run job returns the usage that the job would incur on a real QPU, validates the job's parameters, and can return the circuit timing schedule. Its results have the expected shape but contain randomized mock data, not actual measurement results. For more information, see [Dry-run jobs](/docs/ibm-quantum-compute/dry-run-jobs).
     - **Dynamic circuit**: A quantum circuit that includes mid-circuit measurements and classical conditional logic. Dynamic circuits allow quantum operations to depend on measurement results obtained during circuit execution, enabling more sophisticated quantum algorithms. For more information, see [Execute dynamic circuits](/docs/ibm-quantum-compute/execute-dynamic-circuits).
     - **Dynamical decoupling**: An error suppression technique that applies sequences of quantum gates to idle qubits to counteract the effects of environmental noise. Dynamic decoupling helps maintain qubit coherence during circuit execution. For more information, see [Dynamical decoupling](/docs/guides/error-mitigation-and-suppression-techniques#dynamical-decoupling).
@@ -96,7 +95,7 @@ IBM Quantum&reg; terms and definitions
     - **Electron configuration**: The correlation between qubits in a superposition. Observing one of two entangled qubits tells the observer how the other qubit would act if a similar observation were made on it. The ability of quantum computers to exist in entangled states is responsible for much of their extra computing power.
     - **Electron correlation effect**: The interaction where the movement of one electron influences the motion of another electron due to mutual repulsion. Because electrons have negative charges, they repel each other and avoid occupying the same place simultaneously.
     - **Entanglement**: A quantum mechanical effect that correlates the behavior of two separate things. When two qubits are entangled, changes to one qubit directly impact the other. Quantum algorithms leverage those relationships to find solutions to complex problems.
-    - **Error correction**: Techniques used to protect quantum information from environmental noise, key to achieving fault-tolerant quantum computation. In quantum error correction, single-qubit values—called logical qubits—are encoded across multiple physical qubits, and gates are implemented that can treat a fabric of physical qubits as essentially error-free logical qubits. A specific set of operations and measurements (error correction code) is performed to detect and correct errors.
+    - **Error correction**: Techniques used to protect quantum information from environmental noise, key to achieving fault-tolerant quantum computation. In quantum error correction, single-qubit values&mdash;called logical qubits&mdash;are encoded across multiple physical qubits, and gates are implemented that can treat a fabric of physical qubits as essentially error-free logical qubits. A specific set of operations and measurements (error correction code) is performed to detect and correct errors.
     - **Error mitigation**: Techniques used to improve the quality of quantum computer results, often through analyzing and reducing noise effects when estimating expectation values. These techniques are useful with larger workloads since they do not require the massive overhead of full quantum error correction. For more information, see [Overview of noise management techniques](/docs/guides/error-mitigation-and-suppression-techniques).
     - **Error per layered gate**: The average error for each gate in these layered circuits, which we can calculate directly from the layer fidelity.
     - **Error suppression**: Techniques used to handle errors at the closest level to the hardware, often consisting of altering or adding control signals to ensure that the processor returns the desired result. For more information, see [Techniques for error suppression](/docs/guides/error-mitigation-and-suppression-techniques#techniques-for-error-suppression).
@@ -111,9 +110,9 @@ IBM Quantum&reg; terms and definitions
 <Accordion>
     <AccordionItem title="F">
 
-    - **Fair-share ratio**:
+    - **Fair-share ratio**: The ratio of the QPU time that an instance has used to the QPU time that is allocated to it. The fair-share scheduler uses this ratio to select the instance that has used the least of its allocation when the QPU is ready for new work. For more information, see [Fair-share scheduler](/docs/ibm-quantum-platform/fair-share-scheduler).
     - **Fair-share scheduler**: The scheduler used to determine when a user's submitted workload is executed by a quantum processing unit (QPU). The order of executions is determined by a fair-share formula, which selects workloads in a dynamic order based on allocated and used QPU access over a given time window. For more information, see [Fair-share scheduler](/docs/ibm-quantum-platform/fair-share-scheduler).
-    - **Fermionic mapper**:
+    - **Fermionic mapper**: A method that converts fermionic operators, such as those that describe electrons in a molecule, into qubit operators. This conversion is also called a fermion-to-qubit encoding. Jordan-Wigner is a common example. For more information, see [Qiskit Fermions](/docs/tools/qiskit-fermions).
     - **Fidelity**: A measure of how accurately a quantum operation or state matches its ideal, error-free version. Higher fidelity indicates better performance. Gate fidelity measures the accuracy of quantum gates, while measurement fidelity measures the accuracy of qubit readout.
     - **Fractional gate**: A parameterized quantum gate that enables direct execution of arbitrary-angle rotations (within specific bounds), eliminating the need to decompose them into multiple basis gates. For more information, see [Fractional gates](/docs/ibm-quantum-compute/fractional-gates).
 
@@ -123,15 +122,14 @@ IBM Quantum&reg; terms and definitions
 <Accordion>
     <AccordionItem title="G">
 
-    - **Gate fidelity**:
-    - **Gate modifier**:
-    - **Gate operations**:
-    - **Gate parameter**:
-    - **Gate time**:
+    - **Gate fidelity**: A measure of how closely a quantum gate on real hardware matches the ideal gate. A fidelity of 1 means that the gate has no error. IBM Quantum Platform reports gate fidelity and gate error for each QPU. For more information, see [View backend details](/docs/ibm-quantum-compute/qpu-information).
+    - **Gate operations**: The quantum gates that a circuit applies to its qubits. Single-qubit gates act on one qubit, and multi-qubit gates act on two or more qubits. For more information, see [Construct circuits](/docs/qiskit/construct-circuits).
+    - **Gate parameter**: A numerical value, usually an angle, that sets the action of a parameterized gate such as RX, RY, or RZ. A gate parameter can be a fixed number or an unbound symbol that you assign a value to later. For more information, see [Parameterized circuits](/docs/qiskit/construct-circuits#parameterized-circuits).
+    - **Gate time**: The duration of a gate operation on a QPU, typically measured in nanoseconds. Gate time affects circuit duration, which in turn affects how much decoherence a circuit accumulates. For more information, see [View backend details](/docs/ibm-quantum-compute/qpu-information).
     - **Gate**: A unitary operation on one or more qubits.
     - **Gross code**: Introduced in 2023 and published on the cover of Nature in 2024, the gross code is a new IBM error correcting code that makes practical error correction more feasible, cutting the number of physical qubits required by 90% compared to surface code-based error correction codes. Like the surface code, the gross code is a "quantum low-density parity check code," or qLDPC code. It belongs to a subset of qLDPC codes called "bicycle bivariate" or "BB" codes. What's important for us, though, is that 1. it requires more connectivity than our hardware currently has and 2. is the basis for error correction claims on our roadmap.
 
-    Note: The gross code cannot be used to perform operations—it is a quantum memory. Our hardware is not yet capable of running the gross code, as this will require developing new couplers.
+    Note: The gross code cannot be used to perform operations;it is a quantum memory. Our hardware is not yet capable of running the gross code, as this will require developing new couplers.
 
     </AccordionItem>
 </Accordion>
@@ -140,7 +138,7 @@ IBM Quantum&reg; terms and definitions
     <AccordionItem title="H">
 
     - **Hadamard gate**: A fundamental single-qubit gate that creates an equal superposition of |0⟩ and |1⟩ states. The Hadamard gate is essential for many quantum algorithms and is often used to initialize qubits in superposition.
-    - **Hamiltonian simulation**:
+    - **Hamiltonian simulation**: A quantum computing technique that models how a quantum system changes over time under its Hamiltonian, which describes the energy and interactions of the system. Applications include chemistry, materials science, and the study of complex physical phenomena. For more information, see [Hamiltonian simulation](/docs/guides/hamiltonian-simulation).
     - **Handover Iterative Variational Quantum Eigensolver (HI-VQE)**: A hybrid quantum-classical method for accurately estimating the ground state of molecular systems. It integrates quantum hardware with classical computing, using quantum processors to efficiently explore candidate electron configurations and calculating the resulting wave function on classical computers. For more information, see [HI-VQE Chemistry by Qunova Computing](/docs/functions/qunova-chemistry).
     - **Heavy hex**: The topology used by all of IBM Quantum's processors, where qubits are connected to two or three other qubits as if positioned on each edge and vertex of a hexagonal tessellation. This topology allows users to explore error correcting codes while minimizing the potential for errors caused by interference between qubits.
     - **High-fidelity circuit**: A quantum program that runs with few errors due to minimal noise.
@@ -155,8 +153,8 @@ IBM Quantum&reg; terms and definitions
     - **IBM Quantum Compute Service**: Formerly called Qiskit Runtime Service. For more information, see [Run on quantum hardware with IBM Quantum Compute Service](/docs/ibm-quantum-compute).
     - **IBM Quantum hardware**: The physical superconducting quantum processors and modular infrastructure built by IBM.
     - **IBM Quantum primitives**: Formerly called Qiskit Runtime primitives. Core cloud-based functions in the IBM Quantum Compute Service. The primitives handle common tasks, such as calculating expectation values and sampling quantum states, to simplify quantum programming. For more information, see [Introduction to IBM Quantum primitives](/docs/ibm-quantum-compute/qiskit-runtime-primitives).
-    - **Input circuit**:
-    - **Input observables**:
+    - **Input circuit**: The circuit that you provide to the transpiler or to a primitive, before any rewriting for a specific device. The transpiler rewrites the input circuit to match the topology and instruction set of the target QPU. For more information, see [Introduction to transpilation](/docs/qiskit/transpile).
+    - **Input observables**: The operators that you provide to the Estimator primitive, whose expectation values the Estimator computes for a circuit. Observables are typically written as Pauli operators and can be organized in arrays. For more information, see [Estimator inputs and outputs](/docs/ibm-quantum-compute/estimator-input-output).
     - **Interference**: The interaction between waves. When two equal cresting waves meet, the resulting wave crests twice as high. When a cresting wave meets the trough of another equal wave, they cancel each other out. You can see this when you toss two stones in a still pool of water and the ripples interact. The same effect takes place within a quantum computer between entangled qubits. As an operation proceeds, some results become more probable and others less probable due to interference.
 
     </AccordionItem>
@@ -171,9 +169,9 @@ IBM Quantum&reg; terms and definitions
 
     - **Layer fidelity**: Combines randomized benchmarking data for larger circuits to tell us things about the whole processor and its subsets of qubits. We start with a connected set of qubits, like a chain of qubits where each one is entangled to its neighbor. Then, we split this connected set up into multiple disjoint layers so that each qubit only has at most one two-qubit gate acting on it. Then, we perform randomized benchmarking on each of these new disjoint layers to calculate the fidelity of each one. Finally, we multiply the fidelity from each layer together into a final number, the layer fidelity.
     - **Lifecycle management**: The process of managing data, products, certificates and more from concept/creation to final production (or destruction, in the case of data and certificates).
-    - **Local simulators**:
-    - **Local transpilation**:
-    - **LU factorization**:
+    - **Local simulators**: Simulators that run on your own computer, instead of in the cloud. Examples include `AerSimulator` and fake backends, which mimic the behavior of a specific IBM QPU. For more information, see [Migrate to local simulators](/docs/guides/local-simulators).
+    - **Local transpilation**: Transpilation that you run on your own computer by using the Qiskit SDK, instead of by using a transpilation service in the cloud. It gives you full control over the transpiler stages and passes. For more information, see [Introduction to transpilation](/docs/qiskit/transpile).
+    - **LU factorization**: A matrix decomposition that writes a square matrix as the product of a lower triangular matrix (L) and an upper triangular matrix (U). It is used in classical numerical linear algebra to solve systems of linear equations and to invert matrices.
 
     </AccordionItem>
 </Accordion>
@@ -185,8 +183,8 @@ IBM Quantum&reg; terms and definitions
     - **Matrix product state (MPS)**: An algorithm that represents many-body quantum states.
     - **Measurement probabilities**: The likelihood of observing a specific classical outcome when measuring a qubit.
     - **Middleware**: Software that allows users to run workloads across classical and quantum cloud-based resources. It orchestrates quantum hardware more efficiently, and supports easier, faster, more complex executions.
-    - **Mitigated expectation value**:
-    - **Modularity**:
+    - **Mitigated expectation value**: An expectation value that was computed with error mitigation techniques applied, so that the noise in the hardware has less effect on it. Circuit functions and the Estimator primitive can return mitigated expectation values. For more information, see [Overview of noise management techniques](/docs/guides/error-mitigation-and-suppression-techniques).
+    - **Modularity**: A design approach in which a larger quantum system is built by connecting smaller components, such as individual chips, instead of fabricating one large chip. IBM Quantum uses couplers to link modules and scale to more qubits. See the L-couplers, m-couplers, and c-couplers entry.
     - **Multi-qubit gates**: Operations that act on two or more qubits at once.
 
     </AccordionItem>
@@ -208,13 +206,13 @@ IBM Quantum&reg; terms and definitions
     <AccordionItem title="O">
 
     - **Observable**: A physical property or quantum operator that can be measured on a quantum system. In quantum computing, observables are typically represented as Hermitian matrices (often Pauli operators) whose expectation values provide information about the quantum state.
-    - **Observables array**:
+    - **Observables array**: An array of observables that you provide to the Estimator primitive. Its shape determines how the Estimator broadcasts the observables against an array of parameter values. For more information, see [Estimator inputs and outputs](/docs/ibm-quantum-compute/estimator-input-output).
     - **Open Quantum Assembly Language (OpenQASM)**: A machine-independent programming interface that provides a text-based representation of quantum operations and measurements. For more information, see [Introduction to OpenQASM](/docs/qiskit/introduction-to-qasm).
     - **Open-source package**: Packages that can be viewed, used, edited, and shared by the public.
     - **Open-source projects**: Projects that can be viewed, used, edited, and shared by the public.
     - **Operators**: A mathematical object, represented as a matrix or sum of Pauli terms, that changes a quantum state.
     - **Optimization**: A use case for quantum computers. Optimization problems involve finding the best solution from a large set of possible solutions, subject to constraints. These problems appear across science, engineering, and industry, and often become computationally intractable as the problem size grows.
-    - **Orchestrating quantum-classical workloads**:
+    - **Orchestrating quantum-classical workloads**: Coordinating the quantum and classical steps of a larger program, including the order in which they run and the data that they exchange. Managed workflows run these steps as a single program in the cloud. For more information, see [Introduction to managed workflows](/docs/managed-workflows).
 
     </AccordionItem>
 </Accordion>
@@ -222,17 +220,14 @@ IBM Quantum&reg; terms and definitions
 <Accordion>
     <AccordionItem title="P">
 
-    - **Packaging structure**:
-    - **Parameters**:
-    - **Pass library (custom pass managers)**:
-    - **Pauli noise**:
-    - **Pauli propagation**:
-    - **Pauli string**:
+    - **Parameters**: Symbolic values in a circuit, such as gate angles, that you can assign numerical values to later. Parameterized circuits can run many times with different values, without rebuilding the circuit. For more information, see [Parameterized circuits](/docs/qiskit/construct-circuits#parameterized-circuits).
+    - **Pauli noise**: Noise that is described as random Pauli errors (X, Y, or Z) applied to qubits with certain probabilities. Pauli noise is easier to characterize and mitigate than general noise, and Pauli twirling converts other noise into this form. For more information, see [Build noise models](/docs/qiskit/build-noise-models).
+    - **Pauli propagation**: A framework for approximating how operators in the Pauli basis evolve under the action of quantum gates and noise channels. It is effective when the operators stay sparse in the Pauli basis. For more information, see [Pauli propagation](/docs/tools/pauli-prop).
+    - **Pauli string**: A tensor product of single-qubit Pauli operators (I, X, Y, and Z), such as `XIZ`. Pauli strings form a basis for operators on multiple qubits, so you can write an observable as a weighted sum of Pauli strings. For more information, see [Specify observables in the Pauli basis](/docs/qiskit/specify-observables-pauli).
     - **Pauli twirling**: An error suppression technique used to convert the effects of unknown types of noise into ones that can be characterized (and thus mitigated). For more information, see [Pauli twirling](/docs/guides/error-mitigation-and-suppression-techniques#pauli-twirling).
     - **Pauli-Lindblad noise model**: A successful noise model which decomposes into a series of simple Pauli channels with one- and two-local terms that follow the qubit topology. The model has been shown to accurately capture noise in contemporary superconducting quantum processors, and it is used in error-mitigation techniques such as probabilistic error cancellation (PEC) and zero-noise extrapolation (ZNE).
-    - **Platform-agnostic quantum runtime framework**:
     - **Post-processing**: The final step in a Qiskit pattern, which involves stitching the quantum outputs together to obtain a desired result. This can involve a range of classical data-processing steps, such as visualizing results, readout error mitigation techniques, marginalizing quasi-probability distributions to obtain results on smaller sets of qubits, or postselecting on inherent properties of the problem, such as total spin, parity, or particle conservation, by removing unphysical observables.
-    - **Pre-defined circuits**: Circuits from the Qiskit SDK circuit library that can be used as building blocks in your own programs. Using pre-defined circuits saves time researching, writing code, and debugging. The library includes popular circuits in quantum computing, circuits that are difficult to simulate classically, and circuits useful for quantum hardware benchmarking.
+    - **Pre-defined circuits**: Circuits from the Qiskit SDK circuit library that can be used as building blocks in your own programs.
     - **Primitive**: A fundamental computational pattern for quantum computing that provides a simplified, standardized interface for running quantum computations. IBM Quantum provides two main primitives: Sampler (for measuring quantum states) and Estimator (for computing expectation values). For more information, see [Introduction to primitives](/docs/qiskit/primitives).
     - **Probabilistic error amplification (PEA)**: An error amplification technique that performs preliminary experiments to reconstruct the noise and then uses this information to perform an accurate amplification. PEA provides more accurate noise amplification than simple gate folding methods. For more information, see [ZNE with probabilistic error amplification (PEA)](/docs/guides/error-mitigation-and-suppression-techniques#zne-with-probabilistic-error-amplification-pea).
     - **Probabilistic error cancellation (PEC)**: An error mitigation technique in which ideal target circuits are represented as linear combinations of noisy circuits. For more information, see [Probabilistic error cancellation (PEC)](/docs/guides/error-mitigation-and-suppression-techniques#probabilistic-error-cancellation-pec).
@@ -254,7 +249,7 @@ IBM Quantum&reg; terms and definitions
     - **QPU snapshot**: A saved configuration of quantum hardware properties at a specific point in time, including coupling maps, basis gates, and calibration data. QPU snapshots enable reproducible testing and simulation of specific hardware configurations.
     - **QPU time**: The actual time spent by the quantum processing unit executing quantum circuits. QPU time is a billable resource and does not include queue time, compilation time, or classical post-processing time.
     - **Quantum advantage**: The milestone where a quantum computer is better than all classical methods for the given problem.
-    - **Quantum algorithm**:
+    - **Quantum algorithm**: A step-by-step procedure that solves a problem by using a quantum computer. It is typically expressed as a quantum circuit, often combined with classical pre-processing and post-processing. For more information, see [Development workflow](/docs/guides/intro-to-patterns).
     - **Quantum Approximate Optimization Algorithm (QAOA)**: A hybrid quantum-classical algorithm that is designed to solve combinatorial optimization problems. QAOA alternates between quantum evolution and classical parameter optimization to find approximate solutions to hard optimization problems.
     - **Quantum bit**: A unit of information in quantum computing that can represent a one, a zero, or a combination of the two at once.
     - **Quantum-centric supercomputer**: A single computing system designed to do quantum-centric supercomputing: QPUs connected to CPUs with high-bandwidth connections, plus the hardware and software required to run programs and orchestrate work across them. We have not yet realized a quantum-centric supercomputer, but we can begin to do quantum-centric supercomputing by splitting problems between cloud-based quantum and classical processing resources.
@@ -262,12 +257,10 @@ IBM Quantum&reg; terms and definitions
     - **Quantum circuit**: A sequence of quantum operations (gates) applied to qubits over time. A quantum circuit defines the algorithm or computation to be performed on a quantum computer, similar to how a musical score defines notes played over time. Or, the set of instructions, or algorithm, applied to a quantum computer. It is a series of gates versus time played on different qubits, much like a musical score.
     - **Quantum computer**: A computing device that leverages quantum mechanical phenomena (superposition, entanglement, and interference) to perform computations. Quantum computers use qubits instead of classical bits and can solve certain problems exponentially faster than classical computers.
     - **Quantum computing**: A computing model that harnesses the laws of quantum mechanics to process data. Quantum computing uses quantum bits, or qubits, which can represent a one, a zero, or a combination of the two at once in contrast to the binary digits used by classical computing.
-    - **Quantum computing simulators**:
     - **Quantum device**: A sub-100-qubit computing device that leverages quantum mechanical phenomena (superposition, entanglement, and interference) to perform computations.
     - **Quantum gate**: A basic quantum operation that manipulates one or more qubits. Quantum gates are the building blocks of quantum circuits, analogous to logic gates in classical computing. Examples include Hadamard gates, CNOT gates, and rotation gates.
     - **Quantum hardware**: The physical components and systems that implement quantum computing, including qubits, control electronics, cryogenic systems, and measurement apparatus. Quantum hardware provides the actual quantum processing capabilities.
     - **Quantum hardware providers**: Organizations or vendors that design, build, operate, and maintain physical quantum computing systems (QPUs) and provide access to them for developers, researchers, and enterprise users - typically through cloud platforms and API services.
-    - **Quantum info library**: The Quantum info library (qiskit.quantum_info) is a core module in the Qiskit SDK that provides tools, mathematical representations, and algorithms for performing exact (analytic, noise-free) quantum information calculations on quantum states, operators, and quantum channels.
     - **Quantum information science**: An interdisciplinary field that studies how the fundamental principles of quantum mechanics, such as superposition, entanglement, and interference, can be used to acquire, process, store, transmit, and protect information. It unites concepts from quantum physics, computer science, mathematics, and information theory to develop computational and communication capabilities that surpass the physical limits of classical information systems.
     - **Quantum job**:  An asynchronous unit of computational work submitted by a user or program (for example, through the Qiskit SDK) to a quantum compute service for execution on a physical QPU or a quantum simulator.
     - **Quantum operation**: Any physical or mathematical process that transforms the state of a quantum system.
@@ -276,15 +269,13 @@ IBM Quantum&reg; terms and definitions
     - **Quantum processing unit (QPU)**: Quantum processing hardware that uses qubits and quantum gates to perform quantum computations. The QPU is the quantum equivalent of a classical CPU, executing quantum circuits on physical qubits.
     - **Quantum programs**: A set of instructions written in Qiskit used to build quantum circuits, run via IBM Quantum Platform.
     - **Quantum-safe**: The quality of being protected against the irresponsible development and deployment of quantum through quantum-resistant security solutions, such as quantum encryption.
-    - **Quantum simulators**: A classical software program that models and calculates the behavior of quantum circuits, algorithms, and states by calculating the mathematical equations of quantum mechanics on classical hardware. They use ideal, noise-free statevectors, expectation values, and unitary matrices to calculate fidelities and evaluate error-mitigation techniques.
+    - **Quantum simulator**: A classical software program that models and calculates the behavior of quantum circuits, algorithms, and states by calculating the mathematical equations of quantum mechanics on classical hardware. They use ideal, noise-free statevectors, expectation values, and unitary matrices to calculate fidelities and evaluate error-mitigation techniques.
     - **Quantum state**: The mathematical description of all information about a physical quantum system, represented by a column vector.
     - **Quantum technology**: Rapidly emerging technology that harnesses the laws of quantum mechanics to solve problems too complex for classical computers.
     - **Quasi-probability distribution**: A generalized probability distribution over possible measurement outcomes (such as computational basis states or bitstrings) where the values sum to 1, but individual entries are permitted to be negative or greater than 1.
     - **Qubit**: A quantum bit; the basic unit of quantum information. Unlike classical bits that can only be 0 or 1, a qubit can exist in a superposition of both states simultaneously. Qubits are the fundamental building blocks of quantum computers.
     - **Qubit state**: The quantum state of a qubit, which can be represented as a point on the Bloch sphere or as a superposition of basis states |0⟩ and |1⟩. The qubit state contains both amplitude and phase information.
     - **Qubit wire**: A visual representation line in a quantum circuit diagram that shows the time evolution of a single qubit. Operations on the qubit are depicted as symbols placed on the qubit wire.
-    - **Qubits attribute**: A list of a quantum circuit's qubits in order from the least significant bit to the most significant bit.
-
     </AccordionItem>
 </Accordion>
 
@@ -295,7 +286,6 @@ IBM Quantum&reg; terms and definitions
     - **Register**: In quantum, a collection of physical or logical qubits used to store quantum data.
     - **Resource units (RUs)**: A flexible unit for measuring and managing resource consumption across the services of IBM Quantum Platform. IBM Quantum uses RUs to measure and bill the usage of all workloads. For standard QPU workloads, 1 RU equals 1 minute of QPU compute time. Different services might consume RUs at different rates depending on the resources used. For example, RUs can account for classical compute consumption when using applicable functions or managed workflows. For more information, see [Resource units](/docs/ibm-quantum-platform/plans-overview#resource-units).
     - **Responsible Quantum Computing**: Developing quantum computing with an awareness of its power and potential impacts. For more information, see [Responsible quantum computing](/docs/responsible-quantum-computing).
-    - **Responsible quantum principles**: The five principles upheld by IBM Quantum for developing quantum responsibly, including 1) Making a positive societal impact, 2) Exploring use cases with foresight, 3) Promoting our products accurately, 4) Making consistent and transparent principled decisions, and 5) Building a diverse and inclusive quantum community.
     - **Routing**: Tweaking a quantum circuit so that the connectivity between virtual qubits in the circuit matches the connectivity of the physical qubits on the processor.
     - **Runtime environment**: The runtime execution environment co-located with quantum hardware to process and execute quantum programs.
 
@@ -311,7 +301,7 @@ IBM Quantum&reg; terms and definitions
     - **Scheduled quantum circuits**: A transpiled quantum circuit in which every gate, measurement, and reset operation is assigned an explicit start time and duration (in hardware time units, such as system cycles dt or nanoseconds), and all qubit idle periods are explicitly represented with Delay instructions.
     - **Serverless**: Renamed to **Managed workflows**.
     - **Service**: A cloud-based capability or resource provided through IBM Quantum Platform. Services include quantum compute resources, transpilation services, and primitive execution environments.
-    - **Simulated devices**:
+    - **Simulated devices**: Classical simulations that imitate a specific IBM QPU, also called fake backends. They use a snapshot of the QPU properties, such as the coupling map, basis gates, and noise model, so that you can test transpilation and noisy simulation without using real hardware. For more information, see [Fake backends](/docs/guides/local-simulators#fake-backends).
     - **Simulation**: The process of using classical computers to model the behavior of quantum circuits. Quantum simulation allows testing and debugging of quantum algorithms without requiring access to quantum hardware, though it becomes computationally expensive for large numbers of qubits.
     - **Single-qubit gate**: A quantum gate that operates on a single qubit. Examples include rotation gates (RX, RY, RZ), the Hadamard gate, and Pauli gates (X, Y, Z).
     - **Single-qubit operator**: A quantum operator or matrix that acts on a single qubit. Single-qubit operators are represented by 2$\times$2 complex matrices.
@@ -322,7 +312,7 @@ IBM Quantum&reg; terms and definitions
     - **Standard gates**: The fundamental and built-in unitary operations used to build quantum circuits.
     - **Static quantum circuits**: A quantum circuit in which none of the operations depend on data produced at runtime. For example, static circuits might only contain measurement operations at the end of the circuit.
     - **Superposition**: A fundamental quantum mechanical principle where a qubit exists in multiple states simultaneously until measured. For example, a qubit in superposition can be both 0 and 1 at the same time, with specific probabilities for each state. Or, a non-classical state that a system (for example, a qubit) can occupy when not being measured, consisting of a combination of the states in which it can be found classically.
-    - **Synthesis**:
+    - **Synthesis**: The process of converting a high-level operation, such as a unitary matrix, into a circuit of basis gates. Synthesis is used in transpilation to decompose and optimize circuits. For general unitaries, its cost grows exponentially with the number of qubits. For more information, see [Synthesize unitary operations](/docs/qiskit/synthesize-unitary-operators).
 
     </AccordionItem>
 </Accordion>
@@ -364,6 +354,14 @@ IBM Quantum&reg; terms and definitions
     - **Vector**: Refers to a quantum state vector, which is a column vector whose elements correspond to the probability amplitudes of a quantum system's classical states.
     - **Virtual environments**: An isolated and self-contained software workspace that can be used to install and manage Python packages such as the Qiskit SDK and `qiskit-ibm-runtime`. For more information, see [Install Qiskit](/docs/qiskit/install-qiskit).
     - **Virtual qubit**: A logical qubit index in an abstract quantum circuit before transpilation. Virtual qubits are mapped to physical qubits on actual quantum hardware during the transpilation process.
+
+    </AccordionItem>
+</Accordion>
+
+<Accordion>
+    <AccordionItem title="W">
+
+    - **Workload**: The work that you submit to a QPU, which can be a single job, a batch of jobs, or a session. A job is one request to a primitive, so a job is the smallest workload, while a batch or session is a workload that contains multiple jobs. Like a job, a workload waits in the scheduler for the QPU and counts toward your usage, but the execution mode determines how the jobs in a batch or session are scheduled. For more information, see [Introduction to IBM Quantum Compute Service execution modes](/docs/ibm-quantum-compute/execution-modes).
 
     </AccordionItem>
 </Accordion>
