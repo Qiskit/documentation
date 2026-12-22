@@ -1,0 +1,55 @@
+from docutils import nodes
+from sphinx.util import logging
+
+from sphinx_quantum_docs_builder.mdx import code_fence, code_language
+from sphinx_quantum_docs_builder.translator.core import CoreMixin
+
+logger = logging.getLogger(__name__)
+
+
+class NotebookMixin(CoreMixin):
+    def __init__(self, document: nodes.document, builder):
+        super().__init__(document, builder)
+        self.in_notebook_output = False
+
+    def visit_container(self, node: nodes.container) -> None:
+        if "nboutput" in node["classes"] and not self.in_notebook_output:
+            self.in_notebook_output = True
+            self.add_block("<NotebookOutput>")
+
+    def depart_container(self, node: nodes.container) -> None:
+        if "nblast" in node["classes"] and self.in_notebook_output:
+            self.in_notebook_output = False
+            self.add_block("</NotebookOutput>")
+
+    def visit_CodeAreaNode(self, node: nodes.Element) -> None:
+        block = node.next_node(nodes.literal_block)
+        if block is not None and "input_area" in block["classes"]:
+            language = block.get("language", "")
+            fence = code_fence(block.astext(), code_language(language))
+            self.add_block(fence)
+            raise nodes.SkipNode
+        text = next(
+            (
+                raw.astext()
+                for raw in node.findall(nodes.raw)
+                if raw.get("format") == "text"
+            ),
+            None,
+        )
+        if text is None:
+            logger.warning(
+                "notebook output has no text form",
+                type="quantum-docs",
+                subtype="unmapped",
+                location=node,
+            )
+        elif text.strip():
+            self.add_block(code_fence(text))
+        raise nodes.SkipNode
+
+    def visit_FancyOutputNode(self, node: nodes.Element) -> None:
+        pass
+
+    def depart_FancyOutputNode(self, node: nodes.Element) -> None:
+        pass
