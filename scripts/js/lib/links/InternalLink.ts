@@ -15,6 +15,7 @@ import levenshtein from "fast-levenshtein";
 
 const DOCS_ROOT = "./";
 const CONTENT_FILE_EXTENSIONS = [".mdx", ".ipynb"];
+export const SITE_URL = "https://quantum.cloud.ibm.com";
 
 export class File {
   readonly path: string;
@@ -42,7 +43,7 @@ export class InternalLink {
    * originFiles: Paths to source file containing link
    */
   constructor(linkString: string, originFiles: string[]) {
-    if (linkString.startsWith("http")) {
+    if (linkString.startsWith("http") && !linkString.startsWith(SITE_URL)) {
       throw new Error(
         `Invalid InternalLink, cannot start with 'http': ${linkString}`,
       );
@@ -51,6 +52,15 @@ export class InternalLink {
     this.value = splitLink[0];
     this.anchor = splitLink.length > 1 ? `#${splitLink[1]}` : "";
     this.originFiles = new Set(originFiles);
+  }
+
+  /**
+   * Whether the link is written as an absolute URL to this site, e.g.
+   * `https://quantum.cloud.ibm.com/docs/build`. Such links are internal but
+   * should be written as relative links instead.
+   */
+  get isAbsolute(): boolean {
+    return this.value.startsWith(SITE_URL);
   }
 
   /*
@@ -178,6 +188,12 @@ export class InternalLink {
    * Returns an error message if link failed.
    */
   check(existingFiles: File[]): string | undefined {
+    if (this.isAbsolute) {
+      const relative = this.value.slice(SITE_URL.length) || "/";
+      const files = [...this.originFiles].sort().map((file) => `    ${file}`);
+      return `Link '${this.value}${this.anchor}' is absolute. Use the relative link '${relative}${this.anchor}' instead. Appears in:\n${files.join("\n")}`;
+    }
+
     const failingFiles: string[] = [];
     this.originFiles.forEach((originFile) => {
       if (this.isValid(existingFiles, originFile)) {
@@ -190,7 +206,7 @@ export class InternalLink {
 
     return failingFiles.length === 0
       ? undefined
-      : `❌ Could not find link '${this.value}${
+      : `Could not find link '${this.value}${
           this.anchor
         }'. Appears in:\n${failingFiles.sort().join("\n")}`;
   }

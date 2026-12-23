@@ -18,6 +18,8 @@ import { ObjectsInv } from "../api/objectsInv.js";
 import { removePrefix, removeSuffix } from "../stringUtils.js";
 import { partition } from "lodash-es";
 
+import { SITE_URL } from "./InternalLink.js";
+
 export type ParsedFile = {
   /** Anchors that the file defines. These can be linked to from other files. */
   anchors: Set<string>;
@@ -26,6 +28,15 @@ export type ParsedFile = {
   /** External links that this file has to other places. */
   externalLinks: Set<string>;
 };
+
+/**
+ * A link is external when it points somewhere other than this site. Absolute
+ * links to this site count as internal; `InternalLink.check()` reports them so
+ * that they get rewritten as relative links.
+ */
+export function isExternalLink(link: string): boolean {
+  return link.startsWith("http") && !link.startsWith(SITE_URL);
+}
 
 async function parseObjectsInv(filePath: string): Promise<Set<string>> {
   const objinv = await ObjectsInv.fromFile(
@@ -66,7 +77,7 @@ export async function parseFile(filePath: string): Promise<ParsedFile> {
     const [externalLinks, internalLinks] = partition(
       // We can't check emails are valid
       links.filter((x) => !x.startsWith("mailto:")),
-      (link) => link.startsWith("http"),
+      isExternalLink,
     );
     return {
       anchors: new Set(anchors),
