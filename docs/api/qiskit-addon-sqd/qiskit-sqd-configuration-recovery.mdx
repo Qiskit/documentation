@@ -1,0 +1,64 @@
+---
+title: configuration_recovery (latest version)
+description: API reference for qiskit_sqd.configuration_recovery in the latest version of qiskit-addon-sqd
+in_page_toc_min_heading_level: 2
+python_api_type: module
+python_api_name: qiskit_sqd.configuration_recovery
+---
+
+<span id="module-qiskit_sqd.configuration_recovery" />
+
+<span id="configuration-recovery-qiskit-sqd-configuration-recovery" />
+
+# Configuration recovery
+
+`qiskit_sqd.configuration_recovery`
+
+Functions for performing self-consistent configuration recovery.
+
+### recover\_configurations
+
+<Function id="qiskit_sqd.configuration_recovery.recover_configurations" github="https://github.com/Qiskit/qiskit-sqd/tree/main/qiskit_sqd/configuration_recovery.py#L27-L147" signature="recover_configurations(bitstring_matrix, probabilities, avg_occupancies, num_elec_a, num_elec_b, rand_seed=None)">
+  Refine bitstrings based on average orbital occupancy and a target hamming weight.
+
+  This function refines each bit in isolation in an attempt to transform the Hilbert space represented by the input `bitstring_matrix` into a space closer to that which supports the ground state.
+
+  <Admonition title="Note" type="note">
+    This function makes the assumption that bit `i` represents the spin-down orbital corresponding to the spin-up orbital in bit `i + N` where `N` is the number of spatial orbitals and `i < N`.
+  </Admonition>
+
+  **Parameters**
+
+  *   **bitstring\_matrix** ([*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)) – A 2D array of bit values such that each row represents a single bitstring. Each row must have an even number of bits. An array of a non-`bool` dtype, such as `0`/`1` integers, is converted to `bool`.
+  *   **probabilities** ([*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)*\[*[*float*](https://docs.python.org/3/builtins/functions.html#float)*] |* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)) – A 1D array specifying a probability distribution over the bitstrings. The entries must be finite and non-negative, and must not all be zero.
+  *   **avg\_occupancies** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple)*\[*[*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*,* [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)*]*) – A length-2 tuple of arrays holding the mean occupancy of the spin-up and spin-down orbitals, respectively. The occupancies should be formatted as: `(array([occ_a_0, ..., occ_a_N]), array([occ_b_0, ..., occ_b_N]))`. Each array must be finite and hold one entry per spatial orbital.
+  *   **num\_elec\_a** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – The number of spin-up electrons in the system.
+  *   **num\_elec\_b** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – The number of spin-down electrons in the system.
+  *   **rand\_seed** ([*Generator*](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.Generator)  *|*[*int*](https://docs.python.org/3/builtins/functions.html#int) *| None*) – A seed for controlling randomness. An acceleration engine may draw from a different random stream, so a given seed can produce different output under it.
+
+  **Returns**
+
+  A refined bitstring matrix and an updated probability array.
+
+  **Raises**
+
+  *   [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – The numbers of electrons must be integers.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The numbers of electrons must be non-negative.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `bitstring_matrix` must be 2D, with a nonzero, even number of columns.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The numbers of electrons must not exceed the number of spatial orbitals.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – The number of elements in `probabilities` must equal the number of rows in `bitstring_matrix`.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `probabilities` must be finite, non-negative, and not all zero.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `avg_occupancies` must hold two finite arrays, each with one entry per spatial orbital.
+  *   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – `avg_occupancies` cannot correct every bitstring: for some spin, fewer orbitals than electrons have positive occupancy, or more orbitals than electrons have occupancy at least 1. Occupancies in \[0, 1] that sum to the number of electrons never raise this.
+
+  **Return type**
+
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)\[[*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray), [*ndarray*](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray)]
+
+  **References**
+
+  **\[1]: J. Robledo-Moreno, et al., [Chemistry Beyond Exact Solutions on a Quantum-Centric Supercomputer](https://arxiv.org/abs/2405.05068),**
+
+  arXiv:2405.05068 \[quant-ph].
+</Function>
+

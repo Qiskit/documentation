@@ -17,7 +17,7 @@ reading_time: "3 min"
 
 # Support for multi-process and multi-threaded acceleration
 
-This page documents the extent to which `qiskit-addon-sqd` supports multi-threaded and multi-process acceleration, and the assumptions that a high-performance-computing (HPC) developer can rely on when integrating this package into an accelerated workload.
+This page documents the extent to which `qiskit-sqd` supports multi-threaded and multi-process acceleration, and the assumptions that a high-performance-computing (HPC) developer can rely on when integrating this package into an accelerated workload.
 
 ## The single-threaded assumption
 
@@ -37,11 +37,11 @@ The specific return-value and synchronization semantics of a collective function
 *   How its arguments must agree across processes.
 *   How its return value is delivered—whether the result exists only on the control process, whether all processes receive the same value, or whether each process receives a handle to a local portion of a distributed data structure.
 
-Only one function currently supports being called collectively from all processes: [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian"). When it is invoked collectively, the eigensolver step is where all processes participate and contribute work, so an eigensolver implementation can use every process. The remaining parts of the configuration-recovery loop have no distributed implementation and run on the control process (rank 0) only.
+Only one function currently supports being called collectively from all processes: [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian"). When it is invoked collectively, the eigensolver step is where all processes participate and contribute work, so an eigensolver implementation can use every process. The remaining parts of the configuration-recovery loop have no distributed implementation and run on the control process (rank 0) only.
 
 Every subspace of an iteration is passed to the eigensolver in a single call, so an implementation is free to divide the processes into groups and diagonalize several subspaces in parallel. How a solver uses the processes available to it is a property of that eigensolver.
 
-Some existing eigensolver implementations require the calling program to run outside an MPI/SPMD environment, because they launch and manage their own parallel processes internally, for example by invoking `mpirun` on the user’s behalf. That mode is convenient for interactive and notebook-based work and remains supported; its requirements on the calling program are described in the API reference of the [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/fermion#qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_addon_sqd.fermion.diagonalize_fermionic_hamiltonian") function.
+Some existing eigensolver implementations require the calling program to run outside an MPI/SPMD environment, because they launch and manage their own parallel processes internally, for example by invoking `mpirun` on the user’s behalf. That mode is convenient for interactive and notebook-based work and remains supported; its requirements on the calling program are described in the API reference of the [`diagonalize_fermionic_hamiltonian()`](/docs/api/qiskit-addon-sqd/qiskit-sqd-fermion#qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian "qiskit_sqd.fermion.diagonalize_fermionic_hamiltonian") function.
 
 ## Error handling in a multi-process context
 
