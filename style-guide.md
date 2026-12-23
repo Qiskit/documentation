@@ -21,6 +21,7 @@ IBM Quantum content follows IBM style guidelines, which include rules for ensuri
 
 - Avoid first-person (I, we, us); use second-person instead (you -- whether explicit or understood) EXCEPTION: it is often acceptable to use "we" in Learning content (anything in the `learning/` directory)
 - Choose active voice over passive voice (for example, "The Estimator primitive returns a list of values." instead of "A list of values is returned by the Estimator primitive.")
+  - Exception: in API reference content, passive voice is acceptable when the function or software is the obvious actor (for example, "The circuit is transpiled one time per run"). Use active voice when the reader is the actor ("If you give a digest, the job refuses...") or when the actor is not obvious. Always write full sentences with a subject. Do not write fragments such as "Ignored when X is given" or "Requires Y". Instead, write "This option is ignored when you give X" or "This option requires Y". Machine translation has to guess the missing subject in a fragment.
 - Avoid future tense as well as future perfect tense (for example, ask yourself any time you use the word "will" if you really need it)
 - When a gerund phrase is the subject of a sentence, rewrite it as a second-person clause. For example, use "To write that as an operator, you must choose..." instead of "Writing that as an operator requires a choice...", or "If you run the pass again, nothing changes" instead of "Running the pass again does nothing." A noun can also work: "A bound on the occupation is not enough" instead of "Bounding the occupation is not enough."
   - Exception: keep a gerund that names a technical operation, where a rewrite would change the meaning (for example, "Mapping does not commute with normal ordering").
@@ -73,6 +74,8 @@ Much of our content is machine-translated, and some English constructions transl
 - Keep pronoun references unambiguous. If "it" or "they" could point to more than one preceding noun, repeat the noun instead.
 - Avoid "once" to mean "after"; use "after" so it is not read as "one time".
 - Avoid "since" or "as" to mean "because"; use "because".
+- Do not use a colon or semicolon to join two clauses when the reader has to guess how the clauses relate (for example, "because", "but", "and", "for example", or "instead"). Write two sentences, or state the relationship with a conjunction or transition word. For example, use "You can omit both. Instead, run each circuit with its probability and pool the outcomes" instead of "You can omit both: run each circuit with its probability and pool the outcomes". A colon that introduces a list, an equation, or a label is fine.
+- Use "approximately" instead of "about" before an amount of time (for example, "approximately 15 minutes"). "About" also means "concerning", so machine translation can misread it.
 - Do not use slashes to join words (for example, "input/output", "client/server"); spell out the relationship or use the full term on first use.
 - Keep sentences short and in a single clause where possible. Long, multi-clause sentences compound translation errors.
 - Avoid phrasal verbs when a single verb exists. For example, use "submit" rather than "send in", or "omit" rather than "leave out".
@@ -83,7 +86,7 @@ Much of our content is machine-translated, and some English constructions transl
 
 If text is supplemented or edited by an AI, look out for some of these signature content patterns, to consider whether they are overused and should be removed or rewritten for the final version:
 
-- Abundance of semicolons, colons, or em-dashes
+- Abundance of semicolons, colons, or em-dashes. When a colon or semicolon joins two clauses, check whether the reader has to guess the relationship between them (see "Word choices that affect machine translation").
 - An incomplete phrase before a list without a colon or other punctuation beforehand (this is also confusing to machine translation)
 - Repetitive mention of what previous sections did and what future sections will do (especially when previous section summaries already made similar references)
 - Starting sentences with a gerund (a word ending in -ing)
